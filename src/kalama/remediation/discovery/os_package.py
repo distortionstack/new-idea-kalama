@@ -102,7 +102,12 @@ class OsPackageProvider:
 
     def discover(self, cve_id: str, occurrences: Sequence[Mapping[str, Any]],
                  target_facts: Mapping[str, Any] | None = None) -> DiscoveredCandidate:
-        os_occurrences = [x for x in occurrences if _is_os_package(x)]
+        os_occurrences = sorted(
+            (x for x in occurrences if _is_os_package(x)),
+            key=lambda x: (str(x.get("package_name") or ""),
+                           str(x.get("installed_version") or ""),
+                           tuple(str(v) for v in (x.get("fixed_versions") or ())),
+                           str(x.get("result_type") or "")))
         packages = tuple(sorted({str(x.get("package_name")) for x in os_occurrences
                                  if x.get("package_name")}))
         if not packages:
@@ -134,7 +139,8 @@ class OsPackageProvider:
         first = candidate_per_package[0]
         combined = DiscoveredCandidate(
             cve_id, first.classification, first.fix_type, first.strategy,
-            " / ".join(packages), first.current_version, first.fixed_version,
+            " / ".join(packages), self._common_value(candidate_per_package, "current_version"),
+            self._common_value(candidate_per_package, "fixed_version"),
             self._combine_status(candidate_per_package, "classification_status"),
             self._combine_status(candidate_per_package, "version_status"),
             self._combine_status(candidate_per_package, "candidate_status"),
@@ -147,12 +153,18 @@ class OsPackageProvider:
                                              if x.current_version})),
             fixed_versions=tuple(sorted({x.fixed_version for x in candidate_per_package
                                          if x.fixed_version})),
-            package_manager=first.package_manager, target=first.target,
-            source_identifier=first.source_identifier,
-            same_branch=all(x.same_branch is True for x in candidate_per_package),
-            branch_reason=first.branch_reason,
+            package_manager=self._common_value(candidate_per_package, "package_manager"),
+            target=self._common_value(candidate_per_package, "target"),
+            source_identifier=self._common_value(candidate_per_package, "source_identifier"),
+            same_branch=self._common_value(candidate_per_package, "same_branch"),
+            branch_reason=self._common_value(candidate_per_package, "branch_reason"),
             evidence=tuple(all_evidence))
         return combined
+
+    @staticmethod
+    def _common_value(candidates: Sequence[DiscoveredCandidate], field: str):
+        values = [getattr(candidate, field) for candidate in candidates]
+        return values[0] if all(value == values[0] for value in values) else None
 
     def _unsupported(self, cve_id, packages, evidence, reason) -> DiscoveredCandidate:
         return DiscoveredCandidate(
@@ -167,25 +179,42 @@ class OsPackageProvider:
             return None
         if any(x.availability is None for x in candidates):
             return AvailabilityResult(None, AvailabilityStatus.NOT_CHECKED)
-        statuses = [x.availability.status for x in candidates
-                    if x.availability is not None]
-        if any(s == AvailabilityStatus.AVAILABLE for s in statuses):
-            # At least one package is installable at the fixed version.
-            return candidates[0].availability
-        if all(s == AvailabilityStatus.AVAILABLE for s in statuses):
-            return candidates[0].availability
-        # Not all packages available -> not executable overall.
-        return candidates[0].availability
+        precedence = {
+            AvailabilityStatus.AVAILABLE: 0,
+            AvailabilityStatus.NOT_CHECKED: 1,
+            AvailabilityStatus.UNSUPPORTED: 2,
+            AvailabilityStatus.UNAVAILABLE: 3,
+            AvailabilityStatus.PACKAGE_NOT_IN_CONFIGURED_REPOSITORIES: 4,
+            AvailabilityStatus.EOL_REPOSITORY: 5,
+            AvailabilityStatus.QUERY_TIMEOUT: 6,
+            AvailabilityStatus.QUERY_ERROR: 7,
+        }
+        return max((x.availability for x in candidates if x.availability),
+                   key=lambda item: precedence[item.status])
 
     @staticmethod
     def _combine_status(candidates: Sequence[DiscoveredCandidate], field: str):
-        resolved = all(getattr(c, field) in (ClassificationStatus.RESOLVED, VersionStatus.RESOLVED)
-                       for c in candidates)
-        if resolved:
-            return getattr(candidates[0], field)
-        if any(getattr(c, field) == ClassificationStatus.UNSUPPORTED for c in candidates):
-            return ClassificationStatus.UNSUPPORTED
-        return getattr(candidates[0], field)
+        values = [getattr(c, field) for c in candidates]
+        if all(value == values[0] for value in values):
+            return values[0]
+        if field == "candidate_status":
+            return CandidateStatus.PARTIAL
+        if field == "classification_status":
+            precedence = {
+                ClassificationStatus.RESOLVED: 0,
+                ClassificationStatus.PARTIAL: 1,
+                ClassificationStatus.KNOWLEDGE_REQUIRED: 2,
+                ClassificationStatus.UNRESOLVED: 3,
+                ClassificationStatus.UNSUPPORTED: 4,
+            }
+        else:
+            precedence = {
+                VersionStatus.RESOLVED: 0,
+                VersionStatus.PARTIAL: 1,
+                VersionStatus.NONE: 2,
+                VersionStatus.UNRESOLVED: 3,
+            }
+        return max(values, key=lambda value: precedence[value])
 
     def _query_argv(self, command: str) -> tuple[str, ...]:
         if self.container_name:

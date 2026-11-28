@@ -326,8 +326,10 @@ class ProductionRuntime:
         if isinstance(facts, Mapping):
             container_name = facts.get("container_name")
         source_root = os.environ.get("KALAMA_SOURCE_ROOT", "").strip() or None
+        registry_resolver = os.environ.get("KALAMA_REGISTRY_RESOLVER", "").strip() or None
         service = RemediationDiscoveryService(
-            runner=self.runner, container_name=container_name, source_root=source_root)
+            runner=self.runner, container_name=container_name, source_root=source_root,
+            registry_resolver_path=registry_resolver)
         provider = AutomaticRemediationProvider(
             service, output_root=self.store.output_root, container_name=container_name,
             source_root=source_root)

@@ -6,4 +6,5 @@ from .target_filesystem import *
 from .repository_context import *
 from .os_package import *
 from .source_build import *
+from .registries import *
 from .service import *

@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -56,10 +58,32 @@ type providerError struct {
 	Message   string `json:"message"`
 }
 
+type hostAllowTransport struct {
+	base  http.RoundTripper
+	hosts map[string]bool
+}
+
+func registryURLAllowed(req *http.Request, hosts map[string]bool) bool {
+	url := req.URL
+	return url.Scheme == "https" && url.User == nil &&
+		(url.Port() == "" || url.Port() == "443") &&
+		hosts[strings.ToLower(url.Hostname())]
+}
+
+func (t hostAllowTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	if !registryURLAllowed(req, t.hosts) {
+		return nil, errors.New("registry request rejected by network policy")
+	}
+	return t.base.RoundTrip(req)
+}
+
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--version" {
+		fmt.Println(providerVersion)
+		return
+	}
 	maxBytes := envInt("REGISTRY_RESOLVER_MAX_OUTPUT_BYTES", defaultMaxBytes)
-	timeout := time.Duration(envInt("REGISTRY_RESOLVER_TIMEOUT_SECONDS", int(defaultTimeout/time.Second))) * time.Second
-	res := resolve(timeout, os.Args[1:])
+	res := resolve(defaultTimeout, os.Args[1:], nil)
 	if err := writeBoundedJSON(res, maxBytes); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
@@ -69,14 +93,15 @@ func main() {
 	}
 }
 
-func resolve(timeout time.Duration, args []string) result {
+func resolve(timeout time.Duration, args []string, transport http.RoundTripper) result {
 	res := result{Provider: providerVersion, Artifacts: []artifact{}, Errors: []providerError{}, Status: "PROVIDER_ERROR"}
 	if len(args) != 1 {
 		res.Errors = append(res.Errors, providerError{"input", "MALFORMED", "exactly one normalized PURL is required"})
 		return res
 	}
 	parsed, err := purl.Parse(args[0])
-	if err != nil || parsed.Version == "" || parsed.String() != args[0] {
+	if err != nil || parsed.Version == "" || parsed.String() != args[0] ||
+		len(parsed.Qualifiers) != 0 || parsed.Subpath != "" {
 		res.Errors = append(res.Errors, providerError{"input", "MALFORMED", "a normalized, versioned PURL is required"})
 		return res
 	}
@@ -87,16 +112,48 @@ func resolve(timeout time.Duration, args []string) result {
 
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
-	pkg, pkgErr := registries.FetchPackageFromPURL(ctx, res.PURL, nil)
-	if pkgErr != nil {
-		res.Errors = append(res.Errors, classifyError("package", pkgErr))
-	} else if pkg != nil {
-		res.Description = pkg.Description
-		res.RepositoryURL = pkg.Repository
-		res.DocumentationURL = pkg.Homepage
-		res.License = pkg.Licenses
+	registryClient := registries.NewClient(
+		registries.WithTimeout(timeout),
+		registries.WithSafeHTTP(),
+	)
+	baseRedirectCheck := registryClient.HTTPClient.CheckRedirect
+	allowedHosts := map[string]map[string]bool{
+		"maven": {"repo.maven.apache.org": true, "repo1.maven.org": true, "search.maven.org": true},
+		"npm":   {"registry.npmjs.org": true},
+		"pypi":  {"pypi.org": true},
+		"cargo": {"crates.io": true, "index.crates.io": true},
+	}[parsed.Type]
+	baseTransport := registryClient.HTTPClient.Transport
+	if transport != nil {
+		baseTransport = transport
 	}
-	version, versionErr := registries.FetchVersionFromPURL(ctx, res.PURL, nil)
+	registryClient.HTTPClient.Transport = hostAllowTransport{
+		base: baseTransport, hosts: allowedHosts,
+	}
+	registryClient.HTTPClient.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		if len(via) > 3 || !registryURLAllowed(req, allowedHosts) {
+			return errors.New("registry redirect rejected by network policy")
+		}
+		return baseRedirectCheck(req, via)
+	}
+	if parsed.Type != "maven" {
+		pkg, pkgErr := registries.FetchPackageFromPURL(ctx, res.PURL, registryClient)
+		if pkgErr != nil {
+			res.Errors = append(res.Errors, classifyError("package", pkgErr))
+		} else if pkg != nil {
+			res.Description = pkg.Description
+			res.RepositoryURL = pkg.Repository
+			res.DocumentationURL = pkg.Homepage
+			res.License = pkg.Licenses
+		}
+	}
+	var version *registries.Version
+	var versionErr error
+	if parsed.Type == "maven" {
+		version, versionErr = fetchMavenExact(ctx, parsed, registryClient)
+	} else {
+		version, versionErr = registries.FetchVersionFromPURL(ctx, res.PURL, registryClient)
+	}
 	if versionErr != nil {
 		res.Errors = append(res.Errors, classifyError("version", versionErr))
 		if isNotFound(versionErr) {
@@ -139,6 +196,19 @@ func resolve(timeout time.Duration, args []string) result {
 	return res
 }
 
+func fetchMavenExact(ctx context.Context, parsed *purl.PURL,
+	registryClient *registries.Client) (*registries.Version, error) {
+	group := strings.ReplaceAll(url.PathEscape(parsed.Namespace), ".", "/")
+	artifact := url.PathEscape(parsed.Name)
+	version := url.PathEscape(parsed.Version)
+	pomURL := fmt.Sprintf("https://repo.maven.apache.org/maven2/%s/%s/%s/%s-%s.pom",
+		group, artifact, version, artifact, version)
+	if _, err := registryClient.GetBody(ctx, pomURL); err != nil {
+		return nil, err
+	}
+	return &registries.Version{Number: parsed.Version}, nil
+}
+
 func hasArtifactURL(artifacts []artifact) bool {
 	for _, item := range artifacts {
 		if item.URL != "" {
@@ -161,7 +231,9 @@ func classifyError(operation string, err error) providerError {
 }
 
 func isNotFound(err error) bool {
-	return errors.Is(err, registries.ErrNotFound) || strings.Contains(strings.ToLower(err.Error()), "not found")
+	var httpErr *registries.HTTPError
+	return errors.Is(err, registries.ErrNotFound) || (errors.As(err, &httpErr) && httpErr.IsNotFound()) ||
+		strings.Contains(strings.ToLower(err.Error()), "not found")
 }
 
 func writeBoundedJSON(res result, maxBytes int) error {

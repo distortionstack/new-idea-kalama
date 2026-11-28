@@ -8,6 +8,7 @@ facts absent from evidence and never produces a Human-confirmed or verified verd
 
 from __future__ import annotations
 
+from dataclasses import replace
 import hashlib
 from importlib.metadata import version as distribution_version
 import json
@@ -21,7 +22,7 @@ from .models import (
 from .contracts import (
     DISCOVERY_SCHEMA_V2, DiscoveryRequest, PackageIdentity, ProviderError, ProviderResult,
     ProviderStatus, RepositoryContext, RepositoryContextStatus, UnifiedDiscoveryResult,
-    UnifiedDiscoveryStatus,
+    UnifiedDiscoveryStatus, VerificationLevel,
 )
 from .codec import artifact_to_dict, legacy_candidate_to_v2
 from .purl import NormalizationError, PurlNormalizationResult, normalize_purl
@@ -29,6 +30,7 @@ from .repository_context import RepositoryContextResolver
 from .target_filesystem import TargetFilesystemReader
 from .os_package import OsPackageProvider
 from .source_build import SourceBuildProvider
+from .registries import RegistriesProvider, RegistryMetadataVerifier
 
 AUTO_SOURCE_AUTHORITY = "remediation_discovery"
 AUTO_SOURCE_TYPE = "auto_discovered"
@@ -218,7 +220,8 @@ class RemediationDiscoveryService:
     """Coordinates deterministic discovery and produces SUGGESTED candidates."""
 
     def __init__(self, *, runner=None, container_name: str | None = None,
-                 source_root: str | None = None, query_timeout: float = 20.0):
+                 source_root: str | None = None, query_timeout: float = 20.0,
+                 registry_resolver_path: str | None = None, metadata_opener=None):
         self.os_package = OsPackageProvider(runner, container_name=container_name,
                                             query_timeout=query_timeout)
         self.source_build = SourceBuildProvider(source_root=source_root)
@@ -226,13 +229,68 @@ class RemediationDiscoveryService:
         self.repository_context = (RepositoryContextResolver(
             TargetFilesystemReader(runner, container_name))
             if container_name else None)
+        self.registries = RegistriesProvider(
+            runner, registry_resolver_path, timeout=15.0)
+        self.registry_verifier = RegistryMetadataVerifier(
+            metadata_opener, timeout=15.0)
 
     @property
     def provider_stats(self) -> dict[str, Any]:
         return {
             "os_package": {"query_count": self.os_package.query_count,
                            "query_elapsed": self.os_package.query_elapsed},
+            "registries": {"provider": "registries",
+                           "version": "github.com/git-pkgs/registries v0.14.0",
+                           "license": "MIT",
+                           "configured": bool(self.registries.resolver_path)},
         }
+
+    def _add_registry_result(self, base: UnifiedDiscoveryResult,
+                             request: DiscoveryRequest) -> UnifiedDiscoveryResult:
+        provider = self.registries.discover(request)
+        verifications = []
+        resources = []
+        for resource in provider.resources:
+            updated, verification = self.registry_verifier.verify(request, resource)
+            resources.append(updated)
+            verifications.append(verification)
+        if resources:
+            provider = replace(provider, resources=tuple(resources))
+        metadata_verified = any(
+            VerificationLevel.METADATA_VERIFIED in item.levels for item in verifications)
+        verification_failed = any(item.missing_evidence for item in verifications)
+        base_usable = (base.status == UnifiedDiscoveryStatus.DISCOVERED
+                       or any(resource.url for result in base.provider_results
+                              for resource in result.resources))
+        if provider.status == ProviderStatus.UNSUPPORTED:
+            status = base.status
+        elif provider.status == ProviderStatus.NOT_FOUND:
+            absence = self.registry_verifier.version_absence_evidence(request)
+            if absence:
+                provider = replace(provider, raw_evidence=absence)
+                status = UnifiedDiscoveryStatus.NOT_FOUND
+            else:
+                status = UnifiedDiscoveryStatus.PROVIDER_ERROR
+        elif provider.status in (ProviderStatus.UNAVAILABLE, ProviderStatus.PROVIDER_ERROR,
+                                  ProviderStatus.INVALID_REQUEST):
+            status = (UnifiedDiscoveryStatus.PARTIAL if base_usable
+                      else UnifiedDiscoveryStatus.PROVIDER_ERROR)
+        elif provider.status == ProviderStatus.PARTIAL:
+            status = UnifiedDiscoveryStatus.PARTIAL
+        elif verification_failed:
+            status = UnifiedDiscoveryStatus.PARTIAL
+        elif metadata_verified:
+            status = UnifiedDiscoveryStatus.DISCOVERED
+        elif resources:
+            status = UnifiedDiscoveryStatus.UNVERIFIED
+        else:
+            status = UnifiedDiscoveryStatus.PARTIAL
+        missing = tuple(dict.fromkeys(
+            base.missing_evidence
+            + tuple(item for result in verifications for item in result.missing_evidence)))
+        return UnifiedDiscoveryResult(
+            request, base.provider_results + (provider,),
+            base.verification_results + tuple(verifications), missing, status)
 
     def discover_occurrences(self, cve_ids: Sequence[str],
                              occurrences: Sequence[Mapping[str, Any]],
@@ -335,7 +393,8 @@ class RemediationDiscoveryService:
                         or (current.candidate_status != CandidateStatus.DISCOVERED
                             and candidate.candidate_status == CandidateStatus.DISCOVERED)):
                     legacy[cve_id] = candidate
-                unified.append(legacy_candidate_to_v2(candidate, request))
+                base = legacy_candidate_to_v2(candidate, request)
+                unified.append(self._add_registry_result(base, request))
         unified.extend(failures)
         return legacy, tuple(sorted(unified, key=lambda item: item.request.request_id))
 

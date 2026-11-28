@@ -183,7 +183,6 @@ class OsPackageProviderTests(unittest.TestCase):
         probe_facts = [e for e in d.evidence if e.fact == "availability_query_attempted"]
         self.assertEqual(len(probe_facts), 3)
 
-    @unittest.expectedFailure
     def test_known_defect_multi_package_availability_requires_every_package(self):
         """Task 7 will make one unavailable package block aggregate availability."""
         runner = FakeRunner()
@@ -197,7 +196,6 @@ class OsPackageProviderTests(unittest.TestCase):
         ], None)
         self.assertNotEqual(d.availability.status, AvailabilityStatus.AVAILABLE)
 
-    @unittest.expectedFailure
     def test_known_defect_multi_package_candidate_status_is_not_first_item(self):
         """Task 7 will aggregate CandidateStatus with its own status policy."""
         runner = FakeRunner()
@@ -210,6 +208,58 @@ class OsPackageProviderTests(unittest.TestCase):
                        result_class="os-pkgs", result_type="debian"),
         ], None)
         self.assertEqual(d.candidate_status, CandidateStatus.PARTIAL)
+
+    def test_multi_package_aggregation_is_order_independent(self):
+        for packages in (("alpha", "beta"), ("beta", "alpha")):
+            runner = FakeRunner()
+            runner.when("apt-cache policy alpha", stdout="Candidate: 1.1\n", exit_code=0)
+            runner.when("apt-cache policy beta", stdout="Candidate: 1.0\n", exit_code=0)
+            d = self.build(runner).discover("CVE-1", [
+                occurrence(cve="CVE-1", package=package, installed="1.0", fixed=["1.1"],
+                           result_class="os-pkgs", result_type="debian")
+                for package in packages
+            ], None)
+            self.assertNotEqual(d.availability.status, AvailabilityStatus.AVAILABLE)
+            self.assertEqual(d.candidate_status, CandidateStatus.PARTIAL)
+
+    def test_multi_package_failure_precedence_is_order_independent(self):
+        results = []
+        with patch("kalama.remediation.discovery.os_package.time.monotonic", return_value=1.0):
+            for packages in (("timeout", "missing"), ("missing", "timeout")):
+                runner = FakeRunner()
+                runner.raise_on.add("apt-cache policy timeout")
+                runner.when("apt-cache policy missing", stdout="Candidate: 1.0\n", exit_code=0)
+                results.append(self.build(runner).discover("CVE-1", [
+                    occurrence(cve="CVE-1", package=package, installed="1.0", fixed=["1.1"],
+                               result_class="os-pkgs", result_type="debian")
+                    for package in packages
+                ], None))
+        for field in ("classification_status", "version_status", "candidate_status"):
+            self.assertEqual(getattr(results[0], field), getattr(results[1], field))
+        self.assertEqual(AvailabilityStatus.QUERY_TIMEOUT, results[0].availability.status)
+        self.assertEqual(results[0].availability.status, results[1].availability.status)
+        self.assertEqual(results[0].to_dict(), results[1].to_dict())
+
+    def test_unresolved_package_mixed_with_failures_is_order_independent(self):
+        rows = (
+            ("timeout", ["1.1"]), ("missing", ["1.1"]), ("unresolved", []),
+        )
+        results = []
+        with patch("kalama.remediation.discovery.os_package.time.monotonic", return_value=1.0):
+            for ordered in (rows, tuple(reversed(rows))):
+                runner = FakeRunner()
+                runner.raise_on.add("apt-cache policy timeout")
+                runner.when("apt-cache policy missing", stdout="Candidate: 1.0\n", exit_code=0)
+                results.append(self.build(runner).discover("CVE-1", [
+                    occurrence(cve="CVE-1", package=package, installed="1.0", fixed=fixed,
+                               result_class="os-pkgs", result_type="debian")
+                    for package, fixed in ordered
+                ], None))
+        for field in ("classification_status", "version_status", "candidate_status"):
+            self.assertEqual(getattr(results[0], field), getattr(results[1], field))
+        self.assertEqual(AvailabilityStatus.NOT_CHECKED, results[0].availability.status)
+        self.assertEqual(results[0].availability.status, results[1].availability.status)
+        self.assertEqual(results[0].to_dict(), results[1].to_dict())
 
     def test_F_unsupported_distro_no_fabricated_command(self):
         runner = FakeRunner()
