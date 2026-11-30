@@ -33,6 +33,7 @@ All evidence below is from the supplied collection. A record's absence means it 
 
 ## E01 — Source image
 Source: baseline Docker inspect (selected fields; labels omitted)
+``` json
 
 {
   "Id": "sha256:fe2561b7ac823bf2467fa211935fc9399f9c29874ec7cbe733df35201649ba23",
@@ -70,10 +71,10 @@ Source: baseline Docker inspect (selected fields; labels omitted)
     "ArgsEscaped": true
   }
 }
-
+```
 ## E02 — Vulnerability findings
 Source: baseline Trivy (identity and location fields)
-
+```json
 [
   {
     "Target": "Java",
@@ -108,10 +109,10 @@ Source: baseline Trivy (identity and location fields)
     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-44228"
   }
 ]
-
+```
 ## E03 — Runtime and software
 Source: baseline OS, Java, Solr manifest, process args (credential-like arguments omitted) and selected open file descriptors
-
+```sh
 OS:
 PRETTY_NAME="Debian GNU/Linux 8 (jessie)"
 NAME="Debian GNU/Linux"
@@ -197,10 +198,10 @@ lr-x------ 1 root root 64 Nov 28 10:06 56 -> /opt/solr/server/lib/ext/log4j-core
 lr-x------ 1 root root 64 Nov 28 10:06 57 -> /opt/solr/server/lib/ext/log4j-layout-template-json-2.14.1.jar
 lr-x------ 1 root root 64 Nov 28 10:06 58 -> /opt/solr/server/lib/ext/log4j-slf4j-impl-2.14.1.jar
 lr-x------ 1 root root 64 Nov 28 10:06 59 -> /opt/solr/server/lib/ext/log4j-web-2.14.1.jar
-
+```
 ## E04 — Filesystem inventory
 Source: baseline find output, full JAR inventory, not a replacement plan
-
+```
 /opt/solr/contrib/analysis-extras/lib/icu4j-62.1.jar
 /opt/solr/contrib/analysis-extras/lib/morfologik-fsa-2.1.5.jar
 /opt/solr/contrib/analysis-extras/lib/morfologik-polish-2.1.5.jar
@@ -531,7 +532,7 @@ Source: baseline find output, full JAR inventory, not a replacement plan
 Observed vulnerable JAR SHA-256:
 ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0  /opt/solr/contrib/prometheus-exporter/lib/log4j-core-2.14.1.jar
 ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0  /opt/solr/server/lib/ext/log4j-core-2.14.1.jar
-
+```
 ## E05 — Execution environment
 Source: V2 baseline read-only environment inspection; this is an execution contract, not a patch plan
 
