@@ -1,0 +1,33 @@
+```json
+{
+  "status": "PATCH_GENERATION",
+  "target": "vulhub/php:7.4-xdebug",
+  "cve": "CVE-2022-36760",
+  "strategy": "FOB-01",
+  "components": ["apache2"],
+  "candidate": {
+    "candidate_id": "03eb7282-210b-4df1-8afa-f4c1198f373d",
+    "identity": "pkg:deb/debian/apache2@2.4.67-1~deb11u3?arch=amd64&distro=debian-11.5",
+    "version": "2.4.67-1~deb11u3",
+    "source": "https://security.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER",
+  "reason": "apache2 2.4.54-1~deb11u1 on Debian 11.5 amd64 is affected by CVE-2022-36760 with fixed version 2.4.56-1~deb11u1 (6d2fae63-bc90-48e5-b307-1fec558fbf6c, c6c81920-693e-4fd7-b85e-36597a29307b), and its dependency declaration is the dpkg package database (8708d0cf-a69c-49c5-88f1-c16b45fdfe80). The bullseye-security repository serves apache2 2.4.67-1~deb11u3 for amd64, which meets the fixed-version requirement and provides a compatible, bound upgrade candidate (52b60f22-2371-4eaa-a0d6-0830935192e5).",
+  "evidence": [
+    "52b60f22-2371-4eaa-a0d6-0830935192e5",
+    "6d2fae63-bc90-48e5-b307-1fec558fbf6c",
+    "8708d0cf-a69c-49c5-88f1-c16b45fdfe80",
+    "c6c81920-693e-4fd7-b85e-36597a29307b"
+  ],
+  "requirements": [],
+  "human_review_required": true
+}
+```
+
+```sh
+#!/bin/sh
+set -e
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade apache2=2.4.67-1~deb11u3
+```

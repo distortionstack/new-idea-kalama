@@ -1,0 +1,30 @@
+{
+  "model": "freebuff",
+  "source_image": "kalama/pkg-positive-base:bookworm-snapshot-20261201",
+  "source_image_id": "sha256:31ef7213d5f2f7a5526aecf017fd5ed404ede08e4eab7030d0c3b60a2908feee",
+  "container": "kalama-pkgtest-freebuff",
+  "derived_image": "kalama/pkgtest-freebuff:latest",
+  "derived_image_id": "sha256:ab5222554a5c8ebc2379b8d82f152e8fae0e216fa9d72e670052bee726e25732",
+  "install_exit_status": 0,
+  "installed_packages": {
+    "libc6:amd64": "2.36-9+deb12u14",
+    "libc-bin:amd64": "2.36-9+deb12u14"
+  },
+  "trivy": {
+    "version": "0.74.0",
+    "scan_type": "os packages",
+    "total_findings": 352,
+    "CVE-2018-0732_instances": 0,
+    "CVE-2023-4911_instances": 0
+  },
+  "conclusion": {
+    "CVE-2018-0732_absent": true,
+    "CVE-2023-4911_absent": true
+  },
+  "notes": [
+    "No exploit was run.",
+    "The shared base image was not modified.",
+    "Trivy was run with database updates disabled for this scan.",
+    "The first container bootstrap attempt failed before remediation because the base image already defines ENTRYPOINT sleep; its evidence is retained."
+  ]
+}
