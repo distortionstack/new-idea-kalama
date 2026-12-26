@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kalama:patch-prompt-input-definitions:v1",
+  "title": "PATCH_PROMPT_INPUT v1 definition index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "groups", "strategy_requirements"],
+  "properties": {
+    "schema": {"const": "kalama.patch-prompt-input/definitions"},
+    "version": {"const": "1.0.0"},
+    "groups": {"type": "array", "const": [
+      "vulnerability", "component", "environment", "package_management", "dependency", "artifact", "build", "runtime", "image", "remediation_controls", "evidence", "constraints", "supporting_patch_actions", "output_requirements"
+    ]},
+    "strategy_requirements": {
+      "type": "object", "additionalProperties": false, "required": ["PACKAGE_CHANGE", "DEPENDENCY_CHANGE", "ARTIFACT_REPLACEMENT", "BASE_IMAGE_CHANGE"],
+      "properties": {
+        "PACKAGE_CHANGE": {"$ref": "#/$defs/PackageChangeRequirements"},
+        "DEPENDENCY_CHANGE": {"$ref": "#/$defs/DependencyChangeRequirements"},
+        "ARTIFACT_REPLACEMENT": {"$ref": "#/$defs/ArtifactReplacementRequirements"},
+        "BASE_IMAGE_CHANGE": {"$ref": "#/$defs/BaseImageChangeRequirements"}
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Provenance"},
+    "verification": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Verification"},
+    "conflict": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Conflict"},
+    "missing": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Missing"},
+    "subject_identity": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/SubjectIdentity"},
+    "collected_fact": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Fact"},
+    "user_control": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Control"},
+    "inferred_information": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/Inference"},
+    "prompt_configuration": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/PromptConfiguration"},
+    "vulnerability": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/VulnerabilityGroup"},
+    "component": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/ComponentGroup"},
+    "environment": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/EnvironmentGroup"},
+    "package_management": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/PackageManagementGroup"},
+    "dependency": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/DependencyGroup"},
+    "artifact": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/ArtifactGroup"},
+    "build": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/BuildGroup"},
+    "runtime": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/RuntimeGroup"},
+    "image": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/ImageGroup"},
+    "remediation_controls": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/RemediationControlsGroup"},
+    "evidence": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/EvidenceGroup"},
+    "constraints": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/ConstraintsGroup"},
+    "supporting_patch_actions": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/SupportingPatchActionsGroup"},
+    "output_requirements": {"$ref": "urn:kalama:patch-prompt-input:v1#/$defs/OutputRequirementsGroup"},
+    "strategy": {
+      "type": "object", "additionalProperties": false, "required": ["required_fields", "optional_fields"],
+      "properties": {
+        "required_fields": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "optional_fields": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "PackageChangeRequirements": {
+      "type": "object", "additionalProperties": false, "required": ["required_fields", "optional_fields"],
+      "properties": {
+        "required_fields": {"const": ["vulnerability.fixed_versions", "component.name", "component.ecosystem", "component.installed_version", "environment.os"]},
+        "optional_fields": {"const": ["component.purl", "environment.distribution", "package_management.manager", "package_management.repositories", "package_management.available_versions", "constraints.compatibility"]}
+      }
+    },
+    "DependencyChangeRequirements": {
+      "type": "object", "additionalProperties": false, "required": ["required_fields", "optional_fields"],
+      "properties": {
+        "required_fields": {"const": ["component.name", "component.ecosystem", "component.installed_version", "component.purl", "dependency.manifests"]},
+        "optional_fields": {"const": ["dependency.constraints", "dependency.lockfiles", "dependency.graph_ref", "build.build_system", "build.dependency_files", "constraints.compatibility"]}
+      }
+    },
+    "ArtifactReplacementRequirements": {
+      "type": "object", "additionalProperties": false, "required": ["required_fields", "optional_fields"],
+      "properties": {
+        "required_fields": {"const": ["component.name", "component.installed_version", "component.locations"]},
+        "optional_fields": {"const": ["artifact.artifact_ref", "artifact.source", "artifact.digest", "artifact.format", "artifact.version", "artifact.checksum", "artifact.signature", "runtime.deployment_path"]}
+      }
+    },
+    "BaseImageChangeRequirements": {
+      "type": "object", "additionalProperties": false, "required": ["required_fields", "optional_fields"],
+      "properties": {
+        "required_fields": {"const": ["image.requested_reference", "image.platform"]},
+        "optional_fields": {"const": ["build.base_images", "image.registry_manifest_digest", "image.registry_index_digest", "build.dockerfile_ref", "build.build_context_ref", "constraints.compatibility"]}
+      }
+    }
+  }
+}

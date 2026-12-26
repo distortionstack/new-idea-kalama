@@ -1,0 +1,16 @@
+{
+  "ImageConfig": {
+    "architecture": "amd64",
+    "history": [
+      {
+        "created": "2018-07-17T06:19:34Z",
+        "created_by": "/bin/sh -c {\t\techo '#!/bin/sh';\t\techo 'set -e';\t\techo;\t\techo 'dirname \"$(dirname \"$(readlink -f \"$(which javac || which java)\")\")\"';\t} > /usr/local/bin/docker-java-home\t&& chmod +x /usr/local/bin/docker-java-home"
+      }
+    ],
+    "config": {
+      "Cmd": ["elasticsearch"],
+      "Entrypoint": ["/docker-entrypoint.sh"],
+      "ArgsEscaped": true
+    }
+  }
+}

@@ -1,0 +1,1 @@
+"""Component identity adapter tests."""

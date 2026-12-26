@@ -1,0 +1,858 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kalama:standalone-evidence-collector:contracts:v1:definitions",
+  "title": "Standalone Evidence Collector shared definitions",
+  "description": "Shared, versioned definitions for the standalone Evidence Collector initial contract slice.",
+  "version": "1.0.0",
+  "$comment": "Internal identifiers are UUID version 4. Deterministic keys are typed and are never inferred from display labels.",
+  "x-kalama-contract": {
+    "name": "standalone-evidence-collector",
+    "contract_version": "1.0.0",
+    "schema_version": "draft-2020-12",
+    "stability": "initial-slice",
+    "compatibility": "additive-fields-only-within-v1"
+  },
+  "$defs": {
+    "UuidV4": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "An internal UUID version 4 identifier."
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "An RFC 3339 timestamp with an explicit UTC offset."
+    },
+    "CollectionStatus": {
+      "type": "string",
+      "enum": ["PENDING", "COLLECTED", "PARTIAL", "NOT_APPLICABLE", "SKIPPED", "BLOCKED", "FAILED", "TIMEOUT"]
+    },
+    "FactState": {
+      "type": "string",
+      "enum": ["OBSERVED", "DERIVED", "INFERRED", "UNKNOWN", "CONFLICTING"]
+    },
+    "VerificationStatus": {
+      "type": "string",
+      "enum": ["PASSED", "FAILED", "INCONCLUSIVE", "NOT_CHECKED", "NOT_APPLICABLE"]
+    },
+    "Verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["integrity", "authenticity", "identity", "applicability", "freshness"],
+      "properties": {
+        "integrity": { "$ref": "#/$defs/VerificationStatus" },
+        "authenticity": { "$ref": "#/$defs/VerificationStatus" },
+        "identity": { "$ref": "#/$defs/VerificationStatus" },
+        "applicability": { "$ref": "#/$defs/VerificationStatus" },
+        "freshness": { "$ref": "#/$defs/VerificationStatus" }
+      }
+    },
+    "NonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Uri": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1
+    },
+    "HashAlgorithm": {
+      "type": "string",
+      "enum": ["sha256", "sha512", "blake3"]
+    },
+    "Digest": {
+      "description": "A typed, lower-case hexadecimal content digest.",
+      "oneOf": [
+        { "$ref": "#/$defs/Sha256Digest" },
+        { "$ref": "#/$defs/Sha512Digest" },
+        { "$ref": "#/$defs/Blake3Digest" }
+      ]
+    },
+    "Sha256Digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "encoding", "value"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "encoding": { "const": "hex" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "Sha512Digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "encoding", "value"],
+      "properties": {
+        "algorithm": { "const": "sha512" },
+        "encoding": { "const": "hex" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+      }
+    },
+    "Blake3Digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "encoding", "value"],
+      "properties": {
+        "algorithm": { "const": "blake3" },
+        "encoding": { "const": "hex" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "DeterministicHashKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_type", "canonical_form", "digest"],
+      "properties": {
+        "key_type": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "resource",
+            "source",
+            "content",
+            "snapshot",
+            "fact",
+            "relation",
+            "observation",
+            "task",
+            "request",
+            "bundle"
+          ]
+        },
+        "canonical_form": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/Sha256Digest" }
+      }
+    },
+    "IdentityReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity_kind", "identity_id"],
+      "properties": {
+        "identity_kind": { "enum": ["target", "image", "container", "finding", "component", "component_instance", "candidate", "resource"] },
+        "identity_id": { "$ref": "#/$defs/UuidV4" }
+      }
+    },
+    "SubjectProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discovery_ref", "subject_kind", "attributes"],
+      "properties": {
+        "discovery_ref": { "$ref": "#/$defs/UuidV4" },
+        "subject_kind": { "enum": ["target", "image", "container", "finding", "component", "component_instance", "candidate", "resource"] },
+        "attributes": { "type": "object" }
+      }
+    },
+    "SubjectIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id", "subject_kind", "identity_key"],
+      "properties": {
+        "subject_id": { "$ref": "#/$defs/UuidV4" },
+        "subject_kind": { "$ref": "#/$defs/IdentityReference/properties/identity_kind" },
+        "identity_key": { "$ref": "#/$defs/DeterministicHashKey" },
+        "display_name": { "$ref": "#/$defs/NonEmptyString" },
+        "attributes": { "type": "object" }
+      }
+    },
+    "CandidateIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "candidate_key", "candidate_type", "display_name"],
+      "properties": {
+        "candidate_id": { "$ref": "#/$defs/UuidV4" },
+        "candidate_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "candidate" } } }
+          ]
+        },
+        "candidate_type": {
+          "type": "string",
+          "enum": ["package", "dependency", "artifact", "base_image", "source", "runtime", "vulnerability", "other"]
+        },
+        "display_name": { "$ref": "#/$defs/NonEmptyString" },
+        "ecosystem": { "type": "string", "minLength": 1 },
+        "namespace": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "purl": { "type": "string", "pattern": "^pkg:[a-z0-9.+-]+/[^\\s]+$" },
+        "external_identifiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/NonEmptyString" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "ResourceIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "resource_key", "resource_type", "locator"],
+      "properties": {
+        "resource_id": { "$ref": "#/$defs/UuidV4" },
+        "resource_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "resource" } } }
+          ]
+        },
+        "resource_type": {
+          "type": "string",
+          "enum": ["file", "directory", "image", "container", "package", "artifact", "repository", "endpoint", "command", "other"]
+        },
+        "candidate_id": { "anyOf": [{ "$ref": "#/$defs/UuidV4" }, { "type": "null" }] },
+        "locator": { "$ref": "#/$defs/Locator" },
+        "media_type": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "IdentityRecords": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subjects", "candidates", "resources"],
+      "properties": {
+        "subjects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SubjectIdentity" },
+          "uniqueItems": true
+        },
+        "candidates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CandidateIdentity" },
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ResourceIdentity" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "ScannerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result_ref"],
+      "properties": {
+        "result_ref": { "$ref": "#/$defs/Uri" },
+        "scanner_id": { "type": ["string", "null"] },
+        "scanner_version": { "type": ["string", "null"] },
+        "database_identity": { "type": ["string", "null"] }
+      }
+    },
+    "CollectionScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["SINGLE", "SELECTED", "ALL"] },
+        "vulnerability_selectors": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "finding_selectors": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "component_instance_selectors": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true }
+      }
+    },
+    "TargetReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requested_reference": { "type": ["string", "null"] },
+        "expected_image_identity": { "type": ["string", "null"] },
+        "container_ref": { "type": ["string", "null"] },
+        "dockerfile_ref": { "type": ["string", "null"] },
+        "build_context_ref": { "type": ["string", "null"] },
+        "source_directory_ref": { "type": ["string", "null"] }
+      }
+    },
+    "SourceIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_identity_id", "source_key", "source_type", "authority", "locator", "trust"],
+      "properties": {
+        "source_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "source_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "source" } } }
+          ]
+        },
+        "source_type": {
+          "type": "string",
+          "enum": ["local_file", "local_directory", "runtime", "container", "image", "registry", "scanner", "provider", "user_input", "command_output"]
+        },
+        "authority": { "$ref": "#/$defs/NonEmptyString" },
+        "locator": { "$ref": "#/$defs/Locator" },
+        "trust": { "enum": ["authoritative", "trusted", "untrusted", "unknown"] },
+        "provider_name": { "type": "string", "minLength": 1 },
+        "provider_version": { "type": "string", "minLength": 1 },
+        "declared_at": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "AcquisitionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["acquisition_event_id", "request_id", "source_identity_id", "method", "started_at", "status"],
+      "properties": {
+        "acquisition_event_id": { "$ref": "#/$defs/UuidV4" },
+        "request_id": { "$ref": "#/$defs/UuidV4" },
+        "source_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "method": { "enum": ["read", "download", "inspect", "execute_read_only", "parse", "derive", "manual"] },
+        "started_at": { "$ref": "#/$defs/Timestamp" },
+        "completed_at": { "$ref": "#/$defs/Timestamp" },
+        "status": { "enum": ["started", "succeeded", "partial", "failed", "not_applicable", "not_collected"] },
+        "attempt": { "type": "integer", "minimum": 1 },
+        "request_fingerprint": { "$ref": "#/$defs/DeterministicHashKey" },
+        "transport": { "enum": ["filesystem", "process", "http", "docker", "registry", "manual", "unknown"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "ContentIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_identity_id", "content_key", "digest", "byte_length", "media_type"],
+      "properties": {
+        "content_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "content_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "content" } } }
+          ]
+        },
+        "digest": { "$ref": "#/$defs/Sha256Digest" },
+        "byte_length": { "type": "integer", "minimum": 0 },
+        "media_type": { "$ref": "#/$defs/NonEmptyString" },
+        "representation": { "enum": ["raw", "normalized", "structured", "unknown"] }
+      }
+    },
+    "SnapshotIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_identity_id", "snapshot_key", "acquisition_event_id", "content_identity_id", "captured_at", "snapshot_type"],
+      "properties": {
+        "snapshot_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "snapshot_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "snapshot" } } }
+          ]
+        },
+        "acquisition_event_id": { "$ref": "#/$defs/UuidV4" },
+        "content_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "captured_at": { "$ref": "#/$defs/Timestamp" },
+        "snapshot_type": { "enum": ["raw", "normalized", "parsed", "derived"] },
+        "parent_snapshot_identity_id": { "anyOf": [{ "$ref": "#/$defs/UuidV4" }, { "type": "null" }] }
+      }
+    },
+    "Locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": {
+          "enum": ["uri", "file_path", "json_pointer", "json_path", "line_range", "byte_range", "command_output_range", "provider_record"]
+        },
+        "value": { "$ref": "#/$defs/NonEmptyString" },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "fragment": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["line_range", "byte_range", "command_output_range"] } } },
+          "then": { "required": ["start", "end"] }
+        }
+      ]
+    },
+    "EvidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_reference_id", "source_identity_id", "acquisition_event_id", "snapshot_identity_id", "content_identity_id", "locator"],
+      "properties": {
+        "evidence_reference_id": { "$ref": "#/$defs/UuidV4" },
+        "source_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "acquisition_event_id": { "$ref": "#/$defs/UuidV4" },
+        "snapshot_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "content_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "locator": { "$ref": "#/$defs/Locator" },
+        "quoted_text": { "type": "string" },
+        "redaction": { "enum": ["none", "secret_removed", "credential_removed", "binary_omitted", "unknown"] }
+      }
+    },
+    "Predicate": {
+      "type": "string",
+      "enum": [
+        "target.identity", "target.image.reference", "target.image.digest", "target.os.name", "target.os.version", "target.architecture",
+        "component.ecosystem", "component.namespace", "component.name", "component.version", "component.purl", "component.location",
+        "vulnerability.id", "vulnerability.affected_range", "vulnerability.fixed_version", "scanner.finding",
+        "package.installed_version", "package.available_version", "package.repository", "package.manager",
+        "repository.url", "repository.distribution", "repository.channel", "repository.version_available", "repository.package_available",
+        "artifact.url", "artifact.digest", "artifact.signature", "artifact.media_type",
+        "source.path", "source.commit", "source.release", "source.checksum", "source.modified_at",
+        "dependency.name", "dependency.version", "dependency.constraint", "dependency.graph",
+        "runtime.process", "runtime.library", "runtime.endpoint", "runtime.version",
+        "build.command", "build.result", "dockerfile.path", "container.identifier",
+        "policy.constraint", "collection.completeness", "collection.freshness"
+      ]
+    },
+    "ValueType": {
+      "type": "string",
+      "enum": ["string", "integer", "number", "boolean", "null", "object", "array", "identity", "uri", "version", "digest"]
+    },
+    "TypedValue": {
+      "description": "A discriminated value; provider output cannot use an untyped arbitrary payload.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "string" }, "value": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "integer" }, "value": { "type": "integer" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "number" }, "value": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "boolean" }, "value": { "type": "boolean" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "null" }, "value": { "type": "null" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "object" }, "value": { "type": "object" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "array" }, "value": { "type": "array" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "identity" }, "value": { "$ref": "#/$defs/IdentityReference" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "uri" }, "value": { "$ref": "#/$defs/Uri" } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "version" }, "value": { "type": "string", "minLength": 1 } } },
+        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "digest" }, "value": { "$ref": "#/$defs/Digest" } } }
+      ]
+    },
+    "ObservationProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_identity_id", "acquisition_event_id", "snapshot_identity_id", "content_identity_id", "locator"],
+      "properties": {
+        "source_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "acquisition_event_id": { "$ref": "#/$defs/UuidV4" },
+        "snapshot_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "content_identity_id": { "$ref": "#/$defs/UuidV4" },
+        "locator": { "$ref": "#/$defs/Locator" }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observation_id", "observation_key", "predicate", "value", "status", "observed_at", "origin_attempt_id", "provenance", "evidence_references"],
+      "properties": {
+        "observation_id": { "$ref": "#/$defs/UuidV4" },
+        "observation_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "observation" } } }
+          ]
+        },
+        "predicate": { "$ref": "#/$defs/Predicate" },
+        "value": { "$ref": "#/$defs/TypedValue" },
+        "status": { "$ref": "#/$defs/FactState" },
+        "observed_at": { "$ref": "#/$defs/Timestamp" },
+        "origin_attempt_id": { "$ref": "#/$defs/UuidV4" },
+        "subject_ref": { "$ref": "#/$defs/UuidV4" },
+        "subject_proposal": { "$ref": "#/$defs/SubjectProposal" },
+        "provenance": { "$ref": "#/$defs/ObservationProvenance" },
+        "evidence_references": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "notes": { "type": "string" }
+      },
+      "oneOf": [
+        { "required": ["subject_ref"] },
+        { "required": ["subject_proposal"] }
+      ]
+    },
+    "ErrorCode": {
+      "type": "string",
+      "enum": ["INVALID_REQUEST", "UNSUPPORTED_TASK", "PREREQUISITE_UNSATISFIED", "SOURCE_UNAVAILABLE", "ACQUISITION_FAILED", "TIMEOUT", "PARSE_FAILED", "SCHEMA_FAILED", "CONTENT_MISMATCH", "IDENTITY_MISMATCH", "POLICY_BLOCKED", "PROVIDER_FAILED", "INTERNAL_ERROR"]
+    },
+    "CollectionError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["error_id", "code", "message", "severity", "occurred_at"],
+      "properties": {
+        "error_id": { "$ref": "#/$defs/UuidV4" },
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "message": { "$ref": "#/$defs/NonEmptyString" },
+        "severity": { "enum": ["error", "fatal"] },
+        "occurred_at": { "$ref": "#/$defs/Timestamp" },
+        "task_id": { "$ref": "#/$defs/UuidV4" },
+        "provider_name": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" },
+        "details": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "WarningCode": {
+      "type": "string",
+      "enum": ["STALE_SOURCE", "PARTIAL_RESULT", "UNTRUSTED_SOURCE", "CONFLICTING_EVIDENCE", "UNKNOWN_VALUE", "NOT_APPLICABLE", "LOSSY_NORMALIZATION", "REDACTED_CONTENT"]
+    },
+    "CollectionWarning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["warning_id", "code", "message", "occurred_at"],
+      "properties": {
+        "warning_id": { "$ref": "#/$defs/UuidV4" },
+        "code": { "$ref": "#/$defs/WarningCode" },
+        "message": { "$ref": "#/$defs/NonEmptyString" },
+        "occurred_at": { "$ref": "#/$defs/Timestamp" },
+        "task_id": { "$ref": "#/$defs/UuidV4" },
+        "evidence_reference_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true }
+      }
+    },
+    "Fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fact_id", "fact_key", "subject", "predicate", "value", "status", "evidence_reference_ids", "origin_attempt_id", "verification"],
+      "properties": {
+        "fact_id": { "$ref": "#/$defs/UuidV4" },
+        "fact_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "fact" } } }
+          ]
+        },
+        "subject": { "$ref": "#/$defs/IdentityReference" },
+        "predicate": { "$ref": "#/$defs/Predicate" },
+        "value": { "$ref": "#/$defs/TypedValue" },
+        "status": { "$ref": "#/$defs/FactState" },
+        "evidence_reference_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "derived_from_fact_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "origin_attempt_id": { "$ref": "#/$defs/UuidV4" },
+        "verification": { "$ref": "#/$defs/Verification" }
+      }
+    },
+    "Relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relation_id", "relation_key", "predicate", "subject", "object", "evidence_reference_ids"],
+      "properties": {
+        "relation_id": { "$ref": "#/$defs/UuidV4" },
+        "relation_key": {
+          "allOf": [
+            { "$ref": "#/$defs/DeterministicHashKey" },
+            { "properties": { "key_type": { "const": "relation" } } }
+          ]
+        },
+        "predicate": { "$ref": "#/$defs/Predicate" },
+        "subject": { "$ref": "#/$defs/IdentityReference" },
+        "object": { "$ref": "#/$defs/IdentityReference" },
+        "evidence_reference_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "status": { "$ref": "#/$defs/FactState" }
+      }
+    },
+    "PredicateDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate", "subject_type", "value_types", "cardinality", "description"],
+      "properties": {
+        "predicate": { "$ref": "#/$defs/Predicate" },
+        "subject_type": { "enum": ["TARGET", "IMAGE", "CONTAINER", "FINDING", "COMPONENT", "COMPONENT_INSTANCE", "CANDIDATE", "RESOURCE"] },
+        "value_types": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ValueType" }, "uniqueItems": true },
+        "cardinality": { "enum": ["ONE", "MANY"] },
+        "description": { "$ref": "#/$defs/NonEmptyString" },
+        "required_provenance": { "type": "boolean", "default": true }
+      }
+    },
+    "PredicateRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry_id", "version", "predicates"],
+      "properties": {
+        "registry_id": { "const": "urn:kalama:standalone-evidence-collector:predicates:initial-slice" },
+        "version": { "const": "1.0.0" },
+        "predicates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "target.identity", "target.image.reference", "target.image.digest", "target.os.name", "target.os.version", "target.architecture",
+            "component.ecosystem", "component.namespace", "component.name", "component.version", "component.purl", "component.location",
+            "vulnerability.id", "vulnerability.affected_range", "vulnerability.fixed_version", "scanner.finding",
+            "package.installed_version", "package.available_version", "package.repository", "package.manager",
+            "repository.url", "repository.distribution", "repository.channel", "repository.version_available", "repository.package_available",
+            "artifact.url", "artifact.digest", "artifact.signature", "artifact.media_type",
+            "source.path", "source.commit", "source.release", "source.checksum", "source.modified_at",
+            "dependency.name", "dependency.version", "dependency.constraint", "dependency.graph",
+            "runtime.process", "runtime.library", "runtime.endpoint", "runtime.version",
+            "build.command", "build.result", "dockerfile.path", "container.identifier",
+            "policy.constraint", "collection.completeness", "collection.freshness"
+          ],
+          "properties": {
+            "target.identity": { "$ref": "#/$defs/PredicateDefinition" },
+            "target.image.reference": { "$ref": "#/$defs/PredicateDefinition" },
+            "target.image.digest": { "$ref": "#/$defs/PredicateDefinition" },
+            "target.os.name": { "$ref": "#/$defs/PredicateDefinition" },
+            "target.os.version": { "$ref": "#/$defs/PredicateDefinition" },
+            "target.architecture": { "$ref": "#/$defs/PredicateDefinition" },
+            "component.ecosystem": { "$ref": "#/$defs/PredicateDefinition" },
+            "component.namespace": { "$ref": "#/$defs/PredicateDefinition" },
+            "component.name": { "$ref": "#/$defs/PredicateDefinition" },
+            "component.version": { "$ref": "#/$defs/PredicateDefinition" },
+            "component.purl": { "$ref": "#/$defs/PredicateDefinition" },
+            "component.location": { "$ref": "#/$defs/PredicateDefinition" },
+            "vulnerability.id": { "$ref": "#/$defs/PredicateDefinition" },
+            "vulnerability.affected_range": { "$ref": "#/$defs/PredicateDefinition" },
+            "vulnerability.fixed_version": { "$ref": "#/$defs/PredicateDefinition" },
+            "scanner.finding": { "$ref": "#/$defs/PredicateDefinition" },
+            "package.installed_version": { "$ref": "#/$defs/PredicateDefinition" },
+            "package.available_version": { "$ref": "#/$defs/PredicateDefinition" },
+            "package.repository": { "$ref": "#/$defs/PredicateDefinition" },
+            "package.manager": { "$ref": "#/$defs/PredicateDefinition" },
+            "repository.url": { "$ref": "#/$defs/PredicateDefinition" },
+            "repository.distribution": { "$ref": "#/$defs/PredicateDefinition" },
+            "repository.channel": { "$ref": "#/$defs/PredicateDefinition" },
+            "repository.version_available": { "$ref": "#/$defs/PredicateDefinition" },
+            "repository.package_available": { "$ref": "#/$defs/PredicateDefinition" },
+            "artifact.url": { "$ref": "#/$defs/PredicateDefinition" },
+            "artifact.digest": { "$ref": "#/$defs/PredicateDefinition" },
+            "artifact.signature": { "$ref": "#/$defs/PredicateDefinition" },
+            "artifact.media_type": { "$ref": "#/$defs/PredicateDefinition" },
+            "source.path": { "$ref": "#/$defs/PredicateDefinition" },
+            "source.commit": { "$ref": "#/$defs/PredicateDefinition" },
+            "source.release": { "$ref": "#/$defs/PredicateDefinition" },
+            "source.checksum": { "$ref": "#/$defs/PredicateDefinition" },
+            "source.modified_at": { "$ref": "#/$defs/PredicateDefinition" },
+            "dependency.name": { "$ref": "#/$defs/PredicateDefinition" },
+            "dependency.version": { "$ref": "#/$defs/PredicateDefinition" },
+            "dependency.constraint": { "$ref": "#/$defs/PredicateDefinition" },
+            "dependency.graph": { "$ref": "#/$defs/PredicateDefinition" },
+            "runtime.process": { "$ref": "#/$defs/PredicateDefinition" },
+            "runtime.library": { "$ref": "#/$defs/PredicateDefinition" },
+            "runtime.endpoint": { "$ref": "#/$defs/PredicateDefinition" },
+            "runtime.version": { "$ref": "#/$defs/PredicateDefinition" },
+            "build.command": { "$ref": "#/$defs/PredicateDefinition" },
+            "build.result": { "$ref": "#/$defs/PredicateDefinition" },
+            "dockerfile.path": { "$ref": "#/$defs/PredicateDefinition" },
+            "container.identifier": { "$ref": "#/$defs/PredicateDefinition" },
+            "policy.constraint": { "$ref": "#/$defs/PredicateDefinition" },
+            "collection.completeness": { "$ref": "#/$defs/PredicateDefinition" },
+            "collection.freshness": { "$ref": "#/$defs/PredicateDefinition" }
+          }
+        }
+      }
+    },
+    "FactRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry_instance_id", "predicate_registry", "facts", "relations"],
+      "properties": {
+        "registry_instance_id": { "$ref": "#/$defs/UuidV4" },
+        "predicate_registry": { "$ref": "#/$defs/PredicateRegistry" },
+        "facts": { "type": "array", "items": { "$ref": "#/$defs/Fact" }, "uniqueItems": true },
+        "relations": { "type": "array", "items": { "$ref": "#/$defs/Relation" }, "uniqueItems": true }
+      }
+    },
+    "Prerequisite": {
+      "description": "A typed prerequisite; no free-form condition language is accepted in the initial slice.",
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "predicate", "operator", "expected"],
+          "properties": { "kind": { "const": "predicate" }, "predicate": { "$ref": "#/$defs/Predicate" }, "subject_kind": { "type": "string" }, "operator": { "enum": ["exists", "equals", "not_equals", "contains", "greater_than", "less_than"] }, "expected": { "$ref": "#/$defs/TypedValue" }, "required_verification": { "$ref": "#/$defs/Verification" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "task_definition_id"],
+          "properties": { "kind": { "const": "task" }, "task_definition_id": { "$ref": "#/$defs/UuidV4" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "resource_type"],
+          "properties": { "kind": { "const": "resource" }, "resource_type": { "enum": ["file", "directory", "image", "container", "package", "artifact", "repository", "endpoint", "command", "other"] }, "resource_id": { "$ref": "#/$defs/UuidV4" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "capability"],
+          "properties": { "kind": { "const": "capability" }, "capability": { "$ref": "#/$defs/NonEmptyString" } }
+        }
+      ]
+    },
+    "TaskDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_definition_id", "name", "provider_id", "provider_kind", "requested_predicates", "prerequisites", "read_only"],
+      "properties": {
+        "task_definition_id": { "$ref": "#/$defs/UuidV4" },
+        "name": { "$ref": "#/$defs/NonEmptyString" },
+        "provider_id": { "$ref": "#/$defs/NonEmptyString" },
+        "provider_version": { "type": "string", "minLength": 1 },
+        "provider_kind": { "enum": ["local_file", "filesystem", "runtime", "container", "scanner", "registry", "package_manager", "artifact", "manual"] },
+        "requested_predicates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Predicate" }, "uniqueItems": true },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/$defs/Prerequisite" }, "uniqueItems": true },
+        "read_only": { "const": true },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "provider_constraint": { "type": "string", "minLength": 1 },
+        "expected_predicates": { "type": "array", "items": { "$ref": "#/$defs/Predicate" }, "uniqueItems": true },
+        "retry_policy": { "type": "object", "additionalProperties": false, "properties": { "max_attempts": { "type": "integer", "minimum": 1 }, "retryable_error_codes": { "type": "array", "items": { "$ref": "#/$defs/ErrorCode" }, "uniqueItems": true } } }
+      }
+    },
+    "CollectionTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "request_id", "task_definition_id", "target", "state", "prerequisites", "attempt_ids", "deduplication_key"],
+      "properties": {
+        "task_id": { "$ref": "#/$defs/UuidV4" },
+        "request_id": { "$ref": "#/$defs/UuidV4" },
+        "task_definition_id": { "$ref": "#/$defs/UuidV4" },
+        "target": { "$ref": "#/$defs/IdentityReference" },
+        "subject_refs": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "state": { "$ref": "#/$defs/CollectionStatus" },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/$defs/Prerequisite" }, "uniqueItems": true },
+        "dependency_task_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "attempt_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "deduplication_key": { "allOf": [{ "$ref": "#/$defs/DeterministicHashKey" }, { "properties": { "key_type": { "const": "task" } } }] }
+      }
+    },
+    "TaskAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_id", "task_id", "ordinal", "started_at", "state", "fact_publication"],
+      "properties": {
+        "attempt_id": { "$ref": "#/$defs/UuidV4" },
+        "task_id": { "$ref": "#/$defs/UuidV4" },
+        "ordinal": { "type": "integer", "minimum": 1 },
+        "started_at": { "$ref": "#/$defs/Timestamp" },
+        "completed_at": { "$ref": "#/$defs/Timestamp" },
+        "state": { "$ref": "#/$defs/CollectionStatus" },
+        "provider_result_id": { "$ref": "#/$defs/UuidV4" },
+        "error_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "warning_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "fact_publication": { "enum": ["ACCEPTED", "REJECTED", "SUPERSEDED", "HISTORICAL"] },
+        "input_fingerprint": { "$ref": "#/$defs/Sha256Digest" },
+        "superseded_by_attempt_id": { "anyOf": [{ "$ref": "#/$defs/UuidV4" }, { "type": "null" }] },
+        "published": { "type": "boolean" }
+      }
+    },
+    "ObservationBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_type", "observations"],
+      "properties": {
+        "output_type": { "const": "observation_batch" },
+        "observations": { "type": "array", "items": { "$ref": "#/$defs/Observation" }, "uniqueItems": true }
+      }
+    },
+    "IdentityBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_type", "identities"],
+      "properties": {
+        "output_type": { "const": "identity_batch" },
+        "identities": { "$ref": "#/$defs/IdentityRecords" }
+      }
+    },
+    "FactRegistryOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_type", "registry"],
+      "properties": {
+        "output_type": { "const": "fact_registry" },
+        "registry": { "$ref": "#/$defs/FactRegistry" }
+      }
+    },
+    "ProviderOutput": {
+      "oneOf": [
+        { "$ref": "#/$defs/ObservationBatch" },
+        { "$ref": "#/$defs/FactRegistryOutput" },
+        { "$ref": "#/$defs/IdentityBatch" }
+      ]
+    },
+    "ProviderResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider_result_id", "task_id", "attempt_id", "provider_name", "provider_version", "status", "output", "raw_snapshot_ids", "errors", "warnings", "elapsed_seconds"],
+      "properties": {
+        "provider_result_id": { "$ref": "#/$defs/UuidV4" },
+        "task_id": { "$ref": "#/$defs/UuidV4" },
+        "attempt_id": { "$ref": "#/$defs/UuidV4" },
+        "provider_name": { "$ref": "#/$defs/NonEmptyString" },
+        "provider_version": { "$ref": "#/$defs/NonEmptyString" },
+        "status": { "$ref": "#/$defs/CollectionStatus" },
+        "output": { "$ref": "#/$defs/ProviderOutput" },
+        "raw_snapshot_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/CollectionError" }, "uniqueItems": true },
+        "warnings": { "type": "array", "items": { "$ref": "#/$defs/CollectionWarning" }, "uniqueItems": true },
+        "capabilities": { "type": "array", "items": { "$ref": "#/$defs/NonEmptyString" }, "uniqueItems": true },
+        "error_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "warning_ids": { "type": "array", "items": { "$ref": "#/$defs/UuidV4" }, "uniqueItems": true },
+        "completed_at": { "$ref": "#/$defs/Timestamp" },
+        "elapsed_seconds": { "type": "number", "minimum": 0 },
+        "collection_metadata": { "type": "object" }
+      }
+    },
+    "CollectionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "contract_version", "requested_at", "target", "target_reference", "scanner", "scope", "requested_predicates", "predicate_registry_id", "read_only"],
+      "properties": {
+        "request_id": { "$ref": "#/$defs/UuidV4" },
+        "contract_version": { "const": "1.0.0" },
+        "requested_at": { "$ref": "#/$defs/Timestamp" },
+        "target": { "$ref": "#/$defs/IdentityReference" },
+        "target_reference": { "$ref": "#/$defs/TargetReference" },
+        "scanner": { "$ref": "#/$defs/ScannerInput" },
+        "scope": { "$ref": "#/$defs/CollectionScope" },
+        "requested_predicates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Predicate" }, "uniqueItems": true },
+        "predicate_registry_id": { "const": "urn:kalama:standalone-evidence-collector:predicates:initial-slice" },
+        "task_definitions": { "type": "array", "items": { "$ref": "#/$defs/TaskDefinition" }, "uniqueItems": true },
+        "constraints": { "type": "array", "items": { "$ref": "#/$defs/Prerequisite" }, "uniqueItems": true },
+        "deadline": { "$ref": "#/$defs/Timestamp" },
+        "limits": { "$ref": "#/$defs/CollectionLimits" },
+        "read_only": { "const": true },
+        "policy_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CollectionLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_tasks": { "type": "integer", "minimum": 1 },
+        "max_candidates": { "type": "integer", "minimum": 0 },
+        "max_candidate_expansions": { "type": "integer", "minimum": 0 },
+        "max_network_requests": { "type": "integer", "minimum": 0 },
+        "max_download_bytes": { "type": "integer", "minimum": 0 },
+        "max_snapshot_bytes": { "type": "integer", "minimum": 0 },
+        "max_collection_duration_seconds": { "type": "integer", "minimum": 1 },
+        "max_parallelism": { "type": "integer", "minimum": 1 },
+        "max_provider_timeout_seconds": { "type": "integer", "minimum": 1 },
+        "max_retries_per_task": { "type": "integer", "minimum": 0 },
+        "used_tasks": { "type": "integer", "minimum": 0 },
+        "used_candidates": { "type": "integer", "minimum": 0 },
+        "used_candidate_expansions": { "type": "integer", "minimum": 0 },
+        "used_network_requests": { "type": "integer", "minimum": 0 },
+        "used_download_bytes": { "type": "integer", "minimum": 0 },
+        "used_snapshot_bytes": { "type": "integer", "minimum": 0 },
+        "exhausted_limits": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "total_deadline_seconds": { "type": "integer", "minimum": 1, "deprecated": true }
+      }
+    },
+    "CanonicalDigestSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "encoding", "canonicalization", "object_key_order", "array_order", "included_paths", "excluded_paths", "bundle_digest_excluded"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "encoding": { "const": "hex" },
+        "canonicalization": { "const": "KALAMA-CANONICAL-JSON-V1" },
+        "object_key_order": { "const": "LEXICOGRAPHIC_UNICODE_CODEPOINT" },
+        "array_order": { "const": "SCHEMA_DECLARED_ORDER;_SET_FIELDS_SORTED_BY_TYPED_KEY" },
+        "included_paths": { "type": "array", "items": { "type": "string", "pattern": "^/(?!bundle_digest(?:/|$))" }, "uniqueItems": true },
+        "excluded_paths": { "const": ["/bundle_digest"] },
+        "bundle_digest_excluded": { "const": true }
+      }
+    },
+    "EvidenceBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundle_id", "contract_version", "created_at", "collection_status", "request", "identities", "sources", "acquisitions", "contents", "snapshots", "evidence_references", "observations", "fact_registry", "tasks", "attempts", "provider_results", "errors", "warnings", "canonical_digest_spec", "bundle_digest"],
+      "properties": {
+        "bundle_id": { "$ref": "#/$defs/UuidV4" },
+        "contract_version": { "const": "1.0.0" },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "collection_status": { "$ref": "#/$defs/CollectionStatus" },
+        "request": { "$ref": "#/$defs/CollectionRequest" },
+        "identities": { "$ref": "#/$defs/IdentityRecords" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/SourceIdentity" }, "uniqueItems": true },
+        "acquisitions": { "type": "array", "items": { "$ref": "#/$defs/AcquisitionEvent" }, "uniqueItems": true },
+        "contents": { "type": "array", "items": { "$ref": "#/$defs/ContentIdentity" }, "uniqueItems": true },
+        "snapshots": { "type": "array", "items": { "$ref": "#/$defs/SnapshotIdentity" }, "uniqueItems": true },
+        "evidence_references": { "type": "array", "items": { "$ref": "#/$defs/EvidenceReference" }, "uniqueItems": true },
+        "observations": { "type": "array", "items": { "$ref": "#/$defs/Observation" }, "uniqueItems": true },
+        "fact_registry": { "$ref": "#/$defs/FactRegistry" },
+        "tasks": { "type": "array", "items": { "$ref": "#/$defs/CollectionTask" }, "uniqueItems": true },
+        "attempts": { "type": "array", "items": { "$ref": "#/$defs/TaskAttempt" }, "uniqueItems": true },
+        "provider_results": { "type": "array", "items": { "$ref": "#/$defs/ProviderResult" }, "uniqueItems": true },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/CollectionError" }, "uniqueItems": true },
+        "warnings": { "type": "array", "items": { "$ref": "#/$defs/CollectionWarning" }, "uniqueItems": true },
+        "canonical_digest_spec": { "$ref": "#/$defs/CanonicalDigestSpec" },
+        "bundle_digest": { "$ref": "#/$defs/Sha256Digest" }
+      }
+    }
+  }
+}

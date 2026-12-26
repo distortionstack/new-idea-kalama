@@ -1,0 +1,460 @@
+{
+  "version": "1",
+  "strategies": {
+    "PACKAGE_CHANGE": {
+      "readiness": {
+        "required": [
+          [
+            "vulnerability.fixed_version",
+            "fixed vulnerability version"
+          ],
+          [
+            "component.name",
+            "component identity"
+          ],
+          [
+            "component.ecosystem",
+            "component ecosystem"
+          ],
+          [
+            "component.version",
+            "installed component version"
+          ],
+          [
+            "target.os.name",
+            "target operating system"
+          ]
+        ],
+        "optional": [
+          [
+            "package.manager",
+            "package manager"
+          ],
+          [
+            "package.repository",
+            "package repository"
+          ],
+          [
+            "package.available_version",
+            "available package version"
+          ]
+        ]
+      },
+      "profile": {
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH"
+        ],
+        "allowed_contexts": [
+          "TARGET_CONTAINER"
+        ],
+        "required_evidence": [
+          "vulnerability",
+          "component",
+          "target",
+          "package_manager"
+        ],
+        "mutation_requirements": [
+          "package-manager transaction",
+          "post-change package state"
+        ],
+        "allowed_component_origins": [
+          "OS_PACKAGE",
+          "PACKAGE",
+          "INSTALLED"
+        ],
+        "allowed_sources": [
+          "PACKAGE_REPOSITORY",
+          "VENDOR_REPOSITORY"
+        ]
+      },
+      "steps": [
+        [
+          "MUTATION",
+          "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm)\\b.*\\b(?:install|upgrade|update)\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:dpkg-query\\s+-W|dpkg\\s+-s|rpm\\s+-q|apk\\s+info|apt-cache\\s+policy)\\b"
+        ]
+      ],
+      "direct_steps": [
+        "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm|zypper)\\b[^\\n]*(?:install|upgrade)\\b"
+      ],
+      "description": "prepare the package index as needed and install or upgrade selected packages"
+    },
+    "DEPENDENCY_CHANGE": {
+      "readiness": {
+        "required": [
+          [
+            "vulnerability.fixed_version",
+            "fixed vulnerability version"
+          ],
+          [
+            "component.name",
+            "component identity"
+          ],
+          [
+            "component.ecosystem",
+            "component ecosystem"
+          ],
+          [
+            "component.version",
+            "installed component version"
+          ],
+          [
+            "component.purl",
+            "component package identity"
+          ],
+          [
+            "source.path",
+            "source or manifest location"
+          ]
+        ],
+        "optional": [
+          [
+            "dependency.graph",
+            "dependency graph"
+          ],
+          [
+            "dependency.constraint",
+            "dependency constraints"
+          ]
+        ]
+      },
+      "profile": {
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ],
+        "allowed_contexts": [
+          "MAVEN_PROJECT",
+          "TARGET_IMAGE_BUILD",
+          "BUILD_CONTEXT"
+        ],
+        "required_evidence": [
+          "vulnerability",
+          "component",
+          "manifest",
+          "dependency constraints"
+        ],
+        "mutation_requirements": [
+          "manifest or lockfile change",
+          "dependency resolution"
+        ],
+        "allowed_component_origins": [
+          "SOURCE_MANIFEST",
+          "DEPENDENCY"
+        ],
+        "allowed_sources": [
+          "MAVEN_REGISTRY",
+          "PACKAGE_REPOSITORY",
+          "VENDOR_REPOSITORY"
+        ]
+      },
+      "steps": [
+        [
+          "MUTATION",
+          "\\b(?:sed|python3?|perl)\\b.*\\b(?:pom\\.xml|package\\.json|requirements\\.txt|lock)\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:mvn|npm|pip)\\b.*\\b(?:resolve|install)\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:mvn|npm|pip)\\b.*\\b(?:tree|verify|test|check)\\b"
+        ]
+      ],
+      "direct_steps": [
+        "\\b(?:sed|python3?|perl|xmlstarlet|npm|yarn|mvn)\\b[^\\n]*(?:pom\\.xml|package\\.json|requirements\\.txt|lock|versions:set|install|add)",
+        "\\b(?:mvn|npm|pip|yarn|gradle)\\b[^\\n]*(?:resolve|install|build|package|compile)\\b"
+      ],
+      "description": "modify the dependency declaration and perform required resolution or build"
+    },
+    "ARTIFACT_REPLACEMENT": {
+      "readiness": {
+        "required": [
+          [
+            "vulnerability.fixed_version",
+            "fixed vulnerability version"
+          ],
+          [
+            "component.name",
+            "component identity"
+          ],
+          [
+            "component.version",
+            "installed component version"
+          ],
+          [
+            "component.location",
+            "affected component location"
+          ]
+        ],
+        "optional": [
+          [
+            "artifact.url",
+            "replacement artifact location"
+          ],
+          [
+            "artifact.digest",
+            "replacement artifact integrity"
+          ],
+          [
+            "artifact.media_type",
+            "replacement artifact type"
+          ]
+        ]
+      },
+      "profile": {
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ],
+        "allowed_contexts": [
+          "TARGET_CONTAINER",
+          "TARGET_IMAGE_BUILD",
+          "MAVEN_PROJECT"
+        ],
+        "required_evidence": [
+          "vulnerability",
+          "installed occurrence",
+          "artifact",
+          "placement"
+        ],
+        "mutation_requirements": [
+          "integrity check",
+          "bounded replacement",
+          "post-change placement"
+        ],
+        "allowed_component_origins": [
+          "ARTIFACT",
+          "INSTALLED"
+        ],
+        "allowed_sources": [
+          "LOCAL_ARTIFACT",
+          "MAVEN_REGISTRY",
+          "VENDOR_REPOSITORY"
+        ]
+      },
+      "steps": [
+        [
+          "PREFLIGHT",
+          "\\b(?:sha256sum|sha512sum)\\b.*(?:\\s-c\\b|\\s--check\\b)"
+        ],
+        [
+          "MUTATION",
+          "\\b(?:cp|install|mv)\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:sha256sum|sha512sum|test)\\b"
+        ]
+      ],
+      "direct_steps": [
+        "\\b(?:cp|install|mv)\\b"
+      ],
+      "description": "replace affected artifacts using the selected replacement"
+    },
+    "BASE_IMAGE_CHANGE": {
+      "readiness": {
+        "required": [
+          [
+            "vulnerability.fixed_version",
+            "fixed vulnerability version"
+          ],
+          [
+            "target.image.reference",
+            "current image reference"
+          ]
+        ],
+        "optional": [
+          [
+            "target.architecture",
+            "target platform"
+          ],
+          [
+            "dockerfile.path",
+            "Dockerfile or build context"
+          ]
+        ]
+      },
+      "profile": {
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH"
+        ],
+        "allowed_contexts": [
+          "BUILD_CONTEXT",
+          "TARGET_IMAGE_BUILD"
+        ],
+        "required_evidence": [
+          "vulnerability",
+          "target image",
+          "base image",
+          "platform"
+        ],
+        "mutation_requirements": [
+          "pinned base reference",
+          "rebuild",
+          "after-scan"
+        ],
+        "allowed_component_origins": [
+          "BASE_IMAGE",
+          "IMAGE"
+        ],
+        "allowed_sources": [
+          "BASE_IMAGE_REGISTRY",
+          "CONTAINER_REGISTRY",
+          "VENDOR_REPOSITORY"
+        ]
+      },
+      "steps": [
+        [
+          "MUTATION",
+          "\\b(?:sed|python3?|perl)\\b.*\\bFROM\\b.*\\bDockerfile\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:docker|podman)\\s+build\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:docker|podman)\\s+(?:inspect|image inspect)\\b|\\b(?:trivy|grype)\\b"
+        ]
+      ],
+      "direct_steps": [
+        "\\b(?:sed|python3?|perl)\\b[^\\n]*FROM[^\\n]*Dockerfile\\b",
+        "\\b(?:docker|podman)\\s+build\\b"
+      ],
+      "description": "modify the base image reference and rebuild"
+    },
+    "UNIVERSAL_STRATEGY": {
+      "readiness": {
+        "required": [
+          [
+            "vulnerability.id",
+            "vulnerability identity"
+          ],
+          [
+            "component.name",
+            "affected component identity"
+          ]
+        ],
+        "optional": [
+          [
+            "vulnerability.fixed_version",
+            "known fixed version"
+          ],
+          [
+            "component.ecosystem",
+            "component ecosystem"
+          ],
+          [
+            "component.version",
+            "installed component version"
+          ]
+        ]
+      },
+      "profile": {
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ],
+        "allowed_contexts": [
+          "TARGET_CONTAINER",
+          "MAVEN_PROJECT",
+          "TARGET_IMAGE_BUILD",
+          "BUILD_CONTEXT"
+        ],
+        "required_evidence": [
+          "vulnerability",
+          "affected component"
+        ],
+        "mutation_requirements": [
+          "evidence-backed remediation operation"
+        ],
+        "allowed_component_origins": [],
+        "allowed_sources": []
+      },
+      "steps": [],
+      "direct_steps": [],
+      "description": "select an evidence-supported remediation approach",
+      "required_controls": []
+    }
+  },
+  "ecosystems": {
+    "debian": [
+      "TARGET_CONTAINER"
+    ],
+    "alpine": [
+      "TARGET_CONTAINER"
+    ],
+    "redhat": [
+      "TARGET_CONTAINER"
+    ],
+    "maven": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ],
+    "java": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ],
+    "container": [
+      "BUILD_CONTEXT",
+      "TARGET_IMAGE_BUILD"
+    ],
+    "unknown": []
+  },
+  "universal_validation": {
+    "contract_id": "UNIVERSAL_DIRECT_RESPONSE",
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH",
+      "PYTHON"
+    ],
+    "allowed_execution_contexts": [
+      "TARGET_CONTAINER",
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ],
+    "candidate_constraints": {
+      "allowed_component_origins": [],
+      "allowed_sources": [],
+      "required_fields": [
+        "identity",
+        "version",
+        "source"
+      ]
+    },
+    "required_controls": [
+      "fix_strategy"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "affected component"
+    ],
+    "remediation_step_recognizers": {
+      "phased": [],
+      "direct": []
+    },
+    "response_requirements": {
+      "candidate_binding": true,
+      "trusted_target_cve_component_identity": true,
+      "minimum_evidence_references": 1,
+      "human_review_required": true,
+      "max_reason_sentences": 3,
+      "conditional_requires_requirements": true,
+      "unsupported_operations": "MANUAL_REVIEW",
+      "static_script_policy": true
+    }
+  }
+}

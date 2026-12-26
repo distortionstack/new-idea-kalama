@@ -1,0 +1,32 @@
+{
+  "schema": "kalama.evidence-fixture-case/v1",
+  "case_id": "V15-conflicting-artifact-digests",
+  "kind": "CandidateResource",
+  "candidate": {
+    "candidate_id": "10000000-0000-4000-8000-000000000021",
+    "candidate_key": {
+      "key_type": "candidate",
+      "canonical_form": "{\"purl\":\"pkg:apk/alpine/openssl@3.1.4\"}",
+      "digest": {"algorithm": "sha256", "encoding": "hex", "value": "a"}
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "10000000-0000-4000-8000-000000000031",
+      "resource_key": {"key_type": "candidate", "canonical_form": "resource-a", "digest": {"algorithm": "sha256", "encoding": "hex", "value": "a"}},
+      "resource_type": "file",
+      "candidate_id": "10000000-0000-4000-8000-000000000021",
+      "locator": {"kind": "file_path", "value": "/tmp/a"},
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "resource_id": "10000000-0000-4000-8000-000000000033",
+      "resource_key": {"key_type": "resource", "canonical_form": "resource-b", "digest": {"algorithm": "sha256", "encoding": "hex", "value": "b"}},
+      "resource_type": "file",
+      "candidate_id": "10000000-0000-4000-8000-000000000021",
+      "locator": {"kind": "file_path", "value": "/tmp/b"},
+      "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "expected_error": "CANDIDATE_RESOURCE_IDENTITY_COLLISION"
+}
