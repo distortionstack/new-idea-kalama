@@ -1,7 +1,7 @@
 # PLAN — PHASE 2 (§8.2) — Run WJoOf
 
 - **Protocol**: AGENTS.md — PHASE 2 PLAN (no edits, no tests, no subagents; single-authored)
-- **Inputs**: §8.1 AUDIT REPORT (`docs/AUDIT_REPORT_PHASE1_WJOOF.md`) + read-only factual checks
+- **Inputs**: §8.1 AUDIT REPORT (`docs/audit/AUDIT_REPORT_PHASE1_WJOOF.md`) + read-only factual checks
 - **Scope mandate (human)**: โฟกัสแก้ระบบ LLM เท่านั้น (Wiring, Gate, Validator, Auxiliary Logic) — ห้ามแตะ scanner / container / MSF execution (มนุษย์กำลังรัน Pipeline WJoOf ใหม่ใน terminal แยก)
 - **Verification mandate (human)**: Replay จาก artifact `WJoOf` เก่าเท่านั้น — ห้ามรัน Pipeline ใหม่
 - **Status**: AWAITING APPROVAL

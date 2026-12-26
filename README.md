@@ -293,4 +293,4 @@ Nuclei dynamic validation is **optional and disabled by default**. It was not in
 
 ## Developer and research documentation
 
-Research protocols and experiments are separate from beginner setup. See `docs/` only for deeper developer/research material.
+Research protocols and experiments are separate from beginner setup. Use the [documentation index](docs/README.md) to find developer guides, research protocols, and experiment reports.
