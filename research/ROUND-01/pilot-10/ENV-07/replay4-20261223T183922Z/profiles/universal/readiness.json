@@ -1,0 +1,266 @@
+{
+  "bundle_id": "f8d2f906-9a2b-479e-9e61-d00a2def59cf",
+  "effective_controls": {
+    "component_origin": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_selection_policy": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNSPECIFIED"
+    },
+    "fix_source": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_strategy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "UNIVERSAL_STRATEGY"
+    }
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [
+        "vulnerability identity",
+        "affected component identity"
+      ],
+      "ready": false,
+      "status": "INFORMATION_REQUIRED"
+    },
+    "inapplicable": [],
+    "missing": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "missing_evidence": [
+      {
+        "classification": "BLOCKING",
+        "item": "vulnerability identity",
+        "required_for": "GENERATION"
+      },
+      {
+        "classification": "BLOCKING",
+        "item": "affected component identity",
+        "required_for": "GENERATION"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "known fixed version",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "component ecosystem",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "installed component version",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "known fixed version",
+      "component ecosystem",
+      "installed component version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "UNIVERSAL_STRATEGY",
+    "unverified": []
+  },
+  "ready": false,
+  "reproducibility": {
+    "input_hashes": {
+      "evidence_bundle_sha256": "67e6259e7a71ac235a7557c77259510f4154f11b14d5fe326602e1160216378c",
+      "patch_prompt_input_sha256": "2a9bf5520d178b80a73ef9d0ecd2c7725bb2d04da596e0f4ea10a75917c59e9a",
+      "prompt_sha256": "80ac3a58ddfc2e6e39b0922ea109cb9c32d543550638ee1e47b4ac8b48dfc8de"
+    },
+    "invocation_parameters": {
+      "effective_controls": {
+        "component_origin": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_selection_policy": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNSPECIFIED"
+        },
+        "fix_source": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_strategy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "UNIVERSAL_STRATEGY"
+        }
+      },
+      "format": "JSON_METADATA_AND_RAW_SCRIPT",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "strategy": "UNIVERSAL_STRATEGY"
+    },
+    "provider_execution_results": [
+      {
+        "attempt_id": "0de0cda9-075e-46c9-b607-b72b14933b7b",
+        "capabilities": [
+          "scanner.trivy_json_import"
+        ],
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "0de0cda9-075e-46c9-b607-b72b14933b7b",
+            "provider_name": "trivy-import",
+            "provider_result_id": "73d83e16-c438-401e-bace-f1767a48c64f",
+            "provider_version": "0.1.0",
+            "status": "FAILED",
+            "task_id": "682abf9a-5296-4cae-8f9e-c8009926b415"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "e6dadf12c44dde257b50aed8ac0b3f252257f70e1728144ca3b43c8edbb6fdf6"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "6275258f6ea764c2d997b3285ebb045fc3750096db49bbc140c2beb6a66b036c"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "debian_repository_metadata": {
+                    "allowed_http_hosts": [
+                      "archive.debian.org"
+                    ],
+                    "architecture": "amd64",
+                    "distribution": "debian",
+                    "release": "10.2",
+                    "urls": [
+                      "https://archive.debian.org/debian-security/dists/buster/updates/main/binary-amd64/Packages.gz"
+                    ]
+                  },
+                  "enabled": true,
+                  "package": {
+                    "allow_network": true
+                  },
+                  "package_rootfs": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/rootfs"
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/scan/trivy_report.json"
+                },
+                "read_only": true,
+                "relation_production": {
+                  "advisory_host": "security-tracker.debian.org",
+                  "advisory_urls": [
+                    "https://security-tracker.debian.org/tracker/CVE-2020-11984"
+                  ],
+                  "enabled": true
+                },
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2020-11984"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 2,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 10,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:124970735914e844da291f87246dc5d4898228f5137d20d5d3fbced32fcfe032",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "10.2"
+                },
+                "reference": "vulhub/php:7.1-xdebug",
+                "trivy_artifact_id": "sha256:3b8c88228c4631e3180af4dc42ff6c04e3e87bdb81eb23d778daee571caf4c2f"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [
+          "1f678f68-01dc-4586-9b2b-3e2527504916"
+        ],
+        "errors": [
+          {
+            "code": "POLICY_BLOCKED",
+            "details": {
+              "limit": 10485760,
+              "size": 11291210
+            },
+            "error_id": "1f678f68-01dc-4586-9b2b-3e2527504916",
+            "message": "Trivy document exceeds max_snapshot_bytes",
+            "occurred_at": "2026-12-23T15:34:36Z",
+            "provider_name": "trivy-import",
+            "severity": "error",
+            "task_id": "682abf9a-5296-4cae-8f9e-c8009926b415"
+          }
+        ],
+        "output": {
+          "observations": [],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-import",
+        "provider_result_id": "73d83e16-c438-401e-bace-f1767a48c64f",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "d94f0dfe-0278-4660-8349-fddc8aa4d370"
+        ],
+        "status": "FAILED",
+        "task_id": "682abf9a-5296-4cae-8f9e-c8009926b415",
+        "warning_ids": [],
+        "warnings": []
+      }
+    ],
+    "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+  },
+  "schema": "kalama.prompt-readiness/v1",
+  "status": "INFORMATION_REQUIRED",
+  "strategy": "UNIVERSAL_STRATEGY"
+}

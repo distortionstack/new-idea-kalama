@@ -1,0 +1,17 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:7.4.33-apache",
+  "cve": "CVE-2022-36760",
+  "strategy": "FOB-01",
+  "components": ["apache2"],
+  "reason": "FOB-01 requires a verified secure dependency candidate bound to the project dependency declaration with correction and compatibility evidence. The supplied evidence identifies an installed Debian package and repository availability, but does not establish project dependency binding or compatibility for a library upgrade.",
+  "evidence": ["E01", "E02", "E03", "E04"],
+  "requirements": [
+    "Manifest/dependency declaration binding apache2 to the target project",
+    "Correction evidence for the selected candidate",
+    "Compatibility evidence for the selected candidate"
+  ],
+  "human_review_required": true
+}
+```

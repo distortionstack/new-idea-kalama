@@ -1,0 +1,16 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:5.4.1-cgi",
+  "cve": "CVE-2018-17199",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": ["apache2"],
+  "reason": "A targeted OS package response cannot be proposed because the authoritative component_origin, fix_source, and fix_selection_policy controls are unset. The evidence identifies an apache2 candidate and repository, but the required user-authoritative controls and verification prerequisites are not established.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Set the user-authoritative component_origin control.",
+    "Set the user-authoritative fix_source control.",
+    "Set the user-authoritative fix_selection_policy control.",
+    "Verify repository applicability, authenticity, and package transaction prerequisites for the target before execution."
+  ],
+  "human_review_required": true
+}

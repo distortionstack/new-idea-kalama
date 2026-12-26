@@ -1,0 +1,16 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:5.4.1-cgi",
+  "cve": "CVE-2018-17199",
+  "strategy": "FOB-01",
+  "components": ["apache2"],
+  "reason": "The evidence identifies the affected Debian package and an available package version, but it does not provide the required manifest or dependency binding for the FOB-01 tactic. Correction and compatibility evidence for upgrading the vulnerable library in a bound project context is also absent.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Provide a verified manifest or dependency declaration binding apache2 to the target project or image.",
+    "Provide correction and compatibility evidence for candidate apache2 version 2.4.10-10+deb8u16 before proposing a remediation script."
+  ],
+  "human_review_required": true
+}
+```

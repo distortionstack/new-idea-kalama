@@ -1,0 +1,50 @@
+{
+  "alternatives": [
+    {
+      "applied_rule_id": "FOB-01",
+      "evidence_references": [
+        "0fe4ba0d-aa86-4538-9e1a-157585263663",
+        "49f39e47-9d5e-4738-b84e-7f20c08083ea",
+        "817722af-9547-4f24-921b-f3c0498e17ac"
+      ],
+      "reason": "FOB-01 is applicable conditionally via verified package ownership and fixed version (VIPER_EXTENSION mapping).",
+      "research_strategy_id": "FOB-01"
+    },
+    {
+      "applied_rule_id": "FOB-03",
+      "evidence_references": [
+        "0fe4ba0d-aa86-4538-9e1a-157585263663",
+        "49f39e47-9d5e-4738-b84e-7f20c08083ea",
+        "817722af-9547-4f24-921b-f3c0498e17ac"
+      ],
+      "reason": "FOB-03 is applicable when the affected utility is OS-package-owned and a fixed version is verified.",
+      "research_strategy_id": "FOB-03"
+    },
+    {
+      "applied_rule_id": "FOB-21",
+      "evidence_references": [
+        "0fe4ba0d-aa86-4538-9e1a-157585263663",
+        "49f39e47-9d5e-4738-b84e-7f20c08083ea",
+        "817722af-9547-4f24-921b-f3c0498e17ac"
+      ],
+      "reason": "FOB-21 package removal may be applicable but removal contracts/impact checks are RD-06.",
+      "research_strategy_id": "FOB-21"
+    }
+  ],
+  "applied_rule_ids": [
+    "FOB-01",
+    "FOB-03",
+    "FOB-21"
+  ],
+  "evidence_references": [
+    "0fe4ba0d-aa86-4538-9e1a-157585263663",
+    "49f39e47-9d5e-4738-b84e-7f20c08083ea",
+    "817722af-9547-4f24-921b-f3c0498e17ac"
+  ],
+  "missing_requirements": [],
+  "profile_id": "fixing_outside_the_box",
+  "profile_version": "1.0.0",
+  "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+  "research_strategy_id": null,
+  "status": "MULTIPLE_ALTERNATIVES"
+}

@@ -1,0 +1,230 @@
+{
+  "ecosystem": "unknown",
+  "ecosystem_profile": {
+    "allowed_contexts": []
+  },
+  "effective_controls": {
+    "executable_response_allowed": false,
+    "incompatible": [
+      "component_origin=UNKNOWN",
+      "fix_source=UNKNOWN"
+    ],
+    "missing": [
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy",
+      "component_origin=UNKNOWN",
+      "fix_source=UNKNOWN"
+    ],
+    "required": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "component_origin": {
+        "status": "UNSET",
+        "value": "UNKNOWN"
+      },
+      "fix_selection_policy": {
+        "status": "UNSET",
+        "value": "UNSPECIFIED"
+      },
+      "fix_source": {
+        "status": "UNSET",
+        "value": "UNKNOWN"
+      },
+      "fix_strategy": {
+        "status": "SET",
+        "value": "BASE_IMAGE_CHANGE"
+      }
+    }
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "response_schema": {
+    "$id": "standalone.patch-response/v4",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "not": {
+            "required": [
+              "candidate"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "PATCH_GENERATION",
+                "CONDITIONAL_PATCH_GENERATION"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "candidate",
+            "language",
+            "context"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONDITIONAL_PATCH_GENERATION"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "requirements": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "identity": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "version",
+          "source"
+        ],
+        "type": "object"
+      },
+      "components": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "context": {
+        "enum": [
+          "BUILD_CONTEXT",
+          "TARGET_IMAGE_BUILD"
+        ]
+      },
+      "cve": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH"
+        ]
+      },
+      "reason": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION",
+          "INFORMATION_REQUIRED",
+          "NO_APPLICABLE_FIX"
+        ]
+      },
+      "strategy": {
+        "const": "BASE_IMAGE_CHANGE"
+      },
+      "target": {
+        "pattern": "\\S",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "target",
+      "cve",
+      "strategy",
+      "components",
+      "reason",
+      "evidence",
+      "requirements"
+    ],
+    "type": "object"
+  },
+  "strategy": "BASE_IMAGE_CHANGE",
+  "strategy_profile": {
+    "allowed_component_origins": [
+      "BASE_IMAGE",
+      "IMAGE"
+    ],
+    "allowed_contexts": [
+      "BUILD_CONTEXT",
+      "TARGET_IMAGE_BUILD"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH"
+    ],
+    "allowed_sources": [
+      "BASE_IMAGE_REGISTRY",
+      "CONTAINER_REGISTRY",
+      "VENDOR_REPOSITORY"
+    ],
+    "mutation_requirements": [
+      "pinned base reference",
+      "rebuild",
+      "after-scan"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "target image",
+      "base image",
+      "platform"
+    ]
+  },
+  "trusted_context": {
+    "components": [
+      "openssl"
+    ],
+    "cve": "CVE-TEST-0001",
+    "evidence_refs": [
+      "E01"
+    ],
+    "target": "alpine:3.18"
+  },
+  "version": "standalone.patch-response/v4"
+}

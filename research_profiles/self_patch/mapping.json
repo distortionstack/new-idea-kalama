@@ -1,0 +1,50 @@
+{
+  "profile_id": "self_patch",
+  "version": "1.0.0",
+  "mappings": {
+    "WHOLE_UPGRADE": [],
+    "TARGETED_OS_PACKAGE": [
+      "PACKAGE_CHANGE"
+    ],
+    "TARGETED_PIP_PACKAGE": [],
+    "TARGETED_SOURCE_BUILD": []
+  },
+  "proposed_mappings": [
+    {
+      "rule_id": "SELF-OS-01",
+      "research_strategy_id": "TARGETED_PATCHING",
+      "procedure_id": "SYSTEM_PACKAGE_PROCEDURE",
+      "candidate_execution_mechanism_id": "PACKAGE_CHANGE",
+      "origin": "VIPER_EXTENSION",
+      "status": "ACTIVE_RULE",
+      "capability_status": "SUPPORTED_CONDITIONAL"
+    },
+    {
+      "rule_id": "SELF-WHOLE-01",
+      "research_strategy_id": "WHOLE_UPGRADE",
+      "procedure_id": null,
+      "candidate_execution_mechanism_id": null,
+      "origin": "VIPER_EXTENSION",
+      "status": "ACTIVE_RULE_APPLICABILITY_ONLY",
+      "capability_status": "RD06_GAP"
+    },
+    {
+      "rule_id": "SELF-PIP-01",
+      "research_strategy_id": "TARGETED_PATCHING",
+      "procedure_id": "LANGUAGE_PACKAGE_PROCEDURE",
+      "candidate_execution_mechanism_id": null,
+      "origin": "VIPER_EXTENSION",
+      "status": "ACTIVE_RULE_APPLICABILITY_ONLY",
+      "capability_status": "RD06_GAP"
+    },
+    {
+      "rule_id": "SELF-SOURCE-01",
+      "research_strategy_id": "TARGETED_PATCHING",
+      "procedure_id": "SOURCE_BUILD_PROCEDURE",
+      "candidate_execution_mechanism_id": null,
+      "origin": "VIPER_EXTENSION",
+      "status": "ACTIVE_RULE_APPLICABILITY_ONLY",
+      "capability_status": "RD06_GAP"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "profile_id": "ponta",
+  "version": "1.0.0",
+  "mappings": {
+    "UPDATE_SUITABILITY": [
+      "DEPENDENCY_CHANGE"
+    ]
+  },
+  "proposed_mappings": [
+    {
+      "research_strategy_id": "UPDATE_SUITABILITY",
+      "execution_mechanism_id": "DEPENDENCY_CHANGE",
+      "origin": "VIPER_EXTENSION",
+      "status": "REFERENCE_ONLY",
+      "condition": "Verified manifest library update with approved applicability rules; metrics alone do not select a candidate."
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "VULNERABLE_CODE_STATUS",
+      "origin": "PAPER_DEFINED",
+      "gap": "RD06: fix-commit AST, artifact AST and release-tree evidence; deferred"
+    },
+    {
+      "id": "REACHABILITY",
+      "origin": "PAPER_DEFINED",
+      "gap": "RD06: vulnerable-construct call graph or traces; deferred"
+    }
+  ],
+  "selection_rules": {
+    "origin": "VIPER_EXTENSION",
+    "status": "REFERENCE_ONLY",
+    "note": "Unique corrected+compatibility-evidenced dependency candidate may select DEPENDENCY_CHANGE; multiple eligible candidates remain alternatives; no ranking/tie-break/AST/reachability."
+  },
+  "candidate_review_scope": {
+    "origin": "PAPER_DERIVED",
+    "note": "Dependency remediation and developer candidate comparison only; no metric threshold or tie break invented."
+  }
+}

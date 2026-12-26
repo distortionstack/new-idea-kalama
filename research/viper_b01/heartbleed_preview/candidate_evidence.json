@@ -1,0 +1,76 @@
+{
+  "status": "PREVIEW_ONLY_NOT_A_COLLECTOR_PROJECTION",
+  "review_status": "NOT_REVIEWED",
+  "case_id": "case-01",
+  "methods": [
+    {
+      "method_id": "method-01",
+      "evidence_state": "DOCUMENTED",
+      "candidate_record_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "candidate_evidence_refs": [
+        "E01",
+        "E02",
+        "E03"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "R01",
+      "statement": "The historical lab note reports that the image vulnerables/cve-2014-0160 used Debian 7.11, OpenSSL and Apache with mod_ssl. The note is an unverified historical account.",
+      "evidence_refs": [
+        "E01"
+      ]
+    },
+    {
+      "id": "R02",
+      "statement": "The recorded before scan identifies Debian 7.11 and reports CVE-2014-0160 for openssl and libssl1.0.0 at version 1.0.1e-2, with fixed version 1.0.1e-2+deb7u5.",
+      "evidence_refs": [
+        "E02"
+      ]
+    },
+    {
+      "id": "R03",
+      "statement": "The lab note reports changing repository configuration to use Debian archive sources, then using APT to install openssl and libssl1.0.0 without pinning versions. It reports package versions changing to 1.0.1t-1+deb7u4. It also reports expired keys and that repository trust and package authentication checks were bypassed. These are historical claims, not independent verification.",
+      "evidence_refs": [
+        "E01"
+      ]
+    },
+    {
+      "id": "R04",
+      "statement": "The recorded after scan reports openssl and libssl1.0.0 at 1.0.1t-1+deb7u4 in other findings, and no CVE-2014-0160 finding for those packages. This is a scanner observation, not proof of remediation success.",
+      "evidence_refs": [
+        "E03"
+      ]
+    },
+    {
+      "id": "R05",
+      "statement": "The lab note reports package-query results for both packages and reports that Apache mod_ssl links to libssl.so.1.0.0. Original command output is unavailable in the reviewed material.",
+      "evidence_refs": [
+        "E01"
+      ]
+    },
+    {
+      "id": "R06",
+      "statement": "The lab note claims CVE-2014-3566 and CVE-2018-0737 newly appeared after the change; the recorded before and after scans both contain these findings for openssl and libssl1.0.0. This is a conflict in the historical account.",
+      "evidence_refs": [
+        "E01",
+        "E02",
+        "E03"
+      ]
+    }
+  ],
+  "missing_information": [
+    "Independent transaction logs and package-query outputs",
+    "Independently verified method execution and causal attribution",
+    "Image digest binding across both scans",
+    "Human review of evidence selection, method binding and classification-label leakage"
+  ]
+}

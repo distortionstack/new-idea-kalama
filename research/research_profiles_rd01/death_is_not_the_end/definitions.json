@@ -1,0 +1,48 @@
+{
+  "status": "DRAFT_SA_REVIEW_POSTER_ONLY",
+  "profile_id": "death_is_not_the_end",
+  "source": {
+    "title": "Death Is Not the End: A Longitudinal Study on the Impact of Automatic Updates on Container Vulnerability Lifespans",
+    "version": "IEEE S&P 2026; official conference poster used for extraction; full paper page mapping unresolved",
+    "url": "https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final102.pdf"
+  },
+  "remediation_unit": "inherited CVE in a chronological image lineage of one Docker tag",
+  "definitions": [
+    {
+      "id": "IMPLICIT_UPDATE",
+      "meaning": "Rebuild a downstream image on a patched base image without changing the base tag.",
+      "origin": "PAPER_DEFINED",
+      "location": "poster p. 1, §2"
+    },
+    {
+      "id": "EXPLICIT_UPDATE",
+      "meaning": "Change Dockerfile FROM to a newer base-image tag, then rebuild.",
+      "origin": "PAPER_DEFINED",
+      "location": "poster p. 1, §2"
+    },
+    {
+      "id": "OVERWRITE",
+      "meaning": "Apply a fix in a derived image while its base image remains vulnerable.",
+      "origin": "PAPER_DEFINED",
+      "location": "poster p. 1, §2"
+    },
+    {
+      "id": "APPLICATION_EOL",
+      "meaning": "Application lineage end-of-life halts subsequent patch propagation for that lineage.",
+      "origin": "PAPER_DEFINED",
+      "location": "poster p. 1, §2"
+    },
+    {
+      "id": "BASE_IMAGE_EOL",
+      "meaning": "Base-image lineage end-of-life can halt inherited patch propagation downstream.",
+      "origin": "PAPER_DEFINED",
+      "location": "poster p. 1, §2"
+    }
+  ],
+  "decision_criteria": [],
+  "unresolved": [
+    "The accessible poster supplies lifecycle categories, not a deterministic patch-mechanism selector or patch-command procedure.",
+    "Full-paper definitions and page-specific criteria require verification against the full paper.",
+    "An in-place image mutation does not establish equivalence to a rebuild from the original Dockerfile and build context."
+  ]
+}

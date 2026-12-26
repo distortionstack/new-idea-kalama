@@ -1,0 +1,46 @@
+{
+  "schema": "kalama.universal-runtime-evaluation/v1",
+  "case_id": "ENV-01",
+  "target": "vulhub/tomcat:8.5.19",
+  "vulnerability": "CVE-2021-2163",
+  "prompt_artifact": "final_prompt.txt",
+  "response_artifact": "llm_response.json",
+  "runtime": {
+    "round_1": {
+      "before_scan": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/tomcat-cve-2021-2163/before.json",
+      "patch_log": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/tomcat-cve-2021-2163/patch.log",
+      "result": "PATCH_FAILED",
+      "reason": "Debian Stretch repository indexes returned 404 before package installation."
+    },
+    "round_2": {
+      "patch_log": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/tomcat-cve-2021-2163/attempt-2/patch.log",
+      "result": "PATCH_FAILED",
+      "reason": "Same Stretch repository 404 occurred before package installation.",
+      "initial_attempt": "Docker permission denied; subsequent attempt reached the package update step and failed with the recorded Stretch repository 404."
+    },
+    "after_scan": "NOT_RUN",
+    "vulnerability_resolution": "UNKNOWN"
+  },
+  "llm_proposal": {
+    "status": "CONDITIONAL_PATCH_GENERATION",
+    "proposed_strategy": "PACKAGE_CHANGE",
+    "candidate_version": "8u292-b10-0+deb9u1",
+    "candidate_availability": "UNVERIFIED",
+    "repository": "UNVERIFIED",
+    "controls_unset": [
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "human_review_required": true,
+    "contract_validation": "NOT_RECORDED"
+  },
+  "observed_discrepancy": {
+    "bundle_claim": "Debian 9.1",
+    "runtime_log_release": "stretch",
+    "status": "CONFLICTED_OR_UNRESOLVED",
+    "note": "Do not treat Debian 9.1 and logged Stretch repository configuration as identical without reconciling source evidence."
+  },
+  "overall": "NO_PATCH_SUCCESS; NO_AFTER_SCAN; CVE_STATUS_UNKNOWN",
+  "provenance_note": "Runtime summary and Universal LLM response transcribed from user-provided results; runtime log paths were inspected locally. No patch or scan run by this recording step."
+}

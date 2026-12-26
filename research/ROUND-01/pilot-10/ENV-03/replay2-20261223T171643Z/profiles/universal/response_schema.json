@@ -1,0 +1,150 @@
+{
+  "$id": "standalone.patch-response/v4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "candidate"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PATCH_GENERATION",
+              "CONDITIONAL_PATCH_GENERATION"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "candidate",
+          "language",
+          "context"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CONDITIONAL_PATCH_GENERATION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requirements": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identity",
+        "version",
+        "source"
+      ],
+      "type": "object"
+    },
+    "components": {
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "context": {
+      "enum": [
+        "TARGET_CONTAINER",
+        "MAVEN_PROJECT",
+        "TARGET_IMAGE_BUILD",
+        "BUILD_CONTEXT"
+      ]
+    },
+    "cve": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "human_review_required": {
+      "const": true
+    },
+    "language": {
+      "enum": [
+        "POSIX_SH",
+        "BASH",
+        "PYTHON"
+      ]
+    },
+    "reason": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "PATCH_GENERATION",
+        "CONDITIONAL_PATCH_GENERATION",
+        "INFORMATION_REQUIRED",
+        "NO_APPLICABLE_FIX"
+      ]
+    },
+    "strategy": {
+      "const": "UNIVERSAL_STRATEGY"
+    },
+    "target": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "target",
+    "cve",
+    "strategy",
+    "components",
+    "reason",
+    "evidence",
+    "requirements",
+    "human_review_required"
+  ],
+  "type": "object"
+}

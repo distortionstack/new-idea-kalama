@@ -1,0 +1,36 @@
+{
+  "case_id": "LANG-06",
+  "reused_prior_run": "20261223T171752Z",
+  "image_reference": "solr:8.11.1",
+  "image_id_match": true,
+  "finding_match_count": 1,
+  "finding_matches": [
+    {
+      "target": "Java",
+      "package_path": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927"
+    }
+  ],
+  "selected_cve": "CVE-2024-13009",
+  "component": "org.eclipse.jetty:jetty-server",
+  "installed_version": "9.4.44.v20210927",
+  "scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json",
+    "sha256": "2aa34368e984313915b3ba365859d1ea57f5101a3a9ee1c10b639d7d1f871314",
+    "exit_code": "0"
+  },
+  "bundle": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/collection/evidence_bundle.json",
+    "sha256": "2aea048c83026d0b0342a38cb9ac17bbc601f7e392ae6105f8879172ff5b1d4c",
+    "prior_validation": {
+      "bundle_id": "824dd84c-2122-473a-be7e-d1a554c19115",
+      "collection_status": "COLLECTED",
+      "command": "validate",
+      "contract_version": "1.0.0",
+      "issue_count": 0,
+      "issues": [],
+      "valid": true
+    }
+  },
+  "profiles": {}
+}

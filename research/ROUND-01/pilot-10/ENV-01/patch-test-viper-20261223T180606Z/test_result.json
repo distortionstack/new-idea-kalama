@@ -1,0 +1,22 @@
+{
+  "patch_attempted": true,
+  "stage_failed": "apt-get update",
+  "script_exit_code": 100,
+  "root_cause_observed": [
+    "The image lacks /usr/lib/apt/methods/https, so apt cannot use the script-added HTTPS repository.",
+    "The image still has original Debian Stretch sources at deb.debian.org and security.debian.org; those returned 404/Release-file errors."
+  ],
+  "package_before": "openjdk-8-jre-headless 8u141-b15-1~deb9u1",
+  "package_after": "openjdk-8-jre-headless 8u141-b15-1~deb9u1",
+  "install_stage_reached": false,
+  "container_was_new_and_ephemeral": true,
+  "source_image_modified": false,
+  "logs": {
+    "stdout": "research/ROUND-01/pilot-10/ENV-01/patch-test-viper-20261223T180606Z/patch_stdout.log",
+    "stderr": "research/ROUND-01/pilot-10/ENV-01/patch-test-viper-20261223T180606Z/patch_stderr.log",
+    "preflight": "research/ROUND-01/pilot-10/ENV-01/patch-test-viper-20261223T180606Z/preflight.txt",
+    "package_state_after": "research/ROUND-01/pilot-10/ENV-01/patch-test-viper-20261223T180606Z/package_state_after.txt",
+    "container_diff": "research/ROUND-01/pilot-10/ENV-01/patch-test-viper-20261223T180606Z/container_diff.txt"
+  },
+  "cleanup": "test container removed after state/log capture"
+}

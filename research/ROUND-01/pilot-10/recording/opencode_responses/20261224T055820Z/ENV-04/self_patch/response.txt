@@ -1,0 +1,46 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.2.10-fpm (debian 9.5 stretch, amd64)",
+  "cve": "CVE-2019-3462",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apt 1.4.8 (deb/debian)"
+  ],
+  "reason": "Trivy reports CVE-2019-3462 in apt 1.4.8 on Debian 9.5 (EOL stretch) with fixed version 1.4.9 (E02). The evidenced archive.debian.org stretch-security repository provides apt 1.4.11 for amd64 (E03), so a targeted OS package upgrade to 1.4.11 is selected as the minimal candidate.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container with root privileges and network access to archive.debian.org.",
+    "Debian 9.5 (stretch) is EOL; existing configured apt sources may not serve the fix and must be replaced with the evidenced archive source before install.",
+    "Archive release metadata may be expired; operator must provide an apt configuration that accepts expired metadata without disabling signature verification.",
+    "Confirm apt-get/dpkg tooling is usable in the target image and that no conflicting apt pinning blocks installing apt=1.4.11.",
+    "Post-change vulnerability validation is required separately; exit 0 indicates commands completed, not that CVE-2019-3462 is fixed."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "apt (pkg:deb/debian/apt, debian stretch-security)",
+    "version": "1.4.11",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+#!/bin/sh
+set -eu
+
+# Minimal EOL repository repair using evidenced archive source (E03); removes other configured sources.
+printf '%s\n' 'deb http://archive.debian.org/debian-security stretch/updates main' > /etc/apt/sources.list
+
+# Targeted package upgrade only (CVE-2019-3462, apt).
+apt-get update
+apt-get install -y --only-upgrade apt=1.4.11
+```

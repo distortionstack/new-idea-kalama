@@ -1,0 +1,87 @@
+{
+  "composer_sha256": "6d269d8062da6f0de375abcfcc18f500d12a8f0e1335200b184f2614115f5876",
+  "controls_sha256": "5bd0a7662902b0ef4b3ee43e80a15f27ba5f96e67d82a1139b4de2dc2868aabf",
+  "decision_result": {
+    "alternatives": [],
+    "applied_rule_ids": [
+      "SELF-OS-01"
+    ],
+    "evidence_references": [
+      "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+      "2874fb28-4d86-41a8-a79b-ccc37bd347c2",
+      "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+      "afc2c044-3341-4283-aad6-3f63743e551d",
+      "b1f6b63d-0041-44bb-8f57-fd2b9597c738"
+    ],
+    "execution_mechanism_id": "PACKAGE_CHANGE",
+    "missing_requirements": [],
+    "profile_id": "self_patch",
+    "profile_version": "1.0.0",
+    "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+    "research_strategy_id": "TARGETED_OS_PACKAGE",
+    "status": "SELECTED"
+  },
+  "decision_result_sha256": "6c07e806c112afe4a2cf1d700c3f063b116a1a6deda2e2f41bfba7ff940ffd5b",
+  "definitions_sha256": "aafe571309acd456a8a5ada41536f016a27c5e9e8c10bd10d4f7962025e2e0bf",
+  "evidence_bundle_sha256": "ce0cb513f883f701b6d753d3d14c663afbf3e43bdf5db9394ed75f14fb2115c3",
+  "execution_controls": {
+    "component_origin": "OS_PACKAGE",
+    "fix_selection_policy": "MINIMUM_FIXED",
+    "fix_source": "PACKAGE_REPOSITORY",
+    "fix_strategy": "PACKAGE_CHANGE"
+  },
+  "execution_strategy": "PACKAGE_CHANGE",
+  "final_prompt_file_sha256": "e3cc6dfa1d1c3bd3f47bd868e4848d7df1dba09bde4b48325e67cb8e8920297c",
+  "generation_readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "runtime.version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "component ecosystem",
+      "installed component version",
+      "target operating system"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "PACKAGE_CHANGE",
+    "unverified": []
+  },
+  "mapping_sha256": "cd01acff11a5c4e22c4b431225830b76d0e4e00315378ca892bbb518aeb3cfb7",
+  "orchestrator_sha256": "0c9aeaed1426442ebfe07bf4f9506aae20d0ce6d4118e6c5db73cb2ad79958ff",
+  "profile_id": "self_patch",
+  "profile_version": "1.0.0",
+  "prompt_composition": "COMPOSED",
+  "prompt_sha256": "7c4817830d576973cfd42e2e44cda6a705dfe8c5d51ce65f61b5494a2507336f",
+  "research_controls": {
+    "component_origin": "OS_PACKAGE",
+    "fix_selection_policy": "MINIMUM_FIXED",
+    "fix_source": "PACKAGE_REPOSITORY",
+    "fix_strategy": "TARGETED_OS_PACKAGE"
+  },
+  "research_strategy": "TARGETED_OS_PACKAGE",
+  "rules_sha256": "73cd7610b57fa62c8a37f736bb4768dae6ad816d5c5a5c1670e1d718468e16f1",
+  "schema": "viper.research-decision-manifest/v1"
+}

@@ -1,0 +1,1285 @@
+{
+  "bundle_id": "93b94808-e375-4286-8257-062a44148f8d",
+  "effective_controls": {
+    "component_origin": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_selection_policy": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNSPECIFIED"
+    },
+    "fix_source": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_strategy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "UNIVERSAL_STRATEGY"
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "UNIVERSAL_STRATEGY",
+    "unverified": []
+  },
+  "ready": true,
+  "reproducibility": {
+    "input_hashes": {
+      "evidence_bundle_sha256": "c27ea8cd507593a3826ea5d3d97c3e42d5edd795ca37ccc4844deead6836254b",
+      "patch_prompt_input_sha256": "f8b047b6ccc72b46474e758d7b168e302f8021c72837001974bd9b1d158b4cd1",
+      "prompt_sha256": "8f21eeaf4f8a13122a97f722320d53f9676ed9cf3cde850710c6e16a310c8977"
+    },
+    "invocation_parameters": {
+      "effective_controls": {
+        "component_origin": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_selection_policy": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNSPECIFIED"
+        },
+        "fix_source": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_strategy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "UNIVERSAL_STRATEGY"
+        }
+      },
+      "format": "JSON_METADATA_AND_RAW_SCRIPT",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "strategy": "UNIVERSAL_STRATEGY"
+    },
+    "provider_execution_results": [
+      {
+        "attempt_id": "7bd3cbae-aa6c-4c6c-b9b3-5338307f0b40",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "7bd3cbae-aa6c-4c6c-b9b3-5338307f0b40",
+            "provider_name": "trivy-image-binding",
+            "provider_result_id": "5b5150f8-5db5-4c2c-b5b4-4e3f93db708e",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "ad78d8aa-0d5c-4231-8b39-e44244e8a7e4"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "f654fdb4d07ae52b092b6f287a78986bceed5415396c3b53da77a448c406d6f3"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "a5de1cce6524661020f42bc25dd03cc58988ec9b6d5657737e873e775aaa02d1"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2017-5638"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+                "image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+                "reference": "vulhub/struts2:2.3.30"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "e26a67a7-2945-49c7-abf5-b5f303864d55",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":null,\"predicate\":\"target.image.reference\",\"subject\":\"c300c654-84e6-481a-a7f8-d082396fe8ff\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "4ed569b7f10a2095d5bef0ddbbadc43e1fd567351ebee20842d2939eaed9c6ca"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "7bd3cbae-aa6c-4c6c-b9b3-5338307f0b40",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c300c654-84e6-481a-a7f8-d082396fe8ff",
+              "value": {
+                "value": "vulhub/struts2:2.3.30",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "7612ed3d-04e6-4772-af03-a2f44821857f",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":\"trivy_artifact_id\",\"predicate\":\"target.image.digest\",\"subject\":\"c300c654-84e6-481a-a7f8-d082396fe8ff\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "38d8cbb75a416e048918ed32164211c7253c09a48ba7fc60c99e4098912ac676"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "7bd3cbae-aa6c-4c6c-b9b3-5338307f0b40",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c300c654-84e6-481a-a7f8-d082396fe8ff",
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0b9da3a79c266def1904090092fed6ed8dfa4152a72cbe0156ffcec145cdb63c"
+                },
+                "value_type": "digest"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-image-binding",
+        "provider_result_id": "5b5150f8-5db5-4c2c-b5b4-4e3f93db708e",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [],
+        "status": "COLLECTED",
+        "task_id": "ad78d8aa-0d5c-4231-8b39-e44244e8a7e4",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+            "provider_name": "component-identity",
+            "provider_result_id": "94e81b4b-a769-4215-a540-a11b7ce85d46",
+            "provider_version": "1.0.0",
+            "status": "COLLECTED",
+            "task_id": "33725018-1e34-4807-9893-88583232351f"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "f654fdb4d07ae52b092b6f287a78986bceed5415396c3b53da77a448c406d6f3"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "a5de1cce6524661020f42bc25dd03cc58988ec9b6d5657737e873e775aaa02d1"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2017-5638"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+                "image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+                "reference": "vulhub/struts2:2.3.30"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "0f400516-74b5-4f22-b968-d39f60d233d0",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"f1e7c42f-85e4-40f2-a61b-fefde2ffe178\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "9446dcc386b211b6ce9b9ce2855e35536e5f2e0bfe9b1d1ef539d3b6667d043f"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "f1e7c42f-85e4-40f2-a61b-fefde2ffe178",
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "2250b261-676c-4b7e-a7d1-6ed022f0a7e6",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"f1e7c42f-85e4-40f2-a61b-fefde2ffe178\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "eb01864e378652887d74af9874d98b235af18392dd11eda16c7ca766f18eeff6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "f1e7c42f-85e4-40f2-a61b-fefde2ffe178",
+              "value": {
+                "value": "org.apache.struts",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "e03a4109-d8ed-4f68-a4a7-226cc5f2dd9d",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"f1e7c42f-85e4-40f2-a61b-fefde2ffe178\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ab2714d723c006dce4324b547bea5fe103d02f02518f2a89e7c4c1b7fec9c4eb"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "f1e7c42f-85e4-40f2-a61b-fefde2ffe178",
+              "value": {
+                "value": "struts2-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "fc2332be-082a-4d12-b24e-261cdd146543",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"f1e7c42f-85e4-40f2-a61b-fefde2ffe178\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "dd83767afd71689e2fc153bc0f799dafc40129077b37390ad92e25ec08cbd30d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "f1e7c42f-85e4-40f2-a61b-fefde2ffe178",
+              "value": {
+                "value": "2.3.30",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "0d42dc43-eada-444b-8863-63736ad51046",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"f1e7c42f-85e4-40f2-a61b-fefde2ffe178\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "f24814259aac03ae49b1cb803ead86ccfdd49c90dccc51a1c6360270afd975ea"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "f1e7c42f-85e4-40f2-a61b-fefde2ffe178",
+              "value": {
+                "value": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "c7f65cfa-d801-4411-9eee-7b254c02f56d",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.location\",\"subject\":\"546ab496-a093-48d8-9317-45861be10133\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "81b1e7bf51acbd83f5766b1d4ef6928c63490dd9f70f70b1dbf60b0f4985e19b"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "0df21bac-0a52-4a31-8e49-4b12ac368e9f",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "546ab496-a093-48d8-9317-45861be10133",
+              "value": {
+                "value": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "component-identity",
+        "provider_result_id": "94e81b4b-a769-4215-a540-a11b7ce85d46",
+        "provider_version": "1.0.0",
+        "raw_snapshot_ids": [
+          "cdf79a24-073b-47c7-95ec-27b24ff6ea2c"
+        ],
+        "status": "COLLECTED",
+        "task_id": "33725018-1e34-4807-9893-88583232351f",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+        "capabilities": [
+          "scanner.trivy_json_import"
+        ],
+        "collection_metadata": {
+          "candidate_count": 1,
+          "candidate_expansion_count": 2,
+          "input_bytes": 2478454,
+          "provider_execution": {
+            "attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+            "provider_name": "trivy-import",
+            "provider_result_id": "97747a75-1fe4-4ebe-bf2f-5fcdde99278c",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "90d62e2a-a50d-4510-a139-8bfd50b7fe01"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "f654fdb4d07ae52b092b6f287a78986bceed5415396c3b53da77a448c406d6f3"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "a5de1cce6524661020f42bc25dd03cc58988ec9b6d5657737e873e775aaa02d1"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2017-5638"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+                "image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+                "reference": "vulhub/struts2:2.3.30"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          },
+          "result_count": 2,
+          "schema_version": 2
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "13c4bc29-a911-4417-9443-46fed9a88467",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"f62654c2-07d0-4550-9207-20856fac49fb\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"maven\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "fac4c678e2492240f582b430481fa3bae2965ed6bd26ec238d544db251251a2a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Type"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "f62654c2-07d0-4550-9207-20856fac49fb",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "47b2b888-8260-4cdd-9929-ef84f503307c",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/PkgPath\"},\"predicate\":\"component.location\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"location\":\"root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"395c3760-74b2-4169-b017-e61ca710e9b4\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8bac0a8fc3485a57a69ab342d4cfd2af9ce3241d5a67045658639f12680f3599"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/PkgPath"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "395c3760-74b2-4169-b017-e61ca710e9b4",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "f7b481f4-2fab-468a-857b-75959bd81348",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"739141a9-1c12-4132-ae68-accc5519776f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"struts2-core\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "cc41c4c4f47a5fc29878a79d7fac57d06f4f179e39dff3fc74f416ffc03265a5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/PkgName"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "739141a9-1c12-4132-ae68-accc5519776f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "struts2-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "de1decbd-2c3e-41c8-9be3-66c72bc7ceaf",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"1932655d-9f41-4497-a752-d75baf01ea0e\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.apache.struts\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "9ee11b9a83ce2cc72c7305846dabb8d69cf712ce4d4ccf52090e9ecd952ae142"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "1932655d-9f41-4497-a752-d75baf01ea0e",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "org.apache.struts",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "11a6a534-f4f5-44b4-81d4-99b72fd6adbe",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"81748953-bd2f-4b82-855d-a3f8b6d17ff2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "331d464d9cb14f1db15b555a845729eda29b3eb4069aec7b53a378a92f1f72f6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "81748953-bd2f-4b82-855d-a3f8b6d17ff2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "15d1a65f-33ea-44af-ad44-f6e767af5be9",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"5cdfbd13-5762-4ac8-bbad-36e3ffd7dd94\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.3.30\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "54a586fd3e761d46a53a932b0098fc3288f3725444cb4d6f136dd703af53775e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/InstalledVersion"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "5cdfbd13-5762-4ac8-bbad-36e3ffd7dd94",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.3.30",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "32b8c73b-a890-48cb-9447-4484ee8d86dd",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"9af1ff20-211d-40a7-b9ea-b775239f06ba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.3.30\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ebdae75a312866d9dd9b794f55f36d0800447c0afb854c5dc2527c928f8e887b"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/InstalledVersion"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "9af1ff20-211d-40a7-b9ea-b775239f06ba",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.3.30",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "83045646-4f98-43c0-81a6-235a4bf18ee6",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"196c2620-ca30-4d5a-b999-c265583035b2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2017-5638\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "7ca6ed47e8c38275ac660fd367297875c3d7d8ffba4030a8f4747d303c32cf1b"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/VulnerabilityID"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "196c2620-ca30-4d5a-b999-c265583035b2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2017-5638",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "1bcd7ae6-b127-4293-8f42-36a6448a19c8",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/struts2:2.3.30\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "daebb5a70af0de40575839888339f7209dedc793caf3f1654adb42efdf6dcacd"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "target.architecture",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/ImageConfig/architecture"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/struts2:2.3.30"
+                },
+                "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "amd64",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "fe93ae61-9156-40ce-8e10-e518080c74d0",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/struts2:2.3.30\"},\"discovery_ref\":\"6da3f9d4-7173-4cfc-a6f2-2db495eacf7c\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"0b9da3a79c266def1904090092fed6ed8dfa4152a72cbe0156ffcec145cdb63c\"},\"value_type\":\"digest\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "da44a4547011b8b9785837fe797b4c7915ee45d7e9bd8d7668f5658b99292a29"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/struts2:2.3.30"
+                },
+                "discovery_ref": "6da3f9d4-7173-4cfc-a6f2-2db495eacf7c",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0b9da3a79c266def1904090092fed6ed8dfa4152a72cbe0156ffcec145cdb63c"
+                },
+                "value_type": "digest"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "78f7c4a6-6fe3-48ab-80b1-b6a85de7f919",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/struts2:2.3.30\"},\"discovery_ref\":\"63ca0a9e-c9eb-4b34-a5da-530cedb2e024\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"vulhub/struts2:2.3.30\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "116575e7536109ac5a8bc3c2ebdc704e7fdf1772993892013c1e8516d605399f"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/struts2:2.3.30"
+                },
+                "discovery_ref": "63ca0a9e-c9eb-4b34-a5da-530cedb2e024",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "vulhub/struts2:2.3.30",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "3c37837d-ed29-4194-802f-a169a064e395",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/struts2:2.3.30\"},\"discovery_ref\":\"70e2c8ea-d3fa-40b3-a920-979b71f3f5bf\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"9.11\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "af8da9cf2056d8fa09c652376ea160a2034376c20e204ab2f42ef881c45c4329"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "target.os.name",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/OS/Name"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/struts2:2.3.30"
+                },
+                "discovery_ref": "70e2c8ea-d3fa-40b3-a920-979b71f3f5bf",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "9.11",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "b07351c4-12a9-4052-833d-897412f923b6",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/struts2:2.3.30\"},\"discovery_ref\":\"70e2c8ea-d3fa-40b3-a920-979b71f3f5bf\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"9.11\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "455f52bb400f9a2486df7a6fa1303123849f161fda39a0eed45f82c7a47669d6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "target.os.version",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Target"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/struts2:2.3.30"
+                },
+                "discovery_ref": "70e2c8ea-d3fa-40b3-a920-979b71f3f5bf",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "9.11",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "fc602573-afc9-4d84-9ca3-05b4ccd4b133",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"9ca31a73-4e36-432b-9abb-ebf7b80c9af3\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.3.32, 2.5.10.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ad107500ad510e4afb62de535642a01f958e1dd9db168edfc8eecbeb79de1a7e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/FixedVersion"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "9ca31a73-4e36-432b-9abb-ebf7b80c9af3",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.3.32, 2.5.10.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+              ],
+              "observation_id": "549b948e-148f-41e9-ac04-44629ddb9c8e",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/33/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"struts2-core\",\"namespace\":\"org.apache.struts\",\"purl\":\"pkg:maven/org.apache.struts/struts2-core@2.3.30\",\"version\":\"2.3.30\"},\"discovery_ref\":\"196c2620-ca30-4d5a-b999-c265583035b2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2017-5638\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "edf6608418a8e4ea55270efcf365ea4c5aa1edea866eeeedb002a60ed8a98a24"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:33Z",
+              "origin_attempt_id": "e8e77ecc-a9d5-49cd-8454-6df646c70b74",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "0f97b297-d388-4efe-b358-062b194d52fd",
+                "content_identity_id": "4ced5b37-bee0-465d-8642-8510bde75e5a",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/33/VulnerabilityID"
+                },
+                "snapshot_identity_id": "cdf79a24-073b-47c7-95ec-27b24ff6ea2c",
+                "source_identity_id": "80122490-84dc-444d-8ff0-490a7c09d7a7"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "struts2-core",
+                  "namespace": "org.apache.struts",
+                  "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+                  "version": "2.3.30"
+                },
+                "discovery_ref": "196c2620-ca30-4d5a-b999-c265583035b2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2017-5638",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-import",
+        "provider_result_id": "97747a75-1fe4-4ebe-bf2f-5fcdde99278c",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "cdf79a24-073b-47c7-95ec-27b24ff6ea2c"
+        ],
+        "status": "COLLECTED",
+        "task_id": "90d62e2a-a50d-4510-a139-8bfd50b7fe01",
+        "warning_ids": [],
+        "warnings": []
+      }
+    ],
+    "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+  },
+  "schema": "kalama.prompt-readiness/v1",
+  "status": "READY",
+  "strategy": "UNIVERSAL_STRATEGY"
+}

@@ -1,0 +1,5 @@
+FROM vulhub/tomcat:8.5.19
+COPY patch.sh /tmp/patch.sh
+RUN sh /tmp/patch.sh \
+    && dpkg-query -W -f='${Version}\n' openjdk-8-jre-headless | grep -Fx '8u332-ga-1~deb9u1' \
+    && rm /tmp/patch.sh

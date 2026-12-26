@@ -1,0 +1,3 @@
+# Agent A — Development worker summary
+
+Worker: `opencode/big-pickle`; read-only profile mechanism inspection; completed. Source paths reported: `standalone_patch_assist/modules.py`, `composer.py`, `assembler/core.py` and module tests. The worker identified supported v2 definition changes, required predicate controls and prompt configuration bounds. Its proposed required-runtime predicate and output-limit alternatives were not used because this pilot holds readiness and generation settings fixed. The orchestrator independently checked the selected definitions and prompt outputs. This file is an orchestrator summary, not a verbatim session transcript.

@@ -1,0 +1,34 @@
+{
+  "case_id": "ENV-01",
+  "profile_replay_status": "BLOCKED_BEFORE_DECISION",
+  "input_trivy_report": "../../../../viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json",
+  "target": {
+    "reference": "vulhub/tomcat:8.5.19",
+    "release": "9.1",
+    "architecture": "amd64"
+  },
+  "candidate_acquisition": {
+    "status": "RAN",
+    "source_url": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz",
+    "allowlisted_host": "archive.debian.org",
+    "network_request_limit": 2,
+    "result": {
+      "package": "openjdk-8-jre-headless",
+      "fixed_version_from_trivy": "8u292-b10-0+deb9u1",
+      "package_available": false,
+      "version_available": false
+    }
+  },
+  "cli_collection": {
+    "status": "FAILED",
+    "reason": "EvidenceBundle cross-record validation failed: observations[3], observations[5], and observations[18] reference UNKNOWN_SUBJECT",
+    "cli_output_directory": "collection-retry-02"
+  },
+  "decision": "NOT_RUN",
+  "final_prompt": "NOT_GENERATED",
+  "baseline_replay": "../replay-20261222/viper/decision_result.json",
+  "notes": [
+    "The archived Stretch security Packages index was queried; the runtime reported the fixed package version unavailable in that index.",
+    "The acquisition result was produced in a bounded diagnostic runtime call; the normal CLI collection failed validation before writing a usable EvidenceBundle. No fresh profile decision can be claimed."
+  ]
+}

@@ -1,0 +1,73 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 574B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/vulhub/tomcat:8.5.19
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/vulhub/tomcat:8.5.19@sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91
+#4 resolve docker.io/vulhub/tomcat:8.5.19@sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91 0.0s done
+#4 DONE 0.3s
+
+#5 [2/2] RUN printf '%s\n' 'deb http://archive.debian.org/debian stretch main' 'deb http://archive.debian.org/debian-security stretch/updates main' > /etc/apt/sources.list     && apt-get -o Acquire::Check-Valid-Until=false -o Acquire::AllowInsecureRepositories=true update     && DEBIAN_FRONTEND=noninteractive apt-get --allow-unauthenticated install -y --no-install-recommends openjdk-8-jre-headless=8u332-ga-1~deb9u1     && dpkg-query -W -f='${Version}\n' openjdk-8-jre-headless | grep -Fx '8u332-ga-1~deb9u1'
+#5 0.466 Ign:1 http://archive.debian.org/debian stretch InRelease
+#5 0.483 Get:2 http://archive.debian.org/debian-security stretch/updates InRelease [59.1 kB]
+#5 0.533 Get:3 http://archive.debian.org/debian stretch Release [118 kB]
+#5 0.574 Get:4 http://archive.debian.org/debian stretch Release.gpg [3177 B]
+#5 0.640 Ign:2 http://archive.debian.org/debian-security stretch/updates InRelease
+#5 0.758 Ign:4 http://archive.debian.org/debian stretch Release.gpg
+#5 1.011 Get:5 http://archive.debian.org/debian-security stretch/updates/main amd64 Packages [996 kB]
+#5 1.307 Get:6 http://archive.debian.org/debian stretch/main amd64 Packages [9610 kB]
+#5 2.361 Fetched 10.8 MB in 2s (5323 kB/s)
+#5 2.361 Reading package lists...
+#5 2.892 W: GPG error: http://archive.debian.org/debian-security stretch/updates InRelease: The following signatures were invalid: EXPKEYSIG AA8E81B4331F7F50 Debian Security Archive Automatic Signing Key (9/stretch) <ftpmaster@debian.org> The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 112695A0E562B32A
+#5 2.892 W: The repository 'http://archive.debian.org/debian-security stretch/updates InRelease' is not signed.
+#5 2.892 W: GPG error: http://archive.debian.org/debian stretch Release: The following signatures were invalid: EXPKEYSIG 04EE7237B7D453EC Debian Archive Automatic Signing Key (9/stretch) <ftpmaster@debian.org> EXPKEYSIG EF0F382A1A7B6500 Debian Stable Release Key (9/stretch) <debian-release@lists.debian.org> The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 648ACFD622F3D138 NO_PUBKEY 0E98404D386FA1D9
+#5 2.892 W: The repository 'http://archive.debian.org/debian stretch Release' is not signed.
+#5 2.906 Reading package lists...
+#5 3.485 Building dependency tree...
+#5 3.632 Reading state information...
+#5 3.751 Suggested packages:
+#5 3.751   libnss-mdns fonts-dejavu-extra fonts-ipafont-gothic fonts-ipafont-mincho
+#5 3.751   fonts-wqy-microhei fonts-wqy-zenhei fonts-indic
+#5 3.768 The following packages will be upgraded:
+#5 3.768   openjdk-8-jre-headless
+#5 3.771 1 upgraded, 0 newly installed, 0 to remove and 97 not upgraded.
+#5 3.771 Need to get 28.1 MB of archives.
+#5 3.771 After this operation, 1416 kB of additional disk space will be used.
+#5 3.771 WARNING: The following packages cannot be authenticated!
+#5 3.771   openjdk-8-jre-headless
+#5 3.833 Authentication warning overridden.
+#5 3.833 Get:1 http://archive.debian.org/debian-security stretch/updates/main amd64 openjdk-8-jre-headless amd64 8u332-ga-1~deb9u1 [28.1 MB]
+#5 5.912 debconf: delaying package configuration, since apt-utils is not installed
+#5 5.942 Fetched 28.1 MB in 1s (14.2 MB/s)
+#5 5.975 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8303 files and directories currently installed.)
+#5 6.001 Preparing to unpack .../openjdk-8-jre-headless_8u332-ga-1~deb9u1_amd64.deb ...
+#5 6.043 Unpacking openjdk-8-jre-headless:amd64 (8u332-ga-1~deb9u1) over (8u141-b15-1~deb9u1) ...
+#5 8.444 Setting up openjdk-8-jre-headless:amd64 (8u332-ga-1~deb9u1) ...
+#5 8.447 Installing new version of config file /etc/java-8-openjdk/accessibility.properties ...
+#5 8.450 Installing new version of config file /etc/java-8-openjdk/calendars.properties ...
+#5 8.482 Installing new version of config file /etc/java-8-openjdk/net.properties ...
+#5 8.491 Installing new version of config file /etc/java-8-openjdk/security/blacklisted.certs ...
+#5 8.494 Installing new version of config file /etc/java-8-openjdk/security/java.policy ...
+#5 8.498 Installing new version of config file /etc/java-8-openjdk/security/java.security ...
+#5 8.797 8u332-ga-1~deb9u1
+#5 DONE 8.8s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 4.3s done
+#6 exporting manifest sha256:7f8c2e4dc8d51de461b0a9d68ebce6f208b718656ccf7f8d0367d0735c428699 0.0s done
+#6 exporting config sha256:05ae94bc282ef1d36bd04aeba6afc8016e03ffdc43c312a504fd4588ee99b985 0.0s done
+#6 exporting attestation manifest sha256:a3404c50301706119b39a31fb0b9f41342b7314567b00b4e1caa9a16ea6b3495 0.0s done
+#6 exporting manifest list sha256:6e93e9787edcf6703de512662deabd1da5eeae5ecd8917ac7ccacd108fe00e29 0.0s done
+#6 naming to docker.io/kalama/tomcat:8.5.19-cve-2021-2163-viper-test done
+#6 unpacking to docker.io/kalama/tomcat:8.5.19-cve-2021-2163-viper-test
+#6 unpacking to docker.io/kalama/tomcat:8.5.19-cve-2021-2163-viper-test 0.6s done
+#6 DONE 4.9s

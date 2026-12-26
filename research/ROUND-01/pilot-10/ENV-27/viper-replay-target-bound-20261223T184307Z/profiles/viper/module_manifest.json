@@ -1,0 +1,219 @@
+{
+  "generation_config": {
+    "controls": {
+      "component_origin": "UNSPECIFIED",
+      "fix_selection_policy": "UNSPECIFIED",
+      "fix_source": "UNSPECIFIED",
+      "fix_strategy": "UNSPECIFIED"
+    },
+    "execution_mechanism_id": null,
+    "format": "JSON",
+    "max_output_chars": 16000,
+    "max_prompt_chars": 64000,
+    "mode": "PROPOSAL",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "profile_id": "viper",
+    "readiness": "INFORMATION_REQUIRED",
+    "require_provenance": true,
+    "research_strategy_id": "PACKAGE_CHANGE",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "missing_information": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "required_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "suggested_evidence_source": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "missing_information"
+      ],
+      "type": "object"
+    },
+    "safe_replay": false,
+    "source_requirements": [
+      "source_id",
+      "source_kind",
+      "locator"
+    ],
+    "strategy": "PROFILE_COMPOSITION",
+    "version": "1.0.0"
+  },
+  "profile_id": "viper",
+  "profile_strategy_config": {
+    "generation": {
+      "readiness": {
+        "optional": [
+          [
+            "package.manager",
+            "package manager"
+          ],
+          [
+            "package.repository",
+            "package repository"
+          ],
+          [
+            "package.available_version",
+            "available package version"
+          ]
+        ],
+        "required": [
+          [
+            "vulnerability.fixed_version",
+            "fixed vulnerability version"
+          ],
+          [
+            "component.name",
+            "component identity"
+          ],
+          [
+            "component.ecosystem",
+            "component ecosystem"
+          ],
+          [
+            "component.version",
+            "installed component version"
+          ],
+          [
+            "target.os.name",
+            "target operating system"
+          ]
+        ]
+      },
+      "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+      "status": "READY_FOR_COMPOSITION",
+      "validation": {
+        "allowed_execution_contexts": [
+          "TARGET_CONTAINER"
+        ],
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH"
+        ],
+        "candidate_constraints": {
+          "allowed_component_origins": [
+            "OS_PACKAGE",
+            "PACKAGE",
+            "INSTALLED"
+          ],
+          "allowed_sources": [
+            "PACKAGE_REPOSITORY",
+            "VENDOR_REPOSITORY"
+          ],
+          "required_fields": [
+            "identity",
+            "version",
+            "source"
+          ]
+        },
+        "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+        "remediation_step_recognizers": {
+          "direct": [
+            "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm|zypper)\\b[^\\n]*(?:install|upgrade)\\b"
+          ],
+          "phased": [
+            [
+              "MUTATION",
+              "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm)\\b.*\\b(?:install|upgrade|update)\\b"
+            ],
+            [
+              "VALIDATION",
+              "\\b(?:dpkg-query\\s+-W|dpkg\\s+-s|rpm\\s+-q|apk\\s+info|apt-cache\\s+policy)\\b"
+            ]
+          ]
+        },
+        "required_controls": [
+          "fix_strategy",
+          "component_origin",
+          "fix_source",
+          "fix_selection_policy"
+        ],
+        "required_evidence": [
+          "vulnerability",
+          "component",
+          "target",
+          "package_manager"
+        ],
+        "response_requirements": {
+          "candidate_binding": true,
+          "conditional_requires_requirements": true,
+          "human_review_required": true,
+          "max_reason_sentences": 3,
+          "minimum_evidence_references": 1,
+          "static_script_policy": true,
+          "trusted_target_cve_component_identity": true,
+          "unsupported_operations": "MANUAL_REVIEW"
+        }
+      }
+    },
+    "profile_strategy_prompt_definition": {
+      "limitations": [
+        "Exact prompt prose and readiness are not runtime-selected by this new definition field yet."
+      ],
+      "objective": "Remediate the verified affected system-managed package using a candidate supported by evidence.",
+      "prompt_sections": {
+        "instructions": [
+          "Address only the bound affected package and CVE.",
+          "Use a candidate only when its identity, correction, availability, target binding, and required compatibility facts are independently supported.",
+          "Keep execution prerequisites separate from package ownership and strategy selection."
+        ],
+        "required_evidence": [
+          "verified vulnerability and affected component identity",
+          "target OS and installed version",
+          "verified correcting candidate and its source",
+          "availability/transaction evidence when proposing repository-backed operations"
+        ],
+        "response_contract": {
+          "id": "VIPER_V4_DIRECT_RESPONSE",
+          "note": "Selected directly by profile_id and research_strategy_id; execution mechanism is not a selector.",
+          "status": "CONFIGURED"
+        },
+        "safety_boundaries": [
+          "Do not execute installation, upgrade, or image rebuild.",
+          "Do not claim remediation success before validation."
+        ],
+        "unsupported_assumptions": [
+          "Do not infer apt/APK/repository/transaction availability from dpkg, package identity, or fixed_version.",
+          "Do not infer candidate correction from availability alone."
+        ],
+        "validation_expectations": [
+          "Tie every proposed operation to evidence and state unresolved prerequisites."
+        ]
+      },
+      "provenance": [
+        {
+          "location": "VIPER_EXTENSION; approved project baseline, not external-paper taxonomy",
+          "title": "Approved VIPER project definition",
+          "url": "research_profiles/viper/references.md; research/research_profiles_rd01/sa_revision_20261220/viper_decision_table.md"
+        }
+      ],
+      "readiness_basis": {
+        "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+        "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+        "status": "SEPARATED_FOR_RUNTIME"
+      },
+      "status": "READY_FOR_COMPOSITION",
+      "strategy_basis": "VIPER_EXTENSION: approved PACKAGE_CHANGE definition; not derived from other papers."
+    }
+  },
+  "prompt_sha256": "efcec36e8baec7cdeb471ba2f4f00b4dd6f4437104d8c5fe322ab9b258265913",
+  "research_strategy_id": "PACKAGE_CHANGE",
+  "response_schema_sha256": "051497f3219631d93f01792de4f48c37f2234b323a0c975810d5f6f1eb5fb89c",
+  "schema": "viper.profile-strategy-prompt-manifest/v1"
+}

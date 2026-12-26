@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "viper.e05-record/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "schema_sha256", "contract_version", "contract_sha256", "checklist_version", "checklist_sha256", "origin", "assessment_kind", "dimensions", "artifacts", "normalization_provenance", "response_status", "script_present", "automatic", "static", "human_assessments", "external_efficiency"],
+  "properties": {
+    "version": {"const": "viper.e05-record/v1"},
+    "schema_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "contract_version": {"type": "string"},
+    "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "checklist_version": {"type": "string"},
+    "checklist_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "origin": {"enum": ["SYNTHETIC", "RESEARCH"]},
+    "assessment_kind": {"enum": ["RAW", "NORMALIZED"]},
+    "dimensions": {"type": "object"},
+    "artifacts": {"type": "object"},
+    "normalization_provenance": {"type": ["string", "null"]},
+    "response_status": {"type": ["string", "null"]},
+    "script_present": {"type": ["boolean", "null"]},
+    "automatic": {"type": "object"},
+    "static": {"type": "object"},
+    "human_assessments": {"type": "object"},
+    "external_efficiency": {"type": "object"}
+  }
+}

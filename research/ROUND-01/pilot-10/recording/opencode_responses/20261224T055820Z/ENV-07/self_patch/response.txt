@@ -1,0 +1,53 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.1-xdebug (debian 10.2, amd64, local image sha256:124970735914e844da291f87246dc5d4898228f5137d20d5d3fbced32fcfe032)",
+  "cve": "CVE-2020-11984",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apache2 2.4.38-3+deb10u3 (debian, pkg:deb/debian/apache2@2.4.38-3%2Bdeb10u3?arch=amd64&distro=debian-10.2)"
+  ],
+  "candidate": {
+    "identity": "apache2 (deb/debian, pkg:deb/debian/apache2@2.4.59-1~deb10u1?arch=amd64&distro=debian-10.2)",
+    "version": "2.4.59-1~deb10u1",
+    "source": "https://archive.debian.org/debian-security/dists/buster/updates/main/binary-amd64/Packages.gz (Debian archive security, buster/updates; evidenced available)"
+  },
+  "reason": "Trivy reports CVE-2020-11984 on apache2 2.4.38-3+deb10u3 with fixed version 2.4.38-3+deb10u4 (E05). An evidence-backed Debian archive candidate exists at 2.4.59-1~deb10u1, which is newer than the reported fixed version and is marked package/version available (E01). Because Debian 10.2 is EOSL (E05 identity context) and current apt source configuration/signing trust are not evidenced, the targeted install is proposed conditionally with minimal archive-source repair.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container/build context with root privileges and outbound network access to archive.debian.org.",
+    "Current /etc/apt/sources.list state was not observed; script replaces it with evidence-backed archive.debian.org sources only (no signature verification disabled).",
+    "Debian archive signing keys/trust material for this image are not evidenced; apt may fail if required keys are missing.",
+    "Only apache2 is targeted; related apache2 packages (e.g., apache2-bin/apache2-data) may require matching-version resolution and are not separately evidenced.",
+    "Post-change vulnerability validation is required separately by VIPER; exit 0 only means commands succeeded."
+  ],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+#!/bin/sh
+set -e
+
+# Minimal EOL Debian 10 (buster) repo repair using evidence-backed archive source (E01).
+# Signature verification is not disabled.
+cat > /etc/apt/sources.list <<'EOF'
+deb http://archive.debian.org/debian buster main
+deb http://archive.debian.org/debian-security buster/updates main
+EOF
+
+# Archived releases may be past Valid-Until; this does not disable signature verification.
+rm -f /etc/apt/apt.conf.d/99archive-valid-until
+printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive-valid-until
+
+apt-get -o Acquire::Check-Valid-Until=false update
+apt-get install -y --only-upgrade --no-install-recommends apache2=2.4.59-1~deb10u1
+```

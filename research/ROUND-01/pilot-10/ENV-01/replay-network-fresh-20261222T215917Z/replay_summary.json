@@ -1,0 +1,96 @@
+{
+  "case_id": "ENV-01",
+  "status": "PARTIAL",
+  "input_trivy_report": "research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json",
+  "target": {
+    "identity_kind": "image",
+    "reference": "vulhub/tomcat:8.5.19",
+    "trivy_artifact_id": "sha256:f28a57ba03e67a713bbbbf04b0a93fad3e8b5ea13967f4d6121ca5c55a4ce765",
+    "image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+    "architecture": "amd64",
+    "os": {
+      "Family": "debian",
+      "Name": "9.1",
+      "EOSL": true
+    }
+  },
+  "network_policy": "allowlisted archive.debian.org only; two repository index requests maximum",
+  "providers": [
+    {
+      "provider": "trivy-image-binding",
+      "status": "COLLECTED",
+      "errors": []
+    },
+    {
+      "provider": "trivy-import",
+      "status": "COLLECTED",
+      "errors": []
+    },
+    {
+      "provider": "package-context",
+      "status": "PARTIAL",
+      "errors": []
+    },
+    {
+      "provider": "component-identity",
+      "status": "COLLECTED",
+      "errors": []
+    },
+    {
+      "provider": "candidate-availability",
+      "status": "PARTIAL",
+      "errors": []
+    }
+  ],
+  "available_candidates": [
+    {
+      "candidate_subject_ref": "c6ed3f62-d2d6-469d-9390-a36fd2ab7137",
+      "version": "8u332-ga-1~deb9u1",
+      "evidence_refs": [
+        "0c1557a6-d3aa-45fc-ab91-948679d8f6d1"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "warning_id": "07700757-0c6b-42a6-a1b8-96532f3d6717",
+      "code": "UNKNOWN_VALUE",
+      "message": "available_version is unavailable in supplied availability data",
+      "occurred_at": "2026-12-22T21:59:17Z",
+      "task_id": "8facd22e-603f-4ff7-b5fe-6927a6e04904"
+    },
+    {
+      "warning_id": "d6da1045-b3e5-4933-8df7-c21afca439e8",
+      "code": "UNKNOWN_VALUE",
+      "message": "advisory-lookup: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-22T21:59:17Z"
+    },
+    {
+      "warning_id": "d7b8d4ad-ee8b-4fac-9382-3e01a05fc15c",
+      "code": "UNKNOWN_VALUE",
+      "message": "dependency-graph: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-22T21:59:17Z"
+    },
+    {
+      "warning_id": "e6c3bc96-8814-4971-b193-d7ffd921b2c5",
+      "code": "UNKNOWN_VALUE",
+      "message": "maven-registry-metadata: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-22T21:59:17Z"
+    },
+    {
+      "warning_id": "ee0ed1dc-e0a5-4575-9a46-7141b619caa5",
+      "code": "PARTIAL_RESULT",
+      "message": "package context is missing repository",
+      "occurred_at": "2026-12-22T21:59:17Z",
+      "task_id": "04c5ded1-b248-4226-844c-d424c9de42aa"
+    },
+    {
+      "warning_id": "ffc43e66-6a75-4c32-ad74-e6a7dc3d3387",
+      "code": "UNKNOWN_VALUE",
+      "message": "artifact-inspection: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-22T21:59:17Z"
+    }
+  ],
+  "errors": [],
+  "bundle_sha256": "52919c39c2f638a222c4a09e8a5c2c5f677f511939d9d18f0427c4104e599d88"
+}

@@ -1,0 +1,38 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "reason": "Trivy evidence shows openjdk-8-jre-headless 8u141-b15-1~deb9u1 on Debian 9.1 is affected by CVE-2021-2163 (fixed per scan at 8u292-b10-0+deb9u1). Archive repository evidence shows candidate 8u332-ga-1~deb9u1 is available for amd64 from the Debian stretch security archive, so upgrading to that version is the evidence-supported remediation. Execution remains conditional on container runtime access and archive repository reachability.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container (or equivalent isolated build context) with root privileges and apt-get/dpkg available.",
+    "Outbound network access to archive.debian.org is required to fetch package indexes and the openjdk-8-jre-headless package.",
+    "Debian stretch archive sources must be usable; script sets archive sources but environment must allow replacing /etc/apt/sources.list.",
+    "Human review and approval required before execution; VIPER must perform post-change verification."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "language": "BASH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```bash
+set -e
+printf 'deb http://archive.debian.org/debian stretch main\ndeb http://archive.debian.org/debian-security stretch/updates main\n' > /etc/apt/sources.list
+apt-get -o Acquire::Check-Valid-Until=false update
+DEBIAN_FRONTEND=noninteractive apt-get -y --allow-downgrades --allow-change-held-packages install openjdk-8-jre-headless=8u332-ga-1~deb9u1
+```

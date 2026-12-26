@@ -1,0 +1,624 @@
+[
+  {
+    "case_id": "ENV-01",
+    "characteristic": "archived Tomcat Debian package",
+    "observed_component": "openjdk-8-jre-headless",
+    "observed_version": "8u141-b15-1~deb9u1",
+    "preparation_status": "FRESH_REPLAY_COMPLETE_PATCH_FAILED",
+    "preparation_reason": "Fresh scan, validated EvidenceBundle, and four final prompts are available; four later patch attempts failed and no after-scan exists.",
+    "required_next_input": "Verified repository configuration and package transaction readiness for the target image; re-run patch and after-scan only after those prerequisites are resolved.",
+    "researcher_action": "Review the four patch logs and target APT sources before any new execution attempt.",
+    "image_reference_or_fixture_identity": "vulhub/tomcat:8.5.19",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE",
+      "reference": "vulhub/tomcat:8.5.19",
+      "verification": "docker image inspect",
+      "local_image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+      "latest_scan_report": "artifacts/fresh_rescan_env01_20261223T020130Z/scan/trivy_report.json"
+    },
+    "image_tag": "8.5.19",
+    "image_digest": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+    "image_recommendation": {
+      "reference": "vulhub/tomcat:8.5.19",
+      "kind": "historical_target_image",
+      "host_status": "LOCAL_IMAGE_PRESENT",
+      "source": "docker image inspect; fresh scan report",
+      "source_url": "https://github.com/vulhub/vulhub/tree/master/tomcat/CVE-2021-2163"
+    },
+    "latest_evidence_bundle": "artifacts/fresh_rescan_env01_20261223T020130Z/collection_live/evidence_bundle.json",
+    "latest_runtime_record": "research/ROUND-01/pilot-10/recording/experiment.json",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153149Z",
+      "vulnerability_id": "CVE-2021-2163",
+      "component_name": "openjdk-8-jre-headless",
+      "installed_version": "8u141-b15-1~deb9u1",
+      "purl": "pkg:deb/debian/openjdk-8-jre-headless@8u141-b15-1~deb9u1?arch=amd64&distro=debian-9.1",
+      "source_report": "research/ROUND-01/pilot-10/ENV-01/pilot10-20261223T153149Z/scan/trivy_report.json",
+      "source_report_sha256": "d3791ae5e3b929c91fad3ba58c86b677e8cb6d42ec7a7e15f85dbf9d58394e87",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-01/pilot10-20261223T153149Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  },
+  {
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "SCAN_COMPLETED_COLLECTION_PENDING",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "vulhub/php:7.4.33-apache",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "vulhub/php:7.4.33-apache",
+      "repo_digest": "vulhub/php@sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241",
+      "image_id": "sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "PHP_VERSION": "7.4.33"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://hub.docker.com/r/vulhub/php"
+    },
+    "image_tag": "7.4.33-apache",
+    "image_digest": "sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241",
+    "image_recommendation": {
+      "reference": "vulhub/php:7.4.33-apache",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://hub.docker.com/r/vulhub/php"
+    },
+    "previous_image_reference_or_fixture_identity": "alpine:3.25.1",
+    "title": "PHP 7.4.33 Apache image — OS package remediation",
+    "description": "Use vulhub/php:7.4.33-apache as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "historical_design_record": {
+      "image_reference": "alpine:3.25.1",
+      "note": "Previous Alpine scan/acquisition/runtime artifacts retained as history; they do not describe the revised target image.",
+      "record": {
+        "case_id": "ENV-03",
+        "trivy_report": "ENV-03/trivy-report.json",
+        "evidence_bundle": "ENV-03/collection/evidence_bundle.json",
+        "evidence_bundle_id": "6dff1098-a9ca-4845-9733-d465fd7b9e75",
+        "evidence_bundle_sha256": "9818738d37e179d3733a6f6f5bf76b1d7666d9ee67b5b1bd887093ce7389ffb3",
+        "observed_findings": [
+          {
+            "cve": "CVE-2025-60876",
+            "package": "busybox",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r11"
+          },
+          {
+            "cve": "CVE-2025-60876",
+            "package": "busybox-binsh",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r11"
+          },
+          {
+            "cve": "CVE-2025-60876",
+            "package": "ssl_client",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r11"
+          },
+          {
+            "cve": "CVE-2026-124747",
+            "package": "busybox",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r12"
+          },
+          {
+            "cve": "CVE-2026-124747",
+            "package": "busybox-binsh",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r12"
+          },
+          {
+            "cve": "CVE-2026-124747",
+            "package": "ssl_client",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r12"
+          },
+          {
+            "cve": "CVE-2026-38753",
+            "package": "busybox",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r10"
+          },
+          {
+            "cve": "CVE-2026-38753",
+            "package": "busybox-binsh",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r10"
+          },
+          {
+            "cve": "CVE-2026-38753",
+            "package": "ssl_client",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r10"
+          },
+          {
+            "cve": "CVE-2026-38755",
+            "package": "busybox",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r13"
+          },
+          {
+            "cve": "CVE-2026-38755",
+            "package": "busybox-binsh",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r13"
+          },
+          {
+            "cve": "CVE-2026-38755",
+            "package": "ssl_client",
+            "installed_version": "1.38.0-r9",
+            "scanner_fixed_version": "1.38.0-r13"
+          }
+        ],
+        "scanner_note": "Trivy findings/fixed versions are scanner observations only; they do not prove repository availability or candidate compatibility.",
+        "runtime_result": "ENV-03/runtime_result.json",
+        "universal_response_artifact": "ENV-03/replay-20261222/universal/llm_response.json",
+        "after_scan_status": "NOT_RUN",
+        "vulnerability_resolution": "UNKNOWN"
+      }
+    },
+    "case_id": "ENV-03",
+    "latest_scan_report": "artifacts/pilot10_env03_20261223/scan/trivy_report.json",
+    "latest_scan_report_sha256": "cfda70db7b529898600f9d70d9f2d4b6d850ae85cdf2cd9369627668abd6b61f",
+    "latest_scan_summary": {
+      "image": "vulhub/php:7.4.33-apache",
+      "image_id": "sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241",
+      "os": {
+        "Family": "debian",
+        "Name": "11.5",
+        "EOSL": true
+      },
+      "vulnerability_count": 15772,
+      "fixed_version_count": 5368,
+      "sha256": "cfda70db7b529898600f9d70d9f2d4b6d850ae85cdf2cd9369627668abd6b61f"
+    },
+    "latest_collection_attempt": {
+      "status": "BUNDLE_CREATED_VALIDATION_PASSED_COLLECTION_FAILED",
+      "bundle": "artifacts/pilot10_env03_20261223/collection_retry_01/evidence_bundle.json",
+      "bundle_id": "faca6d23-67d0-4228-8f9c-6058319a6975",
+      "collection_status": "FAILED",
+      "observations": 0,
+      "provider_results": 1,
+      "verified_relations": 0,
+      "warnings": [
+        "package-context: no provider-compatible acquisition records are available",
+        "package database unavailable; no allowlisted dpkg/apk/rpm database was found",
+        "candidate-availability: no provider-compatible acquisition records are available"
+      ],
+      "note": "Retry no longer failed on request-budget validation, but collection produced no usable observations or candidate evidence; no profile decision/prompt was produced."
+    },
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153152Z",
+      "vulnerability_id": "CVE-2022-36760",
+      "component_name": "apache2",
+      "installed_version": "2.4.54-1~deb11u1",
+      "purl": "pkg:deb/debian/apache2@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5",
+      "source_report": "research/ROUND-01/pilot-10/ENV-03/pilot10-20261223T153152Z/scan/trivy_report.json",
+      "source_report_sha256": "df9776f0e445c9ebdbf23633ac946d8e5a5fb3c572c578650071916bcd96a2c4",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-03/pilot10-20261223T153152Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1,
+      "replay_note": "Reuse this existing Trivy report; timeout occurs in trivy-import and can be fixed without rescanning.",
+      "collection_retry": {
+        "scan_reused": "research/ROUND-01/pilot-10/ENV-03/pilot10-20261223T153152Z/scan/trivy_report.json",
+        "original_max_snapshot_bytes": 10485760,
+        "observed_import_document_bytes": 73053241,
+        "retry_max_snapshot_bytes": 83886080,
+        "provider_timeout_seconds": 10,
+        "result_run": "research/ROUND-01/pilot-10/ENV-03/recollect-existing-scan-targetbound-final-20261223T183500Z",
+        "result": "Viper SELECTED PACKAGE_CHANGE; prompt generated; apt/repository transaction evidence still missing"
+      }
+    }
+  },
+  {
+    "case_id": "ENV-04",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": "libssl1.0.2",
+    "observed_version": "1.0.2l-2+deb9u3",
+    "preparation_status": "FRESH_REPLAY_COMPLETE_PROMPTS_READY",
+    "preparation_reason": "Fresh offline Trivy scan and case-bound collection completed; Bundle validated and four final prompts generated. No LLM response or patch execution.",
+    "required_next_input": "Target APT repository and transaction readiness for execution; dependency manifest/source control for Ponta; image lineage/remediation evidence for Death Is Not the End.",
+    "researcher_action": "Review run_summary.json and the four final prompts before any separate LLM or patch experiment.",
+    "image_reference_or_fixture_identity": "vulhub/php:7.2.10-fpm",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "vulhub/php:7.2.10-fpm",
+      "repo_digest": "vulhub/php@sha256:3f0b4018e0a3b23437e5fc65584ed3f614b2830d3648fa25f244497007debd77",
+      "image_id": "sha256:3f0b4018e0a3b23437e5fc65584ed3f614b2830d3648fa25f244497007debd77",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "PHP_VERSION": "7.2.10"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://hub.docker.com/r/vulhub/php"
+    },
+    "image_tag": "7.2.10-fpm",
+    "image_digest": "sha256:3f0b4018e0a3b23437e5fc65584ed3f614b2830d3648fa25f244497007debd77",
+    "image_recommendation": {
+      "reference": "vulhub/php:7.2.10-fpm",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://hub.docker.com/r/vulhub/php"
+    },
+    "previous_image_reference_or_fixture_identity": "docker.io/library/fedora (repository candidate)",
+    "title": "PHP 7.2.10 FPM image — OS package remediation",
+    "description": "Use vulhub/php:7.2.10-fpm as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "selected_cve": "CVE-2019-1559",
+    "latest_scan_report": "artifacts/pilot10_env04_20261223T050815Z/trivy_report.json",
+    "latest_evidence_bundle": "artifacts/pilot10_env04_20261223T050815Z/collection_with_package_db/evidence_bundle.json",
+    "latest_run_summary": "artifacts/pilot10_env04_20261223T050815Z/run_summary.json",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153157Z",
+      "vulnerability_id": "CVE-2019-3462",
+      "component_name": "apt",
+      "installed_version": "1.4.8",
+      "purl": "pkg:deb/debian/apt@1.4.8?arch=amd64&distro=debian-9.5",
+      "source_report": "research/ROUND-01/pilot-10/ENV-04/pilot10-20261223T153157Z/scan/trivy_report.json",
+      "source_report_sha256": "a86173402cf07960928eb9b3033f5351f57c39b28cfd950ddd3495ba61663ee9",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-04/pilot10-20261223T153157Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  },
+  {
+    "case_id": "ENV-07",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "vulhub/php:7.1-xdebug",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "vulhub/php:7.1-xdebug",
+      "repo_digest": "vulhub/php@sha256:124970735914e844da291f87246dc5d4898228f5137d20d5d3fbced32fcfe032",
+      "image_id": "sha256:124970735914e844da291f87246dc5d4898228f5137d20d5d3fbced32fcfe032",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "PHP_VERSION": "7.1.33"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://hub.docker.com/r/vulhub/php"
+    },
+    "image_tag": "7.1-xdebug",
+    "image_digest": "sha256:124970735914e844da291f87246dc5d4898228f5137d20d5d3fbced32fcfe032",
+    "image_recommendation": {
+      "reference": "vulhub/php:7.1-xdebug",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://hub.docker.com/r/vulhub/php"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env07-python-venv; base repo candidate docker.io/library/python",
+    "title": "PHP 7.1 Xdebug image — OS package remediation",
+    "description": "Use vulhub/php:7.1-xdebug as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153158Z",
+      "vulnerability_id": "CVE-2020-11984",
+      "component_name": "apache2",
+      "installed_version": "2.4.38-3+deb10u3",
+      "purl": "pkg:deb/debian/apache2@2.4.38-3%2Bdeb10u3?arch=amd64&distro=debian-10.2",
+      "source_report": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/scan/trivy_report.json",
+      "source_report_sha256": "2de761bce07a5565d50dfe99f5fae74de721d63c018c5147c4bd1366dbffc04b",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1,
+      "collection_limit_note": {
+        "max_snapshot_bytes": 10485760,
+        "report_bytes": 14503729,
+        "purpose": "Collector resource budget for retained Trivy snapshot; not a Trivy scan limit or Viper rule."
+      }
+    }
+  },
+  {
+    "case_id": "ENV-08",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "vulhub/php:7.4-xdebug",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "vulhub/php:7.4-xdebug",
+      "repo_digest": "vulhub/php@sha256:7bd9d7d515ccd77182b9b48910a5155d9d054044fdc380bac1978ea28cbc7f9c",
+      "image_id": "sha256:7bd9d7d515ccd77182b9b48910a5155d9d054044fdc380bac1978ea28cbc7f9c",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "PHP_VERSION": "7.4.33"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://hub.docker.com/r/vulhub/php"
+    },
+    "image_tag": "7.4-xdebug",
+    "image_digest": "sha256:7bd9d7d515ccd77182b9b48910a5155d9d054044fdc380bac1978ea28cbc7f9c",
+    "image_recommendation": {
+      "reference": "vulhub/php:7.4-xdebug",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://hub.docker.com/r/vulhub/php"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env08-node-install; base repo candidate docker.io/library/node",
+    "title": "PHP 7.4 Xdebug image — OS package remediation",
+    "description": "Use vulhub/php:7.4-xdebug as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153205Z",
+      "vulnerability_id": "CVE-2022-36760",
+      "component_name": "apache2",
+      "installed_version": "2.4.54-1~deb11u1",
+      "purl": "pkg:deb/debian/apache2@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5",
+      "source_report": "research/ROUND-01/pilot-10/ENV-08/pilot10-20261223T153205Z/scan/trivy_report.json",
+      "source_report_sha256": "f3780a1cb89bd3d0b18e78f4b2d81ac07eeff25d45ff002a7b323b7b9313c571",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-08/pilot10-20261223T153205Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1,
+      "replay_note": "Reuse this existing Trivy report; timeout occurs in trivy-import and can be fixed without rescanning.",
+      "collection_retry": {
+        "scan_reused": "research/ROUND-01/pilot-10/ENV-08/pilot10-20261223T153205Z/scan/trivy_report.json",
+        "original_max_snapshot_bytes": 10485760,
+        "observed_import_document_bytes": 73054043,
+        "retry_max_snapshot_bytes": 83886080,
+        "provider_timeout_seconds": 10,
+        "result_run": "research/ROUND-01/pilot-10/ENV-08/recollect-existing-scan-targetbound-final-20261223T183500Z",
+        "result": "Viper SELECTED PACKAGE_CHANGE; prompt generated; apt/repository transaction evidence still missing"
+      }
+    }
+  },
+  {
+    "case_id": "ENV-11",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "vulhub/php:5.4.1-cgi",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "vulhub/php:5.4.1-cgi",
+      "repo_digest": "vulhub/php@sha256:dc9ef2d0cafcf9583b682e0cbfdbd75ecf9d4689a05c7c30804273f2eecf5c53",
+      "image_id": "sha256:dc9ef2d0cafcf9583b682e0cbfdbd75ecf9d4689a05c7c30804273f2eecf5c53",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "PHP_VERSION": "5.4.1"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://hub.docker.com/r/vulhub/php"
+    },
+    "image_tag": "5.4.1-cgi",
+    "image_digest": "sha256:dc9ef2d0cafcf9583b682e0cbfdbd75ecf9d4689a05c7c30804273f2eecf5c53",
+    "image_recommendation": {
+      "reference": "vulhub/php:5.4.1-cgi",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://hub.docker.com/r/vulhub/php"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env11-conda",
+    "title": "PHP 5.4.1 CGI image — OS package remediation",
+    "description": "Use vulhub/php:5.4.1-cgi as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153214Z",
+      "vulnerability_id": "CVE-2018-17199",
+      "component_name": "apache2",
+      "installed_version": "2.4.10-10+deb8u12",
+      "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u12?arch=amd64&distro=debian-8.10",
+      "source_report": "research/ROUND-01/pilot-10/ENV-11/pilot10-20261223T153214Z/scan/trivy_report.json",
+      "source_report_sha256": "ad4a8ae87e195d031cf90bdb232a4dd24fa315ef085b8d43dd66a5812c99d018",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-11/pilot10-20261223T153214Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  },
+  {
+    "case_id": "ENV-13",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "vulhub/struts2:2.3.30",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "vulhub/struts2:2.3.30",
+      "repo_digest": "vulhub/struts2@sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+      "image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "JAVA_VERSION": "8u222",
+        "MAVEN_HOME": "/usr/share/maven"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://github.com/vulhub/vulhub/tree/master/struts2/CVE-2017-5638"
+    },
+    "image_tag": "2.3.30",
+    "image_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+    "image_recommendation": {
+      "reference": "vulhub/struts2:2.3.30",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://github.com/vulhub/vulhub/tree/master/struts2/CVE-2017-5638"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env13-direct",
+    "title": "Struts2 2.3.30 image — OS package remediation",
+    "description": "Use vulhub/struts2:2.3.30 as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153214Z",
+      "vulnerability_id": "CVE-2020-27350",
+      "component_name": "apt",
+      "installed_version": "1.4.9",
+      "purl": "pkg:deb/debian/apt@1.4.9?arch=amd64&distro=debian-9.11",
+      "source_report": "research/ROUND-01/pilot-10/ENV-13/pilot10-20261223T153214Z/scan/trivy_report.json",
+      "source_report_sha256": "c0a4842afcfc515224dd020de13b81cf7ff98344fb97edd8cbc98dee147dc752",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-13/pilot10-20261223T153214Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  },
+  {
+    "case_id": "ENV-18",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "kalama/solr:8.11.0-log4j-2.16.0",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "kalama/solr:8.11.0-log4j-2.16.0",
+      "repo_digest": "kalama/solr@sha256:1b68811886a35784c2cdac33dc8bf3bb7cabd13d6efb22d7c1dca7175db8618e",
+      "image_id": "sha256:1b68811886a35784c2cdac33dc8bf3bb7cabd13d6efb22d7c1dca7175db8618e",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "JAVA_VERSION": "8u102",
+        "JAVA_DEBIAN_VERSION": "8u102-b14.1-1~bpo8+1",
+        "kalama.experiment": "log4j-jar-only",
+        "kalama.log4j.version": "2.16.0",
+        "kalama.solr.version": "8.11.0",
+        "kalama.source": "vulhub/solr:8.11.0"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "LOCAL_IMAGE_LABELS: kalama.source=vulhub/solr:8.11.0"
+    },
+    "image_tag": "8.11.0-log4j-2.16.0",
+    "image_digest": "sha256:1b68811886a35784c2cdac33dc8bf3bb7cabd13d6efb22d7c1dca7175db8618e",
+    "image_recommendation": {
+      "reference": "kalama/solr:8.11.0-log4j-2.16.0",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "LOCAL_IMAGE_LABELS: kalama.source=vulhub/solr:8.11.0"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env18-standalone",
+    "title": "Solr 8.11.0 image — OS package remediation",
+    "description": "Use kalama/solr:8.11.0-log4j-2.16.0 as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153215Z",
+      "vulnerability_id": "CVE-2019-3462",
+      "component_name": "apt",
+      "installed_version": "1.0.9.8.3",
+      "purl": "pkg:deb/debian/apt@1.0.9.8.3?arch=amd64&distro=debian-8.6",
+      "source_report": "research/ROUND-01/pilot-10/ENV-18/pilot10-20261223T153215Z/scan/trivy_report.json",
+      "source_report_sha256": "e59d0e14525516400941fd2045b926c6f19729fecf9b4cf924ff698a591f4e67",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-18/pilot10-20261223T153215Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  },
+  {
+    "case_id": "ENV-23",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "kalama/solr:8.11.1-full-upgrade",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "kalama/solr:8.11.1-full-upgrade",
+      "repo_digest": "kalama/solr@sha256:b7ea8c0a3d2106a015f36846713fc93735631c3ff0ef9a1c4cdf6ff7b4369a81",
+      "image_id": "sha256:b7ea8c0a3d2106a015f36846713fc93735631c3ff0ef9a1c4cdf6ff7b4369a81",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "JAVA_VERSION": "8u102",
+        "JAVA_DEBIAN_VERSION": "8u102-b14.1-1~bpo8+1",
+        "kalama.experiment": "full-solr-upgrade",
+        "kalama.solr.version": "8.11.1",
+        "kalama.source": "vulhub/solr:8.11.0"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "LOCAL_IMAGE_LABELS: kalama.source=vulhub/solr:8.11.0"
+    },
+    "image_tag": "8.11.1-full-upgrade",
+    "image_digest": "sha256:b7ea8c0a3d2106a015f36846713fc93735631c3ff0ef9a1c4cdf6ff7b4369a81",
+    "image_recommendation": {
+      "reference": "kalama/solr:8.11.1-full-upgrade",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "LOCAL_IMAGE_LABELS: kalama.source=vulhub/solr:8.11.0"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env23-os-parent; Debian base repository candidate docker.io/library/debian",
+    "title": "Solr 8.11.1 image — OS package remediation",
+    "description": "Use kalama/solr:8.11.1-full-upgrade as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153215Z",
+      "vulnerability_id": "CVE-2019-3462",
+      "component_name": "apt",
+      "installed_version": "1.0.9.8.3",
+      "purl": "pkg:deb/debian/apt@1.0.9.8.3?arch=amd64&distro=debian-8.6",
+      "source_report": "research/ROUND-01/pilot-10/ENV-23/pilot10-20261223T153215Z/scan/trivy_report.json",
+      "source_report_sha256": "ee87fb7fbb957f29ffb7c18517b194f095e56c079716f1ef3d133d513d88acea",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-23/pilot10-20261223T153215Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  },
+  {
+    "case_id": "ENV-27",
+    "characteristic": "OS-package finding and candidate acquisition in a locally available image",
+    "observed_component": null,
+    "observed_version": null,
+    "preparation_status": "LOCAL_IMAGE_AVAILABLE_FRESH_REPLAY_REQUIRED",
+    "preparation_reason": "The local Docker image reference, immutable RepoDigest and image ID were verified. OS distribution and case-bound vulnerable package are not asserted from Docker image configuration; a fresh read-only Trivy replay will establish those before profile decisions are recorded.",
+    "required_next_input": "Fresh Trivy finding bound to this exact image; Debian release and architecture from the scan; repository candidate availability; correction and compatibility verified by Authority.",
+    "researcher_action": "Use this locally present image for a fresh read-only collection/replay; record profile results only from the resulting EvidenceBundle and Authority output.",
+    "image_reference_or_fixture_identity": "solr:8.11.1",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_INSPECTED",
+      "reference": "solr:8.11.1",
+      "repo_digest": "solr@sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+      "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+      "os_architecture": "linux/amd64",
+      "image_config_facts": {
+        "JAVA_VERSION": "11.0.15"
+      },
+      "source_observation": "docker image inspect, local daemon, 2026-12-23; no container launched and no scan run",
+      "upstream_or_image_source": "https://hub.docker.com/_/solr"
+    },
+    "image_tag": "8.11.1",
+    "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+    "image_recommendation": {
+      "reference": "solr:8.11.1",
+      "kind": "local_image_selected_for_supported_debian_os_package_path",
+      "host_status": "PRESENT_LOCAL_IMAGE_INSPECTED",
+      "source": "local Docker image store; immutable RepoDigest recorded above",
+      "source_url": "https://hub.docker.com/_/solr"
+    },
+    "previous_image_reference_or_fixture_identity": "fixture:env27-source-release",
+    "title": "Solr 8.11.1 image — OS package remediation",
+    "description": "Use solr:8.11.1 as a locally available container target for the existing OS-package acquisition path. Record this case only after a fresh Trivy report identifies the target distribution and an affected OS package; then use the existing candidate and Authority pipeline. Image presence alone does not create a finding or candidate.",
+    "pilot10_target": {
+      "pilot10_run": "pilot10-20261223T153216Z",
+      "vulnerability_id": "CVE-2024-28085",
+      "component_name": "bsdutils",
+      "installed_version": "1:2.36.1-8+deb11u1",
+      "purl": "pkg:deb/debian/bsdutils@2.36.1-8%2Bdeb11u1?arch=amd64&distro=debian-11.3&epoch=1",
+      "source_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+      "source_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215",
+      "selection_record": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/selection.json",
+      "historical_selection_rule": "ENV-01 existing target finding; otherwise first OS package finding with a Trivy fixed version, in report order",
+      "report_occurrences_matching_cve_package_version": 1
+    }
+  }
+]

@@ -1,0 +1,18 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:7.4-xdebug",
+  "cve": "CVE-2022-36760",
+  "strategy": "PACKAGE_CHANGE",
+  "components": ["apache2"],
+  "reason": "The affected package and candidate availability are evidenced, but the authoritative component_origin, fix_source, and fix_selection_policy controls are unset. A remediation script cannot be proposed until those controls are set and the candidate source and transaction prerequisites are confirmed.",
+  "evidence": ["E01", "E02", "E03", "E04"],
+  "requirements": [
+    "Set the user-authoritative component_origin control.",
+    "Set the user-authoritative fix_source control.",
+    "Set the user-authoritative fix_selection_policy control.",
+    "Confirm the configured repository, signing trust, candidate applicability, and transaction readiness for the target before execution."
+  ],
+  "human_review_required": true
+}
+```

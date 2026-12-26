@@ -1,0 +1,36 @@
+{
+  "schema": "kalama.opencode-response-run/v1",
+  "case_id": "ENV-03",
+  "profile_id": "universal",
+  "prompt_path": "research/ROUND-01/pilot-10/ENV-03/component-bound-replay-20261223T204339Z/profiles/universal/final_prompt.txt",
+  "prompt_sha256": "c72789c668e83e367a280e0278c55c1d524a204604a19cb5d82abbfffbed797b",
+  "schema_path": "research/ROUND-01/pilot-10/ENV-03/component-bound-replay-20261223T204339Z/profiles/universal/response_schema.json",
+  "contract_path": null,
+  "contract_source": "embedded in final_prompt.txt",
+  "command": "collaboration.spawn_agent(model=gpt-5.6-luna, task=ENV-03/universal)",
+  "model": "gpt-5.6-luna",
+  "utc_timestamp": "2026-12-24T06:26:49.965510Z",
+  "exit_code": null,
+  "response_status": "RETURNED",
+  "parse_status": "PARSED",
+  "validation_status": "VALID",
+  "validation_error": null,
+  "script_status": "EXTRACTED",
+  "artifact_paths": {
+    "input_prompt": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T060117Z/ENV-03/universal/input_prompt.txt",
+    "response": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T060117Z/ENV-03/universal/response.txt",
+    "json": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T060117Z/ENV-03/universal/response.json",
+    "script": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T060117Z/ENV-03/universal/patch.sh"
+  },
+  "proposed_command": "set -e\napt-get update\napt-get install -y apache2=2.4.67-1~deb11u3",
+  "execution_status": "BLOCKED_REQUIREMENTS_UNVERIFIED",
+  "execution_blockers": [
+    "Confirm component_origin before execution.",
+    "Confirm the user-authoritative fix_source and fix_selection_policy controls before execution.",
+    "Confirm that the evidenced repository is configured and trusted in the target.",
+    "Confirm that the selected candidate is acceptable for the target before execution."
+  ],
+  "pre_scan_status": "NOT_RUN",
+  "post_scan_status": "NOT_RUN",
+  "execution_exit_code": null
+}

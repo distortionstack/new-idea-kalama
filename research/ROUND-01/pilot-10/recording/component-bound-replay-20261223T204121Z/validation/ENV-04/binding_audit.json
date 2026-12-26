@@ -1,0 +1,56 @@
+{
+  "case_id": "ENV-04",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-04/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "7b3c5303-6a81-421c-af32-6d913bf672d4",
+  "bundle_sha256": "68f25418dc4b96b77df5b3705d156c2b233440ca56797f72f090c32564075324",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "7b3c5303-6a81-421c-af32-6d913bf672d4",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "vulhub/php:7.2.10-fpm",
+    "image_id": "sha256:3f0b4018e0a3b23437e5fc65584ed3f614b2830d3648fa25f244497007debd77",
+    "cve": "CVE-2019-3462",
+    "component": "apt",
+    "installed_version": "1.4.8"
+  },
+  "observed": {
+    "image_references": [
+      "vulhub/php:7.2.10-fpm"
+    ],
+    "image_identity_ids": [
+      "d4e9f45f-3745-48aa-aa7f-e2f7596aa8fb"
+    ],
+    "vulnerability_scope": [
+      "CVE-2019-3462"
+    ],
+    "finding_subject_ids": [
+      "3520e306-75b6-4e3f-a3c6-e1be614e0e7c"
+    ],
+    "component_subject_ids": [
+      "b7968b28-9b68-487a-938a-8e9a0fffdcc7"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "7306587b-4368-405f-af35-ba6b3923641e",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "33ac62f4-c480-4db4-84df-162c54cdc7a4"
+        ],
+        "finding_id": "3520e306-75b6-4e3f-a3c6-e1be614e0e7c",
+        "component_id": "b7968b28-9b68-487a-938a-8e9a0fffdcc7"
+      }
+    ]
+  },
+  "binding_status": "VERIFIED"
+}

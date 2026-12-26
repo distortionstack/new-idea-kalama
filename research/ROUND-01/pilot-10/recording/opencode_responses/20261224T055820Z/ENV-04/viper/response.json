@@ -1,0 +1,29 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.2.10-fpm (debian 9.5, amd64)",
+  "cve": "CVE-2019-3462",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "apt (installed 1.4.8, debian)"
+  ],
+  "candidate": {
+    "identity": "apt (pkg:deb/debian/apt@1.4.11?arch=amd64&distro=debian-9.5)",
+    "version": "1.4.11",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "reason": "Trivy and OS metadata show apt 1.4.8 on Debian 9.5 is affected by CVE-2019-3462 with fixed version 1.4.9, and the archive.debian.org stretch security Packages index shows apt 1.4.11 available for the same target. Because Debian 9.5 is EOSL and only dpkg ownership (not apt/source configuration, keyring trust, or transaction readiness) is evidenced, the package-change script is conditional on execution prerequisites.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container with root privileges and outbound network access to archive.debian.org.",
+    "Confirm apt-get/dpkg package tooling is present and functional; only dpkg ownership was evidenced (E04), not apt transaction readiness.",
+    "Target OS is EOSL (Debian 9.5/stretch); existing APT sources are not evidenced. The script replaces sources with the evidenced archive.debian.org security source only; confirm archive signing trust/keyring and any needed main archive source or Valid-Until handling without disabling signature verification.",
+    "Validate after the change in a separate VIPER step that apt version is >= 1.4.9 and CVE-2019-3462 is no longer reported."
+  ],
+  "human_review_required": true
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "ENV-23",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-23/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "16fa87c0-5763-4be8-86b4-71b6bf35f62d",
+  "bundle_sha256": "76b9c03e71f19a80815102017bc7d5090353931e3499b6ee557032ed68d9b5c6",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "16fa87c0-5763-4be8-86b4-71b6bf35f62d",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "kalama/solr:8.11.1-full-upgrade",
+    "image_id": "sha256:b7ea8c0a3d2106a015f36846713fc93735631c3ff0ef9a1c4cdf6ff7b4369a81",
+    "cve": "CVE-2019-3462",
+    "component": "apt",
+    "installed_version": "1.0.9.8.3"
+  },
+  "observed": {
+    "image_references": [
+      "kalama/solr:8.11.1-full-upgrade"
+    ],
+    "image_identity_ids": [
+      "c1711594-2e96-42cb-9587-52ea1d49d514"
+    ],
+    "vulnerability_scope": [
+      "CVE-2019-3462"
+    ],
+    "finding_subject_ids": [
+      "0f841dc0-7fe9-4ef7-a509-14d0ce8f58df"
+    ],
+    "component_subject_ids": [
+      "8f3d53ae-634d-49f2-a64b-9acd9acd7e02"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "6451f817-4e20-43b6-bfd8-eb310168d543",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "dea926bb-bb10-48cd-87b0-72af267905f0"
+        ],
+        "finding_id": "0f841dc0-7fe9-4ef7-a509-14d0ce8f58df",
+        "component_id": "8f3d53ae-634d-49f2-a64b-9acd9acd7e02"
+      }
+    ],
+    "bound_component_details": {
+      "component_subject_ids": [
+        "8f3d53ae-634d-49f2-a64b-9acd9acd7e02"
+      ],
+      "installed_versions_bound_to_component": [
+        "1.0.9.8.3"
+      ],
+      "expected_installed_version": "1.0.9.8.3",
+      "installed_version_matches": true,
+      "relation_id": "6451f817-4e20-43b6-bfd8-eb310168d543",
+      "relation_evidence_reference_ids": [
+        "dea926bb-bb10-48cd-87b0-72af267905f0"
+      ],
+      "relation_verification": {
+        "method": "trivy-json-pointer-v1",
+        "status": "VERIFIED"
+      }
+    }
+  },
+  "binding_status": "VERIFIED"
+}

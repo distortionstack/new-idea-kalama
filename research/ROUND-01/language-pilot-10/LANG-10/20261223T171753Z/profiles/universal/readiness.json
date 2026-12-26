@@ -1,0 +1,1285 @@
+{
+  "bundle_id": "db2a1560-d2af-40fb-8823-5c20b2468e2a",
+  "effective_controls": {
+    "component_origin": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_selection_policy": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNSPECIFIED"
+    },
+    "fix_source": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_strategy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "UNIVERSAL_STRATEGY"
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "UNIVERSAL_STRATEGY",
+    "unverified": []
+  },
+  "ready": true,
+  "reproducibility": {
+    "input_hashes": {
+      "evidence_bundle_sha256": "cf4fa6c543daf95b2b110c8a9284a83c3cac766bc7ef5e8ab671ee302fff6b83",
+      "patch_prompt_input_sha256": "4aa2a1a2eb2bf7583e3b0fabfbc66e4177c4c2eeb5f08e5a67d6d7ee0ed3b68f",
+      "prompt_sha256": "06221698ee8fd6c4a8845fa71b9220886423f1237a817b135047df1de067de27"
+    },
+    "invocation_parameters": {
+      "effective_controls": {
+        "component_origin": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_selection_policy": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNSPECIFIED"
+        },
+        "fix_source": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_strategy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "UNIVERSAL_STRATEGY"
+        }
+      },
+      "format": "JSON_METADATA_AND_RAW_SCRIPT",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "strategy": "UNIVERSAL_STRATEGY"
+    },
+    "provider_execution_results": [
+      {
+        "attempt_id": "3f8a2a49-ecdb-4ee2-8b2f-55a2b0bda858",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "3f8a2a49-ecdb-4ee2-8b2f-55a2b0bda858",
+            "provider_name": "trivy-image-binding",
+            "provider_result_id": "4d89aa56-9485-46f2-a264-701f1135245c",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "0be50f68-74a8-4a71-9f98-4d8742276c7e"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "888b6ee8e2c415c8cbe94f6dd2fd2cd0ca63943e785e0c3d4fb91f722ff1fc45"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "0cbbd34a130876e6bd8bf5299060fe312828b82804b55cb0afc3b74049338790"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2022-39135"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "reference": "solr:8.11.1"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "8ea76797-c3f9-49c5-b547-f4830dcede81",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":null,\"predicate\":\"target.image.reference\",\"subject\":\"31438922-1766-4d47-804b-56e35d7b8555\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "aead57959fb19610bd9557eec9a7a3009ea9a5bbe63b9e0d19b3d7d49732262a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "3f8a2a49-ecdb-4ee2-8b2f-55a2b0bda858",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "31438922-1766-4d47-804b-56e35d7b8555",
+              "value": {
+                "value": "solr:8.11.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "db694408-c9fa-4e94-aa46-6ffc73f39977",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":\"trivy_artifact_id\",\"predicate\":\"target.image.digest\",\"subject\":\"31438922-1766-4d47-804b-56e35d7b8555\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "c425e7663da96f29127a172e54fcaa26faab006134741c0b55ff6ac1e0d9a745"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "3f8a2a49-ecdb-4ee2-8b2f-55a2b0bda858",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "31438922-1766-4d47-804b-56e35d7b8555",
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8852ec517afcc7de5d78d73a38a1835691b3d3a3904d00bd834116d3c7960a77"
+                },
+                "value_type": "digest"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-image-binding",
+        "provider_result_id": "4d89aa56-9485-46f2-a264-701f1135245c",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [],
+        "status": "COLLECTED",
+        "task_id": "0be50f68-74a8-4a71-9f98-4d8742276c7e",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+        "capabilities": [
+          "scanner.trivy_json_import"
+        ],
+        "collection_metadata": {
+          "candidate_count": 1,
+          "candidate_expansion_count": 2,
+          "input_bytes": 5764114,
+          "provider_execution": {
+            "attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+            "provider_name": "trivy-import",
+            "provider_result_id": "83b316aa-2876-4131-a88f-5cca9b4c4e7d",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "5661f2f6-cdb4-48a9-a5ad-9c4d2da05fac"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "888b6ee8e2c415c8cbe94f6dd2fd2cd0ca63943e785e0c3d4fb91f722ff1fc45"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "0cbbd34a130876e6bd8bf5299060fe312828b82804b55cb0afc3b74049338790"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2022-39135"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "reference": "solr:8.11.1"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          },
+          "result_count": 2,
+          "schema_version": 2
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "a44910dd-5288-43df-b48a-6b29d26d85b3",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"f62654c2-07d0-4550-9207-20856fac49fb\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"maven\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "cc7cc92b4a9fda8d837448f85c65ef25a8e6c34379cceb537ff65f52252e0da8"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Type"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "f62654c2-07d0-4550-9207-20856fac49fb",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "a7a31f3f-05fd-428f-ab6b-89791e0484b2",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/PkgPath\"},\"predicate\":\"component.location\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"location\":\"opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"34544ec6-f387-4d58-93c4-e8e3f71a5e88\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "fd32e1a04a26beaa4c2cb14f3a5ddb9ae4d40eeab746c6d3655ad272b83b2f31"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/PkgPath"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "34544ec6-f387-4d58-93c4-e8e3f71a5e88",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "7d451ece-74ab-4e39-b2fc-5bb9970c69ce",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"c8d6fc8c-e6a5-4f08-9ad8-e62887cf1676\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"calcite-core\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "f0ac0fda6c28b511b6e76d9d27464ceabbc0a79151e02045e46fb038d16556c5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/PkgName"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "c8d6fc8c-e6a5-4f08-9ad8-e62887cf1676",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "calcite-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "d3d9c31f-b42a-40eb-82de-c3ebe00de148",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"8467d4eb-5d44-41bf-bac3-8704a5b0f497\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.apache.calcite\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "4b00ed9cd513a43d80a7c1775915708e29709fb884776d868c6ab39749931622"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "8467d4eb-5d44-41bf-bac3-8704a5b0f497",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "org.apache.calcite",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "b7b3deb5-514a-4e94-a43a-54ced3e60ffc",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"1159201b-5d91-4df0-8d42-a31cabdaacab\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0463caeb07a90a0e0105048a56edce2d46088cf7df331d983999f470529b74ac"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "1159201b-5d91-4df0-8d42-a31cabdaacab",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "cc2bb116-0a89-416a-a1fd-30673afa83b2",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"a5534676-1127-4010-ac5b-1610f2f631c3\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.27.0\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2a508e9f20a507eb0d06c0f788d16f85ff9123f49cf5e072fae4192c837a4b01"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/InstalledVersion"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "a5534676-1127-4010-ac5b-1610f2f631c3",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "1.27.0",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "93e2a6bd-6b22-44d2-b2e4-84b33631ab18",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"a625c400-4d50-4777-9049-a8002abe8cad\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.27.0\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2529bd2afe16453c5d3627353b48d38101c73039ef45ea6ac9836ca47a95d816"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/InstalledVersion"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "a625c400-4d50-4777-9049-a8002abe8cad",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "1.27.0",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "0d5848cc-92d1-47ba-886d-c7761dbce58a",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"f3f3eff3-cfcd-4e71-9556-1a7beb032c30\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2022-39135\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "95bbb37e6ff47e022a0b75fe42ce1316271cc2c9fb2497ce4696faece7785662"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/VulnerabilityID"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "f3f3eff3-cfcd-4e71-9556-1a7beb032c30",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2022-39135",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "ad032aaf-aead-4407-9133-46827c983437",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "e91b60ee823c41163794116a395da46798f79e0e8d784d232d0a58f269657dfa"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "target.architecture",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/ImageConfig/architecture"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "amd64",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "719d857d-a6f4-40e4-96a1-b6027acb11ac",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"4b98b053-bbbb-4c80-8f80-681b859b738f\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"8852ec517afcc7de5d78d73a38a1835691b3d3a3904d00bd834116d3c7960a77\"},\"value_type\":\"digest\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "36e2941dcbeb13f901bee0edc3c2f15a63980a9288fd161842d6289994401113"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "4b98b053-bbbb-4c80-8f80-681b859b738f",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8852ec517afcc7de5d78d73a38a1835691b3d3a3904d00bd834116d3c7960a77"
+                },
+                "value_type": "digest"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "ada3bf6f-60df-4a9a-be18-65cdfcd64e92",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"94b54140-72bb-4208-8e24-d035a9c9ad1d\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"solr:8.11.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "fb868321c19c2b1bb2e7c13c594de7f98516df7609c15394dfa7d8762d2e9602"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "94b54140-72bb-4208-8e24-d035a9c9ad1d",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "solr:8.11.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "c949a3e3-19cf-439f-9809-7564d90d008d",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"0246bb30-c5c3-4ba8-bd6e-e5400626c85f\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"11.3\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "737bacb34d26b5e3b152be585ff14941d2d60556ceccf08e0c77eca83d9e3de7"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "target.os.name",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/OS/Name"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "0246bb30-c5c3-4ba8-bd6e-e5400626c85f",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "11.3",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "c3608e0f-a28f-4c9f-b89d-72cf49683b21",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"0246bb30-c5c3-4ba8-bd6e-e5400626c85f\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"11.3\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "3f28dc13981b55115340ca234e66abdaaf864844481c9b2d41cf15eb4b778918"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "target.os.version",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Target"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "0246bb30-c5c3-4ba8-bd6e-e5400626c85f",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "11.3",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "f7abe002-6deb-45fe-a33a-745d6a74ca06",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"051cd0d2-65ec-443c-a3b1-c05b1911627b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.32.0\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "31058a1c2e2b7b3ff98a0699bfdd2f501d06ea533c90b4cf407544719d9c8e0d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/FixedVersion"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "051cd0d2-65ec-443c-a3b1-c05b1911627b",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "1.32.0",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "6f131e44-2de1-4f22-a5be-6cf34a889352",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/156/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"calcite-core\",\"namespace\":\"org.apache.calcite\",\"purl\":\"pkg:maven/org.apache.calcite/calcite-core@1.27.0\",\"version\":\"1.27.0\"},\"discovery_ref\":\"f3f3eff3-cfcd-4e71-9556-1a7beb032c30\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2022-39135\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "7e1020a470b4edf4a012fc4e0aeb5e3829f46a73a68c916e5db1de9d58bdccc0"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "f97f7915-6001-49f1-8cea-39d11e92f247",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/156/VulnerabilityID"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "calcite-core",
+                  "namespace": "org.apache.calcite",
+                  "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                  "version": "1.27.0"
+                },
+                "discovery_ref": "f3f3eff3-cfcd-4e71-9556-1a7beb032c30",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2022-39135",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-import",
+        "provider_result_id": "83b316aa-2876-4131-a88f-5cca9b4c4e7d",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "e1f7aee5-1604-490c-b313-686edc0e78a4"
+        ],
+        "status": "COLLECTED",
+        "task_id": "5661f2f6-cdb4-48a9-a5ad-9c4d2da05fac",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+            "provider_name": "component-identity",
+            "provider_result_id": "fc71f916-2654-4cd6-8d0f-1e8c277f3cce",
+            "provider_version": "1.0.0",
+            "status": "COLLECTED",
+            "task_id": "fad08d55-7d42-4a94-bb3c-3004a9cb5712"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "888b6ee8e2c415c8cbe94f6dd2fd2cd0ca63943e785e0c3d4fb91f722ff1fc45"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "0cbbd34a130876e6bd8bf5299060fe312828b82804b55cb0afc3b74049338790"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2022-39135"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "reference": "solr:8.11.1"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "87016cc7-5d4f-40a0-9c5c-e21d29d14c7f",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"be45a7b9-df70-40eb-b379-63c6d51cbd15\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "976b42e9f5253f2d7c25b6a1247eb7666405bec0c3fc30abf4936b69a3c0f223"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "be45a7b9-df70-40eb-b379-63c6d51cbd15",
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "4551b3e7-c858-44af-805f-786e697a6883",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"be45a7b9-df70-40eb-b379-63c6d51cbd15\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "92cd913bd6ac4f5f6afe35e4719c61c600527ef46ce69c212749d47ba37bceec"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "be45a7b9-df70-40eb-b379-63c6d51cbd15",
+              "value": {
+                "value": "org.apache.calcite",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "05a9936a-8703-4a24-adeb-fb24e52db907",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"be45a7b9-df70-40eb-b379-63c6d51cbd15\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "c83b3fd9adbaf2f539afe78451ce43e9b178eda028f596f3d39e7f08718ac77d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "be45a7b9-df70-40eb-b379-63c6d51cbd15",
+              "value": {
+                "value": "calcite-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "7b837040-0ef1-43b3-8bca-a524568ad380",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"be45a7b9-df70-40eb-b379-63c6d51cbd15\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "79cc2907b51b2296b76a596795008748bdacbcb86bfcb13ad762337f09b4f03f"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "be45a7b9-df70-40eb-b379-63c6d51cbd15",
+              "value": {
+                "value": "1.27.0",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "d613407b-60ef-4465-8dd1-0cec95f440e8",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"be45a7b9-df70-40eb-b379-63c6d51cbd15\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "895d211b4fafa2ace3415dae40be762f3bd311780a3b30a68896e0b5cc6208f2"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "be45a7b9-df70-40eb-b379-63c6d51cbd15",
+              "value": {
+                "value": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+              ],
+              "observation_id": "22c8697f-7a6d-433e-839f-41c9f59812d8",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.location\",\"subject\":\"86b6a8f7-0dd5-4e7d-ba7c-d1ee8d628c8c\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "7d171773b187c6dc581813e679acece107aa72fa75f37517d15e24e23da91807"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:19:02Z",
+              "origin_attempt_id": "e9b61b6e-8fca-4473-a800-0269ddeed3c8",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "e2239c62-8822-4500-97fe-833efd5d92d8",
+                "content_identity_id": "b63046de-6ab0-49c3-b6f2-5d1e1ca3e20b",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "e1f7aee5-1604-490c-b313-686edc0e78a4",
+                "source_identity_id": "96f7f91c-2ca8-4b69-b8c2-8a4f9eaa16e2"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "86b6a8f7-0dd5-4e7d-ba7c-d1ee8d628c8c",
+              "value": {
+                "value": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "component-identity",
+        "provider_result_id": "fc71f916-2654-4cd6-8d0f-1e8c277f3cce",
+        "provider_version": "1.0.0",
+        "raw_snapshot_ids": [
+          "e1f7aee5-1604-490c-b313-686edc0e78a4"
+        ],
+        "status": "COLLECTED",
+        "task_id": "fad08d55-7d42-4a94-bb3c-3004a9cb5712",
+        "warning_ids": [],
+        "warnings": []
+      }
+    ],
+    "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+  },
+  "schema": "kalama.prompt-readiness/v1",
+  "status": "READY",
+  "strategy": "UNIVERSAL_STRATEGY"
+}

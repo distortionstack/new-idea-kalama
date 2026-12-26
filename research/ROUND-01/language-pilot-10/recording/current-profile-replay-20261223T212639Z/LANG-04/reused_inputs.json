@@ -1,0 +1,36 @@
+{
+  "case_id": "LANG-04",
+  "reused_prior_run": "20261223T171748Z",
+  "image_reference": "vulhub/tomcat:8.5.19",
+  "image_id_match": true,
+  "finding_match_count": 1,
+  "finding_matches": [
+    {
+      "target": "Java",
+      "package_path": "usr/local/tomcat/lib/catalina.jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@8.5.19"
+    }
+  ],
+  "selected_cve": "CVE-2017-12617",
+  "component": "org.apache.tomcat:tomcat-catalina",
+  "installed_version": "8.5.19",
+  "scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/scan/trivy_report.json",
+    "sha256": "4cc800f8efc826959012113cf1c7a18d9bb7abfd6609dd3cf2978102ebaeb184",
+    "exit_code": "0"
+  },
+  "bundle": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/collection/evidence_bundle.json",
+    "sha256": "f57372f1a5bfdc95e1bf3c46ccc634cc69aca25d4be63028547652833a8ed6e8",
+    "prior_validation": {
+      "bundle_id": "ea984a06-97db-4311-9f10-67f46551b247",
+      "collection_status": "COLLECTED",
+      "command": "validate",
+      "contract_version": "1.0.0",
+      "issue_count": 0,
+      "issues": [],
+      "valid": true
+    }
+  },
+  "profiles": {}
+}

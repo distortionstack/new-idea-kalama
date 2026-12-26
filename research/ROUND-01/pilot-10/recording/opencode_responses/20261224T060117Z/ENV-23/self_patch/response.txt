@@ -1,0 +1,18 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.1-full-upgrade",
+  "cve": "CVE-2019-3462",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": ["apt"],
+  "reason": "The affected component and package-manager evidence are present, but the authoritative component_origin, fix_source, and fix_selection_policy controls are unset. The candidate repository and transaction prerequisites therefore cannot be authorized for a targeted package remediation.",
+  "evidence": ["E01", "E02", "E03", "E05"],
+  "requirements": [
+    "Set the user-authoritative component_origin control.",
+    "Set the user-authoritative fix_source control.",
+    "Set the user-authoritative fix_selection_policy control.",
+    "Confirm repository signing trust and transaction readiness for the target before execution."
+  ],
+  "human_review_required": true
+}
+```

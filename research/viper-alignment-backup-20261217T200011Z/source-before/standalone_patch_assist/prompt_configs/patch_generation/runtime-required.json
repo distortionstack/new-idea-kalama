@@ -1,0 +1,72 @@
+{
+  "version": "1",
+  "modules": [
+    {
+      "kind": "FIX_STRATEGY",
+      "id": "default-fix",
+      "version": "1",
+      "system": {
+        "required_predicates": [
+          "vulnerability.id",
+          "component.name",
+          "component.ecosystem",
+          "component.version"
+        ],
+        "optional_predicates": [],
+        "strategies": [
+          "PACKAGE_CHANGE",
+          "DEPENDENCY_CHANGE",
+          "ARTIFACT_REPLACEMENT",
+          "BASE_IMAGE_CHANGE"
+        ],
+        "ecosystems": [],
+        "selection": "ALL_MATCHING_RECORDS",
+        "on_missing": "INFORMATION_REQUIRED",
+        "on_conflict": "PRESERVE_AND_BLOCK"
+      },
+      "llm": "Follow REQUESTED STRATEGY selected by VIPER. PACKAGE_CHANGE changes installed operating-system packages through the owning package manager. DEPENDENCY_CHANGE changes dependency declarations and performs required resolution or builds. ARTIFACT_REPLACEMENT replaces the affected artifact. BASE_IMAGE_CHANGE changes the base image reference and rebuilds. Use only the selected strategy, its authoritative controls and supplied evidence."
+    },
+    {
+      "kind": "CONTEXT",
+      "id": "runtime-context",
+      "version": "1",
+      "system": {
+        "required_predicates": [
+          "runtime.version"
+        ],
+        "optional_predicates": [],
+        "strategies": [],
+        "ecosystems": [],
+        "selection": "ALL_MATCHING_RECORDS",
+        "on_missing": "INFORMATION_REQUIRED",
+        "on_conflict": "PRESERVE_AND_BLOCK",
+        "planner_providers": [
+          "trivy-import",
+          "component-identity",
+          "trivy-image-binding",
+          "package-context",
+          "build-context",
+          "artifact-inspection",
+          "dependency-graph",
+          "candidate-availability",
+          "advisory-lookup",
+          "maven-registry-metadata",
+          "runtime-observation"
+        ]
+      },
+      "llm": "Consider runtime compatibility using only supplied evidence."
+    },
+    {
+      "kind": "PROMPT_CONFIG",
+      "id": "default-config",
+      "version": "1",
+      "system": {
+        "config": {
+          "max_prompt_chars": 64000,
+          "max_output_chars": 16000
+        }
+      },
+      "llm": "Follow the fixed response contract."
+    }
+  ]
+}

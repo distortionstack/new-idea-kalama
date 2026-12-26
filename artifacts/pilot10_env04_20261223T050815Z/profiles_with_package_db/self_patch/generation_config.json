@@ -1,0 +1,56 @@
+{
+  "controls": {
+    "component_origin": "UNSPECIFIED",
+    "fix_selection_policy": "UNSPECIFIED",
+    "fix_source": "UNSPECIFIED",
+    "fix_strategy": "UNSPECIFIED"
+  },
+  "execution_mechanism_id": "PACKAGE_CHANGE",
+  "format": "JSON",
+  "max_output_chars": 16000,
+  "max_prompt_chars": 64000,
+  "mode": "PROPOSAL",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "profile_id": "self_patch",
+  "readiness": "INFORMATION_REQUIRED",
+  "require_provenance": true,
+  "research_strategy_id": "TARGETED_OS_PACKAGE",
+  "response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "safe_replay": false,
+  "source_requirements": [
+    "source_id",
+    "source_kind",
+    "locator"
+  ],
+  "strategy": "PACKAGE_CHANGE",
+  "version": "1.0.0"
+}

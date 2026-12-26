@@ -1,0 +1,25 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/struts2:2.3.30",
+  "cve": "CVE-2020-27350",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "apt"
+  ],
+  "reason": "The evidence identifies apt 1.4.9 as affected and reports 1.4.11 as available, but the user-authoritative fix_source, component_origin, and fix_selection_policy controls are unset. The target is an end-of-life Debian 9.11 image and repository trust and applicability checks were not verified, so an executable remediation script cannot be proposed without inventing or selecting an untrusted source.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Set and confirm the user-authoritative component_origin, fix_source, and fix_selection_policy controls.",
+    "Confirm the target repository configuration and signing trust for the evidenced Debian archive.",
+    "Confirm package applicability and authenticity for apt 1.4.11 on this target before execution."
+  ],
+  "human_review_required": true
+}
+```

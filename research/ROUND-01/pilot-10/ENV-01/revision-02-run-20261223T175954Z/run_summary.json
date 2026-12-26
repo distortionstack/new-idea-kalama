@@ -1,0 +1,134 @@
+{
+  "case_id": "ENV-01",
+  "case_revision": 2,
+  "run_id": "revision-02-run-20261223T175954Z",
+  "profile": "viper",
+  "image": "vulhub/tomcat:8.5.19",
+  "image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+  "trivy_artifact_id": "sha256:f28a57ba03e67a713bbbbf04b0a93fad3e8b5ea13967f4d6121ca5c55a4ce765",
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.74.0",
+    "mode": "offline",
+    "db_updated": false,
+    "scan_exit_code": 0
+  },
+  "target": {
+    "cve": "CVE-2021-2163",
+    "component_name": "openjdk-8-jre-headless",
+    "installed_version": "8u141-b15-1~deb9u1",
+    "purl": "pkg:deb/debian/openjdk-8-jre-headless@8u141-b15-1~deb9u1?arch=amd64&distro=debian-9.1"
+  },
+  "collection": {
+    "exit_code": 0,
+    "status": "PARTIAL",
+    "bundle_valid": true,
+    "validation_issue_count": 0,
+    "observations": 29,
+    "provider_results": [
+      [
+        "component-identity",
+        "COLLECTED"
+      ],
+      [
+        "package-context",
+        "PARTIAL"
+      ],
+      [
+        "candidate-availability",
+        "COLLECTED"
+      ],
+      [
+        "trivy-import",
+        "COLLECTED"
+      ],
+      [
+        "trivy-image-binding",
+        "COLLECTED"
+      ]
+    ],
+    "error_count": 0
+  },
+  "viper": {
+    "decision_exit_code": 0,
+    "status": "SELECTED",
+    "strategy": "PACKAGE_CHANGE",
+    "applied_rule_ids": [
+      "VIPER-PACKAGE-01"
+    ],
+    "missing_requirements": [
+      "apt/repository metadata or package transaction evidence"
+    ],
+    "readiness": "READY",
+    "prompt_ready": true,
+    "prompt_path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/profiles/viper/generated/final_prompt.txt"
+  },
+  "failed_attempts": [
+    {
+      "stage": "profile-generate CLI wrapper/output-directory validation",
+      "exit_code": 2,
+      "reason": "output directory was pre-created and CLI requires a nonexistent directory",
+      "log": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/profiles/viper/profile_stderr.log"
+    }
+  ],
+  "llm_invocation": false,
+  "patch_execution": false,
+  "exploit_retest": false,
+  "artifacts": {
+    "trivy_report": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/scan/trivy_report.json",
+      "sha256": "7b9d309883cec60f0dd45bd6b8723f3111826e91cd13d83721b9443add46378e",
+      "bytes": 3975999
+    },
+    "image_identity": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/image_identity.json",
+      "sha256": "56e602b2059db3de50d2be8100f1d3573cc03d3d39fbc16ec1ed6334ccea5700",
+      "bytes": 359
+    },
+    "case_revision": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/case_revision.json",
+      "sha256": "8858f6b9f2029b55733ada02823b67d31ca9c6f136ff30e3e12c1712b66dc187",
+      "bytes": 527
+    },
+    "policy": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/policy.json",
+      "sha256": "6e356d2562d12d3f65e4a2c84cd6ac014be4dec9c008690c3dd56225bc726cc0",
+      "bytes": 816
+    },
+    "limits": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/limits.json",
+      "sha256": "67db50d2c71c8b13ff79083c6e98554b0d10a446fc83b92594344fd62fc881a7",
+      "bytes": 289
+    },
+    "viper_controls": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/viper_controls.json",
+      "sha256": "9aaa807100c2ffc8bc6daf2696687d4c539316ea45574c0a8aee3c44b512e0bc",
+      "bytes": 39
+    },
+    "evidence_bundle": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/collection/evidence_bundle.json",
+      "sha256": "1028577d2f25fec44d712efbb517da20253fb20a32357cb57bade275a203213a",
+      "bytes": 183673
+    },
+    "bundle_validation": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/collection/validation.json",
+      "sha256": "736e8fdfe5ae54fb240485da45b5efa57b716a369d5ac9631380e734b862c98c",
+      "bytes": 201
+    },
+    "decision": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/profiles/viper/generated/decision_result.json",
+      "sha256": "a57646cd03c83c114f47dcf76ec95a7b4a1a8e89b2f6f20d97ebffe7bf76ce4a",
+      "bytes": 698
+    },
+    "readiness": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/profiles/viper/generated/readiness.json",
+      "sha256": "ff1db17d06075083dc1f863f23cc503bfe9fe8b943229cebe8f32e37d6ee41aa",
+      "bytes": 83264
+    },
+    "final_prompt": {
+      "path": "research/ROUND-01/pilot-10/ENV-01/revision-02-run-20261223T175954Z/profiles/viper/generated/final_prompt.txt",
+      "sha256": "8b630da8aa5a51f555299318030b550e75055aac3bceb1a2f52adf2ac30c2619",
+      "bytes": 23744
+    }
+  }
+}

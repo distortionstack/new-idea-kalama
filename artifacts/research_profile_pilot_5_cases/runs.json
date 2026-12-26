@@ -1,0 +1,80 @@
+{
+  "schema": "research-profile-pilot/runs/v1",
+  "case_id": "CASE-01",
+  "source_bundle": "artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json",
+  "source_bundle_sha256": "da667e132cb1c9f1b83ff0ddd1ad111c8f66ab46359ccfa01cf7f8b107075073",
+  "runs": [
+    {
+      "run_id": "CASE-01-SELF-PATCH-REVALIDATION",
+      "profile": "self_patch",
+      "command": "python -m standalone_patch_assist.cli profile-generate --bundle artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json --profile self_patch --controls <recorded controls> --output-dir artifacts/research_profile_pilot_revalidation/case01_replay/self_patch/out",
+      "exit_code": 0,
+      "decision": "SELECTED",
+      "research_strategy": "TARGETED_OS_PACKAGE",
+      "execution_strategy": "PACKAGE_CHANGE",
+      "prompt_readiness": "READY",
+      "prompt_path": "artifacts/research_profile_pilot_revalidation/case01_replay/self_patch/out/final_prompt.txt",
+      "prompt_sha256": "e3cc6dfa1d1c3bd3f47bd868e4848d7df1dba09bde4b48325e67cb8e8920297c",
+      "llm": "NOT_RUN",
+      "patch": "NOT_RUN"
+    },
+    {
+      "run_id": "CASE-01-FOB-REVALIDATION",
+      "profile": "fixing_outside_the_box",
+      "command": "python -m standalone_patch_assist.cli profile-generate --bundle artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json --profile fixing_outside_the_box --controls <recorded controls> --output-dir artifacts/research_profile_pilot_revalidation/case01_replay/fixing_outside_the_box/out",
+      "exit_code": 0,
+      "decision": "SELECTED",
+      "research_strategy": "FOB-31",
+      "execution_strategy": "PACKAGE_CHANGE",
+      "prompt_readiness": "READY",
+      "prompt_path": "artifacts/research_profile_pilot_revalidation/case01_replay/fixing_outside_the_box/out/final_prompt.txt",
+      "prompt_sha256": "dcfc32b50bfd6e67e3787d3f18e8b747ce09e8846b3c935b736ab15bf2b65dfe",
+      "llm": "NOT_RUN",
+      "patch": "NOT_RUN"
+    },
+    {
+      "run_id": "CASE-01-VIPER-DPKG-UNBLOCK",
+      "profile": "viper",
+      "command": "python -m standalone_patch_assist.cli profile-generate --bundle artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json --profile viper --controls '{\"fix_strategy\":\"PACKAGE_CHANGE\"}' --output-dir artifacts/viper_dpkg_unblock_replay/authority/viper",
+      "exit_code": 0,
+      "decision": "SELECTED",
+      "research_strategy": "PACKAGE_CHANGE",
+      "execution_strategy": "PACKAGE_CHANGE",
+      "prompt_readiness": "READY",
+      "prompt_path": "artifacts/research_profile_pilot_revalidation/case01_replay/viper/final_prompt.txt",
+      "prompt_sha256": "18859512455846f186b9f29cf347a08e9f1832e121adaf113cb398238cb231d4",
+      "execution_prerequisite": "apt/repository metadata or package transaction evidence remains unverified",
+      "llm": "NOT_RUN",
+      "patch": "NOT_RUN"
+    },
+    {
+      "run_id": "CASE-01-PONTA-REVALIDATION",
+      "profile": "ponta",
+      "command": "python -m standalone_patch_assist.cli profile-generate --bundle artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json --profile ponta --controls <recorded controls> --output-dir artifacts/research_profile_pilot_revalidation/case01_replay/ponta/out",
+      "exit_code": 0,
+      "decision": "UNSUPPORTED_MECHANISM",
+      "research_strategy": "UPDATE_SUITABILITY",
+      "execution_strategy": null,
+      "prompt_readiness": "NOT_APPLICABLE",
+      "missing": ["dependency manifest/source control evidence"],
+      "prompt_path": null,
+      "llm": "NOT_RUN",
+      "patch": "NOT_RUN"
+    },
+    {
+      "run_id": "CASE-01-DEATH-REVALIDATION",
+      "profile": "death_is_not_the_end",
+      "command": "python -m standalone_patch_assist.cli profile-generate --bundle artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json --profile death_is_not_the_end --controls <recorded controls> --output-dir artifacts/research_profile_pilot_revalidation/case01_replay/death_is_not_the_end/out",
+      "exit_code": 0,
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "research_strategy": "IMPLICIT_UPDATE",
+      "execution_strategy": null,
+      "prompt_readiness": "NOT_APPLICABLE",
+      "missing": ["evidence required for IMPLICIT_UPDATE"],
+      "prompt_path": null,
+      "llm": "NOT_RUN",
+      "patch": "NOT_RUN"
+    }
+  ],
+  "other_cases": "NOT_RUN_IN_THIS_REGISTER"
+}

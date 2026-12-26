@@ -1,0 +1,29 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "alpine:3.25.1",
+  "cve": "CVE-2026-124747",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "busybox",
+    "busybox-binsh",
+    "ssl_client"
+  ],
+  "candidate": {
+    "identity": "busybox",
+    "version": "1.38.0-r12",
+    "source": "UNKNOWN"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER",
+  "reason": "Evidence E01 reports busybox, busybox-binsh, and ssl_client at 1.38.0-r9 on alpine:3.25.1 with fixed version 1.38.0-r12 for CVE-2026-124747. Upgrading the affected Alpine packages to 1.38.0-r12 is the most direct evidence-supported remediation. Package availability, authenticity, freshness, and applicability remain unverified.",
+  "evidence": [
+    "E01"
+  ],
+  "requirements": [
+    "Verify repository availability and integrity for busybox=1.38.0-r12, busybox-binsh=1.38.0-r12, and ssl_client=1.38.0-r12 on alpine:3.25.1 (amd64).",
+    "Confirm authoritative fix source and vulnerability applicability prior to human approval."
+  ],
+  "human_review_required": true,
+  "script_language": "POSIX_SH",
+  "script": "#!/bin/sh\nset -e\napk upgrade --no-cache busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12\n"
+}

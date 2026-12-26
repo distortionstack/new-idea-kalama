@@ -1,0 +1,14 @@
+{
+  "case_id": "ENV-01",
+  "run_date": "2026-12-23",
+  "input_trivy_report": "../../../../viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json",
+  "target_identity": "image_identity.json",
+  "collection_policy": "policy.json",
+  "resource_limits": "limits.json",
+  "command": "./.venv/bin/python -m standalone_patch_assist.cli collect --image research/ROUND-01/pilot-10/ENV-01/replay-rerun-20261223/image_identity.json --trivy-report research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json --finding CVE-2021-2163 --policy research/ROUND-01/pilot-10/ENV-01/replay-rerun-20261223/policy.json --limits research/ROUND-01/pilot-10/ENV-01/replay-rerun-20261223/limits.json --output-dir research/ROUND-01/pilot-10/ENV-01/replay-rerun-20261223/collection",
+  "exit_code": 2,
+  "collection_status": "FAILED",
+  "error": "assembled bundle failed cross-record validation: observations[3].subject_ref: UNKNOWN_SUBJECT; observations[9].subject_ref: UNKNOWN_SUBJECT; observations[19].subject_ref: UNKNOWN_SUBJECT; observations[21].subject_ref: UNKNOWN_SUBJECT",
+  "profile_decisions": "NOT_RUN",
+  "final_prompts": 0
+}

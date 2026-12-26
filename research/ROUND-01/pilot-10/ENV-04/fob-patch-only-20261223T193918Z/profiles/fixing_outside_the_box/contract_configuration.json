@@ -1,0 +1,256 @@
+{
+  "ecosystem": "debian",
+  "ecosystem_profile": {
+    "allowed_contexts": [
+      "TARGET_CONTAINER"
+    ]
+  },
+  "effective_controls": {
+    "executable_response_allowed": true,
+    "incompatible": [],
+    "missing": [],
+    "required": [
+      "fix_strategy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "fix_strategy": {
+        "status": "SET",
+        "value": "PROFILE_COMPOSITION"
+      }
+    }
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "response_schema": {
+    "$id": "standalone.patch-response/v4",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "not": {
+            "required": [
+              "candidate"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "PATCH_GENERATION",
+                "CONDITIONAL_PATCH_GENERATION"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "language",
+            "context"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONDITIONAL_PATCH_GENERATION"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "requirements": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "identity": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "identity",
+          "version",
+          "source"
+        ],
+        "type": "object"
+      },
+      "components": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "context": {
+        "enum": [
+          "BUILD_CONTEXT",
+          "MAVEN_PROJECT",
+          "TARGET_CONTAINER",
+          "TARGET_IMAGE_BUILD"
+        ]
+      },
+      "cve": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "human_review_required": {
+        "const": true
+      },
+      "language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ]
+      },
+      "reason": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION",
+          "INFORMATION_REQUIRED",
+          "NO_APPLICABLE_FIX"
+        ]
+      },
+      "strategy": {
+        "const": "FOB-01"
+      },
+      "target": {
+        "pattern": "\\S",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "target",
+      "cve",
+      "strategy",
+      "components",
+      "reason",
+      "evidence",
+      "requirements",
+      "human_review_required"
+    ],
+    "type": "object"
+  },
+  "strategy": "FOB-01",
+  "strategy_profile": {
+    "allowed_component_origins": [],
+    "allowed_contexts": [
+      "BUILD_CONTEXT",
+      "MAVEN_PROJECT",
+      "TARGET_CONTAINER",
+      "TARGET_IMAGE_BUILD"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH",
+      "PYTHON"
+    ],
+    "allowed_sources": [],
+    "mutation_requirements": [],
+    "required_evidence": [
+      "target, vulnerability, and affected-component context"
+    ]
+  },
+  "trusted_context": {
+    "candidates": [],
+    "components": [
+      "apt"
+    ],
+    "cve": "CVE-2019-3462",
+    "evidence_refs": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "target": "vulhub/php:7.2.10-fpm"
+  },
+  "validation_config": {
+    "allowed_execution_contexts": [
+      "BUILD_CONTEXT",
+      "MAVEN_PROJECT",
+      "TARGET_CONTAINER",
+      "TARGET_IMAGE_BUILD"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH",
+      "PYTHON"
+    ],
+    "candidate_constraints": {
+      "allowed_component_origins": [],
+      "allowed_sources": [],
+      "required_fields": [
+        "candidate_id",
+        "identity",
+        "version",
+        "source"
+      ]
+    },
+    "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+    "remediation_step_recognizers": {
+      "direct": [],
+      "phased": []
+    },
+    "required_controls": [],
+    "required_evidence": [
+      "target, vulnerability, and affected-component context"
+    ],
+    "response_requirements": {
+      "candidate_binding": false,
+      "conditional_requires_requirements": true,
+      "human_review_required": true,
+      "max_reason_sentences": 3,
+      "minimum_evidence_references": 1,
+      "static_script_policy": true,
+      "trusted_target_cve_component_identity": true,
+      "unsupported_operations": "MANUAL_REVIEW"
+    }
+  },
+  "version": "standalone.patch-response/v4"
+}

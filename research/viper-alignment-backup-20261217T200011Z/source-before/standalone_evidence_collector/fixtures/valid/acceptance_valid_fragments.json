@@ -1,0 +1,44 @@
+{
+  "request_scope_cases": {
+    "single_exact_finding": {
+      "expected": "RESOLVED",
+      "matches": 1
+    },
+    "single_multiple_findings": {
+      "expected": "BLOCKED:AMBIGUOUS_SELECTOR",
+      "matches": 2
+    },
+    "selected_without_selector": {
+      "expected": "FAILED:INVALID_REQUEST"
+    },
+    "all_with_selector": {
+      "expected": "FAILED:INVALID_REQUEST"
+    }
+  },
+  "same_content_different_sources": {
+    "expected_content_objects": 1,
+    "expected_provenance_events": 2
+  },
+  "conflicting_resources": {
+    "expected": "DISTINCT_RESOURCES_CONFLICTING_CONTENT",
+    "resources": [
+      {
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ]
+  },
+  "task_cases": {
+    "independent_tasks": {
+      "overlap_observed": true
+    },
+    "dependency_cycle": {
+      "reason": "DEPENDENCY_CYCLE"
+    },
+    "candidate_discovery_expansion": {
+      "max_candidate_expansions": 2
+    }
+  }
+}

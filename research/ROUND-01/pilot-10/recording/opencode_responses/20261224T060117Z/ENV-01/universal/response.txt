@@ -1,0 +1,28 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": ["openjdk-8-jre-headless"],
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "reason": "Evidence E01 reports the candidate package and version as available from the Debian archive, while E03 and E04 identify the affected component and CVE. The target is Debian 9.1 and the proposed package operation remains subject to human review and the unresolved prerequisites below.",
+  "evidence": ["E01", "E03", "E04"],
+  "requirements": [
+    "Confirm the target's configured package source and signing trust for the evidenced Debian archive before execution.",
+    "Confirm package applicability and authenticity for this target before execution."
+  ],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+```sh
+set -e
+apt-get install -y --no-install-recommends openjdk-8-jre-headless=8u332-ga-1~deb9u1
+```
+

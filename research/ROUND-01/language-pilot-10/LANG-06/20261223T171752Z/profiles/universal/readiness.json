@@ -1,0 +1,1285 @@
+{
+  "bundle_id": "824dd84c-2122-473a-be7e-d1a554c19115",
+  "effective_controls": {
+    "component_origin": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_selection_policy": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNSPECIFIED"
+    },
+    "fix_source": {
+      "authority": "USER",
+      "status": "UNSET",
+      "value": "UNKNOWN"
+    },
+    "fix_strategy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "UNIVERSAL_STRATEGY"
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "UNIVERSAL_STRATEGY",
+    "unverified": []
+  },
+  "ready": true,
+  "reproducibility": {
+    "input_hashes": {
+      "evidence_bundle_sha256": "a49b3908cbad5d855dee6b4ad23816544cc579a7ca62711c937cee88fb66fc36",
+      "patch_prompt_input_sha256": "cf14547a7c4a44194c649d41b5916dd42deb17be2f5d9e13111ddb842a446315",
+      "prompt_sha256": "a2c5300de65c80a0a555949f51ce05ef7872030fab253acfb658d42901095d66"
+    },
+    "invocation_parameters": {
+      "effective_controls": {
+        "component_origin": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_selection_policy": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNSPECIFIED"
+        },
+        "fix_source": {
+          "authority": "USER",
+          "status": "UNSET",
+          "value": "UNKNOWN"
+        },
+        "fix_strategy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "UNIVERSAL_STRATEGY"
+        }
+      },
+      "format": "JSON_METADATA_AND_RAW_SCRIPT",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "strategy": "UNIVERSAL_STRATEGY"
+    },
+    "provider_execution_results": [
+      {
+        "attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+            "provider_name": "component-identity",
+            "provider_result_id": "02ed7440-50a4-4587-ad50-86344e3a01ad",
+            "provider_version": "1.0.0",
+            "status": "COLLECTED",
+            "task_id": "b719ed07-2785-4697-b343-76460ae9bdf4"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "b6a42d1beb3d812c5b658f400c78d5194803037c4fb2bfd87bd172cec9714106"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "45e60cb05100791300c12379e9a2035189f3e9713d0c3c2d65f4ac3e9444ef47"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2024-13009"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "reference": "solr:8.11.1"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "984a2c45-cfbd-4a72-aece-2dc472c72568",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"7094ef1d-4cee-469c-9ef1-75219ef2ebc2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "03f0c8c1023eec672952de1bc31a91c51663653898a72532964dc013eb59a2cd"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7094ef1d-4cee-469c-9ef1-75219ef2ebc2",
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "40daa02f-308f-476f-9230-d8d23bd6656d",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"7094ef1d-4cee-469c-9ef1-75219ef2ebc2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "5b2aaef79714c569343ba0b80885cb177d54d0b7abda9d1e021cb59b42d588a1"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7094ef1d-4cee-469c-9ef1-75219ef2ebc2",
+              "value": {
+                "value": "org.eclipse.jetty",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "842f3e09-0759-42ca-a054-3a5ec7e4ec01",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"7094ef1d-4cee-469c-9ef1-75219ef2ebc2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "79233911ed55136efc5f07f35d9122c701902540887f2035e34c6b2149955904"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7094ef1d-4cee-469c-9ef1-75219ef2ebc2",
+              "value": {
+                "value": "jetty-server",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "3b7abe88-7a8a-48b4-95b5-cb7d5a175dce",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"7094ef1d-4cee-469c-9ef1-75219ef2ebc2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "d80ac0b6008c9065d7a9b9fbf601525cf3d528e7a7ff2b879c2d20c1597bc8d6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7094ef1d-4cee-469c-9ef1-75219ef2ebc2",
+              "value": {
+                "value": "9.4.44.v20210927",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "61cc7e8d-12b7-456a-a3b0-3436debc2142",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"7094ef1d-4cee-469c-9ef1-75219ef2ebc2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "3bf9682a4d722b83881630284a1a422fb81e10b275df1b63eb8cd48ea7f98b25"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7094ef1d-4cee-469c-9ef1-75219ef2ebc2",
+              "value": {
+                "value": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "fa037de5-8144-43ee-8617-af819ca25a50",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.location\",\"subject\":\"8f1db932-df3f-47a7-bab9-cf9f3e594c6d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "39c6fd441632e0f6cfde7394f7217b982d032504459fd3bc04a16c50ae6cf1e6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "d6044620-6c0b-4549-b91f-bd59d32f7b02",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "8f1db932-df3f-47a7-bab9-cf9f3e594c6d",
+              "value": {
+                "value": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "component-identity",
+        "provider_result_id": "02ed7440-50a4-4587-ad50-86344e3a01ad",
+        "provider_version": "1.0.0",
+        "raw_snapshot_ids": [
+          "42e10bc5-0004-4018-a1b2-7bdec50eb4c1"
+        ],
+        "status": "COLLECTED",
+        "task_id": "b719ed07-2785-4697-b343-76460ae9bdf4",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "c945fc85-443b-43a9-a244-776058f6677d",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "c945fc85-443b-43a9-a244-776058f6677d",
+            "provider_name": "trivy-image-binding",
+            "provider_result_id": "3784bfbe-144b-4b22-a4a5-b7c9600b444b",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "63cb36e5-703d-47db-9b34-f41bf525ccbc"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "b6a42d1beb3d812c5b658f400c78d5194803037c4fb2bfd87bd172cec9714106"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "45e60cb05100791300c12379e9a2035189f3e9713d0c3c2d65f4ac3e9444ef47"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2024-13009"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "reference": "solr:8.11.1"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "160ddde2-02c5-4613-a9de-26c3eb0c24d6",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":null,\"predicate\":\"target.image.reference\",\"subject\":\"6696decf-8485-431d-bc07-747fea5e28c2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ea30cae85452dc12260bca2d4cf942fac3781e77d70eeeb532516c4bc568fc48"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "c945fc85-443b-43a9-a244-776058f6677d",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "6696decf-8485-431d-bc07-747fea5e28c2",
+              "value": {
+                "value": "solr:8.11.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "02cab1c0-059b-488a-a6db-8ad6dea9d92d",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":\"trivy_artifact_id\",\"predicate\":\"target.image.digest\",\"subject\":\"6696decf-8485-431d-bc07-747fea5e28c2\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "7672a62e3ffd02c43dec4ae24e46aed4f62b815dac1829ae329fff4417fad6fc"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "c945fc85-443b-43a9-a244-776058f6677d",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "6696decf-8485-431d-bc07-747fea5e28c2",
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8852ec517afcc7de5d78d73a38a1835691b3d3a3904d00bd834116d3c7960a77"
+                },
+                "value_type": "digest"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-image-binding",
+        "provider_result_id": "3784bfbe-144b-4b22-a4a5-b7c9600b444b",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [],
+        "status": "COLLECTED",
+        "task_id": "63cb36e5-703d-47db-9b34-f41bf525ccbc",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+        "capabilities": [
+          "scanner.trivy_json_import"
+        ],
+        "collection_metadata": {
+          "candidate_count": 1,
+          "candidate_expansion_count": 2,
+          "input_bytes": 5764114,
+          "provider_execution": {
+            "attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+            "provider_name": "trivy-import",
+            "provider_result_id": "f2bce3be-b97d-47b3-a727-be8d37bb236b",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "d505d2ae-2bbc-41c7-a526-884267b8ed79"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "b6a42d1beb3d812c5b658f400c78d5194803037c4fb2bfd87bd172cec9714106"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "45e60cb05100791300c12379e9a2035189f3e9713d0c3c2d65f4ac3e9444ef47"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "evidence_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "maven_repositories": [
+                  "https://repo.maven.apache.org/maven2/"
+                ],
+                "read_only": true,
+                "source_locator": {
+                  "kind": "file_path",
+                  "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json"
+                },
+                "source_trust": "trusted"
+              },
+              "finding_selection": [
+                "CVE-2024-13009"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 10,
+                "max_candidates": 10,
+                "max_collection_duration_seconds": 45,
+                "max_download_bytes": 4194304,
+                "max_network_requests": 4,
+                "max_parallelism": 1,
+                "max_provider_timeout_seconds": 15,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 10485760
+              },
+              "target_image": {
+                "expected_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+                "reference": "solr:8.11.1"
+              }
+            },
+            "source_revision": "UNSPECIFIED"
+          },
+          "result_count": 2,
+          "schema_version": 2
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "8af71276-72de-4aae-8a0a-27120091bbec",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"f62654c2-07d0-4550-9207-20856fac49fb\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"maven\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "85786f7fd22ff67eb56d1523bc15668f88f33c1d9722890b3548abf6ad8dc4fc"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Type"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "f62654c2-07d0-4550-9207-20856fac49fb",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "0cf3914a-6581-48dd-a0b7-f6d650cdb03b",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/PkgPath\"},\"predicate\":\"component.location\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"location\":\"opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"d3faa75e-890d-4da2-9f5d-13ef59bb8e40\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0797e28e228ef71f78aa35a0ad428abcbda1273961456cc3f07d8b91feb44a0d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/PkgPath"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "d3faa75e-890d-4da2-9f5d-13ef59bb8e40",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "ffbd4d65-d946-4bc8-8de0-4dbc7f3c5316",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"0a3c87d5-beb0-4c4d-b371-a8d299bbcdda\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"jetty-server\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "19916577e5d0b6a3330beb838ba788956f7f4f35b39937c2c33239c93eeb6e00"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/PkgName"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "0a3c87d5-beb0-4c4d-b371-a8d299bbcdda",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "jetty-server",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "ec26e6ae-33f6-4d57-bca5-3d5d1766317b",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"bd42dce1-2cd5-4c60-aabe-174517e6c760\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.eclipse.jetty\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "f0f7f63a7c164446b5803963957e7a85e36c99f8aa19c881345a7849355f04d3"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "bd42dce1-2cd5-4c60-aabe-174517e6c760",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "org.eclipse.jetty",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "376a7875-1d8f-419e-a8be-ea2b0bc6381e",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"058ca8a9-0c59-47a1-9317-491f0974a39d\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "08034516987a63c800c2831527b6f263846ae2506b5fc48c6d731021e6b31ac5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "058ca8a9-0c59-47a1-9317-491f0974a39d",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "39627ad3-54bf-4cae-a92a-a00ebb698a17",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"375cc598-9db1-437f-be44-91b5d23eb837\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"9.4.44.v20210927\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "5ea6983d367a71b15a90c42d629173d0c4f9c1ca3637ab88df7ba96107839a68"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/InstalledVersion"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "375cc598-9db1-437f-be44-91b5d23eb837",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "9.4.44.v20210927",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "73464962-a02e-4e92-b443-341febc9a50e",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"35916b30-a2b1-46e8-93db-86010d692251\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"9.4.44.v20210927\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "91b5ed18079d06d48ff702f313fd4ecde9799aa2a24e43b0c090c5fb9d565fd5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/InstalledVersion"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "35916b30-a2b1-46e8-93db-86010d692251",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "9.4.44.v20210927",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "bfd40426-020a-40ce-b820-b4ce117dcb33",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"be0649f4-809f-44ce-8b64-e429a29c54b8\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2024-13009\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "73ed0fd61dd81b29d0ef64944825440ef82a8035da23bde205abef3911bd504a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/VulnerabilityID"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "be0649f4-809f-44ce-8b64-e429a29c54b8",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2024-13009",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "71d5602f-2f62-4410-98ee-fc9d1f1e8edf",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "e91b60ee823c41163794116a395da46798f79e0e8d784d232d0a58f269657dfa"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "target.architecture",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/ImageConfig/architecture"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "amd64",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "5d6e4362-7620-421f-b8fe-1489d90570d8",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"4b98b053-bbbb-4c80-8f80-681b859b738f\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"8852ec517afcc7de5d78d73a38a1835691b3d3a3904d00bd834116d3c7960a77\"},\"value_type\":\"digest\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "36e2941dcbeb13f901bee0edc3c2f15a63980a9288fd161842d6289994401113"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "4b98b053-bbbb-4c80-8f80-681b859b738f",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8852ec517afcc7de5d78d73a38a1835691b3d3a3904d00bd834116d3c7960a77"
+                },
+                "value_type": "digest"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "68bf4c18-992d-4397-b920-b19192a55714",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"94b54140-72bb-4208-8e24-d035a9c9ad1d\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"solr:8.11.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "fb868321c19c2b1bb2e7c13c594de7f98516df7609c15394dfa7d8762d2e9602"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "94b54140-72bb-4208-8e24-d035a9c9ad1d",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "solr:8.11.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "3fb9937f-92c9-44ab-833b-5d38fb3f7c53",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"0246bb30-c5c3-4ba8-bd6e-e5400626c85f\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"11.3\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "737bacb34d26b5e3b152be585ff14941d2d60556ceccf08e0c77eca83d9e3de7"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "target.os.name",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/OS/Name"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "0246bb30-c5c3-4ba8-bd6e-e5400626c85f",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "11.3",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "084e23d6-d904-43a6-959f-a9dd22972df1",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"solr:8.11.1\"},\"discovery_ref\":\"0246bb30-c5c3-4ba8-bd6e-e5400626c85f\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"11.3\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "3f28dc13981b55115340ca234e66abdaaf864844481c9b2d41cf15eb4b778918"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "target.os.version",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Target"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "solr:8.11.1"
+                },
+                "discovery_ref": "0246bb30-c5c3-4ba8-bd6e-e5400626c85f",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "11.3",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "2465f504-c82d-4887-906e-d7a655463eca",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"1fc711b1-ae71-43fb-8e7b-b7152152e237\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"9.4.57.v20241219\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "87b2f8cfdd1318ffd9b1b557567c3c2eeeb88472fb83209853b68a657f885076"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/FixedVersion"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "1fc711b1-ae71-43fb-8e7b-b7152152e237",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "9.4.57.v20241219",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "33d86011-b4af-4b39-8824-4820e63d0620"
+              ],
+              "observation_id": "ab59fe9f-ab0a-4fe7-9350-64d39413380a",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/266/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"jetty-server\",\"namespace\":\"org.eclipse.jetty\",\"purl\":\"pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927\",\"version\":\"9.4.44.v20210927\"},\"discovery_ref\":\"be0649f4-809f-44ce-8b64-e429a29c54b8\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2024-13009\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b40a6a2e956a89d56930f15583472af2d1e35615e8ff2cbcb69eae46197e2bde"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-23T17:18:53Z",
+              "origin_attempt_id": "e96efbde-4430-4686-bf2a-2e16028ccc0f",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "94b6929c-8277-4816-bb1b-2a2e2950baf0",
+                "content_identity_id": "90f3b6d8-8a85-4f6a-9aaf-8a1873b38de8",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/266/VulnerabilityID"
+                },
+                "snapshot_identity_id": "42e10bc5-0004-4018-a1b2-7bdec50eb4c1",
+                "source_identity_id": "277ba626-d4c3-4b40-9078-a87c24a7f3aa"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "jetty-server",
+                  "namespace": "org.eclipse.jetty",
+                  "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+                  "version": "9.4.44.v20210927"
+                },
+                "discovery_ref": "be0649f4-809f-44ce-8b64-e429a29c54b8",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2024-13009",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-import",
+        "provider_result_id": "f2bce3be-b97d-47b3-a727-be8d37bb236b",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "42e10bc5-0004-4018-a1b2-7bdec50eb4c1"
+        ],
+        "status": "COLLECTED",
+        "task_id": "d505d2ae-2bbc-41c7-a526-884267b8ed79",
+        "warning_ids": [],
+        "warnings": []
+      }
+    ],
+    "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+  },
+  "schema": "kalama.prompt-readiness/v1",
+  "status": "READY",
+  "strategy": "UNIVERSAL_STRATEGY"
+}

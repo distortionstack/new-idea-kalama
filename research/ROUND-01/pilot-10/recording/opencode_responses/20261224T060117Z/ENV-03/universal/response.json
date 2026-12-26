@@ -1,0 +1,28 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.4.33-apache",
+  "cve": "CVE-2022-36760",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "apache2"
+  ],
+  "candidate": {
+    "identity": "apache2",
+    "version": "2.4.67-1~deb11u3",
+    "source": "https://security.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"
+  },
+  "reason": "E02 identifies apache2 2.4.54-1~deb11u1 as affected by CVE-2022-36760 and E03 reports the apache2 candidate version and repository availability.",
+  "evidence": [
+    "E02",
+    "E03"
+  ],
+  "requirements": [
+    "Confirm component_origin before execution.",
+    "Confirm the user-authoritative fix_source and fix_selection_policy controls before execution.",
+    "Confirm that the evidenced repository is configured and trusted in the target.",
+    "Confirm that the selected candidate is acceptable for the target before execution."
+  ],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}

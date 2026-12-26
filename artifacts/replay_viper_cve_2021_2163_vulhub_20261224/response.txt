@@ -1,0 +1,13 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": ["openjdk-8-jre-headless"],
+  "reason": "The affected package and fixed version are identified, but the prompt's executable response controls are unset. Apt repository and transaction readiness are not independently verified.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": ["Set component_origin, fix_source, and fix_selection_policy to evidence-backed values before generating a contract-approved executable response.", "Verify apt repository and transaction readiness for the target."],
+  "human_review_required": true
+}
+```

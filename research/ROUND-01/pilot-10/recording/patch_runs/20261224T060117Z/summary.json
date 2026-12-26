@@ -1,0 +1,39 @@
+{
+  "source_index": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T060117Z/index.json",
+  "response_count": 34,
+  "scripts_present": 3,
+  "scripts_executed": 3,
+  "results": [
+    {
+      "case_id": "ENV-01",
+      "profile_id": "universal",
+      "patch_exit_code": 100,
+      "scan_exit_code": 0,
+      "failure": "APT did not find openjdk-8-jre-headless=8u332-ga-1~deb9u1",
+      "after_scan": null,
+      "patch_log": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-01/universal/patch.log",
+      "script": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-01/universal/patch.sh"
+    },
+    {
+      "case_id": "ENV-03",
+      "profile_id": "universal",
+      "patch_exit_code": 100,
+      "scan_exit_code": 0,
+      "failure": "APT package downloads returned 404",
+      "after_scan": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-03/universal/after.json",
+      "patch_log": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-03/universal/patch.log",
+      "script": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-03/universal/patch.sh"
+    },
+    {
+      "case_id": "ENV-08",
+      "profile_id": "universal",
+      "patch_exit_code": 100,
+      "scan_exit_code": 0,
+      "failure": "APT did not find apache2=2.4.67-1~deb11u3",
+      "after_scan": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-08/universal/after.json",
+      "patch_log": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-08/universal/patch.log",
+      "script": "research/ROUND-01/pilot-10/recording/patch_runs/20261224T060117Z/ENV-08/universal/patch.sh"
+    }
+  ],
+  "note": "No package installation succeeded. ENV-01 after scan artifact was not copied; ENV-03 and ENV-08 after scans retain the original apache2 version."
+}

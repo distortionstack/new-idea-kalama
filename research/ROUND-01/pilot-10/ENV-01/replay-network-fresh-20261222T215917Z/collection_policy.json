@@ -1,0 +1,40 @@
+{
+  "contract_version": "2.0.0",
+  "read_only": true,
+  "automatic_acquisition": true,
+  "source_trust": "trusted",
+  "source_locator": {
+    "kind": "file_path",
+    "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json"
+  },
+  "evidence_locator": {
+    "kind": "file_path",
+    "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json"
+  },
+  "acquisition": {
+    "enabled": true,
+    "package_rootfs": "/home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/rootfs",
+    "package": {
+      "allow_network": true
+    },
+    "debian_repository_metadata": {
+      "distribution": "debian",
+      "release": "9.1",
+      "architecture": "amd64",
+      "urls": [
+        "https://archive.debian.org/debian/dists/stretch/main/binary-amd64/Packages.gz",
+        "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+      ],
+      "allowed_http_hosts": [
+        "archive.debian.org"
+      ]
+    }
+  },
+  "enabled_providers": [
+    "trivy-import",
+    "trivy-image-binding",
+    "component-identity",
+    "package-context",
+    "candidate-availability"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "composer_sha256": "6d269d8062da6f0de375abcfcc18f500d12a8f0e1335200b184f2614115f5876",
+  "controls_sha256": "3cd986ea04dfa4f53e6a727713550083a9f456d8a37bf77029be074790994b72",
+  "decision_result": {
+    "alternatives": [],
+    "applied_rule_ids": [
+      "DINE-MODE-01"
+    ],
+    "evidence_references": [
+      "00000000-0000-4000-8000-000000000010"
+    ],
+    "execution_mechanism_id": "BASE_IMAGE_CHANGE",
+    "missing_requirements": [],
+    "profile_id": "death_is_not_the_end",
+    "profile_version": "1.0.0",
+    "reason": "EXPLICIT_UPDATE is applicable: verified lineage, Dockerfile, target image, and fixed-version evidence support a FROM/base-image migration (VIPER_EXTENSION).",
+    "research_strategy_id": "EXPLICIT_UPDATE",
+    "status": "SELECTED"
+  },
+  "decision_result_sha256": "4593a30a6c7f024f253336b5311a7a8deacddf41540648dc62557f0b683a2bde",
+  "definitions_sha256": "989ffecc6e880140e028faab2aa67d4493e4431d69f46baca14e8796a28e080b",
+  "evidence_bundle_sha256": "7ae6cb99df59bc7ffb9a7772341eadceb083c1b6f6b41a34a6ef431d3b1b21d3",
+  "final_prompt_file_sha256": "fca8a0fdb1cb8e5c543d6c3f435a338caa9da686b44ffbe65826bbec5bed5f06",
+  "generation_readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [
+        "component.ecosystem"
+      ],
+      "ready": false,
+      "status": "INFORMATION_REQUIRED"
+    },
+    "inapplicable": [],
+    "missing": [
+      "component.ecosystem"
+    ],
+    "missing_evidence": [
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "target platform",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "base image replacement candidate",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "BLOCKING",
+        "item": "component.ecosystem",
+        "required_for": "GENERATION"
+      }
+    ],
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "base image replacement candidate",
+      "package.manager",
+      "runtime.version",
+      "target platform"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "fixed vulnerability version",
+      "current image reference"
+    ],
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "BASE_IMAGE_CHANGE",
+    "unverified": []
+  },
+  "mapping_sha256": "697554cb10537729fb3e8459b3af7de7b89a522c1fbcddfd7d840d9d56e31fca",
+  "orchestrator_sha256": "e02d745a9743c4e0af490a4ccee7d40b2b386f07f5ca041f6f956e564c65b378",
+  "profile_id": "death_is_not_the_end",
+  "profile_version": "1.0.0",
+  "prompt_composition": "COMPOSED",
+  "prompt_sha256": "6d573aeab775b34713de27d23482729041b24110b5ceb927a856b6dcae094e2c",
+  "rules_sha256": "63fdedd23576ad211859126a177a127184336ebb4369836d5d17c5abee972eb1",
+  "schema": "viper.research-decision-manifest/v1"
+}

@@ -1,0 +1,80 @@
+{
+  "case_id": "ENV-01",
+  "run_id": "env01-replay-overwrite-20261223",
+  "bundle": "artifacts/fresh_rescan_env01_20261223T020130Z/collection_live/evidence_bundle.json",
+  "bundle_id": "af96cc33-c7d1-4021-901d-047273488299",
+  "scan_report": "artifacts/fresh_rescan_env01_20261223T020130Z/scan/trivy_report.json",
+  "profile_results": {
+    "viper": {
+      "decision_status": "SELECTED",
+      "research_strategy": "PACKAGE_CHANGE",
+      "execution_mechanism": null,
+      "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+      "missing_requirements": [
+        "apt/repository metadata or package transaction evidence"
+      ],
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/viper/final_prompt.txt",
+      "prompt_sha256": "7ecd1ec2205876480f85e700b9d4eca8aaad59e821e73baf11ba36c9ee9919ce",
+      "cli_exit_code": 0
+    },
+    "self_patch": {
+      "decision_status": "SELECTED",
+      "research_strategy": "TARGETED_OS_PACKAGE",
+      "execution_mechanism": null,
+      "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+      "missing_requirements": [],
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/self_patch/final_prompt.txt",
+      "prompt_sha256": "8d25b165d0a833e696350c117c6d316b3cd3b01c8116fa228425a7fff9ec37c3",
+      "cli_exit_code": 0
+    },
+    "fixing_outside_the_box": {
+      "decision_status": "INSUFFICIENT_EVIDENCE",
+      "research_strategy": "FOB-31",
+      "execution_mechanism": null,
+      "reason": "FOB-31 was requested but required evidence is missing or not applicable.",
+      "missing_requirements": [
+        "evidence required for FOB-31"
+      ],
+      "prompt_artifact": null,
+      "prompt_sha256": null,
+      "cli_exit_code": 0
+    },
+    "ponta": {
+      "decision_status": "INSUFFICIENT_EVIDENCE",
+      "research_strategy": "UPDATE_SUITABILITY",
+      "execution_mechanism": null,
+      "reason": "Candidate b24162a5-b0dd-4223-9fa7-f83001f0c988 is uniquely correction/compatibility-evidenced, but dependency-control evidence is insufficient to establish Ponta update suitability.",
+      "missing_requirements": [
+        "dependency manifest/source control evidence"
+      ],
+      "prompt_artifact": null,
+      "prompt_sha256": null,
+      "cli_exit_code": 0
+    },
+    "death_is_not_the_end": {
+      "decision_status": "INSUFFICIENT_EVIDENCE",
+      "research_strategy": "IMPLICIT_UPDATE",
+      "execution_mechanism": null,
+      "reason": "IMPLICIT_UPDATE was requested but required lineage/remediation evidence is missing.",
+      "missing_requirements": [
+        "evidence required for IMPLICIT_UPDATE"
+      ],
+      "prompt_artifact": null,
+      "prompt_sha256": null,
+      "cli_exit_code": 0
+    },
+    "universal": {
+      "decision_status": "NOT_APPLICABLE_NO_PROFILE_DECISION",
+      "research_strategy": "UNIVERSAL_STRATEGY",
+      "execution_mechanism": null,
+      "reason": "Strategy-neutral Universal readiness.",
+      "missing_requirements": [],
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/universal/final_prompt.txt",
+      "prompt_sha256": "215412fdaffd94552460b09d8ef35b0efde5cfc39d9f52bbb56562c4292e9559",
+      "cli_exit_code": 0
+    }
+  },
+  "prompt_count": 3,
+  "llm_invoked": false,
+  "patch_run": false
+}

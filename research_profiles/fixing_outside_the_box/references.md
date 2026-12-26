@@ -1,0 +1,11 @@
+# Sources and rule provenance
+
+- Taxonomy: `research/research_profiles_rd01/fixing_outside_the_box/definitions.json`; labels PAPER_DEFINED, glosses PAPER_DERIVED, machine IDs VIPER_EXTENSION.
+- Capability metadata: `research/research_profiles_rd01/sa_revision_20261220/fob_capability_matrix.tsv` and `fob_mapping_revision.md`. Conditional mappings are VIPER_EXTENSION; they are not executable rule approvals. No executable rule is asserted here.
+- Paper: https://arxiv.org/pdf/2503.23357, §4.1.2, Fig. 2, PDF p. 8.
+- Original-example investigation recorded in the mapping revision: FOB-14/22/33/34 lack issue-level procedures in the paper and visible public repository https://github.com/zly123987/remediation_study_issta25. Their executable interpretation remains UNRESOLVED; obtain labelled issue records before proposing selectors.
+- FOB-19/25/26/28 remain deferred. FOB-35–44 retain separate reasons and evidence requirements in the capability matrix; none authorizes a script or establishes a universal absence of fixes.
+- RD-05 activates evidence-bound rules for supported tactics as VIPER_EXTENSION applicability decisions. FOB-31 is distinct from version adjustment: it requires an authority-verified, available package candidate with an identity different from the affected installed component, a correction binding to the same finding, and target compatibility. FOB-01 remains the version-adjustment tactic. FOB-14/22/33/34 remain UNRESOLVED; FOB-19/25/26/28 remain deferred; FOB-35-44 remain distinct no-script outcomes. Other approved tactics require missing mechanism contracts and remain UNSUPPORTED_MECHANISM or INSUFFICIENT_EVIDENCE rather than being coerced.
+- New command contracts and unsupported mechanisms belong to RD06. Shared profile registration and prompt integration are outside this profile-only change.
+
+- Runtime scope is patch-only: active tactics are FOB-01, FOB-02, FOB-04–13, FOB-15–18, and FOB-20. The complete 44-tactic paper inventory remains in `definitions.json` as reference; non-patch, unresolved, deferred, and no-script tactics are not active decision or generation routes. FOB-03 is excluded until an evidence-backed utility classifier exists because Trivy `os-pkgs`/ecosystem fields do not establish utility role.

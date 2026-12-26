@@ -1,0 +1,29 @@
+{
+  "read_only": true,
+  "automatic_acquisition": true,
+  "acquisition": {
+    "enabled": true,
+    "package": {
+      "allow_network": true
+    },
+    "debian_repository_metadata": {
+      "distribution": "debian",
+      "release": "9.5",
+      "architecture": "amd64",
+      "urls": [
+        "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz",
+        "https://archive.debian.org/debian/dists/stretch/main/binary-amd64/Packages.gz"
+      ],
+      "allowed_http_hosts": [
+        "archive.debian.org"
+      ]
+    }
+  },
+  "relation_production": {
+    "enabled": true,
+    "advisory_urls": [
+      "https://security-tracker.debian.org/tracker/CVE-2019-3462"
+    ],
+    "advisory_host": "security-tracker.debian.org"
+  }
+}

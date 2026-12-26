@@ -1,0 +1,1352 @@
+{
+  "run_id": "profiles-replay-authority-corrected-20261223T185250Z",
+  "run_kind": "PROFILE_AND_UNIVERSAL_REPLAY_WITH_HOST_AUTHORITY",
+  "source_run_id": "viper-replay-target-bound-20261223T184307Z",
+  "scans_run": 0,
+  "opencode_invoked": false,
+  "patch_attempts": 0,
+  "cases": [
+    {
+      "case_id": "ENV-01",
+      "bundle": "research/ROUND-01/pilot-10/ENV-01/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "b825bd4fe4d4df235a61fcd018a9c890f1b23e31b244eec064228586ea306862",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-01/replay4-20261223T183913Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-01/replay4-20261223T183913Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-01/replay4-20261223T183913Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-01/replay4-20261223T183913Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-01/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-03",
+      "bundle": "research/ROUND-01/pilot-10/ENV-03/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "dc882ef7ac21e007d314144c6ee073d56d351a1f518ef67870f5eb01d042648c",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-03/replay4-20261223T183913Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": null,
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "applicability evidence for TARGETED_OS_PACKAGE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-03/replay4-20261223T183913Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-03/replay4-20261223T183913Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "verified candidate correction and compatibility"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-03/replay4-20261223T183913Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-03/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-04",
+      "bundle": "research/ROUND-01/pilot-10/ENV-04/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "68f25418dc4b96b77df5b3705d156c2b233440ca56797f72f090c32564075324",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-04/replay4-20261223T183913Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-04/replay4-20261223T183913Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-04/replay4-20261223T183913Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-04/replay4-20261223T183913Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-04/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-07",
+      "bundle": "research/ROUND-01/pilot-10/ENV-07/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "b7c6e2ce3a02665cf65b0c286e495b3ce020173de2f8d30aea2c6880f6a989c5",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-07/replay4-20261223T183931Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-07/replay4-20261223T183931Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-07/replay4-20261223T183931Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-07/replay4-20261223T183931Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-07/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-08",
+      "bundle": "research/ROUND-01/pilot-10/ENV-08/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "322541bd6f9762d35079bce56ed9a4c535d2ce2e4d45c2265b2f55d177f5c641",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-08/replay4-20261223T183931Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": null,
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "applicability evidence for TARGETED_OS_PACKAGE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-08/replay4-20261223T183931Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-08/replay4-20261223T183931Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "verified candidate correction and compatibility"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-08/replay4-20261223T183931Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-08/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-11",
+      "bundle": "research/ROUND-01/pilot-10/ENV-11/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "53f5f8f33ed6fd3e5c8a9230d1cbb3fd710e29f5c52f14e553df45cb2138bfbb",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-11/replay4-20261223T183931Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-11/replay4-20261223T183931Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-11/replay4-20261223T183931Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-11/replay4-20261223T183931Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-11/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-13",
+      "bundle": "research/ROUND-01/pilot-10/ENV-13/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "03ed6a629df288787762caed16241951b8af8464c9a9f8d4014487ee902bb6ba",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-13/replay4-20261223T183931Z/profiles/self_patch/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-13/replay4-20261223T183931Z/profiles/fixing_outside_the_box/output/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-13/replay4-20261223T183931Z/profiles/ponta/output/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-13/replay4-20261223T183931Z/profiles/death_is_not_the_end/output/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-13/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-18",
+      "bundle": "research/ROUND-01/pilot-10/ENV-18/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "6d313f7c33dd73763889ed7d31ce6f67b61bf08ee440af7346d580118a2b6fda",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-18/replay4-20261223T183920Z/profiles/self_patch/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-18/replay4-20261223T183920Z/profiles/fixing_outside_the_box/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-18/replay4-20261223T183920Z/profiles/ponta/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-18/replay4-20261223T183920Z/profiles/death_is_not_the_end/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-18/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-23",
+      "bundle": "research/ROUND-01/pilot-10/ENV-23/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "76b9c03e71f19a80815102017bc7d5090353931e3499b6ee557032ed68d9b5c6",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-23/replay4-20261223T183920Z/profiles/self_patch/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "SELECTED",
+          "strategy": "TARGETED_OS_PACKAGE",
+          "generation_status": "COMPOSED",
+          "prompt_ready": true,
+          "missing": [],
+          "generation_missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/patch_prompt_input.json",
+            "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_coverage.json",
+            "readiness.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/readiness.json",
+            "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/final_prompt.txt",
+            "module_manifest.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/module_manifest.json",
+            "contract_configuration.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/contract_configuration.json",
+            "generation_config.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/generation_config.json",
+            "response_schema.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/response_schema.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-23/replay4-20261223T183920Z/profiles/fixing_outside_the_box/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-23/replay4-20261223T183920Z/profiles/ponta/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "dependency manifest/source control evidence"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-23/replay4-20261223T183920Z/profiles/death_is_not_the_end/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-23/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    },
+    {
+      "case_id": "ENV-27",
+      "bundle": "research/ROUND-01/pilot-10/ENV-27/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+      "bundle_sha256": "1569c7fe0ca84ced131eeaf7341009517a71e08878a61e043b2bdcad7ac9f539",
+      "profiles": [
+        {
+          "profile_id": "self_patch",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-27/replay4-20261223T183920Z/profiles/self_patch/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "TARGETED_OS_PACKAGE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": null,
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "applicability evidence for TARGETED_OS_PACKAGE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/self_patch/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-27/replay4-20261223T183920Z/profiles/fixing_outside_the_box/controls.json",
+          "controls": {
+            "component_origin": "OS_PACKAGE",
+            "fix_selection_policy": "MINIMUM_FIXED",
+            "fix_source": "PACKAGE_REPOSITORY",
+            "fix_strategy": "FOB-31"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "FOB-31",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for FOB-31"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/fixing_outside_the_box/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "ponta",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-27/replay4-20261223T183920Z/profiles/ponta/controls.json",
+          "controls": {
+            "fix_strategy": "UPDATE_SUITABILITY"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "UPDATE_SUITABILITY",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "verified candidate correction and compatibility"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/ponta/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "controls_source": "research/ROUND-01/pilot-10/ENV-27/replay4-20261223T183920Z/profiles/death_is_not_the_end/controls.json",
+          "controls": {
+            "fix_strategy": "IMPLICIT_UPDATE"
+          },
+          "exit_code": 0,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "strategy": "IMPLICIT_UPDATE",
+          "generation_status": "NOT_APPLICABLE",
+          "prompt_ready": false,
+          "missing": [
+            "evidence required for IMPLICIT_UPDATE"
+          ],
+          "generation_missing": [],
+          "prompt_path": null,
+          "artifacts": {
+            "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/evidence_bundle.json",
+            "controls.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/controls.json",
+            "decision_result.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_result.json",
+            "decision_manifest.json": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/death_is_not_the_end/decision_manifest.json"
+          }
+        },
+        {
+          "profile_id": "zero_shot_vulnerability_repair",
+          "controls_source": null,
+          "controls": {},
+          "exit_code": 1,
+          "status": "ERROR",
+          "strategy": null,
+          "generation_status": "ERROR",
+          "prompt_ready": false,
+          "error_type": "PipelineError",
+          "error": "validated Evidence Bundle exceeds direct Profile size limit",
+          "error_path": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/zero_shot_vulnerability_repair/replay_error.json"
+        },
+        {
+          "profile_id": "universal",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "strategy": "UNIVERSAL_STRATEGY",
+          "prompt_ready": true,
+          "missing": [],
+          "prompt_path": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output/final_prompt.txt",
+          "output_dir": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/output",
+          "stdout": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stdout.log",
+          "stderr": "research/ROUND-01/pilot-10/ENV-27/profiles-replay-authority-corrected-20261223T185250Z/profiles/universal/stderr.log"
+        }
+      ]
+    }
+  ]
+}

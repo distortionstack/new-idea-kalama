@@ -1,0 +1,73 @@
+{
+  "schema": "research-profile-pilot/5-cases/v1",
+  "status": "IN_PROGRESS",
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "mechanism": "OS Package",
+      "cve": "CVE-2021-2163",
+      "target": "vulhub/tomcat:8.5.19",
+      "bundle": "artifacts/fresh_replay_cve_2021_2163/collection/evidence_bundle.json",
+      "bundle_sha256": "da667e132cb1c9f1b83ff0ddd1ad111c8f66ab46359ccfa01cf7f8b107075073",
+      "contract": "2.0.0",
+      "evidence_state": "HOST_AUTHORITY_VERIFIED_RELATIONS_PRESENT",
+      "decision_state": "THREE_PROFILES_SELECTED_AND_READY",
+      "profile_results": {
+        "self_patch": {"decision":"SELECTED","readiness":"READY","prompt":"artifacts/research_profile_pilot_revalidation/case01_replay/self_patch/out/final_prompt.txt"},
+        "fixing_outside_the_box": {"decision":"SELECTED","readiness":"READY","prompt":"artifacts/research_profile_pilot_revalidation/case01_replay/fixing_outside_the_box/out/final_prompt.txt"},
+        "viper": {"decision":"SELECTED","readiness":"READY","prompt":"artifacts/research_profile_pilot_revalidation/case01_replay/viper/final_prompt.txt"},
+        "ponta": {"decision":"UNSUPPORTED_MECHANISM","readiness":"NOT_APPLICABLE","prompt":null},
+        "death_is_not_the_end": {"decision":"INSUFFICIENT_EVIDENCE","readiness":"NOT_APPLICABLE","prompt":null}
+      },
+      "notes": "VIPER replay uses the approved dpkg interpretation. Its Prompt path and SHA-256 are in runs.json and artifacts/viper_dpkg_unblock_replay/REPORT.md."
+    },
+    {
+      "case_id": "CASE-02",
+      "mechanism": "Dependency",
+      "cve": "CVE-2017-5638",
+      "target": "vulhub/struts2:2.3.30",
+      "bundle": "standalone_patch_assist/artifacts/ec-fix-01/B03_DEPENDENCY_CHANGE/evidence_bundle.json",
+      "bundle_sha256": "b7c7589b80c203f6cbabdf8ceccd9d650552745a6e391ac33ab9ed06cc786608",
+      "contract": "1.0.0",
+      "evidence_state": "LEGACY_V1_NO_V2_AUTHORITY_RELATIONS",
+      "decision_state": "NOT_REPLAYED_IN_THIS_5_CASE_REGISTER",
+      "notes": "Existing Trivy/POM/JAR artifacts are documented in the revalidation report; v2 correction and compatibility are not established."
+    },
+    {
+      "case_id": "CASE-03",
+      "mechanism": "Artifact Replacement",
+      "cve": "CVE-2021-44228",
+      "target": "vulhub/solr:8.11.0",
+      "bundle": "standalone_patch_assist/artifacts/ec-fix-01/B02_ARTIFACT_REPLACEMENT/evidence_bundle.json",
+      "bundle_sha256": "5097f2680733a5acc3eade8b5905d7658dd3b53bcee6204a2e492f05b9b60584",
+      "contract": "1.0.0",
+      "evidence_state": "LEGACY_V1_CANDIDATE_DIGEST_MATCH_ONLY",
+      "decision_state": "NOT_REPLAYED_IN_THIS_5_CASE_REGISTER",
+      "notes": "Two installed locations exist. Candidate digest matches recorded bytes; this alone does not prove correction, compatibility, or binding to both instances."
+    },
+    {
+      "case_id": "CASE-04",
+      "mechanism": "Base Image",
+      "cve": "CVE-2017-5638",
+      "target": "vulhub/struts2:2.3.30",
+      "bundle": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__sufficient_evidence__B03_real__contract_blocked/evidence_bundle.json",
+      "bundle_sha256": "1f9a1086d67a0f1abf2cf918e8665037b59bea222774c87e04c9d3df394b4aca",
+      "contract": "1.0.0",
+      "evidence_state": "LEGACY_V1_NO_VERIFIED_IMAGE_LINEAGE",
+      "decision_state": "CASE_CLASSIFICATION_UNVERIFIED",
+      "notes": "No verified derived_from lineage, chronology, Dockerfile/build context, or patched-base candidate."
+    },
+    {
+      "case_id": "CASE-05",
+      "mechanism": "Negative Control / Artifact Replacement",
+      "cve": "CVE-2021-44228",
+      "target": "vulhub/solr:8.11.0",
+      "bundle": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__insufficient__B02_real/evidence_bundle.json",
+      "bundle_sha256": "97aead3b2c7049295af881c1ed9f322ac682207c4741d927d2acc83cfc38180c",
+      "contract": "1.0.0",
+      "evidence_state": "LEGACY_V1_MISSING_INSTANCE_AND_REPLACEMENT_PROVENANCE",
+      "decision_state": "NEGATIVE_CONTROL_PRESERVE_FAIL_CLOSED",
+      "notes": "Preserve missing-instance ambiguity; do not create a positive case from this bundle."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "composer_sha256": "e14a5e0396d5eefec19cd6b047fd6ff2d7ebc800b92a7b18d31c8d0882962907",
+  "controls_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "decision_result_sha256": "5944a0a3d00a4870ce1e2c2a7ca8d42912b2be94b3e1046fc95655569ce2cd1f",
+  "definitions_sha256": "74b6dfa148255a952c62a440bccc8dcc7fd5e826525bab0d9230482e3e702336",
+  "evidence_bundle_sha256": "398f98f5f16004865f5041fd68939be62c6254207e701f1f434f6617018919dd",
+  "execution_controls": {
+    "fix_strategy": "PACKAGE_CHANGE"
+  },
+  "execution_strategy": "PACKAGE_CHANGE",
+  "final_prompt_file_sha256": "c8bd19ef2526ff5ff69f26247eaec938e528b41a6f973661178b6779aff03991",
+  "generation_config_sha256": "f3fcee672aa99e19891659e1e181e8c7966e8d9fc7cfd589378e18d41c31e0a1",
+  "generation_readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package repository",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "available package version",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "available package version",
+      "package repository",
+      "runtime.version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "component ecosystem",
+      "installed component version",
+      "target operating system"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "PACKAGE_CHANGE",
+    "unverified": []
+  },
+  "mapping_sha256": "04d2017e29a05ce82bf19769195c362ae6c96b54516ba10bd208c7209e0a178f",
+  "orchestrator_sha256": "c020c21506cd3596aad8091f7ad9d6774a4177d97402f6b18d8f3b200e79c3fd",
+  "profile_id": "viper",
+  "profile_version": "1.0.0",
+  "prompt_sha256": "e5d134bfced3eb5a1a33a06bd7a91b5cfef3a5e3c684a54d9e6c4da7da9a8c33",
+  "research_controls": {},
+  "research_strategy": "PACKAGE_CHANGE",
+  "rules_sha256": "9e3fa8affb8b9e6ea98c95f4e877183549e4f03c4fb1af1e7386f260da093f31",
+  "schema": "viper.research-decision-manifest/v1"
+}

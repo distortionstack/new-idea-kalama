@@ -1,0 +1,35 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "reason": "Trivy (E02/F02,F03,F05) reports openjdk-8-jre-headless 8u141-b15-1~deb9u1 on debian 9.1 with fixed version 8u292-b10-0+deb9u1; dpkg ownership is evidenced (E01/F15). A targeted OS package upgrade is proposed pending repository and package-availability confirmation.",
+  "evidence": [
+    "E01",
+    "E02"
+  ],
+  "requirements": [
+    "Confirm Debian package repository is configured and reachable for the target environment (discoverable during preflight).",
+    "Confirm fixed package version 8u292-b10-0+deb9u1 is available in configured repositories (discoverable during preflight).",
+    "Run in target container with sufficient privileges and package-manager tooling available."
+  ],
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u292-b10-0+deb9u1",
+    "source": "Debian distribution package repository (dpkg-managed package, per E01/E02)"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+```sh
+#!/bin/sh
+set -eu
+
+apt-get update
+apt-get install -y --no-install-recommends --only-upgrade openjdk-8-jre-headless=8u292-b10-0+deb9u1
+```

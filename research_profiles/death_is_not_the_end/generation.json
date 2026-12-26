@@ -1,0 +1,478 @@
+{
+  "schema": "kalama.profile-generation-config/v2",
+  "profile_id": "death_is_not_the_end",
+  "version": "2",
+  "strategies": {
+    "EXPLICIT_UPDATE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Change the downstream Dockerfile FROM reference to the verified newer base-image reference and rebuild the downstream image.",
+        "strategy_basis": "PAPER_DEFINED: EXPLICIT_UPDATE changes the Dockerfile FROM tag to a newer base-image tag and rebuilds (official IEEE S&P 2026 poster, p. 1 §2). The evidence gates and response checks below are implementation-specific.",
+        "prompt_sections": {
+          "instructions": [
+            "Change the evidenced FROM reference to the verified corrected base-image candidate, then rebuild the downstream image using the recorded build context.",
+            "Keep this mode distinct from IMPLICIT_UPDATE, which preserves the FROM reference, and OVERWRITE, which applies an independent downstream fix.",
+            "Do not claim the target is fixed until an after-build vulnerability scan verifies the result."
+          ],
+          "required_evidence": [
+            "target vulnerability and affected component binding",
+            "verified target image identity and current base-image lineage",
+            "verified newer base-image candidate that corrects the finding and is compatible with the target platform",
+            "Dockerfile path and recorded downstream build context"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer lineage, correction, availability, or compatibility from an image tag or digest alone.",
+            "Do not replace the base image with a candidate lacking verified correction and platform compatibility.",
+            "Do not claim successful remediation without post-build validation."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or publish an image rebuild.",
+            "Do not add package-level or independent source patches; those are outside EXPLICIT_UPDATE."
+          ],
+          "validation_expectations": [
+            "Require the response strategy to remain EXPLICIT_UPDATE, edit the Dockerfile FROM reference, rebuild, and validate the resulting image.",
+            "Route output for human review because the response contract checks the declared operation sequence but cannot prove the edited FROM value differs semantically from the original."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE"
+          }
+        },
+        "provenance": [
+          {
+            "title": "Death Is Not the End: A Longitudinal Study on the Impact of Automatic Updates on Container Vulnerability Lifespans",
+            "url": "https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final102.pdf",
+            "location": "Official IEEE S&P 2026 poster, p. 1 §2; full-paper procedure not claimed"
+          }
+        ],
+        "limitations": [
+          "The full paper procedure remains unverified; runtime behavior is limited to the poster-defined FROM change followed by rebuild."
+        ],
+        "readiness_basis": {
+          "research_defined": "EXPLICIT_UPDATE changes the FROM base-image tag/reference and rebuilds the downstream image.",
+          "implementation_added": "Verified target/current-base/candidate identities, correction, candidate availability and platform compatibility, plus Dockerfile/build context, are required.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.id",
+              "target vulnerability identity"
+            ],
+            [
+              "target.image.reference",
+              "target image reference"
+            ],
+            [
+              "target.image.digest",
+              "target image digest"
+            ],
+            [
+              "dockerfile.path",
+              "downstream Dockerfile path"
+            ],
+            [
+              "build.command",
+              "recorded downstream build context"
+            ]
+          ],
+          "optional": [
+            [
+              "target.architecture",
+              "target platform"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "BASE_IMAGE",
+              "CONTAINER_IMAGE",
+              "IMAGE"
+            ],
+            "allowed_sources": [
+              "CONTAINER_REGISTRY",
+              "VENDOR_REGISTRY"
+            ],
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "vulnerability and affected component binding",
+            "target image identity",
+            "verified current and replacement base-image lineage",
+            "verified candidate correction and compatibility",
+            "Dockerfile and downstream build context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\b(?:sed|python3?|perl)\\b[^\\n]*Dockerfile"
+              ],
+              [
+                "VALIDATION",
+                "\\bdocker\\s+build(?:x\\s+build)?\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\btrivy\\s+image\\b"
+              ]
+            ],
+            "direct": [
+              "\\b(?:sed|python3?|perl)\\b[^\\n]*Dockerfile",
+              "\\bdocker\\s+build(?:x\\s+build)?\\b",
+              "\\btrivy\\s+image\\b"
+            ],
+            "forbidden": [
+              "(?i)\\b(?:git\\s+apply|patch)\\b",
+              "(?i)\\b(?:apt(?:-get)?|apk|dnf|yum|zypper)\\b[^\\n]*\\b(?:install|upgrade|update)\\b",
+              "(?i)\\b(?:cp|mv)\\b[^\\n]*Dockerfile"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    },
+    "IMPLICIT_UPDATE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Rebuild the downstream image from its evidenced original context so it inherits the upstream fix while retaining the same base-image tag; do not manually migrate the FROM reference or apply an independent downstream fix.",
+        "strategy_basis": "PAPER_DEFINED mode: rebuild downstream images on patched upstream bases to inherit fixes without changing to another base-image tag (official IEEE S&P 2026 poster, §2). Candidate/rebuild readiness and the no-tag-change validator are implementation-specific.",
+        "prompt_sections": {
+          "instructions": [
+            "Use verified image lineage to identify the existing base tag and the later upstream image that contains the verified correction.",
+            "Rebuild the downstream image from its evidenced Dockerfile/build context while preserving the existing base-image tag/reference.",
+            "Do not edit the FROM line, migrate to another base tag, or apply an independent downstream patch; those are EXPLICIT_UPDATE or OVERWRITE.",
+            "Keep the proposed rebuild distinct from a completed rebuild and verified after-scan; prompt generation does not run Docker or publish an image."
+          ],
+          "required_evidence": [
+            "target image reference and digest",
+            "verified target-to-base lineage and chronological same-tag upstream image transition",
+            "verified candidate.corrects plus candidate.applies_to_image and candidate.compatible evidence for the newer upstream image",
+            "original downstream Dockerfile path and recorded build command/context"
+          ],
+          "unsupported_assumptions": [
+            "A matching tag string alone does not prove image lineage.",
+            "Do not infer an upstream fix from a digest, tag, or package version alone.",
+            "Do not invent a build context, registry candidate, or successful after-scan."
+          ],
+          "safety_boundaries": [
+            "The prompt proposes a rebuild script but does not execute, publish, or deploy it.",
+            "Do not claim vulnerability removal without an independently verified after-scan."
+          ],
+          "validation_expectations": [
+            "Require the response strategy to remain IMPLICIT_UPDATE and the script to rebuild and validate the target.",
+            "Reject base-reference edits, package upgrades, and independent patch operations."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE"
+          }
+        },
+        "provenance": [
+          {
+            "title": "Death Is Not the End: A Longitudinal Study on the Impact of Automatic Updates on Container Vulnerability Lifespans",
+            "url": "https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final102.pdf",
+            "location": "Official IEEE S&P 2026 poster, p. 1 §2; full-paper executable rules not verified."
+          }
+        ],
+        "limitations": [
+          "Runtime generation is limited to the existing direct response contract and verified same-tag image lineage; no Docker command is executed by the pipeline."
+        ],
+        "readiness_basis": {
+          "research_defined": "IMPLICIT_UPDATE rebuilds a downstream image on a patched upstream base without migrating to a different base-image tag.",
+          "implementation_added": "Verified target/base identities, same-tag chronological lineage, upstream candidate correction/presence/compatibility, and original Dockerfile/build command context are required.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.id",
+              "target vulnerability identity"
+            ],
+            [
+              "target.image.reference",
+              "target image reference"
+            ],
+            [
+              "target.image.digest",
+              "target image digest"
+            ],
+            [
+              "dockerfile.path",
+              "original downstream Dockerfile"
+            ],
+            [
+              "build.command",
+              "recorded downstream rebuild context"
+            ]
+          ],
+          "optional": [
+            [
+              "target.architecture",
+              "target platform"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "BASE_IMAGE",
+              "CONTAINER_IMAGE",
+              "IMAGE"
+            ],
+            "allowed_sources": [
+              "CONTAINER_REGISTRY",
+              "VENDOR_REGISTRY"
+            ],
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "vulnerability",
+            "target image identity",
+            "same-tag lineage",
+            "verified upstream fix",
+            "original rebuild context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\bdocker\\s+build(?:x\\s+build)?\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\btrivy\\s+image\\b"
+              ]
+            ],
+            "direct": [
+              "\\bdocker\\s+build(?:x\\s+build)?\\b",
+              "\\btrivy\\s+image\\b"
+            ],
+            "forbidden": [
+              "(?i)\\b(?:sed|perl)\\b[^\\n]*\\s-i(?:\\s|$)[^\\n]*Dockerfile",
+              "(?i)\\b(?:git\\s+apply|patch)\\b",
+              "(?i)\\b(?:apt(?:-get)?|apk|dnf|yum|zypper)\\b[^\\n]*\\b(?:install|upgrade|update)\\b",
+              "(?i)(?:>|>>)\\s*[^\\n]*Dockerfile",
+              "(?i)\\b(?:cp|mv)\\b[^\\n]*Dockerfile",
+              "(?i)\\b--build-arg(?:=|\\s+)(?:BASE_IMAGE|BASE|FROM)\\b"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    },
+    "OVERWRITE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Propose an independent correction in the downstream image while preserving the vulnerable base-image lineage.",
+        "strategy_basis": "PAPER_DEFINED: OVERWRITE applies a fix in a derived image while its base image remains vulnerable (official IEEE S&P 2026 poster, p. 1 §2). Patch form and validation boundaries below are implementation-specific.",
+        "prompt_sections": {
+          "instructions": [
+            "Use the verified finding, affected component, correction candidate, and target binding to propose an independent downstream correction.",
+            "Keep the vulnerable base-image lineage unchanged; do not change the FROM reference or rely on upstream patch propagation.",
+            "Do not claim remediation until the resulting downstream image is independently scanned."
+          ],
+          "required_evidence": [
+            "verified target image identity and vulnerable base lineage",
+            "finding-to-affected-component binding",
+            "candidate correction and compatibility evidence for the target component",
+            "downstream component location and source/build context"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer a correction candidate, source, component location, or compatibility from a version or image tag alone.",
+            "Do not claim the base image itself is corrected."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute, build, publish, or deploy an image.",
+            "Do not silently switch to EXPLICIT_UPDATE or IMPLICIT_UPDATE."
+          ],
+          "validation_expectations": [
+            "Require response strategy OVERWRITE and evidence references bound to the target correction.",
+            "Require a downstream change and post-change image scan; keep all proposed operations subject to human review."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE"
+          }
+        },
+        "provenance": [
+          {
+            "title": "Death Is Not the End: A Longitudinal Study on the Impact of Automatic Updates on Container Vulnerability Lifespans",
+            "url": "https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final102.pdf",
+            "location": "Official IEEE S&P 2026 poster, p. 1 §2; full-paper procedure not claimed"
+          }
+        ],
+        "limitations": [
+          "The poster defines the lifecycle mode but not a universal patch operation; proposals remain human-reviewed."
+        ],
+        "readiness_basis": {
+          "research_defined": "Apply an independent fix in the derived image while the base image remains vulnerable.",
+          "implementation_added": "Verified image/finding/component/candidate binding and a downstream source location are required; execution is never authorized.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "proposal_only_when_execution_unsupported": true,
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.id",
+              "target vulnerability identity"
+            ],
+            [
+              "target.image.reference",
+              "target image reference"
+            ],
+            [
+              "target.image.digest",
+              "target image digest"
+            ],
+            [
+              "component.location",
+              "downstream affected component location"
+            ],
+            [
+              "source.path",
+              "downstream source context"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH"
+          ],
+          "allowed_execution_contexts": [
+            "TARGET_IMAGE_BUILD",
+            "TARGET_CONTAINER"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "ARTIFACT",
+              "INSTALLED",
+              "PACKAGE"
+            ],
+            "allowed_sources": [
+              "LOCAL_ARTIFACT",
+              "VENDOR_REPOSITORY"
+            ],
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "finding and affected component",
+            "target image identity and base lineage",
+            "verified candidate correction and compatibility",
+            "downstream component location and source context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\b(?:git\\s+apply|patch|cp|install)\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\btrivy\\s+image\\b"
+              ]
+            ],
+            "direct": [
+              "\\b(?:git\\s+apply|patch|cp|install)\\b",
+              "\\btrivy\\s+image\\b"
+            ],
+            "forbidden": [
+              "(?i)\\b(?:sed|perl)\\b[^\\n]*\\s-i(?:\\s|$)[^\\n]*Dockerfile",
+              "(?i)(?:>|>>)\\s*[^\\n]*Dockerfile",
+              "(?i)\\b(?:docker\\s+pull)\\b"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    }
+  }
+}

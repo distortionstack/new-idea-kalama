@@ -1,0 +1,50 @@
+{
+  "case": {
+    "case_id": "LANG-07",
+    "characteristic": "single webapp JAR instance",
+    "observed_component": "org.apache.commons:commons-text",
+    "observed_version": "1.6",
+    "selected_cve": "CVE-2022-42889",
+    "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+    "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+    "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+    "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+    "image_reference_or_fixture_identity": "solr:8.11.1",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+      "reference": "solr:8.11.1",
+      "local_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+      "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+      "selection_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+      "selection_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215"
+    },
+    "image_tag": "8.11.1",
+    "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+    "image_recommendation": {
+      "reference": "solr:8.11.1",
+      "kind": "local_maven_jar_case",
+      "host_status": "LOCAL_IMAGE_PRESENT",
+      "source": "local Docker image inspect and prior Trivy report",
+      "source_url": null
+    },
+    "selection_evidence_ref": "sources/selection_evidence.json#LANG-07",
+    "selected_component_purl": "pkg:maven/org.apache.commons/commons-text@1.6",
+    "selected_component_location": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/commons-text-1.6.jar",
+    "scanner_fixed_version_lead": "1.10.0",
+    "manifest_hint": null,
+    "manifest_binding_status": "MISSING",
+    "latest_evidence_bundle": null,
+    "latest_runtime_record": null
+  },
+  "reused_scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/scan/trivy_report.json",
+    "sha256": "a864e7380ff74842fef8a8cce0ff9b3d276febe0e25376c341d57843d6eb2c98",
+    "prior_exit_code": "0",
+    "matching_finding_count": 0
+  },
+  "reused_bundle": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/collection/evidence_bundle.json",
+    "sha256": "4492c18aeffc1d63c8efc8e61c62bd954ade9e0ff796e9d5d930b08f6ab18ab7",
+    "prior_exit_code": "0"
+  }
+}

@@ -1,0 +1,48 @@
+[0m
+> build · big-pickle
+[0m
+[0m$ [0mcat > /home/distorion/kalama-labs-area/new-idea-kalama/artifacts/fresh_rescan_env01_20261223T020130Z/profiles/viper/opencode_response.txt << 'EOF'
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "reason": "Trivy evidence shows installed openjdk-8-jre-headless 8u141-b15-1~deb9u1 on Debian 9.1 (amd64) is affected by CVE-2021-2163 with fixed version 8u292-b10-0+deb9u1, and package metadata confirms dpkg ownership. Debian archive security Packages metadata provides a matching candidate 8u332-ga-1~deb9u1 that satisfies the fixed-version threshold, but repository/apt transaction readiness in the target container is not independently verified.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Human review and approval required before any execution; script is proposal only.",
+    "Target container must have apt-get/dpkg tooling and network access to archive.debian.org; apt repository configuration and transaction readiness are unverified.",
+    "Archive Debian stretch repository availability and package index compatibility for the target must be confirmed at execution time.",
+    "No post-change verification is included; VIPER must validate remediation after any approved execution."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+set -e
+printf 'deb http://archive.debian.org/debian stretch main\n deb http://archive.debian.org/debian-security stretch/updates main\n' > /etc/apt/sources.list
+apt-get -o Acquire::Check-Valid-Until=false update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openjdk-8-jre-headless=8u332-ga-1~deb9u1
+```
+EOF
+
+(no output)
+[0m

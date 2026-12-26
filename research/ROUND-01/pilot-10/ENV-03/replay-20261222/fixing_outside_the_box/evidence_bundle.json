@@ -1,0 +1,3674 @@
+{
+  "acquisitions": [
+    {
+      "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+      "attempt": 1,
+      "completed_at": "2026-12-22T20:47:27Z",
+      "method": "read",
+      "notes": "caller-supplied Trivy report; no Docker or network acquisition performed",
+      "request_fingerprint": {
+        "canonical_form": "{\"content\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"c784724cd3d489cc7bf36c536ff3c02e44c49d714aa95cd4bb7e2cd9e05a5bcd\"},\"request_id\":\"473ccdce-3432-4ad1-a429-4681764bccbb\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "823e085c92d84f4d359ca81fefa8922b1a1aa376ecd27b8306410ff111d5883b"
+        },
+        "key_type": "request"
+      },
+      "request_id": "473ccdce-3432-4ad1-a429-4681764bccbb",
+      "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba",
+      "started_at": "2026-12-22T20:47:27Z",
+      "status": "succeeded",
+      "transport": "manual"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "completed_at": "2026-12-22T20:47:27.666834Z",
+      "fact_publication": "ACCEPTED",
+      "ordinal": 1,
+      "provider_result_id": "d6d79917-fb81-4f08-ac7a-3549cbf5a27e",
+      "published": true,
+      "started_at": "2026-12-22T20:47:27.620684Z",
+      "state": "COLLECTED",
+      "task_id": "01b13fcb-3529-4152-b5e3-9544ccef9ccd"
+    }
+  ],
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "value": "b1e9a3526503dca7b24f015db81507c8c1db47099a5d00947ed1244d49cd21c2"
+  },
+  "bundle_id": "6dff1098-a9ca-4845-9733-d465fd7b9e75",
+  "canonical_digest_spec": {
+    "algorithm": "sha256",
+    "array_order": "SCHEMA_DECLARED_ORDER;_SET_FIELDS_SORTED_BY_TYPED_KEY",
+    "bundle_digest_excluded": true,
+    "canonicalization": "KALAMA-CANONICAL-JSON-V1",
+    "encoding": "hex",
+    "excluded_paths": [
+      "/bundle_digest"
+    ],
+    "included_paths": [
+      "/bundle_id",
+      "/contract_version",
+      "/created_at",
+      "/collection_status",
+      "/request",
+      "/identities",
+      "/sources",
+      "/acquisitions",
+      "/contents",
+      "/snapshots",
+      "/evidence_references",
+      "/observations",
+      "/fact_registry",
+      "/tasks",
+      "/attempts",
+      "/provider_results",
+      "/errors",
+      "/warnings"
+    ],
+    "object_key_order": "LEXICOGRAPHIC_UNICODE_CODEPOINT"
+  },
+  "collection_status": "COLLECTED",
+  "contents": [
+    {
+      "byte_length": 38985,
+      "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+      "content_key": {
+        "canonical_form": "{\"sha256\":\"c784724cd3d489cc7bf36c536ff3c02e44c49d714aa95cd4bb7e2cd9e05a5bcd\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "600f67bd089e9877f6ebee87f6ab5a50a4731d9c3d3f7190700de17f51ffa804"
+        },
+        "key_type": "content"
+      },
+      "digest": {
+        "algorithm": "sha256",
+        "encoding": "hex",
+        "value": "c784724cd3d489cc7bf36c536ff3c02e44c49d714aa95cd4bb7e2cd9e05a5bcd"
+      },
+      "media_type": "application/json",
+      "representation": "raw"
+    }
+  ],
+  "contract_version": "1.0.0",
+  "created_at": "2026-12-22T20:47:27Z",
+  "errors": [],
+  "evidence_references": [
+    {
+      "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+      "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+      "evidence_reference_id": "4c68eadb-2180-424a-aefd-083bd3c44c19",
+      "locator": {
+        "kind": "file_path",
+        "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-03/trivy-report.json"
+      },
+      "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+      "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+    }
+  ],
+  "fact_registry": {
+    "facts": [],
+    "predicate_registry": {
+      "predicates": {
+        "artifact.digest": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.digest",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "digest"
+          ]
+        },
+        "artifact.media_type": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.media_type",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "artifact.signature": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.signature",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "artifact.url": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.url",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "build.command": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "build.command",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "build.result": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "build.result",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "collection.completeness": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "collection.completeness",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "collection.freshness": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "collection.freshness",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.ecosystem": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.ecosystem",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.location": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.location",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.name",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.namespace": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.namespace",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.purl": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.purl",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "component.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "version"
+          ]
+        },
+        "container.identifier": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "container.identifier",
+          "required_provenance": true,
+          "subject_type": "CONTAINER",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.constraint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.constraint",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.graph": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.graph",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "object"
+          ]
+        },
+        "dependency.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.name",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "version"
+          ]
+        },
+        "dockerfile.path": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dockerfile.path",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.available_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.available_version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.installed_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.installed_version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.manager": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.manager",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.repository": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.repository",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "policy.constraint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "policy.constraint",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "object"
+          ]
+        },
+        "repository.channel": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.channel",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "repository.distribution": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.distribution",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "repository.package_available": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.package_available",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "boolean"
+          ]
+        },
+        "repository.url": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.url",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "repository.version_available": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.version_available",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "boolean"
+          ]
+        },
+        "runtime.endpoint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.endpoint",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.library": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.library",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.process": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.process",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.version",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "version"
+          ]
+        },
+        "scanner.finding": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "scanner.finding",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "object"
+          ]
+        },
+        "source.checksum": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.checksum",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.commit": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.commit",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.modified_at": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.modified_at",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.path": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.path",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.release": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.release",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.architecture": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.architecture",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.identity": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.identity",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.image.digest": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.image.digest",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.image.reference": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.image.reference",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.os.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.os.name",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.os.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.os.version",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.affected_range": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.affected_range",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.fixed_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.fixed_version",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.id": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.id",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        }
+      },
+      "registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+      "version": "1.0.0"
+    },
+    "registry_instance_id": "7793d509-58ad-4f12-8500-74c3ca43098e",
+    "relations": []
+  },
+  "identities": {
+    "candidates": [],
+    "resources": [],
+    "subjects": [
+      {
+        "display_name": "alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
+        "identity_key": {
+          "canonical_form": "{\"kind\":\"target\",\"reference\":\"alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "ce507b97c4839118607246cabaf5376bfd0976107324334e5f8d42386fbfa542"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "ed6e29cb-7468-438b-bf5e-6ba58cec62e2",
+        "subject_kind": "target"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "1268fc7a-5711-402c-8ddf-01d42f97c105",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "0c0a77b24a150328f7d1e511832dcd37414d4d28f83e8ad4ff993485ffeeb68d"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.namespace",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/PkgIdentifier/PURL"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "alpine",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "160cb0ce-0eaf-4150-82a5-5989231afbe2",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9780be19-e9a8-4d80-acbb-4c779552c615\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"busybox\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "f834478b8bc0c45d4831446941765ac1b16046e939c42668f42a65d580415fc9"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.name",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/PkgName"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "9780be19-e9a8-4d80-acbb-4c779552c615",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "busybox",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "1d4d83dc-92ad-4471-bd4c-459884f6f385",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"7014b2af-f98c-42a0-9e64-2c4af9199cce\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"cfce4029662ad7ecde1ffa1c72e88114f7abf612f47ffe8b957ff15700d2874c\"},\"value_type\":\"digest\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "62c0d5dd20b462aaec5a210af826bbd1fec9db9b9b5edeea23b3f5067a1500b2"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "target.image.digest",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/ArtifactID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "reference": "alpine:3.25.1"
+        },
+        "discovery_ref": "7014b2af-f98c-42a0-9e64-2c4af9199cce",
+        "subject_kind": "target"
+      },
+      "value": {
+        "value": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "cfce4029662ad7ecde1ffa1c72e88114f7abf612f47ffe8b957ff15700d2874c"
+        },
+        "value_type": "digest"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "361e88ea-eb55-49be-8a95-d5279b12a188",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9be18aa8-a09e-453b-8581-0e56b388442a\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"busybox-binsh\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "83e70d33992b5e8b81dd2496552c403fa9cbdf04b83328afcf73df12a5dfe360"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.name",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/PkgName"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "9be18aa8-a09e-453b-8581-0e56b388442a",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "busybox-binsh",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "37eabd99-0555-4c7d-8053-86e17215ecb3",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "04ff88a264b5f316dd0156de3ee5a8e458b8966e48140c2c4869faf32144887d"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "vulnerability.id",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/VulnerabilityID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "CVE-2026-124747",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "3ddb9d03-3743-4592-97d7-0a17f2d79b95",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"ec03e157-aea7-4a57-a241-48560d939b73\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "17487ef68f9488beade500994b9ff81d108070341a5fb4ef307354910cf041a2"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "package.installed_version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "ec03e157-aea7-4a57-a241-48560d939b73",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r9",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "44adf33b-f39c-4dc0-bab4-a58ad5136a05",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9c07f1bf-ef52-40ad-ac14-79cbf026c941\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "aabff663521a7a98267fdcb708a8f2fdd182f32a4c0a3316f8655097ee9c74aa"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "package.installed_version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/InstalledVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "9c07f1bf-ef52-40ad-ac14-79cbf026c941",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r9",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "485b3b08-0f61-4ce0-bf28-1dec4ec8d69b",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9d34b00c-211a-4bf5-a6f0-87c250825a25\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r12\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "ff8bed328f574aa4964bac781a20c6c2df0aef560efee2cf3693fdfe9f5793b0"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "vulnerability.fixed_version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/FixedVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "9d34b00c-211a-4bf5-a6f0-87c250825a25",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r12",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "4f2020c4-59fb-41b1-b2a2-3b6ce47102b7",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "eecebd4ab53690267b74c6462830b776f4c094cb585d2c5013ca0b8cd47dda17"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.ecosystem",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Type"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "alpine",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "672cdcfa-ca3b-406f-8742-33fbba2385b0",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"08c498a3-7920-44b7-bc8b-1c51154dffe1\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"alpine:3.25.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "d7f117de34a80e7e7f80c5c1f6114bdf2a49df823d7c42ebea348b0d4569658e"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "target.image.reference",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/ArtifactName"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "reference": "alpine:3.25.1"
+        },
+        "discovery_ref": "08c498a3-7920-44b7-bc8b-1c51154dffe1",
+        "subject_kind": "target"
+      },
+      "value": {
+        "value": "alpine:3.25.1",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "691f8bca-4b4a-4233-ac15-090edf1733c5",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9d34b00c-211a-4bf5-a6f0-87c250825a25\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r12\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "853619bd981de1eb76051f7ef95e95c43ef2d3f2121d5a9dd8baaa9f6544a982"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "vulnerability.fixed_version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/FixedVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "9d34b00c-211a-4bf5-a6f0-87c250825a25",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r12",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "77ee1231-117b-443e-bc30-b883d3800b87",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"a7dd0123-9183-4090-9977-c94a5aa4569c\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"version\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "d59a6194ee970d17722cd087a1a9cb3042aae986f2a5e64c0d8a2f158f7c1ed2"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "a7dd0123-9183-4090-9977-c94a5aa4569c",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r9",
+        "value_type": "version"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "7d648765-e3df-412f-8a3e-346188360c34",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"be034d6c-577b-408d-8a0d-9d0e78587cd8\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "9876b31c8d15318a9836257b2e0bc02f36b0046be927092b449a9411b2452a31"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "package.installed_version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/InstalledVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "be034d6c-577b-408d-8a0d-9d0e78587cd8",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r9",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "8490ea6b-b57d-4af7-af97-d8dcfa6c3f37",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"ae77bbb8-d094-4359-87f1-7e45eb3f7f69\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"version\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "6084d542644746e0decd8b3e41a8745d827f361c17487b5fdf2925ae78db7e17"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/InstalledVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "ae77bbb8-d094-4359-87f1-7e45eb3f7f69",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r9",
+        "value_type": "version"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "8c4d2ad4-b4c6-4f4d-b666-41dab9bf06fe",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "068e984caabaf53dedce559f523d67572ad50e9b0ff1e09346d0cb6e194834f5"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.namespace",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/PkgIdentifier/PURL"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "alpine",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "957419f7-cb77-4b84-a0e1-e50685ba844d",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"dd1f758d-0c78-4233-a082-320d6ab2f62b\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"3.25.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "625b24b6b9198d70b7a9573ae6d3c748a192bd40546f34a8d46ed6b95f5e9e8e"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "target.os.version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Target"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "reference": "alpine:3.25.1"
+        },
+        "discovery_ref": "dd1f758d-0c78-4233-a082-320d6ab2f62b",
+        "subject_kind": "target"
+      },
+      "value": {
+        "value": "3.25.1",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "9dee2d19-2410-4bc3-bfcb-4e397fd9cc6a",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "d5e9208d41a2e2fe1d6dcbb8c78c754b878eefc22549e57bbf9c9e01acad190a"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.namespace",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/PkgIdentifier/PURL"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "alpine",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "9f7df708-9462-4c72-a7e9-61f02cf8ccaa",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "f5dbd3ed9db667040d6c375712cb774c4f2a1f49b28eaca04a754731b59f43f2"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "target.architecture",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Metadata/ImageConfig/architecture"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "reference": "alpine:3.25.1"
+        },
+        "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+        "subject_kind": "target"
+      },
+      "value": {
+        "value": "amd64",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "aa3d7fbb-1e93-4546-bd4c-bc8a034dcbbb",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "a905a41863f9d912610e1a5d83d6f1833160c4b7737685922c05858743b5432f"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "vulnerability.id",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/VulnerabilityID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "CVE-2026-124747",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "aa5fc27e-8431-40cf-8093-387875b57b7c",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"dd1f758d-0c78-4233-a082-320d6ab2f62b\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"3.25.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "85eeb0a959617f161d25b17b80834ca2f68300db3e514938bb5948fb182efbaa"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "target.os.name",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Metadata/OS/Name"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "reference": "alpine:3.25.1"
+        },
+        "discovery_ref": "dd1f758d-0c78-4233-a082-320d6ab2f62b",
+        "subject_kind": "target"
+      },
+      "value": {
+        "value": "3.25.1",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b00d641f-5c9f-408c-b1c8-99c0dffd54fc",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"7f43ca96-8737-4cae-aecc-7bad14c4d42e\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"version\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "b602860e034dea4071a57f6a07f265fbe79ab1fa991851ba1d5f92bda2e3554e"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/InstalledVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "7f43ca96-8737-4cae-aecc-7bad14c4d42e",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r9",
+        "value_type": "version"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b1a45517-aff4-487e-b3b6-4e15493deeb7",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9d34b00c-211a-4bf5-a6f0-87c250825a25\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r12\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "0dedc7c8c824249af67b17195ca97f6882fb5864f18c7d298ced05133d9571eb"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "vulnerability.fixed_version",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/FixedVersion"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "9d34b00c-211a-4bf5-a6f0-87c250825a25",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "1.38.0-r12",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b1a74a56-d1b1-46b0-af48-2e5a629e6e7f",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"4789f8d4-0332-4166-aaf5-99127d8987c1\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "9812b154218981a0a15374d241deb0b4e208c263660509c69b2d9bc7331bb69f"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.purl",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/PkgIdentifier/PURL"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "4789f8d4-0332-4166-aaf5-99127d8987c1",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b5d60ca2-ca95-4c9e-b00f-0c3a88b1faf5",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"69cdd2cd-6e37-4aad-9727-a1c57eda3e82\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"ssl_client\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "aa1fa57b81127e42ed05f23166a39c062b72807fd5eef37effb43711c0edb168"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.name",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/PkgName"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "69cdd2cd-6e37-4aad-9727-a1c57eda3e82",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "ssl_client",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b66e0d25-208a-4cd0-9d57-f41086e9af77",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "2bc7409088b78d3a7f4d18115365a394ddf1bc79fe35368556aa5776fd0ec365"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "scanner.finding",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/VulnerabilityID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "CVE-2026-124747",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b6ee7178-23be-4bd6-bfba-40f953561817",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "ce8282ea75637afe6be54aac06c7d9230dcca4dd7560901ef1a352bd3068d242"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "scanner.finding",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/VulnerabilityID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "CVE-2026-124747",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "b9a4fecf-cccb-4b4d-a479-5f639a2a822d",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"57f2f949-d19d-4f9d-a640-ceb3de242487\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "dbc2c08bd59054efb44199f2092b905e1a126bcbad5f100f8eb2a3a8cf328a34"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.purl",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/8/PkgIdentifier/PURL"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "57f2f949-d19d-4f9d-a640-ceb3de242487",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "be859748-d63c-4ad2-922d-caa98e0698cd",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "493dd75e705d715ff2e7b28d8674a1b40590814e23ed757e3de94278c80d31a2"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "vulnerability.id",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/VulnerabilityID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "CVE-2026-124747",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "c3034e97-60e4-4f03-9d33-d796d2a6d7b7",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "cf859b0ba94aff5ffe718770a507541bbe379f26e49a8bf02e5b2eb4dc6c3db7"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.ecosystem",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Type"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "alpine",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "d5c43dc3-33f3-49ad-be6c-9023eb8ebe11",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "02cb859df3392b0244e43341d5339c101ae8e0336232bf77bc6df8357e9da65b"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "scanner.finding",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/VulnerabilityID"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "CVE-2026-124747",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "dc6e595f-496e-49e3-9c87-7f32f1c0c0e9",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "65935414959f7df32bbeb3ad65b19ee2aae64fa82ff73c315d3220a3822d9c6f"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.ecosystem",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Type"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "ssl_client",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "alpine",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "4c68eadb-2180-424a-aefd-083bd3c44c19"
+      ],
+      "observation_id": "f2606ba2-1979-4b6b-b26b-057be5562379",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"823e26ef-fcc5-4d4d-a857-ddb1f6589740\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "f57995b67e3817d482261ff2431a6b224dc8eada6c4ddc6a6e371311f6dd6043"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-22T20:47:27Z",
+      "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "predicate": "component.purl",
+      "provenance": {
+        "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+        "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+        "locator": {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/4/PkgIdentifier/PURL"
+        },
+        "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+        "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+      },
+      "status": "OBSERVED",
+      "subject_proposal": {
+        "attributes": {
+          "ecosystem": "alpine",
+          "name": "busybox-binsh",
+          "namespace": "alpine",
+          "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+          "version": "1.38.0-r9"
+        },
+        "discovery_ref": "823e26ef-fcc5-4d4d-a857-ddb1f6589740",
+        "subject_kind": "component"
+      },
+      "value": {
+        "value": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+        "value_type": "string"
+      }
+    }
+  ],
+  "provider_results": [
+    {
+      "attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+      "capabilities": [
+        "scanner.trivy_json_import"
+      ],
+      "collection_metadata": {
+        "candidate_count": 3,
+        "candidate_expansion_count": 1,
+        "input_bytes": 38985,
+        "provider_execution": {
+          "attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+          "provider_name": "trivy-import",
+          "provider_result_id": "d6d79917-fb81-4f08-ac7a-3549cbf5a27e",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "01b13fcb-3529-4152-b5e3-9544ccef9ccd"
+        },
+        "reproducibility": {
+          "input_hashes": {
+            "invocation_parameters": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "f9fd890aebfd5e70153e2112960b7f707b0d5e0df35ba2579d3c03db111e67a5"
+            },
+            "trivy_report": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "c784724cd3d489cc7bf36c536ff3c02e44c49d714aa95cd4bb7e2cd9e05a5bcd"
+            }
+          },
+          "invocation_parameters": {
+            "collection_policy": {
+              "evidence_locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-03/trivy-report.json"
+              },
+              "source_locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-03/trivy-report.json"
+              },
+              "source_trust": "trusted"
+            },
+            "finding_selection": [
+              "CVE-2026-124747"
+            ],
+            "resource_limits": {
+              "max_candidate_expansions": 100,
+              "max_candidates": 1000,
+              "max_collection_duration_seconds": 30,
+              "max_download_bytes": 0,
+              "max_network_requests": 0,
+              "max_parallelism": 1,
+              "max_provider_timeout_seconds": 5,
+              "max_retries_per_task": 0,
+              "max_snapshot_bytes": 10485760
+            },
+            "target_image": {
+              "reference": "alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
+            }
+          },
+          "source_revision": "UNSPECIFIED"
+        },
+        "result_count": 1,
+        "schema_version": 2
+      },
+      "elapsed_seconds": 0.0,
+      "error_ids": [],
+      "errors": [],
+      "output": {
+        "observations": [
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "4f2020c4-59fb-41b1-b2a2-3b6ce47102b7",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "eecebd4ab53690267b74c6462830b776f4c094cb585d2c5013ca0b8cd47dda17"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.ecosystem",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Type"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "alpine",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "c3034e97-60e4-4f03-9d33-d796d2a6d7b7",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "cf859b0ba94aff5ffe718770a507541bbe379f26e49a8bf02e5b2eb4dc6c3db7"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.ecosystem",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Type"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "alpine",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "dc6e595f-496e-49e3-9c87-7f32f1c0c0e9",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "65935414959f7df32bbeb3ad65b19ee2aae64fa82ff73c315d3220a3822d9c6f"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.ecosystem",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Type"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "alpine",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "160cb0ce-0eaf-4150-82a5-5989231afbe2",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9780be19-e9a8-4d80-acbb-4c779552c615\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"busybox\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "f834478b8bc0c45d4831446941765ac1b16046e939c42668f42a65d580415fc9"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.name",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/PkgName"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "9780be19-e9a8-4d80-acbb-4c779552c615",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "busybox",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "361e88ea-eb55-49be-8a95-d5279b12a188",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9be18aa8-a09e-453b-8581-0e56b388442a\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"busybox-binsh\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "83e70d33992b5e8b81dd2496552c403fa9cbdf04b83328afcf73df12a5dfe360"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.name",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/PkgName"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "9be18aa8-a09e-453b-8581-0e56b388442a",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "busybox-binsh",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b5d60ca2-ca95-4c9e-b00f-0c3a88b1faf5",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"69cdd2cd-6e37-4aad-9727-a1c57eda3e82\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"ssl_client\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "aa1fa57b81127e42ed05f23166a39c062b72807fd5eef37effb43711c0edb168"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.name",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/PkgName"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "69cdd2cd-6e37-4aad-9727-a1c57eda3e82",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "ssl_client",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "9dee2d19-2410-4bc3-bfcb-4e397fd9cc6a",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "d5e9208d41a2e2fe1d6dcbb8c78c754b878eefc22549e57bbf9c9e01acad190a"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.namespace",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/PkgIdentifier/PURL"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "alpine",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "1268fc7a-5711-402c-8ddf-01d42f97c105",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "0c0a77b24a150328f7d1e511832dcd37414d4d28f83e8ad4ff993485ffeeb68d"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.namespace",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/PkgIdentifier/PURL"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "alpine",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "8c4d2ad4-b4c6-4f4d-b666-41dab9bf06fe",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"786ae8f4-faae-4ccf-a94b-848e26ec0dba\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"alpine\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "068e984caabaf53dedce559f523d67572ad50e9b0ff1e09346d0cb6e194834f5"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.namespace",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/PkgIdentifier/PURL"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "786ae8f4-faae-4ccf-a94b-848e26ec0dba",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "alpine",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b1a74a56-d1b1-46b0-af48-2e5a629e6e7f",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"4789f8d4-0332-4166-aaf5-99127d8987c1\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "9812b154218981a0a15374d241deb0b4e208c263660509c69b2d9bc7331bb69f"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.purl",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/PkgIdentifier/PURL"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "4789f8d4-0332-4166-aaf5-99127d8987c1",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "f2606ba2-1979-4b6b-b26b-057be5562379",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"823e26ef-fcc5-4d4d-a857-ddb1f6589740\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "f57995b67e3817d482261ff2431a6b224dc8eada6c4ddc6a6e371311f6dd6043"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.purl",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/PkgIdentifier/PURL"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "823e26ef-fcc5-4d4d-a857-ddb1f6589740",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b9a4fecf-cccb-4b4d-a479-5f639a2a822d",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"57f2f949-d19d-4f9d-a640-ceb3de242487\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "dbc2c08bd59054efb44199f2092b905e1a126bcbad5f100f8eb2a3a8cf328a34"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.purl",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/PkgIdentifier/PURL"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "57f2f949-d19d-4f9d-a640-ceb3de242487",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "77ee1231-117b-443e-bc30-b883d3800b87",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"a7dd0123-9183-4090-9977-c94a5aa4569c\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"version\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "d59a6194ee970d17722cd087a1a9cb3042aae986f2a5e64c0d8a2f158f7c1ed2"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "a7dd0123-9183-4090-9977-c94a5aa4569c",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r9",
+              "value_type": "version"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "8490ea6b-b57d-4af7-af97-d8dcfa6c3f37",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"ae77bbb8-d094-4359-87f1-7e45eb3f7f69\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"version\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "6084d542644746e0decd8b3e41a8745d827f361c17487b5fdf2925ae78db7e17"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/InstalledVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "ae77bbb8-d094-4359-87f1-7e45eb3f7f69",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r9",
+              "value_type": "version"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b00d641f-5c9f-408c-b1c8-99c0dffd54fc",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"7f43ca96-8737-4cae-aecc-7bad14c4d42e\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"version\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "b602860e034dea4071a57f6a07f265fbe79ab1fa991851ba1d5f92bda2e3554e"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "component.version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/InstalledVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "7f43ca96-8737-4cae-aecc-7bad14c4d42e",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r9",
+              "value_type": "version"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "3ddb9d03-3743-4592-97d7-0a17f2d79b95",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"ec03e157-aea7-4a57-a241-48560d939b73\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "17487ef68f9488beade500994b9ff81d108070341a5fb4ef307354910cf041a2"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "package.installed_version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "ec03e157-aea7-4a57-a241-48560d939b73",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r9",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "44adf33b-f39c-4dc0-bab4-a58ad5136a05",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9c07f1bf-ef52-40ad-ac14-79cbf026c941\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "aabff663521a7a98267fdcb708a8f2fdd182f32a4c0a3316f8655097ee9c74aa"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "package.installed_version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/InstalledVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "9c07f1bf-ef52-40ad-ac14-79cbf026c941",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r9",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "7d648765-e3df-412f-8a3e-346188360c34",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"be034d6c-577b-408d-8a0d-9d0e78587cd8\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r9\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "9876b31c8d15318a9836257b2e0bc02f36b0046be927092b449a9411b2452a31"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "package.installed_version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/InstalledVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "be034d6c-577b-408d-8a0d-9d0e78587cd8",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r9",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "d5c43dc3-33f3-49ad-be6c-9023eb8ebe11",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "02cb859df3392b0244e43341d5339c101ae8e0336232bf77bc6df8357e9da65b"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "scanner.finding",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/VulnerabilityID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "CVE-2026-124747",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b66e0d25-208a-4cd0-9d57-f41086e9af77",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "2bc7409088b78d3a7f4d18115365a394ddf1bc79fe35368556aa5776fd0ec365"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "scanner.finding",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/VulnerabilityID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "CVE-2026-124747",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b6ee7178-23be-4bd6-bfba-40f953561817",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "ce8282ea75637afe6be54aac06c7d9230dcca4dd7560901ef1a352bd3068d242"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "scanner.finding",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/VulnerabilityID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "CVE-2026-124747",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "9f7df708-9462-4c72-a7e9-61f02cf8ccaa",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "f5dbd3ed9db667040d6c375712cb774c4f2a1f49b28eaca04a754731b59f43f2"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "target.architecture",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Metadata/ImageConfig/architecture"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "reference": "alpine:3.25.1"
+              },
+              "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+              "subject_kind": "target"
+            },
+            "value": {
+              "value": "amd64",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "1d4d83dc-92ad-4471-bd4c-459884f6f385",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"7014b2af-f98c-42a0-9e64-2c4af9199cce\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"cfce4029662ad7ecde1ffa1c72e88114f7abf612f47ffe8b957ff15700d2874c\"},\"value_type\":\"digest\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "62c0d5dd20b462aaec5a210af826bbd1fec9db9b9b5edeea23b3f5067a1500b2"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "target.image.digest",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/ArtifactID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "reference": "alpine:3.25.1"
+              },
+              "discovery_ref": "7014b2af-f98c-42a0-9e64-2c4af9199cce",
+              "subject_kind": "target"
+            },
+            "value": {
+              "value": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "cfce4029662ad7ecde1ffa1c72e88114f7abf612f47ffe8b957ff15700d2874c"
+              },
+              "value_type": "digest"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "672cdcfa-ca3b-406f-8742-33fbba2385b0",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"08c498a3-7920-44b7-bc8b-1c51154dffe1\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"alpine:3.25.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "d7f117de34a80e7e7f80c5c1f6114bdf2a49df823d7c42ebea348b0d4569658e"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "target.image.reference",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/ArtifactName"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "reference": "alpine:3.25.1"
+              },
+              "discovery_ref": "08c498a3-7920-44b7-bc8b-1c51154dffe1",
+              "subject_kind": "target"
+            },
+            "value": {
+              "value": "alpine:3.25.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "aa5fc27e-8431-40cf-8093-387875b57b7c",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"dd1f758d-0c78-4233-a082-320d6ab2f62b\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"3.25.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "85eeb0a959617f161d25b17b80834ca2f68300db3e514938bb5948fb182efbaa"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "target.os.name",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Metadata/OS/Name"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "reference": "alpine:3.25.1"
+              },
+              "discovery_ref": "dd1f758d-0c78-4233-a082-320d6ab2f62b",
+              "subject_kind": "target"
+            },
+            "value": {
+              "value": "3.25.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "957419f7-cb77-4b84-a0e1-e50685ba844d",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"alpine:3.25.1\"},\"discovery_ref\":\"dd1f758d-0c78-4233-a082-320d6ab2f62b\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"3.25.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "625b24b6b9198d70b7a9573ae6d3c748a192bd40546f34a8d46ed6b95f5e9e8e"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "target.os.version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Target"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "reference": "alpine:3.25.1"
+              },
+              "discovery_ref": "dd1f758d-0c78-4233-a082-320d6ab2f62b",
+              "subject_kind": "target"
+            },
+            "value": {
+              "value": "3.25.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "691f8bca-4b4a-4233-ac15-090edf1733c5",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9d34b00c-211a-4bf5-a6f0-87c250825a25\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r12\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "853619bd981de1eb76051f7ef95e95c43ef2d3f2121d5a9dd8baaa9f6544a982"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "vulnerability.fixed_version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/FixedVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "9d34b00c-211a-4bf5-a6f0-87c250825a25",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r12",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "b1a45517-aff4-487e-b3b6-4e15493deeb7",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9d34b00c-211a-4bf5-a6f0-87c250825a25\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r12\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "0dedc7c8c824249af67b17195ca97f6882fb5864f18c7d298ced05133d9571eb"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "vulnerability.fixed_version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/FixedVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "9d34b00c-211a-4bf5-a6f0-87c250825a25",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r12",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "485b3b08-0f61-4ce0-bf28-1dec4ec8d69b",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"9d34b00c-211a-4bf5-a6f0-87c250825a25\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"1.38.0-r12\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "ff8bed328f574aa4964bac781a20c6c2df0aef560efee2cf3693fdfe9f5793b0"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "vulnerability.fixed_version",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/FixedVersion"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "9d34b00c-211a-4bf5-a6f0-87c250825a25",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "1.38.0-r12",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "aa3d7fbb-1e93-4546-bd4c-bc8a034dcbbb",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "a905a41863f9d912610e1a5d83d6f1833160c4b7737685922c05858743b5432f"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "vulnerability.id",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/0/VulnerabilityID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "CVE-2026-124747",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "be859748-d63c-4ad2-922d-caa98e0698cd",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"busybox-binsh\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "493dd75e705d715ff2e7b28d8674a1b40590814e23ed757e3de94278c80d31a2"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "vulnerability.id",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/4/VulnerabilityID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "busybox-binsh",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "CVE-2026-124747",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "4c68eadb-2180-424a-aefd-083bd3c44c19"
+            ],
+            "observation_id": "37eabd99-0555-4c7d-8053-86e17215ecb3",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/8/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"alpine\",\"name\":\"ssl_client\",\"namespace\":\"alpine\",\"purl\":\"pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1\",\"version\":\"1.38.0-r9\"},\"discovery_ref\":\"f9853349-d555-445d-b17e-880c57ee0f8b\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2026-124747\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "04ff88a264b5f316dd0156de3ee5a8e458b8966e48140c2c4869faf32144887d"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-22T20:47:27Z",
+            "origin_attempt_id": "ef5af5fa-5f51-4816-8259-231e5e698c7a",
+            "predicate": "vulnerability.id",
+            "provenance": {
+              "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+              "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+              "locator": {
+                "kind": "json_pointer",
+                "value": "/Results/0/Vulnerabilities/8/VulnerabilityID"
+              },
+              "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+              "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba"
+            },
+            "status": "OBSERVED",
+            "subject_proposal": {
+              "attributes": {
+                "ecosystem": "alpine",
+                "name": "ssl_client",
+                "namespace": "alpine",
+                "purl": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1",
+                "version": "1.38.0-r9"
+              },
+              "discovery_ref": "f9853349-d555-445d-b17e-880c57ee0f8b",
+              "subject_kind": "component"
+            },
+            "value": {
+              "value": "CVE-2026-124747",
+              "value_type": "string"
+            }
+          }
+        ],
+        "output_type": "observation_batch"
+      },
+      "provider_name": "trivy-import",
+      "provider_result_id": "d6d79917-fb81-4f08-ac7a-3549cbf5a27e",
+      "provider_version": "0.1.0",
+      "raw_snapshot_ids": [
+        "ee82f10b-5584-40e9-b6db-b764de162421"
+      ],
+      "status": "COLLECTED",
+      "task_id": "01b13fcb-3529-4152-b5e3-9544ccef9ccd",
+      "warning_ids": [],
+      "warnings": []
+    }
+  ],
+  "request": {
+    "constraints": [],
+    "contract_version": "1.0.0",
+    "limits": {
+      "max_candidate_expansions": 100,
+      "max_candidates": 1000,
+      "max_collection_duration_seconds": 30,
+      "max_download_bytes": 0,
+      "max_network_requests": 0,
+      "max_parallelism": 1,
+      "max_provider_timeout_seconds": 5,
+      "max_retries_per_task": 0,
+      "max_snapshot_bytes": 10485760,
+      "max_tasks": 1,
+      "used_candidate_expansions": 1,
+      "used_candidates": 3,
+      "used_download_bytes": 0,
+      "used_network_requests": 0,
+      "used_snapshot_bytes": 38985,
+      "used_tasks": 1
+    },
+    "policy_version": "1.0.0",
+    "predicate_registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+    "read_only": true,
+    "request_id": "473ccdce-3432-4ad1-a429-4681764bccbb",
+    "requested_at": "2026-12-22T20:47:27Z",
+    "requested_predicates": [
+      "component.ecosystem",
+      "component.location",
+      "component.name",
+      "component.namespace",
+      "component.purl",
+      "component.version",
+      "package.installed_version",
+      "scanner.finding",
+      "target.architecture",
+      "target.image.digest",
+      "target.image.reference",
+      "target.os.name",
+      "target.os.version",
+      "vulnerability.affected_range",
+      "vulnerability.fixed_version",
+      "vulnerability.id"
+    ],
+    "scanner": {
+      "database_identity": null,
+      "result_ref": "urn:kalama:standalone-evidence-collector:input:trivy-report",
+      "scanner_id": "trivy",
+      "scanner_version": null
+    },
+    "scope": {
+      "component_instance_selectors": [],
+      "finding_selectors": [],
+      "mode": "SELECTED",
+      "vulnerability_selectors": [
+        "CVE-2026-124747"
+      ]
+    },
+    "target": {
+      "identity_id": "ed6e29cb-7468-438b-bf5e-6ba58cec62e2",
+      "identity_kind": "target"
+    },
+    "target_reference": {
+      "expected_image_identity": null,
+      "requested_reference": "alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
+    },
+    "task_definitions": [
+      {
+        "name": "trivy-import",
+        "prerequisites": [],
+        "provider_id": "trivy-import",
+        "provider_kind": "scanner",
+        "provider_version": "0.1.0",
+        "read_only": true,
+        "requested_predicates": [
+          "target.image.reference",
+          "target.image.digest",
+          "target.os.name",
+          "target.os.version",
+          "target.architecture",
+          "component.ecosystem",
+          "component.namespace",
+          "component.name",
+          "component.version",
+          "component.purl",
+          "component.location",
+          "vulnerability.id",
+          "vulnerability.affected_range",
+          "vulnerability.fixed_version",
+          "scanner.finding",
+          "package.installed_version"
+        ],
+        "retry_policy": {
+          "max_attempts": 1
+        },
+        "task_definition_id": "8e3fd345-a084-4960-bb8f-5372cf70c499",
+        "timeout_seconds": 1
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "acquisition_event_id": "8fd312da-1f4b-4b11-bfb7-4253d5363cc8",
+      "captured_at": "2026-12-22T20:47:27Z",
+      "content_identity_id": "81f9c89d-eef8-4830-8ac0-414c822b932e",
+      "snapshot_identity_id": "ee82f10b-5584-40e9-b6db-b764de162421",
+      "snapshot_key": {
+        "canonical_form": "{\"acquisition\":\"8fd312da-1f4b-4b11-bfb7-4253d5363cc8\",\"content\":\"c784724cd3d489cc7bf36c536ff3c02e44c49d714aa95cd4bb7e2cd9e05a5bcd\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "84b3657af2f325cadd7f8dc62b50f050ffcde4e37e1fe5c0967d859d29c7fc1c"
+        },
+        "key_type": "snapshot"
+      },
+      "snapshot_type": "raw"
+    }
+  ],
+  "sources": [
+    {
+      "authority": "trivy-import",
+      "locator": {
+        "kind": "file_path",
+        "value": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-03/trivy-report.json"
+      },
+      "provider_name": "trivy-import",
+      "provider_version": "0.1.0",
+      "source_identity_id": "7006d3d1-ed7c-48a9-a838-9851358434ba",
+      "source_key": {
+        "canonical_form": "{\"authority\":\"trivy-import\",\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-03/trivy-report.json\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "02a4e8e0b71c27c4f4f316aaf064f9d28d069cd2fcf3936a0c8d04575ecac924"
+        },
+        "key_type": "source"
+      },
+      "source_type": "scanner",
+      "trust": "trusted"
+    }
+  ],
+  "tasks": [
+    {
+      "attempt_ids": [
+        "ef5af5fa-5f51-4816-8259-231e5e698c7a"
+      ],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"8e3fd345-a084-4960-bb8f-5372cf70c499\",\"request\":\"473ccdce-3432-4ad1-a429-4681764bccbb\",\"target\":\"ed6e29cb-7468-438b-bf5e-6ba58cec62e2\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "50ff04f9a0ecf05ae30d706cb7b449e7b67d31c1eabe9d8b47e3e4b7ab29d5f5"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [],
+      "request_id": "473ccdce-3432-4ad1-a429-4681764bccbb",
+      "state": "COLLECTED",
+      "target": {
+        "identity_id": "ed6e29cb-7468-438b-bf5e-6ba58cec62e2",
+        "identity_kind": "target"
+      },
+      "task_definition_id": "8e3fd345-a084-4960-bb8f-5372cf70c499",
+      "task_id": "01b13fcb-3529-4152-b5e3-9544ccef9ccd"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,15 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.1-full-upgrade",
+  "cve": "CVE-2019-3462",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": ["apt"],
+  "reason": "The evidence identifies apt 1.0.9.8.3 as affected and reports a fixed version, but the user-authoritative fix_source, component_origin, and fix_selection_policy controls are unset. Verification checks for applicability, authenticity, freshness, identity, and integrity were not completed, so no remediation script is justified.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Set and confirm the user-authoritative fix_source, component_origin, and fix_selection_policy controls.",
+    "Verify repository signing trust and candidate applicability for the target before execution.",
+    "Complete applicability, authenticity, freshness, identity, and integrity checks for the supplied evidence."
+  ],
+  "human_review_required": true
+}

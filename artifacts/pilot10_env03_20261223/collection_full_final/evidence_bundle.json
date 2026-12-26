@@ -1,0 +1,1237 @@
+{
+  "acquisitions": [
+    {
+      "acquisition_event_id": "8093787f-6fed-471b-bc0c-ee93a7ad7270",
+      "attempt": 1,
+      "completed_at": "2026-12-23T04:51:13Z",
+      "method": "read",
+      "notes": "caller-supplied Trivy report; no Docker or network acquisition performed",
+      "request_fingerprint": {
+        "canonical_form": "{\"content\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"b05888f6104539a7ec42565b0c42a887889865cacb2e17a1a8602f399de06075\"},\"request_id\":\"28356311-8b45-4bab-8ebf-a9835133457c\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "99a0b7c46c97c0cd2f58efac08d13f6e20b23dc5981f38cda3536e3f37dc9790"
+        },
+        "key_type": "request"
+      },
+      "request_id": "28356311-8b45-4bab-8ebf-a9835133457c",
+      "source_identity_id": "210fb1f4-204c-426f-b5c3-0a1bdf66417c",
+      "started_at": "2026-12-23T04:51:13Z",
+      "status": "succeeded",
+      "transport": "manual"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "ba85142e-0393-4f01-9107-9205a13997a4",
+      "completed_at": "2026-12-23T04:51:19.378650Z",
+      "error_ids": [
+        "7a803dee-bde3-4487-9b94-a8b2e5b8ef40"
+      ],
+      "fact_publication": "REJECTED",
+      "ordinal": 1,
+      "provider_result_id": "81e638d5-f049-4f40-98bf-17915a3f48ff",
+      "published": false,
+      "started_at": "2026-12-23T04:51:17.476862Z",
+      "state": "FAILED",
+      "task_id": "0818dc34-dd60-4244-aeb9-df2b20fcc430"
+    }
+  ],
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "value": "2df5967486776619f476b19b117cb742210bae72ceb4e77d5d7e32b523f32854"
+  },
+  "bundle_id": "4a986d39-319d-4f81-8411-2d51058724b4",
+  "canonical_digest_spec": {
+    "algorithm": "sha256",
+    "array_order": "SCHEMA_DECLARED_ORDER;_SET_FIELDS_SORTED_BY_TYPED_KEY",
+    "bundle_digest_excluded": true,
+    "canonicalization": "KALAMA-CANONICAL-JSON-V1",
+    "encoding": "hex",
+    "excluded_paths": [
+      "/bundle_digest"
+    ],
+    "included_paths": [
+      "/bundle_id",
+      "/contract_version",
+      "/created_at",
+      "/collection_status",
+      "/request",
+      "/identities",
+      "/sources",
+      "/acquisitions",
+      "/contents",
+      "/snapshots",
+      "/evidence_references",
+      "/observations",
+      "/fact_registry",
+      "/tasks",
+      "/attempts",
+      "/provider_results",
+      "/errors",
+      "/warnings"
+    ],
+    "object_key_order": "LEXICOGRAPHIC_UNICODE_CODEPOINT"
+  },
+  "collection_status": "FAILED",
+  "contents": [
+    {
+      "byte_length": 71076222,
+      "content_identity_id": "e6e08a7f-7242-490b-8404-19e2bf02194f",
+      "content_key": {
+        "canonical_form": "{\"sha256\":\"b05888f6104539a7ec42565b0c42a887889865cacb2e17a1a8602f399de06075\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "0cd709ef84ba526c6cb969552c22d198d7de5ca8b31dad64fd3e897abff56f4c"
+        },
+        "key_type": "content"
+      },
+      "digest": {
+        "algorithm": "sha256",
+        "encoding": "hex",
+        "value": "b05888f6104539a7ec42565b0c42a887889865cacb2e17a1a8602f399de06075"
+      },
+      "media_type": "application/json",
+      "representation": "raw"
+    }
+  ],
+  "contract_version": "2.0.0",
+  "created_at": "2026-12-23T04:51:13Z",
+  "errors": [
+    {
+      "code": "POLICY_BLOCKED",
+      "error_id": "7a803dee-bde3-4487-9b94-a8b2e5b8ef40",
+      "message": "Trivy document contains executable or patch content",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "provider_name": "trivy-import",
+      "severity": "error",
+      "task_id": "0818dc34-dd60-4244-aeb9-df2b20fcc430"
+    },
+    {
+      "code": "PREREQUISITE_UNSATISFIED",
+      "error_id": "98053f59-86af-43fe-8845-6f378b31155b",
+      "message": "typed prerequisite is not satisfied",
+      "occurred_at": "2026-12-23T04:51:19.378843Z",
+      "retryable": false,
+      "severity": "error",
+      "task_id": "012340b6-1929-44ee-9bc6-e989a63b57f0"
+    },
+    {
+      "code": "POLICY_BLOCKED",
+      "error_id": "9ab07ce0-e420-4d31-8ecb-01b0d259ae43",
+      "message": "local path is outside the allowlist: Debian repository metadata context does not match target distribution, release, or architecture",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "retryable": false,
+      "severity": "error"
+    },
+    {
+      "code": "PREREQUISITE_UNSATISFIED",
+      "error_id": "b7c02781-adaa-4b01-b96e-b25b800ac3c5",
+      "message": "typed prerequisite is not satisfied",
+      "occurred_at": "2026-12-23T04:51:19.378954Z",
+      "retryable": false,
+      "severity": "error",
+      "task_id": "e6d31b8e-50d4-4a51-a09a-df6461fea774"
+    }
+  ],
+  "evidence_references": [
+    {
+      "acquisition_event_id": "8093787f-6fed-471b-bc0c-ee93a7ad7270",
+      "content_identity_id": "e6e08a7f-7242-490b-8404-19e2bf02194f",
+      "evidence_reference_id": "b3be8606-f780-41e3-b74c-f648cc206190",
+      "locator": {
+        "kind": "file_path",
+        "value": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/pilot10_env03_20261223/scan/trivy_report.json"
+      },
+      "snapshot_identity_id": "324082b0-ab48-450c-9301-b59a3c72aeb1",
+      "source_identity_id": "210fb1f4-204c-426f-b5c3-0a1bdf66417c"
+    }
+  ],
+  "fact_registry": {
+    "facts": [],
+    "predicate_registry": {
+      "predicates": {
+        "artifact.digest": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.digest",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "digest"
+          ]
+        },
+        "artifact.media_type": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.media_type",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "artifact.signature": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.signature",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "artifact.url": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.url",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "build.command": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "build.command",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "build.result": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "build.result",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "collection.completeness": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "collection.completeness",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "collection.freshness": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "collection.freshness",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.ecosystem": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.ecosystem",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.location": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.location",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.name",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.namespace": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.namespace",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.purl": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.purl",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "component.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "version"
+          ]
+        },
+        "container.identifier": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "container.identifier",
+          "required_provenance": true,
+          "subject_type": "CONTAINER",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.constraint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.constraint",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.graph": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.graph",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "object"
+          ]
+        },
+        "dependency.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.name",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "version"
+          ]
+        },
+        "dockerfile.path": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dockerfile.path",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.available_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.available_version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.installed_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.installed_version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.manager": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.manager",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.repository": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.repository",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "policy.constraint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "policy.constraint",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "object"
+          ]
+        },
+        "repository.channel": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.channel",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "repository.distribution": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.distribution",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "repository.package_available": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.package_available",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "boolean"
+          ]
+        },
+        "repository.url": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.url",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "repository.version_available": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.version_available",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "boolean"
+          ]
+        },
+        "runtime.endpoint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.endpoint",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.library": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.library",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.process": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.process",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.version",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "version"
+          ]
+        },
+        "scanner.finding": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "scanner.finding",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "object"
+          ]
+        },
+        "source.checksum": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.checksum",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.commit": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.commit",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.modified_at": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.modified_at",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.path": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.path",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.release": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.release",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.architecture": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.architecture",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.identity": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.identity",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.image.digest": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.image.digest",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.image.reference": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.image.reference",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.os.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.os.name",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.os.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.os.version",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.affected_range": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.affected_range",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.fixed_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.fixed_version",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.id": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.id",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        }
+      },
+      "registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+      "version": "2.0.0"
+    },
+    "registry_instance_id": "d4594c52-7c32-453a-a62c-a6dab64774d3",
+    "relations": []
+  },
+  "identities": {
+    "candidates": [
+      {
+        "candidate_id": "4083882c-17fa-4b4e-ad1a-7cf07dd479c1",
+        "candidate_key": {
+          "canonical_form": "{\"ecosystem\":\"deb\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.56-1~deb11u1?arch=amd64&distro=debian-11.5\",\"version\":\"2.4.56-1~deb11u1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "081061f348d36b6c4002aa89543a320e1f145828e39f4a35bf39b835a5ca850e"
+          },
+          "key_type": "candidate"
+        },
+        "candidate_type": "package",
+        "display_name": "apache2",
+        "ecosystem": "deb",
+        "name": "apache2",
+        "namespace": "debian",
+        "purl": "pkg:deb/debian/apache2@2.4.56-1~deb11u1?arch=amd64&distro=debian-11.5",
+        "version": "2.4.56-1~deb11u1"
+      },
+      {
+        "candidate_id": "fb530e60-210b-4fe5-bb0a-1f93e0aa0767",
+        "candidate_key": {
+          "canonical_form": "{\"ecosystem\":\"deb\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5\",\"version\":\"2.4.54-1~deb11u1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "b3ce29a07bb1d84ab0b8aed4b1533cce28dba83c09d0f9b9f0b5898dde99a478"
+          },
+          "key_type": "candidate"
+        },
+        "candidate_type": "package",
+        "display_name": "apache2",
+        "ecosystem": "deb",
+        "name": "apache2",
+        "namespace": "debian",
+        "purl": "pkg:deb/debian/apache2@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5",
+        "version": "2.4.54-1~deb11u1"
+      }
+    ],
+    "resources": [
+      {
+        "candidate_id": "4083882c-17fa-4b4e-ad1a-7cf07dd479c1",
+        "locator": {
+          "kind": "provider_record",
+          "value": "trivy:component:5dc7f720-0883-4fb8-ad86-eb68d61bb8ec"
+        },
+        "resource_id": "252075d7-97a9-401d-8083-8945d44cbcde",
+        "resource_key": {
+          "canonical_form": "{\"candidate_id\":\"4083882c-17fa-4b4e-ad1a-7cf07dd479c1\",\"locator\":{\"kind\":\"provider_record\",\"value\":\"trivy:component:5dc7f720-0883-4fb8-ad86-eb68d61bb8ec\"}}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "8cdbacaff49044e825b69bcf01af0722aa7588cfac9f55eb28776448cb01e241"
+          },
+          "key_type": "resource"
+        },
+        "resource_type": "package"
+      },
+      {
+        "candidate_id": "fb530e60-210b-4fe5-bb0a-1f93e0aa0767",
+        "locator": {
+          "kind": "provider_record",
+          "value": "trivy:component:5dc7f720-0883-4fb8-ad86-eb68d61bb8ec"
+        },
+        "resource_id": "3d44dfe1-42cb-4b53-a37b-2756f5714f46",
+        "resource_key": {
+          "canonical_form": "{\"candidate_id\":\"fb530e60-210b-4fe5-bb0a-1f93e0aa0767\",\"locator\":{\"kind\":\"provider_record\",\"value\":\"trivy:component:5dc7f720-0883-4fb8-ad86-eb68d61bb8ec\"}}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "0e1fb6fb3633ce511c6d631c898ad96560f1d02332843669066c55745bf7fe72"
+          },
+          "key_type": "resource"
+        },
+        "resource_type": "package"
+      }
+    ],
+    "subjects": [
+      {
+        "display_name": "apache2-utils",
+        "identity_key": {
+          "canonical_form": "{\"ecosystem\":\"debian\",\"kind\":\"component\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5\",\"version\":\"2.4.54-1~deb11u1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "fa51ecd4213499dfb84283247b770b219a960f087a07599a07be11cd6d6fd697"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "00dbc92f-97cd-4dd7-af26-fe6bbaefe9aa",
+        "subject_kind": "component"
+      },
+      {
+        "display_name": "vulhub/php:7.4.33-apache",
+        "identity_key": {
+          "canonical_form": "{\"architecture\":\"amd64\",\"image_id\":\"sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241\",\"kind\":\"image\",\"os\":{\"EOSL\":true,\"Family\":\"debian\",\"Name\":\"11.5\"},\"reference\":\"vulhub/php:7.4.33-apache\",\"trivy_artifact_id\":\"sha256:e9efdcf55505c3bf57f09a8391666cdc22c8ad6a4f0f6c00ef213ca44174a913\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "87e9643640eb57df5fc8f7380ea3eeea3ac129ca4c838a7c09bc9cc75c903dcd"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "22b5e92a-2171-4649-bfdb-0b1e73f77c76",
+        "subject_kind": "image"
+      },
+      {
+        "display_name": "apache2-bin",
+        "identity_key": {
+          "canonical_form": "{\"ecosystem\":\"debian\",\"kind\":\"component\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5\",\"version\":\"2.4.54-1~deb11u1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "b860ee33fd58c1745ab3434adc7230e43f169a6c94586002f1962fd17aa92871"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "29a5bb12-e35a-41be-a8c8-32d175eb9e8f",
+        "subject_kind": "component"
+      },
+      {
+        "display_name": "apache2",
+        "identity_key": {
+          "canonical_form": "{\"ecosystem\":\"debian\",\"kind\":\"component\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.54-1~deb11u1?arch=amd64&distro=debian-11.5\",\"version\":\"2.4.54-1~deb11u1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "14663056f065fab7551d278723d422a8e03859bff124743b780be16ce0b8267a"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "5dc7f720-0883-4fb8-ad86-eb68d61bb8ec",
+        "subject_kind": "component"
+      },
+      {
+        "display_name": "apache2-data",
+        "identity_key": {
+          "canonical_form": "{\"ecosystem\":\"debian\",\"kind\":\"component\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.54-1~deb11u1?arch=all&distro=debian-11.5\",\"version\":\"2.4.54-1~deb11u1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "b969bb26b666f85a1944d67587f6254d866950511cfc95534033cda118e17c44"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "dba58968-c60a-438a-8508-aa8634be69f2",
+        "subject_kind": "component"
+      }
+    ]
+  },
+  "observations": [],
+  "provider_results": [
+    {
+      "attempt_id": "ba85142e-0393-4f01-9107-9205a13997a4",
+      "capabilities": [
+        "scanner.trivy_json_import"
+      ],
+      "collection_metadata": {
+        "provider_execution": {
+          "attempt_id": "ba85142e-0393-4f01-9107-9205a13997a4",
+          "provider_name": "trivy-import",
+          "provider_result_id": "81e638d5-f049-4f40-98bf-17915a3f48ff",
+          "provider_version": "0.1.0",
+          "status": "FAILED",
+          "task_id": "0818dc34-dd60-4244-aeb9-df2b20fcc430"
+        },
+        "reproducibility": {
+          "input_hashes": {
+            "invocation_parameters": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "aed3786fba02c7b46ac3cfb6140d0626925f6da27f3dcac0bf628874d122159a"
+            },
+            "trivy_report": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "b05888f6104539a7ec42565b0c42a887889865cacb2e17a1a8602f399de06075"
+            }
+          },
+          "invocation_parameters": {
+            "collection_policy": {
+              "acquisition": {
+                "debian_repository_metadata": {
+                  "allowed_http_hosts": [
+                    "archive.debian.org"
+                  ],
+                  "architecture": "amd64",
+                  "distribution": "debian",
+                  "release": "11",
+                  "urls": [
+                    "https://archive.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"
+                  ]
+                },
+                "enabled": true,
+                "package": {
+                  "allow_network": true
+                }
+              },
+              "automatic_acquisition": true,
+              "evidence_locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/pilot10_env03_20261223/scan/trivy_report.json"
+              },
+              "provider_limits": {
+                "trivy-import": {
+                  "timeout_seconds": 60
+                }
+              },
+              "read_only": true,
+              "relation_production": {
+                "advisory_host": "security-tracker.debian.org",
+                "advisory_urls": [
+                  "https://security-tracker.debian.org/tracker/CVE-2022-36760"
+                ],
+                "enabled": true
+              },
+              "source_locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/pilot10_env03_20261223/scan/trivy_report.json"
+              },
+              "source_trust": "trusted"
+            },
+            "finding_selection": [
+              "CVE-2022-36760"
+            ],
+            "resource_limits": {
+              "max_candidate_expansions": 10,
+              "max_candidates": 10,
+              "max_collection_duration_seconds": 180,
+              "max_download_bytes": 4194304,
+              "max_network_requests": 8,
+              "max_parallelism": 1,
+              "max_provider_timeout_seconds": 120,
+              "max_retries_per_task": 0,
+              "max_snapshot_bytes": 134217728
+            },
+            "target_image": {
+              "architecture": "amd64",
+              "identity_kind": "image",
+              "image_id": "sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241",
+              "os": {
+                "EOSL": true,
+                "Family": "debian",
+                "Name": "11.5"
+              },
+              "reference": "vulhub/php:7.4.33-apache",
+              "trivy_artifact_id": "sha256:e9efdcf55505c3bf57f09a8391666cdc22c8ad6a4f0f6c00ef213ca44174a913"
+            }
+          },
+          "source_revision": "UNSPECIFIED"
+        }
+      },
+      "elapsed_seconds": 0.0,
+      "error_ids": [
+        "7a803dee-bde3-4487-9b94-a8b2e5b8ef40"
+      ],
+      "errors": [
+        {
+          "code": "POLICY_BLOCKED",
+          "error_id": "7a803dee-bde3-4487-9b94-a8b2e5b8ef40",
+          "message": "Trivy document contains executable or patch content",
+          "occurred_at": "2026-12-23T04:51:13Z",
+          "provider_name": "trivy-import",
+          "severity": "error",
+          "task_id": "0818dc34-dd60-4244-aeb9-df2b20fcc430"
+        }
+      ],
+      "output": {
+        "observations": [],
+        "output_type": "observation_batch"
+      },
+      "provider_name": "trivy-import",
+      "provider_result_id": "81e638d5-f049-4f40-98bf-17915a3f48ff",
+      "provider_version": "0.1.0",
+      "raw_snapshot_ids": [
+        "324082b0-ab48-450c-9301-b59a3c72aeb1"
+      ],
+      "status": "FAILED",
+      "task_id": "0818dc34-dd60-4244-aeb9-df2b20fcc430",
+      "warning_ids": [],
+      "warnings": []
+    }
+  ],
+  "request": {
+    "constraints": [],
+    "contract_version": "2.0.0",
+    "limits": {
+      "max_candidate_expansions": 10,
+      "max_candidates": 10,
+      "max_collection_duration_seconds": 180,
+      "max_download_bytes": 4194304,
+      "max_network_requests": 8,
+      "max_parallelism": 1,
+      "max_provider_timeout_seconds": 120,
+      "max_retries_per_task": 0,
+      "max_snapshot_bytes": 134217728,
+      "max_tasks": 3,
+      "used_candidate_expansions": 0,
+      "used_candidates": 0,
+      "used_download_bytes": 0,
+      "used_network_requests": 0,
+      "used_snapshot_bytes": 0,
+      "used_tasks": 3
+    },
+    "policy_version": "1.0.0",
+    "predicate_registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+    "read_only": true,
+    "request_id": "28356311-8b45-4bab-8ebf-a9835133457c",
+    "requested_at": "2026-12-23T04:51:13Z",
+    "requested_predicates": [
+      "component.ecosystem",
+      "component.location",
+      "component.name",
+      "component.namespace",
+      "component.purl",
+      "component.version",
+      "package.installed_version",
+      "scanner.finding",
+      "target.architecture",
+      "target.image.digest",
+      "target.image.reference",
+      "target.os.name",
+      "target.os.version",
+      "vulnerability.affected_range",
+      "vulnerability.fixed_version",
+      "vulnerability.id"
+    ],
+    "scanner": {
+      "database_identity": null,
+      "result_ref": "urn:kalama:standalone-evidence-collector:input:trivy-report",
+      "scanner_id": "trivy",
+      "scanner_version": null
+    },
+    "scope": {
+      "component_instance_selectors": [],
+      "finding_selectors": [],
+      "mode": "SELECTED",
+      "vulnerability_selectors": [
+        "CVE-2022-36760"
+      ]
+    },
+    "target": {
+      "identity_id": "22b5e92a-2171-4649-bfdb-0b1e73f77c76",
+      "identity_kind": "image"
+    },
+    "target_reference": {
+      "expected_image_identity": "sha256:e9efdcf55505c3bf57f09a8391666cdc22c8ad6a4f0f6c00ef213ca44174a913",
+      "requested_reference": "vulhub/php:7.4.33-apache"
+    },
+    "task_definitions": [
+      {
+        "name": "Acquire component-identity",
+        "prerequisites": [
+          {
+            "kind": "task",
+            "task_definition_id": "aa6c7462-3c34-4f4c-99b9-db39ccb900f2"
+          }
+        ],
+        "provider_id": "component-identity",
+        "provider_kind": "package_manager",
+        "provider_version": "1.0.0",
+        "read_only": true,
+        "requested_predicates": [
+          "component.ecosystem",
+          "component.namespace",
+          "component.name",
+          "component.version",
+          "component.purl",
+          "component.location"
+        ],
+        "retry_policy": {
+          "max_attempts": 1
+        },
+        "task_definition_id": "19a908e3-807e-43b1-9bf3-8ce733d79642",
+        "timeout_seconds": 1
+      },
+      {
+        "name": "Acquire trivy-import",
+        "prerequisites": [],
+        "provider_id": "trivy-import",
+        "provider_kind": "scanner",
+        "provider_version": "0.1.0",
+        "read_only": true,
+        "requested_predicates": [
+          "target.image.reference",
+          "target.image.digest",
+          "target.os.name",
+          "target.os.version",
+          "target.architecture",
+          "component.ecosystem",
+          "component.namespace",
+          "component.name",
+          "component.version",
+          "component.purl",
+          "component.location",
+          "vulnerability.id",
+          "vulnerability.affected_range",
+          "vulnerability.fixed_version",
+          "scanner.finding",
+          "package.installed_version"
+        ],
+        "retry_policy": {
+          "max_attempts": 1
+        },
+        "task_definition_id": "aa6c7462-3c34-4f4c-99b9-db39ccb900f2",
+        "timeout_seconds": 60
+      },
+      {
+        "name": "Acquire trivy-image-binding",
+        "prerequisites": [
+          {
+            "kind": "task",
+            "task_definition_id": "aa6c7462-3c34-4f4c-99b9-db39ccb900f2"
+          }
+        ],
+        "provider_id": "trivy-image-binding",
+        "provider_kind": "scanner",
+        "provider_version": "0.1.0",
+        "read_only": true,
+        "requested_predicates": [
+          "target.image.digest",
+          "target.image.reference"
+        ],
+        "retry_policy": {
+          "max_attempts": 1
+        },
+        "task_definition_id": "ada43e26-eff4-4927-9950-fc140102aab8",
+        "timeout_seconds": 1
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "acquisition_event_id": "8093787f-6fed-471b-bc0c-ee93a7ad7270",
+      "captured_at": "2026-12-23T04:51:13Z",
+      "content_identity_id": "e6e08a7f-7242-490b-8404-19e2bf02194f",
+      "snapshot_identity_id": "324082b0-ab48-450c-9301-b59a3c72aeb1",
+      "snapshot_key": {
+        "canonical_form": "{\"acquisition\":\"8093787f-6fed-471b-bc0c-ee93a7ad7270\",\"content\":\"b05888f6104539a7ec42565b0c42a887889865cacb2e17a1a8602f399de06075\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "120f74341c1e09a4c9fb2b4dec5f75eb4bb9231c5cf84a0d324cc4631e21c94c"
+        },
+        "key_type": "snapshot"
+      },
+      "snapshot_type": "raw"
+    }
+  ],
+  "sources": [
+    {
+      "authority": "trivy-import",
+      "locator": {
+        "kind": "file_path",
+        "value": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/pilot10_env03_20261223/scan/trivy_report.json"
+      },
+      "provider_name": "trivy-import",
+      "provider_version": "0.1.0",
+      "source_identity_id": "210fb1f4-204c-426f-b5c3-0a1bdf66417c",
+      "source_key": {
+        "canonical_form": "{\"authority\":\"trivy-import\",\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/pilot10_env03_20261223/scan/trivy_report.json\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "2425f22500a85679ece2302ae8352c7858e65fbf07df0a645893815e05a2ad50"
+        },
+        "key_type": "source"
+      },
+      "source_type": "scanner",
+      "trust": "trusted"
+    }
+  ],
+  "tasks": [
+    {
+      "attempt_ids": [],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"19a908e3-807e-43b1-9bf3-8ce733d79642\",\"request\":\"28356311-8b45-4bab-8ebf-a9835133457c\",\"target\":\"22b5e92a-2171-4649-bfdb-0b1e73f77c76\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "4fe579efb9859b1dfb4d016f93654dc874d31bd228a437ba9b1b5b3cb9915996"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [
+        {
+          "kind": "task",
+          "task_definition_id": "aa6c7462-3c34-4f4c-99b9-db39ccb900f2"
+        }
+      ],
+      "request_id": "28356311-8b45-4bab-8ebf-a9835133457c",
+      "state": "BLOCKED",
+      "target": {
+        "identity_id": "22b5e92a-2171-4649-bfdb-0b1e73f77c76",
+        "identity_kind": "image"
+      },
+      "task_definition_id": "19a908e3-807e-43b1-9bf3-8ce733d79642",
+      "task_id": "012340b6-1929-44ee-9bc6-e989a63b57f0"
+    },
+    {
+      "attempt_ids": [
+        "ba85142e-0393-4f01-9107-9205a13997a4"
+      ],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"aa6c7462-3c34-4f4c-99b9-db39ccb900f2\",\"request\":\"28356311-8b45-4bab-8ebf-a9835133457c\",\"target\":\"22b5e92a-2171-4649-bfdb-0b1e73f77c76\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "04c4de0e4d111f0e8c73266e3ac06f16a86865ac4fedc5cad71a65a0d28bdb0a"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [],
+      "request_id": "28356311-8b45-4bab-8ebf-a9835133457c",
+      "state": "FAILED",
+      "target": {
+        "identity_id": "22b5e92a-2171-4649-bfdb-0b1e73f77c76",
+        "identity_kind": "image"
+      },
+      "task_definition_id": "aa6c7462-3c34-4f4c-99b9-db39ccb900f2",
+      "task_id": "0818dc34-dd60-4244-aeb9-df2b20fcc430"
+    },
+    {
+      "attempt_ids": [],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"ada43e26-eff4-4927-9950-fc140102aab8\",\"request\":\"28356311-8b45-4bab-8ebf-a9835133457c\",\"target\":\"22b5e92a-2171-4649-bfdb-0b1e73f77c76\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "127b6031e35cfac340149901a35c905f8e3bf86d2d72873ce3a043724d04545d"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [
+        {
+          "kind": "task",
+          "task_definition_id": "aa6c7462-3c34-4f4c-99b9-db39ccb900f2"
+        }
+      ],
+      "request_id": "28356311-8b45-4bab-8ebf-a9835133457c",
+      "state": "BLOCKED",
+      "target": {
+        "identity_id": "22b5e92a-2171-4649-bfdb-0b1e73f77c76",
+        "identity_kind": "image"
+      },
+      "task_definition_id": "ada43e26-eff4-4927-9950-fc140102aab8",
+      "task_id": "e6d31b8e-50d4-4a51-a09a-df6461fea774"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "package-context: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "warning_id": "30feb32a-ddb1-49ae-b629-6ae19ec930e7"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "acquisition: package.installed_version: package database unavailable",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "warning_id": "951c252c-4378-4b8f-a47c-53aaeb416052"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "no allowlisted dpkg/apk/rpm database was found",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "warning_id": "cf9ded0b-409d-422e-a3a6-42d1bca7237d"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "advisory-lookup: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "warning_id": "d6da1045-b3e5-4933-8df7-c21afca439e8"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "candidate-availability: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-23T04:51:13Z",
+      "warning_id": "dd297814-c6fc-4756-84e4-b2afe85598a5"
+    }
+  ]
+}

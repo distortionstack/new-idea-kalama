@@ -1,0 +1,113 @@
+{
+  "_resolver_with_authority": {
+    "candidate.compatible": 1,
+    "candidate.corrects": 1,
+    "finding.affects": 1
+  },
+  "death_is_not_the_end": {
+    "controls": {
+      "fix_strategy": "IMPLICIT_UPDATE"
+    },
+    "evidence_references": [
+      "2874fb28-4d86-41a8-a79b-ccc37bd347c2",
+      "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+      "b1f6b63d-0041-44bb-8f57-fd2b9597c738"
+    ],
+    "files": {},
+    "mechanism": null,
+    "missing": [
+      "evidence required for IMPLICIT_UPDATE"
+    ],
+    "prompt_error": null,
+    "prompt_generated": false,
+    "prompt_ready": false,
+    "reason": "IMPLICIT_UPDATE was requested but required lineage/remediation evidence is missing.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "strategy": "IMPLICIT_UPDATE"
+  },
+  "fixing_outside_the_box": {
+    "controls": {
+      "fix_strategy": "FOB-31"
+    },
+    "evidence_references": [
+      "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+      "2874fb28-4d86-41a8-a79b-ccc37bd347c2",
+      "b1f6b63d-0041-44bb-8f57-fd2b9597c738"
+    ],
+    "files": {
+      "final_prompt.txt": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/fresh_replay_cve_2021_2163_diagnostic/fixing_outside_the_box/final_prompt.txt",
+      "readiness.json": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/fresh_replay_cve_2021_2163_diagnostic/fixing_outside_the_box/readiness.json"
+    },
+    "mechanism": "PACKAGE_CHANGE",
+    "missing": [],
+    "prompt_error": null,
+    "prompt_generated": true,
+    "prompt_ready": true,
+    "reason": "FOB-31 is applicable for OS-owned package installation/upgrade with verified fixed version.",
+    "status": "SELECTED",
+    "strategy": "FOB-31"
+  },
+  "ponta": {
+    "controls": {
+      "fix_strategy": "UPDATE_SUITABILITY"
+    },
+    "evidence_references": [
+      "2874fb28-4d86-41a8-a79b-ccc37bd347c2",
+      "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+      "afc2c044-3341-4283-aad6-3f63743e551d",
+      "b1f6b63d-0041-44bb-8f57-fd2b9597c738"
+    ],
+    "files": {},
+    "mechanism": null,
+    "missing": [
+      "dependency manifest/source control evidence"
+    ],
+    "prompt_error": null,
+    "prompt_generated": false,
+    "prompt_ready": false,
+    "reason": "Candidate 92562669-4fcf-459b-a7b3-8ad5a8195ddd is uniquely correction/compatibility-evidenced, but dependency-control evidence is insufficient for DEPENDENCY_CHANGE.",
+    "status": "UNSUPPORTED_MECHANISM",
+    "strategy": "UPDATE_SUITABILITY"
+  },
+  "self_patch": {
+    "controls": {
+      "fix_strategy": "TARGETED_OS_PACKAGE"
+    },
+    "evidence_references": [
+      "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+      "2874fb28-4d86-41a8-a79b-ccc37bd347c2",
+      "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+      "afc2c044-3341-4283-aad6-3f63743e551d",
+      "b1f6b63d-0041-44bb-8f57-fd2b9597c738"
+    ],
+    "files": {
+      "final_prompt.txt": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/fresh_replay_cve_2021_2163_diagnostic/self_patch/final_prompt.txt",
+      "readiness.json": "/home/distorion/kalama-labs-area/new-idea-kalama/artifacts/fresh_replay_cve_2021_2163_diagnostic/self_patch/readiness.json"
+    },
+    "mechanism": "PACKAGE_CHANGE",
+    "missing": [],
+    "prompt_error": null,
+    "prompt_generated": true,
+    "prompt_ready": true,
+    "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+    "status": "SELECTED",
+    "strategy": "TARGETED_OS_PACKAGE"
+  },
+  "viper": {
+    "controls": {
+      "fix_strategy": "PACKAGE_CHANGE"
+    },
+    "evidence_references": [],
+    "files": {},
+    "mechanism": null,
+    "missing": [
+      "PACKAGE_CHANGE"
+    ],
+    "prompt_error": null,
+    "prompt_generated": false,
+    "prompt_ready": false,
+    "reason": "Caller strategy is not supported by current applicability evidence.",
+    "status": "CONTROL_CONFLICT",
+    "strategy": null
+  }
+}

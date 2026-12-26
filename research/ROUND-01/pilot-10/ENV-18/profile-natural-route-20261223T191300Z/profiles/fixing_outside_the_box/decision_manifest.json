@@ -1,0 +1,72 @@
+{
+  "composer_sha256": "9b2b6d0a6259494bb4131fa3d0107bf52b3e89ba4b8b8591a199e590ee626a42",
+  "controls_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "decision_result": {
+    "alternatives": [
+      {
+        "applied_rule_id": "FOB-01",
+        "evidence_references": [
+          "3b41c78c-e617-494e-b64f-8bb540184850",
+          "67f1a7e1-ee5a-4a92-9841-7d7b1b1e5ee7",
+          "fdb6c33d-3f65-4b1f-bc06-cd8ff84b23f5"
+        ],
+        "reason": "FOB-01 is applicable conditionally via verified package ownership and fixed version (VIPER_EXTENSION mapping).",
+        "research_strategy_id": "FOB-01"
+      },
+      {
+        "applied_rule_id": "FOB-03",
+        "evidence_references": [
+          "3b41c78c-e617-494e-b64f-8bb540184850",
+          "67f1a7e1-ee5a-4a92-9841-7d7b1b1e5ee7",
+          "fdb6c33d-3f65-4b1f-bc06-cd8ff84b23f5"
+        ],
+        "reason": "FOB-03 is applicable when the affected utility is OS-package-owned and a fixed version is verified.",
+        "research_strategy_id": "FOB-03"
+      },
+      {
+        "applied_rule_id": "FOB-21",
+        "evidence_references": [
+          "3b41c78c-e617-494e-b64f-8bb540184850",
+          "67f1a7e1-ee5a-4a92-9841-7d7b1b1e5ee7",
+          "fdb6c33d-3f65-4b1f-bc06-cd8ff84b23f5"
+        ],
+        "reason": "FOB-21 package removal may be applicable but removal contracts/impact checks are RD-06.",
+        "research_strategy_id": "FOB-21"
+      }
+    ],
+    "applied_rule_ids": [
+      "FOB-01",
+      "FOB-03",
+      "FOB-21"
+    ],
+    "evidence_references": [
+      "3b41c78c-e617-494e-b64f-8bb540184850",
+      "67f1a7e1-ee5a-4a92-9841-7d7b1b1e5ee7",
+      "fdb6c33d-3f65-4b1f-bc06-cd8ff84b23f5"
+    ],
+    "missing_requirements": [],
+    "profile_id": "fixing_outside_the_box",
+    "profile_version": "1.0.0",
+    "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+    "research_strategy_id": null,
+    "status": "MULTIPLE_ALTERNATIVES"
+  },
+  "decision_result_sha256": "6d19cd32457d3b9e3429e5db2a66c9647b0687975dd4bab6259559099b0bc905",
+  "definitions_sha256": "3194a0a57d9f224a9c278bf3583541de3c2619225738046a05ab4abab8f436f2",
+  "evidence_bundle_sha256": "23fc2a1514b2a155ab9f45ad406b5c0923b58dcfcc11031eaa4d56e7ef649382",
+  "execution_controls": {},
+  "final_prompt_file_sha256": null,
+  "generation_config_sha256": "1f8543f0acfdae1ee630845cdf0e5d2f7cfda88069eac4800371bea33283f625",
+  "generation_readiness": null,
+  "generation_status": "NOT_APPLICABLE",
+  "orchestrator_sha256": "ab626c12bdd4ad30244f09400f642910b04e4824f5fad767d737122e5ed4ac38",
+  "profile_id": "fixing_outside_the_box",
+  "profile_version": "1.0.0",
+  "prompt_composition": "NOT_APPLICABLE",
+  "prompt_sha256": null,
+  "proposal_only": false,
+  "research_controls": {},
+  "research_strategy": null,
+  "rules_sha256": "9731c93ad3dc6f2ea431f62698f27c4714ec76723a7156831fc87492722e5392",
+  "schema": "viper.research-decision-manifest/v1"
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://viper.local/contracts/v1/classification-response.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "taxonomy_id",
+    "taxonomy_version",
+    "taxonomy_sha256",
+    "projection_sha256",
+    "results"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1"
+    },
+    "taxonomy_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "taxonomy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "projection_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "method_id",
+          "status",
+          "selected_categories",
+          "candidate_categories",
+          "evidence_refs",
+          "rationale",
+          "missing_evidence",
+          "unsupported_plausible"
+        ],
+        "properties": {
+          "method_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "status": {
+            "enum": [
+              "CLASSIFIED",
+              "AMBIGUOUS",
+              "UNSUPPORTED",
+              "INSUFFICIENT_EVIDENCE"
+            ]
+          },
+          "selected_categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "category_id",
+                "evidence_refs"
+              ],
+              "properties": {
+                "category_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10000
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 10000,
+                  "minItems": 1
+                }
+              }
+            },
+            "maxItems": 1000
+          },
+          "candidate_categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "category_id",
+                "evidence_refs"
+              ],
+              "properties": {
+                "category_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10000
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 10000,
+                  "minItems": 1
+                }
+              }
+            },
+            "maxItems": 1000
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            },
+            "uniqueItems": true,
+            "maxItems": 10000
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "missing_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            },
+            "uniqueItems": true,
+            "maxItems": 100
+          },
+          "unsupported_plausible": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

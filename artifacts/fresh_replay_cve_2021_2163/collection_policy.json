@@ -1,0 +1,33 @@
+{
+  "automatic_acquisition": true,
+  "read_only": true,
+  "contract_version": "2.0.0",
+  "acquisition": {
+    "enabled": true,
+    "package_rootfs": "/home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/rootfs",
+    "package": {
+      "allow_network": true
+    },
+    "debian_repository_metadata": {
+      "distribution": "debian",
+      "release": "9.1",
+      "architecture": "amd64",
+      "urls": [
+        "https://snapshot.debian.org/file/51aae9ee9d65179e8660c9728be26d7f5bb9fc93/ee8ec71443d7b687cd244e784b4014b49b65a08ceb531466f530f7aa47ffe9ff"
+      ],
+      "allowed_http_hosts": ["snapshot.debian.org"]
+    }
+  },
+  "relation_production": {
+    "enabled": true,
+    "advisory_urls": ["https://security-tracker.debian.org/tracker/CVE-2021-2163"],
+    "advisory_host": "security-tracker.debian.org"
+  },
+  "enabled_providers": [
+    "trivy-import",
+    "component-identity",
+    "trivy-image-binding",
+    "package-context",
+    "candidate-availability"
+  ]
+}

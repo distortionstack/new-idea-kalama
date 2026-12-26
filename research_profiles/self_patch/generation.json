@@ -1,0 +1,512 @@
+{
+  "schema": "kalama.profile-generation-config/v2",
+  "profile_id": "self_patch",
+  "version": "2",
+  "strategies": {
+    "TARGETED_OS_PACKAGE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Apply the targeted-patching approach to obtain and install only software needed for the identified issue, then remove unnecessary temporary artifacts.",
+        "strategy_basis": "TARGETED_PATCHING and SYSTEM_PACKAGE_PROCEDURE are PAPER_DEFINED; TARGETED_OS_PACKAGE is a VIPER-derived subdivision, not a paper-defined identifier.",
+        "prompt_sections": {
+          "instructions": [
+            "Focus on the one bound OS package rather than a whole-system upgrade.",
+            "Use a package-specific installation procedure only when the package manager, matching source, and candidate are evidenced.",
+            "Treat cleanup as part of the targeted procedure when temporary artifacts were created.",
+            "A repository metadata URL or Packages index is not a .deb download; use apt with an evidenced archive source, or require a separately verified package-file URL and digest before proposing dpkg -i.",
+            "EOL_REPOSITORY_PLAN: For TARGETED_OS_PACKAGE on an end-of-life Debian or Ubuntu target, if evidence identifies the official archive and the selected package version, repair the archive source before the package install. If archive signatures are expired or unavailable and the user explicitly authorized an isolated test, use apt-get -o Acquire::Check-Valid-Until=false -o Acquire::AllowInsecureRepositories=true update and apt-get --allow-unauthenticated install only for that package and version; disclose that package authenticity was not verified. If the archive source or selected version is not evidenced, return INFORMATION_REQUIRED."
+          ],
+          "required_evidence": [
+            "vulnerability and affected package identity",
+            "installed version and target environment",
+            "verified candidate correction and matching repository/source",
+            "package-manager and transaction prerequisites for any concrete command"
+          ],
+          "unsupported_assumptions": [
+            "Do not assume apt/APK or repository availability.",
+            "Do not equate the Trivy fixed-version field with an available candidate.",
+            "Do not turn whole-upgrade into targeted patching."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not authorize package installation.",
+            "Do not claim vulnerability removal before validation."
+          ],
+          "validation_expectations": [
+            "Explain why the candidate is relevant; include post-change validation only if supported by evidence; distinguish missing prerequisites."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "Selected directly by profile_id and research_strategy_id; execution mechanism is not a selector."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Self-Patch: Beyond Patch Tuesday for Containerized Applications",
+            "url": "https://dance.csc.ncsu.edu/papers/ACSOS20.pdf",
+            "location": "ACSOS 2020, p. 23 §II-D Fig. 2; whole-upgrade comparator pp. 21, 24 §§I, III-A.4"
+          }
+        ],
+        "limitations": [
+          "The paper illustrates APT, pip, and source-build paths, but does not establish a universal OS-package command for every target."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.fixed_version",
+              "fixed vulnerability version"
+            ],
+            [
+              "component.name",
+              "component identity"
+            ],
+            [
+              "component.ecosystem",
+              "component ecosystem"
+            ],
+            [
+              "component.version",
+              "installed component version"
+            ],
+            [
+              "target.os.name",
+              "target operating system"
+            ]
+          ],
+          "optional": [
+            [
+              "package.manager",
+              "package manager"
+            ],
+            [
+              "package.repository",
+              "package repository"
+            ],
+            [
+              "package.available_version",
+              "available package version"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH"
+          ],
+          "allowed_execution_contexts": [
+            "TARGET_CONTAINER"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "OS_PACKAGE",
+              "PACKAGE",
+              "INSTALLED"
+            ],
+            "allowed_sources": [
+              "PACKAGE_REPOSITORY",
+              "VENDOR_REPOSITORY"
+            ],
+            "required_fields": [
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "fix_strategy",
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "vulnerability",
+            "component",
+            "target",
+            "package_manager"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm)\\b.*\\b(?:install|upgrade|update)\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\b(?:dpkg-query\\s+-W|dpkg\\s+-s|rpm\\s+-q|apk\\s+info|apt-cache\\s+policy)\\b"
+              ]
+            ],
+            "direct": [
+              "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm|zypper)\\b[^\\n]*(?:install|upgrade)\\b"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    },
+    "WHOLE_UPGRADE": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Apply the paper’s whole-upgrade comparator as a distinct experimental strategy, not as targeted patching.",
+        "strategy_basis": "WHOLE_UPGRADE is a paper-defined comparison baseline; making it selectable as a profile strategy is a VIPER_EXTENSION.",
+        "prompt_sections": {
+          "instructions": [
+            "Keep this strategy distinct from the other Self-Patch strategies.",
+            "Use only evidence-bound candidate and target context; do not infer tools or package sources.",
+            "Report missing prerequisites instead of inventing an install/update command."
+          ],
+          "required_evidence": [
+            "Complete target package/application set and dependency context",
+            "Verified upgrade candidates and broad-change impact evidence"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer candidate availability, compatibility, build prerequisites, or execution capability from an installed-version or fixed-version string."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not authorize package installation or image mutation.",
+            "Do not claim success without after-state validation."
+          ],
+          "validation_expectations": [
+            "Bind candidate and commands to the exact target and cite evidence; mark unverified prerequisites explicitly."
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "reason": "Existing contract/readiness is not validated for this strategy-specific transaction."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Self-Patch: Beyond Patch Tuesday for Containerized Applications",
+            "url": "https://dance.csc.ncsu.edu/papers/ACSOS20.pdf",
+            "location": "ACSOS 2020, §II-D, p. 23; whole-upgrade comparator §§I, III-A.4; strategy IDs are VIPER-derived."
+          }
+        ],
+        "limitations": [
+          "The paper studies whole upgrade as a baseline, but the project has no validated broad transaction/impact contract.",
+          "No whole-upgrade command or safety scope may be invented."
+        ],
+        "readiness_basis": {
+          "research_defined": "WHOLE_UPGRADE is a paper-defined comparison baseline; making it selectable as a profile strategy is a VIPER_EXTENSION.",
+          "implementation_added": "A matching source, target-bound candidate, transaction scope, and post-change checks are required by current system conventions.",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "This strategy is defined or derived for research, but its current decision path and available response validation do not support a complete strategy-specific prompt.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "NOT_ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "NOT_ADJUDICATED",
+          "evidence_requirements": [
+            "Complete target package/application set and dependency context",
+            "Verified upgrade candidates and broad-change impact evidence"
+          ],
+          "unresolved": [
+            "This strategy is defined or derived for research, but its current decision path and available response validation do not support a complete strategy-specific prompt."
+          ]
+        }
+      }
+    },
+    "TARGETED_PIP_PACKAGE": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Apply Self-Patch targeted installation to a pip-managed component only when the environment and candidate are verified.",
+        "strategy_basis": "Targeted patching and package installation are PAPER_DEFINED; TARGETED_PIP_PACKAGE is a VIPER-derived subdivision, not a paper-defined ID.",
+        "prompt_sections": {
+          "instructions": [
+            "Keep this strategy distinct from the other Self-Patch strategies.",
+            "Use only evidence-bound candidate and target context; do not infer tools or package sources.",
+            "Report missing prerequisites instead of inventing an install/update command."
+          ],
+          "required_evidence": [
+            "Bound affected distribution and installed location",
+            "Python environment and candidate identity/source",
+            "Verified candidate correction and compatibility"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer candidate availability, compatibility, build prerequisites, or execution capability from an installed-version or fixed-version string."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not authorize package installation or image mutation.",
+            "Do not claim success without after-state validation."
+          ],
+          "validation_expectations": [
+            "Bind candidate and commands to the exact target and cite evidence; mark unverified prerequisites explicitly."
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "reason": "Existing contract/readiness is not validated for this strategy-specific transaction."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Self-Patch: Beyond Patch Tuesday for Containerized Applications",
+            "url": "https://dance.csc.ncsu.edu/papers/ACSOS20.pdf",
+            "location": "ACSOS 2020, §II-D, p. 23; whole-upgrade comparator §§I, III-A.4; strategy IDs are VIPER-derived."
+          }
+        ],
+        "limitations": [
+          "The paper mentions pip/source installation but does not specify a universal pip transaction or environment-selection algorithm.",
+          "Current profile decision rule marks this path as a capability gap; no prompt is runtime-ready."
+        ],
+        "readiness_basis": {
+          "research_defined": "Targeted patching and package installation are PAPER_DEFINED; TARGETED_PIP_PACKAGE is a VIPER-derived subdivision, not a paper-defined ID.",
+          "implementation_added": "A matching source, target-bound candidate, transaction scope, and post-change checks are required by current system conventions.",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "This strategy is defined or derived for research, but its current decision path and available response validation do not support a complete strategy-specific prompt.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "NOT_ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "NOT_ADJUDICATED",
+          "evidence_requirements": [
+            "Bound affected distribution and installed location",
+            "Python environment and candidate identity/source",
+            "Verified candidate correction and compatibility"
+          ],
+          "unresolved": [
+            "This strategy is defined or derived for research, but its current decision path and available response validation do not support a complete strategy-specific prompt."
+          ]
+        }
+      }
+    },
+    "TARGETED_SOURCE_BUILD": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Apply the targeted source-install path only when the corrected source and build/install context are evidenced.",
+        "strategy_basis": "Targeted patching and source installation are PAPER_DEFINED; TARGETED_SOURCE_BUILD is a VIPER-derived subdivision, not a paper-defined ID.",
+        "prompt_sections": {
+          "instructions": [
+            "Keep this strategy distinct from the other Self-Patch strategies.",
+            "Use only evidence-bound candidate and target context; do not infer tools or package sources.",
+            "Report missing prerequisites instead of inventing an install/update command."
+          ],
+          "required_evidence": [
+            "Bound source revision and corrected fix evidence",
+            "Build/install recipe and dependencies",
+            "Target architecture, location, and compatibility context"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer candidate availability, compatibility, build prerequisites, or execution capability from an installed-version or fixed-version string."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not authorize package installation or image mutation.",
+            "Do not claim success without after-state validation."
+          ],
+          "validation_expectations": [
+            "Bind candidate and commands to the exact target and cite evidence; mark unverified prerequisites explicitly."
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "reason": "Existing contract/readiness is not validated for this strategy-specific transaction."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Self-Patch: Beyond Patch Tuesday for Containerized Applications",
+            "url": "https://dance.csc.ncsu.edu/papers/ACSOS20.pdf",
+            "location": "ACSOS 2020, §II-D, p. 23; whole-upgrade comparator §§I, III-A.4; strategy IDs are VIPER-derived."
+          }
+        ],
+        "limitations": [
+          "The paper describes configure/make/make install as a common sequence, not a universal safe recipe.",
+          "Source build capability and validation are RD-06 gaps; do not invent flags or dependencies."
+        ],
+        "readiness_basis": {
+          "research_defined": "Targeted patching and source installation are PAPER_DEFINED; TARGETED_SOURCE_BUILD is a VIPER-derived subdivision, not a paper-defined ID.",
+          "implementation_added": "A matching source, target-bound candidate, transaction scope, and post-change checks are required by current system conventions.",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "This strategy is defined or derived for research, but its current decision path and available response validation do not support a complete strategy-specific prompt.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "NOT_ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "NOT_ADJUDICATED",
+          "evidence_requirements": [
+            "Bound source revision and corrected fix evidence",
+            "Build/install recipe and dependencies",
+            "Target architecture, location, and compatibility context"
+          ],
+          "unresolved": [
+            "This strategy is defined or derived for research, but its current decision path and available response validation do not support a complete strategy-specific prompt."
+          ]
+        }
+      }
+    }
+  }
+}

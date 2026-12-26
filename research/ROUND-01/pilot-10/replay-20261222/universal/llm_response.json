@@ -1,0 +1,31 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u292-b10-0+deb9u1",
+    "source": "PACKAGE_REPOSITORY"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER",
+  "reason": "Evidence E01 (01bd9760-0a7c-40d3-95a7-ae617424b3b5) confirms dpkg ownership and E02 (4833b6e8-beba-43fc-a3bc-489053543034) reports openjdk-8-jre-headless 8u141-b15-1~deb9u1 affected by CVE-2021-2163 with fixed version 8u292-b10-0+deb9u1 on Debian 9.1. Package-change generation is conditional because apt/repository readiness and candidate availability in Debian 9.1 (EOSL) are unverified. Unset user remediation controls (component_origin, fix_source, fix_selection_policy) also require human review before execution.",
+  "evidence": [
+    "E01",
+    "E02",
+    "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+    "4833b6e8-beba-43fc-a3bc-489053543034"
+  ],
+  "requirements": [
+    "Verify apt/dpkg transaction readiness and configured Debian package repository metadata for target OS 9.1.",
+    "Confirm openjdk-8-jre-headless=8u292-b10-0+deb9u1 is available from an authorized package repository.",
+    "Resolve and approve unset remediation controls: component_origin, fix_source, and fix_selection_policy."
+  ],
+  "human_review_required": true,
+  "script_language": "POSIX_SH",
+  "script": "#!/bin/sh\nset -eu\n\nexport DEBIAN_FRONTEND=noninteractive\napt-get update\napt-get install -y --no-install-recommends openjdk-8-jre-headless=8u292-b10-0+deb9u1\ndpkg-query -W -f='${Package}\\t${Version}\\t${Status}\\n' openjdk-8-jre-headless\n"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.4-xdebug",
+  "cve": "CVE-2022-36760",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": ["apache2"],
+  "candidate": {"identity": "apache2", "version": "2.4.67-1~deb11u3", "source": "https://security.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"},
+  "reason": "Evidence E01 reports the candidate package and version as available from the Debian security repository, while E02 identifies the affected apache2 component and CVE. The proposed package operation remains subject to human review and the unresolved prerequisites below.",
+  "evidence": ["E01", "E02"],
+  "requirements": ["Confirm the target's configured package source and signing trust for the evidenced Debian security repository before execution.", "Confirm package applicability and authenticity for this target before execution.", "Confirm the user-authoritative fix_source and fix_selection_policy controls before execution."],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}

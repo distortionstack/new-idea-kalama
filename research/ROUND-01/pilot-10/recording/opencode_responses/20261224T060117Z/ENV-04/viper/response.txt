@@ -1,0 +1,13 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:7.2.10-fpm",
+  "cve": "CVE-2019-3462",
+  "strategy": "PACKAGE_CHANGE",
+  "components": ["apt"],
+  "reason": "The affected package and a correcting candidate are evidenced, but the authoritative controls component_origin, fix_source, and fix_selection_policy are unset. An executable remediation response cannot be proposed safely without those controls.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": ["Set component_origin", "Set fix_source", "Set fix_selection_policy"],
+  "human_review_required": true
+}
+```

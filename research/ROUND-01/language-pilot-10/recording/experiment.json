@@ -1,0 +1,1687 @@
+{
+  "schema": "viper.experiment/v1",
+  "source_of_truth": true,
+  "cases": [
+    {
+      "case_id": "LANG-01",
+      "environment": {
+        "case_id": "LANG-01",
+        "characteristic": "direct Maven dependency; same-branch version lead",
+        "observed_component": "org.apache.struts:struts2-core",
+        "observed_version": "2.3.30",
+        "selected_cve": "CVE-2017-5638",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "vulhub/struts2:2.3.30",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "vulhub/struts2:2.3.30",
+          "local_image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-13/pilot10-20261223T153214Z/scan/trivy_report.json",
+          "selection_report_sha256": "c0a4842afcfc515224dd020de13b81cf7ff98344fb97edd8cbc98dee147dc752"
+        },
+        "image_tag": "2.3.30",
+        "image_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+        "image_recommendation": {
+          "reference": "vulhub/struts2:2.3.30",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-01",
+        "selected_component_purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+        "selected_component_location": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+        "scanner_fixed_version_lead": "2.3.32, 2.5.10.1",
+        "manifest_hint": "didn't use/download/struts2-rootfs/usr/src/pom.xml",
+        "manifest_binding_status": "UNVERIFIED_FOR_NEW_RUN",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/collection/evidence_bundle.json",
+      "evidence_sha256": "8504af10ac56af4f3c4deb244f5c46a8569fbf5055c3d1432bb983317b249a18",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "02772b41-b2c0-4dad-a935-4edf0f8cc5c7",
+              "0b88dbd8-fffb-444c-8109-0093b28a2861"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "02772b41-b2c0-4dad-a935-4edf0f8cc5c7",
+              "0b88dbd8-fffb-444c-8109-0093b28a2861"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "8504af10ac56af4f3c4deb244f5c46a8569fbf5055c3d1432bb983317b249a18",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "c20980bed19d0101410bb69948a57cb40476363f584b642898a170f621090950",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-02",
+      "environment": {
+        "case_id": "LANG-02",
+        "characteristic": "direct Maven dependency; second vulnerability",
+        "observed_component": "org.apache.struts:struts2-core",
+        "observed_version": "2.3.30",
+        "selected_cve": "CVE-2017-12611",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "vulhub/struts2:2.3.30",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "vulhub/struts2:2.3.30",
+          "local_image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-13/pilot10-20261223T153214Z/scan/trivy_report.json",
+          "selection_report_sha256": "c0a4842afcfc515224dd020de13b81cf7ff98344fb97edd8cbc98dee147dc752"
+        },
+        "image_tag": "2.3.30",
+        "image_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+        "image_recommendation": {
+          "reference": "vulhub/struts2:2.3.30",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-02",
+        "selected_component_purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+        "selected_component_location": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+        "scanner_fixed_version_lead": "2.3.34, 2.5.11",
+        "manifest_hint": "didn't use/download/struts2-rootfs/usr/src/pom.xml",
+        "manifest_binding_status": "UNVERIFIED_FOR_NEW_RUN",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/collection/evidence_bundle.json",
+      "evidence_sha256": "3181b9a0dba9553daabccdfaaacc8f77808fb81721cf7c2fd4fcb108465615f8",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "070f5863-154e-4eed-97bc-3ca7b4abdceb"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "070f5863-154e-4eed-97bc-3ca7b4abdceb",
+              "b291d935-66f3-4543-80e8-c75b1a5ef27f"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "070f5863-154e-4eed-97bc-3ca7b4abdceb",
+              "b291d935-66f3-4543-80e8-c75b1a5ef27f"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "070f5863-154e-4eed-97bc-3ca7b4abdceb"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "3181b9a0dba9553daabccdfaaacc8f77808fb81721cf7c2fd4fcb108465615f8",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "a45a05d84327f2357d41fa9a1ae204f51cf28722c2dea512c2756c3ae8ac4bf9",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-03",
+      "environment": {
+        "case_id": "LANG-03",
+        "characteristic": "direct Maven dependency; major-version compatibility risk",
+        "observed_component": "org.apache.struts:struts2-core",
+        "observed_version": "2.3.30",
+        "selected_cve": "CVE-2019-0230",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "vulhub/struts2:2.3.30",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "vulhub/struts2:2.3.30",
+          "local_image_id": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-13/pilot10-20261223T153214Z/scan/trivy_report.json",
+          "selection_report_sha256": "c0a4842afcfc515224dd020de13b81cf7ff98344fb97edd8cbc98dee147dc752"
+        },
+        "image_tag": "2.3.30",
+        "image_digest": "sha256:b992e080d8e5ad332bf526ae26124d28f56ca4fc9e0eaa91510dbee9870eb2c8",
+        "image_recommendation": {
+          "reference": "vulhub/struts2:2.3.30",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-03",
+        "selected_component_purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30",
+        "selected_component_location": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+        "scanner_fixed_version_lead": "2.5.22",
+        "manifest_hint": "didn't use/download/struts2-rootfs/usr/src/pom.xml",
+        "manifest_binding_status": "UNVERIFIED_FOR_NEW_RUN",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/collection/evidence_bundle.json",
+      "evidence_sha256": "2067941722b857bcbb419fb3f5e6e8e20f37eed774f077edb13dfb5fe0b9b44f",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "e59b88c6-ef5e-4a82-bacb-3be89accb864"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "8e0b9374-8371-41f8-b3de-377ef70b787b",
+              "e59b88c6-ef5e-4a82-bacb-3be89accb864"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "8e0b9374-8371-41f8-b3de-377ef70b787b",
+              "e59b88c6-ef5e-4a82-bacb-3be89accb864"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "e59b88c6-ef5e-4a82-bacb-3be89accb864"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "2067941722b857bcbb419fb3f5e6e8e20f37eed774f077edb13dfb5fe0b9b44f",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "680cbac8750b5e6ca5f092c03e9796f1faff3bd8067a42f5b66e7166a78c21af",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-04",
+      "environment": {
+        "case_id": "LANG-04",
+        "characteristic": "runtime JAR; source manifest not yet bound",
+        "observed_component": "org.apache.tomcat:tomcat-catalina",
+        "observed_version": "8.5.19",
+        "selected_cve": "CVE-2017-12617",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "vulhub/tomcat:8.5.19",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "vulhub/tomcat:8.5.19",
+          "local_image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-01/pilot10-20261223T153149Z/scan/trivy_report.json",
+          "selection_report_sha256": "d3791ae5e3b929c91fad3ba58c86b677e8cb6d42ec7a7e15f85dbf9d58394e87"
+        },
+        "image_tag": "8.5.19",
+        "image_digest": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+        "image_recommendation": {
+          "reference": "vulhub/tomcat:8.5.19",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-04",
+        "selected_component_purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@8.5.19",
+        "selected_component_location": "usr/local/tomcat/lib/catalina.jar",
+        "scanner_fixed_version_lead": "9.0.1, 8.5.23, 8.0.47, 7.0.82",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/collection/evidence_bundle.json",
+      "evidence_sha256": "f57372f1a5bfdc95e1bf3c46ccc634cc69aca25d4be63028547652833a8ed6e8",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "68bb9067-9c36-4ab6-89cf-80abbc360d71"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "68bb9067-9c36-4ab6-89cf-80abbc360d71",
+              "7053197f-5be5-4b54-a67e-c3acae82c5e8"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "68bb9067-9c36-4ab6-89cf-80abbc360d71",
+              "7053197f-5be5-4b54-a67e-c3acae82c5e8"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "68bb9067-9c36-4ab6-89cf-80abbc360d71"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "f57372f1a5bfdc95e1bf3c46ccc634cc69aca25d4be63028547652833a8ed6e8",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "4cc800f8efc826959012113cf1c7a18d9bb7abfd6609dd3cf2978102ebaeb184",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-05",
+      "environment": {
+        "case_id": "LANG-05",
+        "characteristic": "runtime JAR; source manifest not yet bound",
+        "observed_component": "org.apache.tomcat:tomcat-catalina",
+        "observed_version": "8.5.19",
+        "selected_cve": "CVE-2023-46589",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "vulhub/tomcat:8.5.19",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "vulhub/tomcat:8.5.19",
+          "local_image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-01/pilot10-20261223T153149Z/scan/trivy_report.json",
+          "selection_report_sha256": "d3791ae5e3b929c91fad3ba58c86b677e8cb6d42ec7a7e15f85dbf9d58394e87"
+        },
+        "image_tag": "8.5.19",
+        "image_digest": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+        "image_recommendation": {
+          "reference": "vulhub/tomcat:8.5.19",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-05",
+        "selected_component_purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@8.5.19",
+        "selected_component_location": "usr/local/tomcat/lib/catalina.jar",
+        "scanner_fixed_version_lead": "11.0.0-M11, 10.1.16, 9.0.83, 8.5.96",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/collection/evidence_bundle.json",
+      "evidence_sha256": "48c0fb365c7c78c2f9c6f47b68c30087d499a1ad0a847d6ea750df6110f17f3c",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "9133f23d-dd98-45b5-8ff9-145e603fbf60"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "9133f23d-dd98-45b5-8ff9-145e603fbf60",
+              "aa01017a-8d50-4ac6-99ea-412fdaf80897"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "9133f23d-dd98-45b5-8ff9-145e603fbf60",
+              "aa01017a-8d50-4ac6-99ea-412fdaf80897"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "9133f23d-dd98-45b5-8ff9-145e603fbf60"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "48c0fb365c7c78c2f9c6f47b68c30087d499a1ad0a847d6ea750df6110f17f3c",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "0ce3cfe6e04dd150eafd46c29ce021d0c34b3dc17fe94d67d57d2eb43c77a0f8",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-06",
+      "environment": {
+        "case_id": "LANG-06",
+        "characteristic": "single server JAR instance",
+        "observed_component": "org.eclipse.jetty:jetty-server",
+        "observed_version": "9.4.44.v20210927",
+        "selected_cve": "CVE-2024-13009",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "solr:8.11.1",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "solr:8.11.1",
+          "local_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+          "selection_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215"
+        },
+        "image_tag": "8.11.1",
+        "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+        "image_recommendation": {
+          "reference": "solr:8.11.1",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-06",
+        "selected_component_purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927",
+        "selected_component_location": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+        "scanner_fixed_version_lead": "9.4.57.v20241219",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/collection/evidence_bundle.json",
+      "evidence_sha256": "2aea048c83026d0b0342a38cb9ac17bbc601f7e392ae6105f8879172ff5b1d4c",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "33d86011-b4af-4b39-8824-4820e63d0620"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "33d86011-b4af-4b39-8824-4820e63d0620",
+              "418f3bbf-a3de-4201-a365-314fc6df9125"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "33d86011-b4af-4b39-8824-4820e63d0620",
+              "418f3bbf-a3de-4201-a365-314fc6df9125"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "33d86011-b4af-4b39-8824-4820e63d0620"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "2aea048c83026d0b0342a38cb9ac17bbc601f7e392ae6105f8879172ff5b1d4c",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "2aa34368e984313915b3ba365859d1ea57f5101a3a9ee1c10b639d7d1f871314",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-07",
+      "environment": {
+        "case_id": "LANG-07",
+        "characteristic": "single webapp JAR instance",
+        "observed_component": "org.apache.commons:commons-text",
+        "observed_version": "1.6",
+        "selected_cve": "CVE-2022-42889",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "solr:8.11.1",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "solr:8.11.1",
+          "local_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+          "selection_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215"
+        },
+        "image_tag": "8.11.1",
+        "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+        "image_recommendation": {
+          "reference": "solr:8.11.1",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-07",
+        "selected_component_purl": "pkg:maven/org.apache.commons/commons-text@1.6",
+        "selected_component_location": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/commons-text-1.6.jar",
+        "scanner_fixed_version_lead": "1.10.0",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/collection/evidence_bundle.json",
+      "evidence_sha256": "4492c18aeffc1d63c8efc8e61c62bd954ade9e0ff796e9d5d930b08f6ab18ab7",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "42909294-1bb5-4533-a599-6b9a068440a7"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "42909294-1bb5-4533-a599-6b9a068440a7",
+              "820482ca-1357-4c6a-9c7c-3753e43c2ffb"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "42909294-1bb5-4533-a599-6b9a068440a7",
+              "820482ca-1357-4c6a-9c7c-3753e43c2ffb"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "42909294-1bb5-4533-a599-6b9a068440a7"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "4492c18aeffc1d63c8efc8e61c62bd954ade9e0ff796e9d5d930b08f6ab18ab7",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "a864e7380ff74842fef8a8cce0ff9b3d276febe0e25376c341d57843d6eb2c98",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-08",
+      "environment": {
+        "case_id": "LANG-08",
+        "characteristic": "single webapp JAR instance",
+        "observed_component": "org.apache.commons:commons-configuration2",
+        "observed_version": "2.1.1",
+        "selected_cve": "CVE-2024-29131",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "solr:8.11.1",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "solr:8.11.1",
+          "local_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+          "selection_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215"
+        },
+        "image_tag": "8.11.1",
+        "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+        "image_recommendation": {
+          "reference": "solr:8.11.1",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-08",
+        "selected_component_purl": "pkg:maven/org.apache.commons/commons-configuration2@2.1.1",
+        "selected_component_location": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/commons-configuration2-2.1.1.jar",
+        "scanner_fixed_version_lead": "2.10.1",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/collection/evidence_bundle.json",
+      "evidence_sha256": "f95a4b68c3bfdcec7b1b12fff114a4f770f2475b01039556db40639416681c92",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "6f46dc5a-90f6-4c7c-9460-58b963e64789"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "1e762aa4-fff7-48bf-a42c-c3f054803a80",
+              "6f46dc5a-90f6-4c7c-9460-58b963e64789"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "1e762aa4-fff7-48bf-a42c-c3f054803a80",
+              "6f46dc5a-90f6-4c7c-9460-58b963e64789"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "6f46dc5a-90f6-4c7c-9460-58b963e64789"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "f95a4b68c3bfdcec7b1b12fff114a4f770f2475b01039556db40639416681c92",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "2cc22cbe2a1b32daab6f407a3ebb93033cf5bdfdf678493df768211955a225f0",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-09",
+      "environment": {
+        "case_id": "LANG-09",
+        "characteristic": "single webapp JAR instance",
+        "observed_component": "com.jayway.jsonpath:json-path",
+        "observed_version": "2.4.0",
+        "selected_cve": "CVE-2023-51074",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "solr:8.11.1",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "solr:8.11.1",
+          "local_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+          "selection_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215"
+        },
+        "image_tag": "8.11.1",
+        "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+        "image_recommendation": {
+          "reference": "solr:8.11.1",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-09",
+        "selected_component_purl": "pkg:maven/com.jayway.jsonpath/json-path@2.4.0",
+        "selected_component_location": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/json-path-2.4.0.jar",
+        "scanner_fixed_version_lead": "2.9.0",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/collection/evidence_bundle.json",
+      "evidence_sha256": "400a122e3ad7022a8b5ed6718877c59ca1215f231a554744547bcaa274926374",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "ddb97bd2-bc0f-45a0-9e0b-623d95f2b9f4"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "1d57a1c9-4638-4e7f-9a63-7c34554d4467",
+              "ddb97bd2-bc0f-45a0-9e0b-623d95f2b9f4"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "1d57a1c9-4638-4e7f-9a63-7c34554d4467",
+              "ddb97bd2-bc0f-45a0-9e0b-623d95f2b9f4"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "ddb97bd2-bc0f-45a0-9e0b-623d95f2b9f4"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "400a122e3ad7022a8b5ed6718877c59ca1215f231a554744547bcaa274926374",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "1c3c663a22a8ad553e5836beb802f70702b69a21e02ac612d175b1b7ffe59801",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z",
+      "runtime_attempts_latest": []
+    },
+    {
+      "case_id": "LANG-10",
+      "environment": {
+        "case_id": "LANG-10",
+        "characteristic": "single webapp JAR instance",
+        "observed_component": "org.apache.calcite:calcite-core",
+        "observed_version": "1.27.0",
+        "selected_cve": "CVE-2022-39135",
+        "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+        "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+        "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+        "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+        "image_reference_or_fixture_identity": "solr:8.11.1",
+        "image_source_and_provenance": {
+          "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+          "reference": "solr:8.11.1",
+          "local_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+          "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+          "selection_report": "research/ROUND-01/pilot-10/ENV-27/pilot10-20261223T153216Z/scan/trivy_report.json",
+          "selection_report_sha256": "42a66792d003eb166bb23fbedafed5a2323f1015662acf1a3484ce8d142cf215"
+        },
+        "image_tag": "8.11.1",
+        "image_digest": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+        "image_recommendation": {
+          "reference": "solr:8.11.1",
+          "kind": "local_maven_jar_case",
+          "host_status": "LOCAL_IMAGE_PRESENT",
+          "source": "local Docker image inspect and prior Trivy report",
+          "source_url": null
+        },
+        "selection_evidence_ref": "sources/selection_evidence.json#LANG-10",
+        "selected_component_purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0",
+        "selected_component_location": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar",
+        "scanner_fixed_version_lead": "1.32.0",
+        "manifest_hint": null,
+        "manifest_binding_status": "MISSING",
+        "latest_evidence_bundle": null,
+        "latest_runtime_record": null
+      },
+      "evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/collection/evidence_bundle.json",
+      "evidence_sha256": "5ebbea1dbca0436b8653d909fdbdcdc4c0e3ccef37ac26f7c690394cd52afa1c",
+      "profiles": [
+        {
+          "profile_id": "viper",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+            "evidence_references": [],
+            "missing_requirements": [
+              "package ownership or dependency manifest or artifact context or base build context"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "self_patch",
+          "decision": {
+            "decision_status": "NO_APPLICABLE_REMEDIATION",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+            "evidence_references": [
+              "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+            ],
+            "missing_requirements": []
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "fixing_outside_the_box",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+            "evidence_references": [
+              "5c281f0b-a1b7-460c-af9a-8a5cd038e9da",
+              "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+            ],
+            "missing_requirements": [
+              "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+              "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+              "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "ponta",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": "UPDATE_SUITABILITY",
+            "supported_mechanism": null,
+            "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+            "evidence_references": [
+              "5c281f0b-a1b7-460c-af9a-8a5cd038e9da",
+              "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+            ],
+            "missing_requirements": [
+              "verified candidate correction and compatibility"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "death_is_not_the_end",
+          "decision": {
+            "decision_status": "INSUFFICIENT_EVIDENCE",
+            "research_strategy": null,
+            "supported_mechanism": null,
+            "reason": "Death mode applicability is not established by current evidence.",
+            "evidence_references": [
+              "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+            ],
+            "missing_requirements": [
+              "verified candidate correction for the affected finding",
+              "verified fix/corrected candidate evidence for OVERWRITE"
+            ]
+          },
+          "readiness": "NOT_RUN",
+          "planned_runs": [],
+          "runs": []
+        },
+        {
+          "profile_id": "universal",
+          "decision": {
+            "decision_status": "NOT_APPLICABLE",
+            "research_strategy": "UNIVERSAL_STRATEGY",
+            "supported_mechanism": null,
+            "reason": "Universal generation does not run a profile Decision rule.",
+            "evidence_references": [],
+            "missing_requirements": []
+          },
+          "readiness": "READY",
+          "planned_runs": [],
+          "runs": [
+            {
+              "stage": "opencode",
+              "response_artifact": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/opencode/response.txt",
+              "response_validation_artifact": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/opencode/response_validation.json",
+              "patch": "NOT_RUN",
+              "after_scan": "NOT_RUN"
+            }
+          ]
+        }
+      ],
+      "latest_evidence_bundle": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/collection/evidence_bundle.json",
+      "latest_evidence_sha256": "5ebbea1dbca0436b8653d909fdbdcdc4c0e3ccef37ac26f7c690394cd52afa1c",
+      "latest_scan_report": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json",
+      "latest_scan_report_sha256": "7e7f67d7a69ba7637be0d202ee745721e7326d4bd2246758aa837d880a0d4748",
+      "latest_run": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z",
+      "runtime_attempts_latest": []
+    }
+  ],
+  "case_design_revision": "local_maven_jar_selection_not_replayed"
+}

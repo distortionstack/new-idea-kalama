@@ -1,0 +1,22 @@
+[0m
+> build · big-pickle
+[0m
+[93m[1m! [0mpermission requested: bash (python3 -c '
+import json
+p="research/ROUND-01/pilot-10/ENV-08/pilot10-20261223T153205Z/scan/trivy_report.json"
+d=json.load(open(p))
+r=d["Results"][0]
+print(r.get("Type"), r.get("Target"))
+for v in r.get("Vulnerabilities",[])[:5]:
+    print(v.get("VulnerabilityID"), v.get("PkgName"), v.get("InstalledVersion"), v.get("FixedVersion"))
+'); auto-rejecting
+[0m✗ [0mpython3 -c '
+import json
+p="research/ROUND-01/pilot-10/ENV-08/pilot10-20261223T153205Z/scan/trivy_report.json"
+d=json.load(open(p))
+r=d["Results"][0]
+print(r.get("Type"), r.get("Target"))
+for v in r.get("Vulnerabilities",[])[:5]:
+    print(v.get("VulnerabilityID"), v.get("PkgName"), v.get("InstalledVersion"), v.get("FixedVersion"))
+' failed
+[91m[1mError: [0mThe user rejected permission to use this specific tool call.

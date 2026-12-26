@@ -1,0 +1,21 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:7.2.10-fpm",
+  "cve": "CVE-2019-3462",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apt"
+  ],
+  "reason": "A verified apt candidate and repository availability are evidenced, but the required user controls component_origin, fix_source, and fix_selection_policy are unset, so no executable targeted patch proposal can be produced.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Set component_origin, fix_source, and fix_selection_policy controls before generating an executable remediation proposal."
+  ],
+  "human_review_required": true
+}

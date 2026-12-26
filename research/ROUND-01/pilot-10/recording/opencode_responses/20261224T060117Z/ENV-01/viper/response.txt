@@ -1,0 +1,13 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": ["openjdk-8-jre-headless"],
+  "reason": "The affected Debian package and correcting candidate evidence are present, but the authoritative component_origin, fix_source, and fix_selection_policy controls are unset. Repository and transaction readiness are therefore unresolved, so no remediation script is proposed.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": ["Set component_origin", "Set fix_source", "Set fix_selection_policy", "Verify repository and transaction readiness"],
+  "human_review_required": true
+}
+```

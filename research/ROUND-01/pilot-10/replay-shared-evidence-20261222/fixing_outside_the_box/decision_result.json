@@ -1,0 +1,61 @@
+{
+  "alternatives": [
+    {
+      "applied_rule_id": "FOB-01",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "execution_mechanism_id": "PACKAGE_CHANGE",
+      "reason": "FOB-01 is applicable conditionally via verified package ownership and fixed version (VIPER_EXTENSION mapping).",
+      "research_strategy_id": "FOB-01"
+    },
+    {
+      "applied_rule_id": "FOB-03",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "execution_mechanism_id": "PACKAGE_CHANGE",
+      "reason": "FOB-03 is applicable when the affected utility is OS-package-owned and a fixed version is verified.",
+      "research_strategy_id": "FOB-03"
+    },
+    {
+      "applied_rule_id": "FOB-31",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "execution_mechanism_id": "PACKAGE_CHANGE",
+      "reason": "FOB-31 is applicable for OS-owned package installation/upgrade with verified fixed version.",
+      "research_strategy_id": "FOB-31"
+    },
+    {
+      "applied_rule_id": "FOB-21",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "execution_mechanism_id": null,
+      "reason": "FOB-21 package removal may be applicable but removal contracts/impact checks are RD-06.",
+      "research_strategy_id": "FOB-21"
+    }
+  ],
+  "applied_rule_ids": [
+    "FOB-01",
+    "FOB-03",
+    "FOB-31",
+    "FOB-21"
+  ],
+  "evidence_references": [
+    "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+    "4833b6e8-beba-43fc-a3bc-489053543034"
+  ],
+  "execution_mechanism_id": null,
+  "missing_requirements": [],
+  "profile_id": "fixing_outside_the_box",
+  "profile_version": "1.0.0",
+  "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+  "research_strategy_id": null,
+  "status": "MULTIPLE_ALTERNATIVES"
+}

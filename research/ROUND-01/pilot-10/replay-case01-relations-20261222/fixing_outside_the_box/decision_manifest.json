@@ -1,0 +1,88 @@
+{
+  "composer_sha256": "e14a5e0396d5eefec19cd6b047fd6ff2d7ebc800b92a7b18d31c8d0882962907",
+  "controls_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "decision_result": {
+    "alternatives": [
+      {
+        "applied_rule_id": "FOB-01",
+        "evidence_references": [
+          "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+          "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+          "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+        ],
+        "execution_mechanism_id": "PACKAGE_CHANGE",
+        "reason": "FOB-01 is applicable conditionally via verified package ownership and fixed version (VIPER_EXTENSION mapping).",
+        "research_strategy_id": "FOB-01"
+      },
+      {
+        "applied_rule_id": "FOB-03",
+        "evidence_references": [
+          "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+          "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+          "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+        ],
+        "execution_mechanism_id": "PACKAGE_CHANGE",
+        "reason": "FOB-03 is applicable when the affected utility is OS-package-owned and a fixed version is verified.",
+        "research_strategy_id": "FOB-03"
+      },
+      {
+        "applied_rule_id": "FOB-31",
+        "evidence_references": [
+          "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+          "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+          "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+        ],
+        "execution_mechanism_id": "PACKAGE_CHANGE",
+        "reason": "FOB-31 is applicable for OS-owned package installation/upgrade with verified fixed version.",
+        "research_strategy_id": "FOB-31"
+      },
+      {
+        "applied_rule_id": "FOB-21",
+        "evidence_references": [
+          "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+          "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+          "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+        ],
+        "execution_mechanism_id": null,
+        "reason": "FOB-21 package removal may be applicable but removal contracts/impact checks are RD-06.",
+        "research_strategy_id": "FOB-21"
+      }
+    ],
+    "applied_rule_ids": [
+      "FOB-01",
+      "FOB-03",
+      "FOB-31",
+      "FOB-21"
+    ],
+    "evidence_references": [
+      "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+      "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+      "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+    ],
+    "execution_mechanism_id": null,
+    "missing_requirements": [],
+    "profile_id": "fixing_outside_the_box",
+    "profile_version": "1.0.0",
+    "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+    "research_strategy_id": null,
+    "status": "MULTIPLE_ALTERNATIVES"
+  },
+  "decision_result_sha256": "dee0ef7b89d7ab90595edb90d1e04b99e184e34d8d086ad36c941af07ff1b1d5",
+  "definitions_sha256": "3194a0a57d9f224a9c278bf3583541de3c2619225738046a05ab4abab8f436f2",
+  "evidence_bundle_sha256": "7e00fcb2e28eeb4d58876580a28e2d921fc85824455841c5730eb8c14e760adb",
+  "execution_controls": {},
+  "execution_strategy": null,
+  "final_prompt_file_sha256": null,
+  "generation_config_sha256": "f0ed5341d4047eb43964be6589e7e6e46cb32766a3eeeaf3806094305ae30f6c",
+  "generation_readiness": null,
+  "mapping_sha256": "0691a2e57cda40618b62b244854b668f3cf21e35764609761f2c74a026e468bd",
+  "orchestrator_sha256": "c020c21506cd3596aad8091f7ad9d6774a4177d97402f6b18d8f3b200e79c3fd",
+  "profile_id": "fixing_outside_the_box",
+  "profile_version": "1.0.0",
+  "prompt_composition": "NOT_APPLICABLE",
+  "prompt_sha256": null,
+  "research_controls": {},
+  "research_strategy": null,
+  "rules_sha256": "3a128f097d96459681f0bc81a4945e8d8e2330df7b999d03a235d90baa739e56",
+  "schema": "viper.research-decision-manifest/v1"
+}

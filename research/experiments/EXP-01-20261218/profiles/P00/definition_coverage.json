@@ -1,0 +1,4657 @@
+[
+  {
+    "reference_path": "/FIX_STRATEGY/definition",
+    "original": "Mechanism used to patch a software version or replace vulnerable software with a fixed version.",
+    "module_path": "/modules/0/definitions/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": ""
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/taxonomy_file",
+    "original": "viper-taxonomy-draft-v02.json",
+    "module_path": "/modules/0/definitions/taxonomy_file",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {},
+    "system_use": "Stored reference definition.",
+    "limitation": "Reference metadata or unresolved applicability; not rendered."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/cardinality_status",
+    "original": "MULTIPLE retained provisionally from earlier draft; not approved.",
+    "module_path": "/modules/0/definitions/cardinality_status",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {},
+    "system_use": "Stored reference definition.",
+    "limitation": "Reference metadata or unresolved applicability; not rendered."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/0/id",
+    "original": "PACKAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/0/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/0/parent_id",
+    "original": null,
+    "module_path": "/modules/0/definitions/categories/0/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/0/definition",
+    "original": "Remediation by changing installed software through a package manager that owns or manages the affected package or its installation environment.",
+    "module_path": "/modules/0/definitions/categories/0/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/1/id",
+    "original": "SYSTEM_MANAGED_PACKAGE",
+    "module_path": "/modules/0/definitions/categories/1/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [
+        "OS_PACKAGE",
+        "PACKAGE",
+        "INSTALLED"
+      ],
+      "ecosystems": [
+        "debian",
+        "alpine",
+        "redhat"
+      ],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "OS package origin and ecosystem establish relevance; this is a definition, not a classification response."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/1/parent_id",
+    "original": "PACKAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/1/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [
+        "OS_PACKAGE",
+        "PACKAGE",
+        "INSTALLED"
+      ],
+      "ecosystems": [
+        "debian",
+        "alpine",
+        "redhat"
+      ],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "OS package origin and ecosystem establish relevance; this is a definition, not a classification response."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/1/definition",
+    "original": "Change to a package installed and managed by an operating-system package management system.",
+    "module_path": "/modules/0/definitions/categories/1/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [
+        "OS_PACKAGE",
+        "PACKAGE",
+        "INSTALLED"
+      ],
+      "ecosystems": [
+        "debian",
+        "alpine",
+        "redhat"
+      ],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "OS package origin and ecosystem establish relevance; this is a definition, not a classification response."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/2/id",
+    "original": "LANGUAGE_MANAGED_PACKAGE",
+    "module_path": "/modules/0/definitions/categories/2/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "UNSUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/2/parent_id",
+    "original": "PACKAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/2/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "UNSUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/2/definition",
+    "original": "Change to an installed package managed by a language-specific package manager without using a changed dependency declaration or resolution constraint as the primary remediation mechanism.",
+    "module_path": "/modules/0/definitions/categories/2/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "UNSUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/3/id",
+    "original": "ENVIRONMENT_MANAGED_PACKAGE",
+    "module_path": "/modules/0/definitions/categories/3/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "UNSUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/3/parent_id",
+    "original": "PACKAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/3/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "UNSUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/3/definition",
+    "original": "Change to an installed package through a package manager that manages a software environment and its package set.",
+    "module_path": "/modules/0/definitions/categories/3/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "UNSUPPORTED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/4/id",
+    "original": "DEPENDENCY_CHANGE",
+    "module_path": "/modules/0/definitions/categories/4/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/4/parent_id",
+    "original": null,
+    "module_path": "/modules/0/definitions/categories/4/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/4/definition",
+    "original": "Remediation by changing a dependency declaration, version constraint, version-management mechanism or resolved dependency selection that controls the software included in an application or build.",
+    "module_path": "/modules/0/definitions/categories/4/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/5/id",
+    "original": "DIRECT_DEPENDENCY",
+    "module_path": "/modules/0/definitions/categories/5/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/5/parent_id",
+    "original": "DEPENDENCY_CHANGE",
+    "module_path": "/modules/0/definitions/categories/5/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/5/definition",
+    "original": "Change to an explicit dependency declaration of the application or build, where the dependency version or constraint is controlled directly in that declaration.",
+    "module_path": "/modules/0/definitions/categories/5/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/6/id",
+    "original": "PROPERTY_MANAGED_DEPENDENCY",
+    "module_path": "/modules/0/definitions/categories/6/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/6/parent_id",
+    "original": "DEPENDENCY_CHANGE",
+    "module_path": "/modules/0/definitions/categories/6/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/6/definition",
+    "original": "Change to a named property or variable that supplies a dependency version or constraint through indirection.",
+    "module_path": "/modules/0/definitions/categories/6/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/7/id",
+    "original": "CENTRAL_MANAGED_DEPENDENCY",
+    "module_path": "/modules/0/definitions/categories/7/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/7/parent_id",
+    "original": "DEPENDENCY_CHANGE",
+    "module_path": "/modules/0/definitions/categories/7/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/7/definition",
+    "original": "Change to a shared dependency-management declaration or constraint that determines dependency versions for consuming declarations or modules.",
+    "module_path": "/modules/0/definitions/categories/7/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/8/id",
+    "original": "TRANSITIVE_DEPENDENCY",
+    "module_path": "/modules/0/definitions/categories/8/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/8/parent_id",
+    "original": "DEPENDENCY_CHANGE",
+    "module_path": "/modules/0/definitions/categories/8/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/8/definition",
+    "original": "Change to an explicit dependency-resolution control targeting an indirectly included dependency, where the remediation is not better described by a more specific property, central-management or lockfile mechanism.",
+    "module_path": "/modules/0/definitions/categories/8/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/9/id",
+    "original": "LOCKFILE_MANAGED_DEPENDENCY",
+    "module_path": "/modules/0/definitions/categories/9/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/9/parent_id",
+    "original": "DEPENDENCY_CHANGE",
+    "module_path": "/modules/0/definitions/categories/9/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/9/definition",
+    "original": "Change to the resolved dependency selection controlled by a lockfile, where updating that selection is the primary remediation action.",
+    "module_path": "/modules/0/definitions/categories/9/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/10/id",
+    "original": "ARTIFACT_REPLACEMENT",
+    "module_path": "/modules/0/definitions/categories/10/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/10/parent_id",
+    "original": null,
+    "module_path": "/modules/0/definitions/categories/10/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/10/definition",
+    "original": "Remediation by directly replacing a software artifact or distribution as a unit, outside a package-managed transaction or dependency-resolution change used as the primary mechanism.",
+    "module_path": "/modules/0/definitions/categories/10/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/11/id",
+    "original": "STANDALONE_ARTIFACT",
+    "module_path": "/modules/0/definitions/categories/11/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/11/parent_id",
+    "original": "ARTIFACT_REPLACEMENT",
+    "module_path": "/modules/0/definitions/categories/11/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/11/definition",
+    "original": "Direct replacement of an independently deployed software file or artifact that is not being replaced as a complete application package, embedded component or distribution.",
+    "module_path": "/modules/0/definitions/categories/11/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/12/id",
+    "original": "PACKAGED_APPLICATION",
+    "module_path": "/modules/0/definitions/categories/12/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/12/parent_id",
+    "original": "ARTIFACT_REPLACEMENT",
+    "module_path": "/modules/0/definitions/categories/12/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/12/definition",
+    "original": "Direct replacement of a packaged application as a whole deployable unit.",
+    "module_path": "/modules/0/definitions/categories/12/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/13/id",
+    "original": "EMBEDDED_ARTIFACT",
+    "module_path": "/modules/0/definitions/categories/13/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/13/parent_id",
+    "original": "ARTIFACT_REPLACEMENT",
+    "module_path": "/modules/0/definitions/categories/13/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/13/definition",
+    "original": "Direct replacement of a component artifact contained within a larger artifact, while retaining the enclosing application or distribution as the unit being modified.",
+    "module_path": "/modules/0/definitions/categories/13/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/14/id",
+    "original": "PREBUILT_DISTRIBUTION",
+    "module_path": "/modules/0/definitions/categories/14/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/14/parent_id",
+    "original": "ARTIFACT_REPLACEMENT",
+    "module_path": "/modules/0/definitions/categories/14/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/14/definition",
+    "original": "Direct replacement of a preassembled software distribution containing a coordinated set of application files or components, as the distribution unit.",
+    "module_path": "/modules/0/definitions/categories/14/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/15/id",
+    "original": "BASE_IMAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/15/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/15/parent_id",
+    "original": null,
+    "module_path": "/modules/0/definitions/categories/15/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/15/definition",
+    "original": "Remediation by replacing the container base image selected for the relevant build stage with another image reference or resolved image identity.",
+    "module_path": "/modules/0/definitions/categories/15/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The caller-selected strategy determines this definition."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/16/id",
+    "original": "OS_BASE_IMAGE",
+    "module_path": "/modules/0/definitions/categories/16/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/16/parent_id",
+    "original": "BASE_IMAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/16/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/16/definition",
+    "original": "Change to a base image whose primary role in the target build is to provide an operating-system user space.",
+    "module_path": "/modules/0/definitions/categories/16/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/17/id",
+    "original": "RUNTIME_BASE_IMAGE",
+    "module_path": "/modules/0/definitions/categories/17/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/17/parent_id",
+    "original": "BASE_IMAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/17/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/17/definition",
+    "original": "Change to a base image whose primary role is to provide a language runtime or general execution environment for the target application.",
+    "module_path": "/modules/0/definitions/categories/17/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/18/id",
+    "original": "APPLICATION_BASE_IMAGE",
+    "module_path": "/modules/0/definitions/categories/18/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/18/parent_id",
+    "original": "BASE_IMAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/18/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/18/definition",
+    "original": "Change to a base image whose primary role is to supply a preinstalled application or application service used by the target build.",
+    "module_path": "/modules/0/definitions/categories/18/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/19/id",
+    "original": "CUSTOM_BASE_IMAGE",
+    "module_path": "/modules/0/definitions/categories/19/id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/19/parent_id",
+    "original": "BASE_IMAGE_CHANGE",
+    "module_path": "/modules/0/definitions/categories/19/parent_id",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/categories/19/definition",
+    "original": "Change to a base image specifically built or maintained as a customized foundation for a project or organization.",
+    "module_path": "/modules/0/definitions/categories/19/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/definition",
+    "original": "Steps supporting a remediation mechanism; they are not automatically separate fix strategies.",
+    "module_path": "/modules/0/definitions/Supporting Actions/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Supporting actions describe the selected mechanism and never authorize execution."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/0",
+    "original": "Build",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE",
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/1",
+    "original": "Dependency Resolution",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [
+        "DEPENDENCY_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/2",
+    "original": "Download",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/3",
+    "original": "Integrity Verification",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [
+        "ARTIFACT_REPLACEMENT"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/4",
+    "original": "Backup",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/5",
+    "original": "Deployment",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/6",
+    "original": "Configuration Preservation",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/6",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [
+        "PACKAGE_CHANGE",
+        "ARTIFACT_REPLACEMENT",
+        "BASE_IMAGE_CHANGE"
+      ],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/FIX_STRATEGY/Supporting Actions/examples/7",
+    "original": "Verification",
+    "module_path": "/modules/0/definitions/Supporting Actions/examples/7",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "STORED_ONLY",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow."
+  },
+  {
+    "reference_path": "/CONTEXT/definition",
+    "original": "Information about software and its related environment.",
+    "module_path": "/modules/1/definitions/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": ""
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Ecosystem Identity/definition",
+    "original": "Knowledge of software ecosystems and characteristics used to identify them.",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Ecosystem Identity/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.ecosystem",
+        "component.purl",
+        "target.os.name",
+        "target.os.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Static knowledge definitions and examples describe interpretation; a specific distribution/language/build ecosystem requires observed evidence. Build ecosystem has no dedicated predicate."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Ecosystem Identity/examples/0",
+    "original": "Distribution identity",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Ecosystem Identity/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.ecosystem",
+        "component.purl",
+        "target.os.name",
+        "target.os.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Static knowledge definitions and examples describe interpretation; a specific distribution/language/build ecosystem requires observed evidence. Build ecosystem has no dedicated predicate."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Ecosystem Identity/examples/1",
+    "original": "Language ecosystem",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Ecosystem Identity/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.ecosystem",
+        "component.purl",
+        "target.os.name",
+        "target.os.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Static knowledge definitions and examples describe interpretation; a specific distribution/language/build ecosystem requires observed evidence. Build ecosystem has no dedicated predicate."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Ecosystem Identity/examples/2",
+    "original": "Build ecosystem",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Ecosystem Identity/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.ecosystem",
+        "component.purl",
+        "target.os.name",
+        "target.os.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Static knowledge definitions and examples describe interpretation; a specific distribution/language/build ecosystem requires observed evidence. Build ecosystem has no dedicated predicate."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Software Management/definition",
+    "original": "Knowledge of tools and mechanisms for installing, updating and managing packages and dependencies within an ecosystem.",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Software Management/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.repository",
+        "dependency.name",
+        "dependency.constraint",
+        "source.path"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Software Management/examples/0",
+    "original": "APT/dpkg",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Software Management/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.repository",
+        "dependency.name",
+        "dependency.constraint",
+        "source.path"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Software Management/examples/1",
+    "original": "pip",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Software Management/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.repository",
+        "dependency.name",
+        "dependency.constraint",
+        "source.path"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Software Management/examples/2",
+    "original": "Maven/Gradle",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Software Management/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.repository",
+        "dependency.name",
+        "dependency.constraint",
+        "source.path"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Software Management/examples/3",
+    "original": "npm",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Software Management/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.repository",
+        "dependency.name",
+        "dependency.constraint",
+        "source.path"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Software Management/examples/4",
+    "original": "Conda/Mamba",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Software Management/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.repository",
+        "dependency.name",
+        "dependency.constraint",
+        "source.path"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Artifact Structure/definition",
+    "original": "Knowledge of how software is stored, structured and packaged.",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Artifact Structure/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.media_type",
+        "artifact.url",
+        "component.location",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Artifact Structure/examples/0",
+    "original": "DEB",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Artifact Structure/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.media_type",
+        "artifact.url",
+        "component.location",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Artifact Structure/examples/1",
+    "original": "JAR/WAR/EAR",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Artifact Structure/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.media_type",
+        "artifact.url",
+        "component.location",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Artifact Structure/examples/2",
+    "original": "Wheel",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Artifact Structure/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.media_type",
+        "artifact.url",
+        "component.location",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Artifact Structure/examples/3",
+    "original": "Executable",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Artifact Structure/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.media_type",
+        "artifact.url",
+        "component.location",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists."
+  },
+  {
+    "reference_path": "/CONTEXT/Ecosystem Context/Artifact Structure/examples/4",
+    "original": "Distribution archive",
+    "module_path": "/modules/1/definitions/Ecosystem Context/Artifact Structure/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.media_type",
+        "artifact.url",
+        "component.location",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Vulnerability Information/definition",
+    "original": "Information about the vulnerability affecting the target software.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Vulnerability Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.id",
+        "vulnerability.affected_range",
+        "vulnerability.fixed_version",
+        "scanner.finding"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Vulnerability Information/examples/0",
+    "original": "Vulnerability ID",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Vulnerability Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.id",
+        "vulnerability.affected_range",
+        "vulnerability.fixed_version",
+        "scanner.finding"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Vulnerability Information/examples/1",
+    "original": "Affected Version",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Vulnerability Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.id",
+        "vulnerability.affected_range",
+        "vulnerability.fixed_version",
+        "scanner.finding"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Vulnerability Information/examples/2",
+    "original": "Fixed Version",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Vulnerability Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.id",
+        "vulnerability.affected_range",
+        "vulnerability.fixed_version",
+        "scanner.finding"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Vulnerability Information/examples/3",
+    "original": "Severity",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Vulnerability Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.id",
+        "vulnerability.affected_range",
+        "vulnerability.fixed_version",
+        "scanner.finding"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Vulnerability Information/examples/4",
+    "original": "Advisory",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Vulnerability Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.id",
+        "vulnerability.affected_range",
+        "vulnerability.fixed_version",
+        "scanner.finding"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/definition",
+    "original": "Information about the affected software component and instances.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/examples/0",
+    "original": "Component Name",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/examples/1",
+    "original": "Installed Version",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/examples/2",
+    "original": "PURL",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/examples/3",
+    "original": "Component Location",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/examples/4",
+    "original": "Component Origin",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Component Information/examples/5",
+    "original": "Affected Instances",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Component Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "component.name",
+        "component.version",
+        "component.purl",
+        "component.location",
+        "component.namespace",
+        "component.ecosystem"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/definition",
+    "original": "Information about the environment where the software is installed, built or used.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/0",
+    "original": "OS",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/1",
+    "original": "Distribution/Release",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/2",
+    "original": "CPU Architecture",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/3",
+    "original": "Execution Environment",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/4",
+    "original": "User Permission",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/5",
+    "original": "Available Tools",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Environment Information/examples/6",
+    "original": "Environment Variables",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Environment Information/examples/6",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.os.name",
+        "target.os.version",
+        "target.architecture",
+        "container.identifier"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/definition",
+    "original": "Information about the actual mechanisms and declarations controlling the target software.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/0",
+    "original": "Package Manager",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/1",
+    "original": "Package Ownership",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/2",
+    "original": "Repository",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/3",
+    "original": "Dependency Manager",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/4",
+    "original": "Manifest",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/5",
+    "original": "Dependency Graph",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/6",
+    "original": "Version Constraints",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/6",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/7",
+    "original": "Lockfile",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/7",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Management Information/examples/8",
+    "original": "Build Configuration",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Management Information/examples/8",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "package.manager",
+        "package.installed_version",
+        "package.repository",
+        "repository.url",
+        "repository.distribution",
+        "repository.channel",
+        "dependency.name",
+        "dependency.version",
+        "dependency.constraint",
+        "dependency.graph",
+        "source.path",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/definition",
+    "original": "Information about the files, structures and components used to store or distribute the target software.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/0",
+    "original": "Artifact Name/Type",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/1",
+    "original": "File Path",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/2",
+    "original": "Archive Structure",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/3",
+    "original": "Embedded Components",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/4",
+    "original": "Ownership",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/5",
+    "original": "Permission",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Artifact Information/examples/6",
+    "original": "Content Hash",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Artifact Information/examples/6",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "artifact.media_type",
+        "component.location",
+        "source.checksum"
+      ],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/definition",
+    "original": "Information about the software while running, including its execution requirements.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/examples/0",
+    "original": "Runtime Type/Version",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/examples/1",
+    "original": "Loaded Libraries",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/examples/2",
+    "original": "Classpath",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/examples/3",
+    "original": "Shared Library Dependencies",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/examples/4",
+    "original": "Running Processes",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Runtime Information/examples/5",
+    "original": "Runtime Configuration",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Runtime Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "runtime.process",
+        "runtime.library",
+        "runtime.endpoint",
+        "runtime.version"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/definition",
+    "original": "Information about the container image and its build and execution metadata.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/0",
+    "original": "Image Name/Tag",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/1",
+    "original": "Image Digest",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/2",
+    "original": "Base Image",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/3",
+    "original": "Image Lineage",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/4",
+    "original": "Platform",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/5",
+    "original": "Image Configuration",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/6",
+    "original": "Dockerfile",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/6",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/7",
+    "original": "Build Context",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/7",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Image Information/examples/8",
+    "original": "Entrypoint/Command",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Image Information/examples/8",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "target.identity",
+        "target.image.reference",
+        "target.image.digest",
+        "target.architecture",
+        "dockerfile.path",
+        "build.command",
+        "build.result"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/definition",
+    "original": "Information about replacement software or other fix candidates and evidence about their suitability.",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/0",
+    "original": "Fix Candidate",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/0",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/1",
+    "original": "Candidate Version",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/1",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/2",
+    "original": "Fix Source",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/2",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/3",
+    "original": "Release Metadata",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/3",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/4",
+    "original": "Repository Availability",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/4",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/5",
+    "original": "Artifact Download Reference",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/5",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/6",
+    "original": "Checksum/Signature",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/6",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/7",
+    "original": "Dependency Requirements",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/7",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/8",
+    "original": "Compatibility",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/8",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/9",
+    "original": "Known Vulnerabilities",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/9",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/Facts ~1 Evidence/Remediation Information/examples/10",
+    "original": "Installation Simulation Result",
+    "module_path": "/modules/1/definitions/Facts ~1 Evidence/Remediation Information/examples/10",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [
+        "vulnerability.fixed_version",
+        "package.available_version",
+        "package.repository",
+        "repository.version_available",
+        "repository.package_available",
+        "artifact.url",
+        "artifact.digest",
+        "artifact.signature",
+        "source.release",
+        "source.checksum",
+        "dependency.constraint",
+        "policy.constraint"
+      ],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates."
+  },
+  {
+    "reference_path": "/CONTEXT/evidence_note",
+    "original": "General knowledge is not evidence of case-specific facts. Actual facts are supplied via reviewed T02 projection; examples are descriptive, not required fields.",
+    "module_path": "/modules/1/definitions/evidence_note",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "The reference names reviewed T02 projection; production consumes validated EvidenceBundle records."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/definition",
+    "original": "Task-specific instructions, policies, constraints and output requirements.",
+    "module_path": "/modules/2/definitions/definition",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "SUPPORTED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": ""
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Task Instruction/Role",
+    "original": "Vulnerability Remediation Assistant",
+    "module_path": "/modules/2/definitions/Task Instruction/Role",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Task Instruction/Objective",
+    "original": "Analyze the assigned task; for patch generation, propose a remediation script.",
+    "module_path": "/modules/2/definitions/Task Instruction/Objective",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Task Instruction/Task Scope",
+    "original": "Limit work to the specified component, CVE and authorized task.",
+    "module_path": "/modules/2/definitions/Task Instruction/Task Scope",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Task Instruction/Input Interpretation",
+    "original": "Use FIX_STRATEGY and CONTEXT according to task purpose.",
+    "module_path": "/modules/2/definitions/Task Instruction/Input Interpretation",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Task Instruction/Expected Outcome",
+    "original": "Address the vulnerability while preserving existing software behavior; this is a goal, not a claim of success.",
+    "module_path": "/modules/2/definitions/Task Instruction/Expected Outcome",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Task Instruction/Responsibility",
+    "original": "Propose remediation for review; do not execute or approve it.",
+    "module_path": "/modules/2/definitions/Task Instruction/Responsibility",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Fix Selection Policy/MINIMUM_FIXED",
+    "original": "Select the lowest version that fixes the vulnerability.",
+    "module_path": "/modules/2/definitions/Fix Selection Policy/MINIMUM_FIXED",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": [
+        "MINIMUM_FIXED"
+      ]
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Fix Selection Policy/LATEST_IN_BRANCH",
+    "original": "Select the latest version in the existing version branch.",
+    "module_path": "/modules/2/definitions/Fix Selection Policy/LATEST_IN_BRANCH",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": [
+        "LATEST_IN_BRANCH"
+      ]
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Fix Selection Policy/LATEST_STABLE",
+    "original": "Select the latest stable version.",
+    "module_path": "/modules/2/definitions/Fix Selection Policy/LATEST_STABLE",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": [
+        "LATEST_STABLE"
+      ]
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Fix Selection Policy/MAXIMUM_COMPATIBILITY",
+    "original": "Prioritize compatibility with the existing system.",
+    "module_path": "/modules/2/definitions/Fix Selection Policy/MAXIMUM_COMPATIBILITY",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": [
+        "MAXIMUM_COMPATIBILITY"
+      ]
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Fix Selection Policy/MINIMUM_CHANGE",
+    "original": "Select the approach requiring the least change to the system.",
+    "module_path": "/modules/2/definitions/Fix Selection Policy/MINIMUM_CHANGE",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": [
+        "MINIMUM_CHANGE"
+      ]
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Fix Selection Policy/USER_DEFINED",
+    "original": "Apply the conditions or version specified by the user.",
+    "module_path": "/modules/2/definitions/Fix Selection Policy/USER_DEFINED",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": [
+        "USER_DEFINED"
+      ]
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "USER_DEFINED is outside the executable policy vocabulary."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Evidence Constraints",
+    "original": "Do not invent facts without evidence.",
+    "module_path": "/modules/2/definitions/General Constraints/Evidence Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Source Constraints",
+    "original": "Use fixes from verified distribution sources.",
+    "module_path": "/modules/2/definitions/General Constraints/Source Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Scope Constraints",
+    "original": "Do not change unrelated software unnecessarily.",
+    "module_path": "/modules/2/definitions/General Constraints/Scope Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Compatibility Constraints",
+    "original": "Preserve compatibility with the existing application.",
+    "module_path": "/modules/2/definitions/General Constraints/Compatibility Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Version Constraints",
+    "original": "Do not cross major versions without permission.",
+    "module_path": "/modules/2/definitions/General Constraints/Version Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Preservation Constraints",
+    "original": "Preserve configuration and user data.",
+    "module_path": "/modules/2/definitions/General Constraints/Preservation Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Strategy Constraints",
+    "original": "Follow the specified fix strategy when the task provides one.",
+    "module_path": "/modules/2/definitions/General Constraints/Strategy Constraints",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Insufficient Evidence Handling",
+    "original": "Identify missing information instead of guessing.",
+    "module_path": "/modules/2/definitions/General Constraints/Insufficient Evidence Handling",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Conflict Handling",
+    "original": "Report conflicting evidence.",
+    "module_path": "/modules/2/definitions/General Constraints/Conflict Handling",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/General Constraints/Unsupported Case Handling",
+    "original": "Report cases outside the supported scope.",
+    "module_path": "/modules/2/definitions/General Constraints/Unsupported Case Handling",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Execution Scope",
+    "original": "Specify where the script is intended to run, such as the container or build environment.",
+    "module_path": "/modules/2/definitions/Script Constraints/Execution Scope",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Tool Availability",
+    "original": "Use tools supported by evidence.",
+    "module_path": "/modules/2/definitions/Script Constraints/Tool Availability",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Precondition Checking",
+    "original": "Check necessary conditions before changes.",
+    "module_path": "/modules/2/definitions/Script Constraints/Precondition Checking",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "v4 assigns readiness and preconditions to VIPER."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Error Handling",
+    "original": "Stop or handle failures in critical operations.",
+    "module_path": "/modules/2/definitions/Script Constraints/Error Handling",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Path Validation",
+    "original": "Validate file paths before changes.",
+    "module_path": "/modules/2/definitions/Script Constraints/Path Validation",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Path preflight responsibility needs SA review against the existing v4 script scope."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Integrity Verification",
+    "original": "Verify artifact integrity using the applicable mechanism.",
+    "module_path": "/modules/2/definitions/Script Constraints/Integrity Verification",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "Integrity preflight responsibility needs SA review against the existing v4 script scope."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Minimal Modification",
+    "original": "Change only what is necessary.",
+    "module_path": "/modules/2/definitions/Script Constraints/Minimal Modification",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Failure Safety",
+    "original": "Reduce damage if the operation fails.",
+    "module_path": "/modules/2/definitions/Script Constraints/Failure Safety",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Idempotency",
+    "original": "Support repeated execution without additional side effects when feasible.",
+    "module_path": "/modules/2/definitions/Script Constraints/Idempotency",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Post-patch Verification",
+    "original": "Check the initial result after the change.",
+    "module_path": "/modules/2/definitions/Script Constraints/Post-patch Verification",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "v4 assigns post-change verification to VIPER."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Script Constraints/Secret Handling",
+    "original": "Do not embed credentials or secrets in scripts.",
+    "module_path": "/modules/2/definitions/Script Constraints/Secret Handling",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/groups/Response Structure",
+    "original": "Define the response format and structure.",
+    "module_path": "/modules/2/definitions/Output Requirements/groups/Response Structure",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/groups/Remediation Plan",
+    "original": "Describe what to fix, by which mechanism, and with which candidate.",
+    "module_path": "/modules/2/definitions/Output Requirements/groups/Remediation Plan",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/groups/Execution Plan",
+    "original": "Describe supporting actions, proposed script and prerequisites.",
+    "module_path": "/modules/2/definitions/Output Requirements/groups/Execution Plan",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/groups/Evidence & Assessment",
+    "original": "Report evidence, readiness, missing information and risks.",
+    "module_path": "/modules/2/definitions/Output Requirements/groups/Evidence & Assessment",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/groups/Verification Plan",
+    "original": "Describe how the result should be verified after remediation.",
+    "module_path": "/modules/2/definitions/Output Requirements/groups/Verification Plan",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "v4 has no separate verification-plan field."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Response Format",
+    "original": "Response representation, such as JSON.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Response Format",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "fenced JSON metadata plus separate raw script"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Response Schema",
+    "original": "System-defined data structure.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Response Schema",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "system v4 schema"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Response Status",
+    "original": "Readiness or task outcome.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Response Status",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.status"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Selected Fix",
+    "original": "Chosen fix candidate.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Selected Fix",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.candidate"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Fix Strategy",
+    "original": "Remediation mechanism.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Fix Strategy",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.strategy (fixed to system selection)"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Description",
+    "original": "Explanation of the remediation.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Description",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.reason"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Patch Targets",
+    "original": "Files or components to change.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Patch Targets",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.components"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Prerequisites",
+    "original": "Conditions required before the proposed operation.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Prerequisites",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.requirements"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Execution Scope",
+    "original": "Environment for execution.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Execution Scope",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.context"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Patch Script",
+    "original": "Proposed remediation script.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Patch Script",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "separate script block"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Supporting Actions",
+    "original": "Supporting steps for the chosen method.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Supporting Actions",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "permitted operations in separate script"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Evidence References",
+    "original": "References to decision evidence.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Evidence References",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.evidence"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Missing Evidence",
+    "original": "Missing information.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Missing Evidence",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": true,
+    "support": "LIMITED",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Selected explanation; examples do not establish case facts.",
+    "limitation": "metadata.requirements"
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Risks",
+    "original": "Possible adverse effects.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Risks",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "v4 has no dedicated risks field; preserve uncertainty in reason and requirements."
+  },
+  {
+    "reference_path": "/PROMPT_CONFIG/Output Requirements/fields/Verification",
+    "original": "Post-remediation verification approach.",
+    "module_path": "/modules/2/definitions/Output Requirements/fields/Verification",
+    "stored": true,
+    "meaning_preserved": true,
+    "selected": false,
+    "support": "CONFLICT",
+    "condition": {
+      "strategies": [],
+      "origins": [],
+      "ecosystems": [],
+      "predicates": [],
+      "policies": []
+    },
+    "system_use": "Stored reference definition.",
+    "limitation": "v4 has no separate verification field."
+  }
+]

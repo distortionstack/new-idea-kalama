@@ -1,0 +1,38 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/struts2:2.3.30",
+  "cve": "CVE-2017-12611",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "org.apache.struts:struts2-core@2.3.30 (root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar)"
+  ],
+  "reason": "Evidence (E01) shows struts2-core 2.3.30 is vulnerable to CVE-2017-12611 with fixed versions 2.3.34 or 2.5.11; 2.3.34 is selected as the closest 2.3.x line fix. The proposal replaces the evidenced vulnerable JAR in-place with the upstream 2.3.34 artifact to remediate the target container without OS package changes.",
+  "evidence": [
+    "E01",
+    "E02"
+  ],
+  "requirements": [
+    "Execute inside the target container or an equivalent writable build context with access to /root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar.",
+    "curl must be available and the runtime must have network egress to https://repo.maven.apache.org/ to download struts2-core 2.3.34.",
+    "The application must load struts2-core from the evidenced JAR path; other copies of struts2-core 2.3.30 (if any) are not covered by evidence and are not modified.",
+    "Service restart/redeploy and post-change vulnerability verification are required after applying the replacement (outside this script)."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "org.apache.struts:struts2-core",
+    "version": "2.3.34",
+    "source": "Maven Central (upstream release, fixed version per E01)"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+#!/bin/sh
+set -eu
+JAR_PATH="/root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar"
+FIX_URL="https://repo.maven.apache.org/maven2/org/apache/struts/struts2-core/2.3.34/struts2-core-2.3.34.jar"
+curl -fsSL "$FIX_URL" -o "$JAR_PATH"
+```

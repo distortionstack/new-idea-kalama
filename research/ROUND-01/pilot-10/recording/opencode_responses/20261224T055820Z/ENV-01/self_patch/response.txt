@@ -1,0 +1,40 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19 (debian 9.1, amd64)",
+  "cve": "CVE-2021-2163",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "reason": "Trivy reports CVE-2021-2163 in openjdk-8-jre-headless 8u141-b15-1~deb9u1 with fixed version 8u292-b10-0+deb9u1; archive.debian.org stretch security shows the same package available at 8u332-ga-1~deb9u1, which satisfies the reported fix. The target is Debian 9.1 (EOSL), so a minimal archive source repair is included, but runtime prerequisites are not fully evidenced.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run only inside the target container context with human review/approval before execution.",
+    "apt-get and network access to archive.debian.org must be available; current apt sources and archive signing trust/validity on the target were not evidenced.",
+    "The archive source replacement assumes Debian stretch archive layout; signature verification must remain enabled (no trusted=yes).",
+    "Post-change vulnerability validation is required separately; exit status 0 only means commands completed."
+  ],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+set -e
+printf 'deb http://archive.debian.org/debian stretch main\ndeb http://archive.debian.org/debian-security stretch/updates main\n' > /etc/apt/sources.list
+apt-get -o Acquire::Check-Valid-Until=false update
+apt-get -o Acquire::Check-Valid-Until=false install -y --no-install-recommends openjdk-8-jre-headless=8u332-ga-1~deb9u1
+```

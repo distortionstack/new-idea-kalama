@@ -1,0 +1,3154 @@
+{
+  "assessment": {
+    "optional": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [
+        "runtime.version"
+      ],
+      "stale": [],
+      "unverified": []
+    },
+    "requests": [
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "vulnerability.id",
+        "record_ids": [
+          "00000000-0000-4000-8000-000000000101"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "component.name",
+        "record_ids": [
+          "00000000-0000-4000-8000-000000000100"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "component.ecosystem",
+        "record_ids": [
+          "00000000-0000-4000-8000-000000000105"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "component.version",
+        "record_ids": [
+          "00000000-0000-4000-8000-000000000017",
+          "00000000-0000-4000-8000-000000000106"
+        ]
+      },
+      {
+        "level": "optional",
+        "module_id": "default-context",
+        "predicate": "package.manager",
+        "record_ids": [
+          "00000000-0000-4000-8000-000000000103"
+        ]
+      },
+      {
+        "level": "optional",
+        "module_id": "default-context",
+        "predicate": "runtime.version",
+        "record_ids": []
+      }
+    ],
+    "required": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [],
+      "stale": [],
+      "unverified": []
+    },
+    "selected_record_ids": [
+      "00000000-0000-4000-8000-000000000017",
+      "00000000-0000-4000-8000-000000000100",
+      "00000000-0000-4000-8000-000000000101",
+      "00000000-0000-4000-8000-000000000103",
+      "00000000-0000-4000-8000-000000000105",
+      "00000000-0000-4000-8000-000000000106"
+    ]
+  },
+  "definition_selection": {
+    "decisions": [
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "",
+        "path": "/definition",
+        "selected": true,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "PACKAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The caller-selected strategy determines this definition.",
+        "path": "/categories/0",
+        "selected": true,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [
+            "debian",
+            "alpine",
+            "redhat"
+          ],
+          "origins": [
+            "OS_PACKAGE",
+            "PACKAGE",
+            "INSTALLED"
+          ],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "PACKAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "OS package origin and ecosystem establish relevance; this is a definition, not a classification response.",
+        "path": "/categories/1",
+        "selected": false,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "PACKAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions.",
+        "path": "/categories/2",
+        "selected": false,
+        "support": "UNSUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "PACKAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions.",
+        "path": "/categories/3",
+        "selected": false,
+        "support": "UNSUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The caller-selected strategy determines this definition.",
+        "path": "/categories/4",
+        "selected": false,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/5",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/6",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/7",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/8",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/9",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The caller-selected strategy determines this definition.",
+        "path": "/categories/10",
+        "selected": false,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/11",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/12",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/13",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/14",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The caller-selected strategy determines this definition.",
+        "path": "/categories/15",
+        "selected": false,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/16",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/17",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/18",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+        "path": "/categories/19",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Supporting actions describe the selected mechanism and never authorize execution.",
+        "path": "/Supporting Actions/definition",
+        "selected": true,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE",
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/0",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "DEPENDENCY_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/1",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/2",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "ARTIFACT_REPLACEMENT"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/3",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/4",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/5",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": [
+            "PACKAGE_CHANGE",
+            "ARTIFACT_REPLACEMENT",
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/6",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "FIX_STRATEGY",
+        "limitation": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+        "path": "/Supporting Actions/examples/7",
+        "selected": false,
+        "support": "STORED_ONLY"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "",
+        "path": "/definition",
+        "selected": true,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "component.ecosystem",
+            "component.purl",
+            "target.os.name",
+            "target.os.version"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Static knowledge definitions and examples describe interpretation; a specific distribution/language/build ecosystem requires observed evidence. Build ecosystem has no dedicated predicate.",
+        "path": "/Ecosystem Context/Ecosystem Identity",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "package.manager",
+            "package.repository",
+            "dependency.name",
+            "dependency.constraint",
+            "source.path"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support.",
+        "path": "/Ecosystem Context/Software Management",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "artifact.media_type",
+            "artifact.url",
+            "component.location",
+            "component.ecosystem"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists.",
+        "path": "/Ecosystem Context/Artifact Structure",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "vulnerability.id",
+            "vulnerability.affected_range",
+            "vulnerability.fixed_version",
+            "scanner.finding"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates.",
+        "path": "/Facts ~1 Evidence/Vulnerability Information",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "component.name",
+            "component.version",
+            "component.purl",
+            "component.location",
+            "component.namespace",
+            "component.ecosystem"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone.",
+        "path": "/Facts ~1 Evidence/Component Information",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "target.os.name",
+            "target.os.version",
+            "target.architecture",
+            "container.identifier"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values.",
+        "path": "/Facts ~1 Evidence/Environment Information",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "package.manager",
+            "package.installed_version",
+            "package.repository",
+            "repository.url",
+            "repository.distribution",
+            "repository.channel",
+            "dependency.name",
+            "dependency.version",
+            "dependency.constraint",
+            "dependency.graph",
+            "source.path",
+            "dockerfile.path",
+            "build.command",
+            "build.result"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone.",
+        "path": "/Facts ~1 Evidence/Management Information",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "artifact.url",
+            "artifact.digest",
+            "artifact.signature",
+            "artifact.media_type",
+            "component.location",
+            "source.checksum"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected.",
+        "path": "/Facts ~1 Evidence/Artifact Information",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "runtime.process",
+            "runtime.library",
+            "runtime.endpoint",
+            "runtime.version"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN.",
+        "path": "/Facts ~1 Evidence/Runtime Information",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "target.identity",
+            "target.image.reference",
+            "target.image.digest",
+            "target.architecture",
+            "dockerfile.path",
+            "build.command",
+            "build.result"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest.",
+        "path": "/Facts ~1 Evidence/Image Information",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [
+            "vulnerability.fixed_version",
+            "package.available_version",
+            "package.repository",
+            "repository.version_available",
+            "repository.package_available",
+            "artifact.url",
+            "artifact.digest",
+            "artifact.signature",
+            "source.release",
+            "source.checksum",
+            "dependency.constraint",
+            "policy.constraint"
+          ],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates.",
+        "path": "/Facts ~1 Evidence/Remediation Information",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "CONTEXT",
+        "limitation": "The reference names reviewed T02 projection; production consumes validated EvidenceBundle records.",
+        "path": "/evidence_note",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "",
+        "path": "/definition",
+        "selected": true,
+        "support": "SUPPORTED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative.",
+        "path": "/Task Instruction",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [
+            "MINIMUM_FIXED"
+          ],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+        "path": "/Fix Selection Policy/MINIMUM_FIXED",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [
+            "LATEST_IN_BRANCH"
+          ],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+        "path": "/Fix Selection Policy/LATEST_IN_BRANCH",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [
+            "LATEST_STABLE"
+          ],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+        "path": "/Fix Selection Policy/LATEST_STABLE",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [
+            "MAXIMUM_COMPATIBILITY"
+          ],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+        "path": "/Fix Selection Policy/MAXIMUM_COMPATIBILITY",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [
+            "MINIMUM_CHANGE"
+          ],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+        "path": "/Fix Selection Policy/MINIMUM_CHANGE",
+        "selected": false,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [
+            "USER_DEFINED"
+          ],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "USER_DEFINED is outside the executable policy vocabulary.",
+        "path": "/Fix Selection Policy/USER_DEFINED",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Instructions support human review; automatic validators do not establish all semantic guarantees.",
+        "path": "/General Constraints",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Execution Scope",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Tool Availability",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 assigns readiness and preconditions to VIPER.",
+        "path": "/Script Constraints/Precondition Checking",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Error Handling",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Path preflight responsibility needs SA review against the existing v4 script scope.",
+        "path": "/Script Constraints/Path Validation",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Integrity preflight responsibility needs SA review against the existing v4 script scope.",
+        "path": "/Script Constraints/Integrity Verification",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Minimal Modification",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Failure Safety",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Idempotency",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 assigns post-change verification to VIPER.",
+        "path": "/Script Constraints/Post-patch Verification",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+        "path": "/Script Constraints/Secret Handling",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+        "path": "/Output Requirements/groups/Response Structure",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+        "path": "/Output Requirements/groups/Remediation Plan",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+        "path": "/Output Requirements/groups/Execution Plan",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+        "path": "/Output Requirements/groups/Evidence & Assessment",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 has no separate verification-plan field.",
+        "path": "/Output Requirements/groups/Verification Plan",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "fenced JSON metadata plus separate raw script",
+        "path": "/Output Requirements/fields/Response Format",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "system v4 schema",
+        "path": "/Output Requirements/fields/Response Schema",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.status",
+        "path": "/Output Requirements/fields/Response Status",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.candidate",
+        "path": "/Output Requirements/fields/Selected Fix",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.strategy (fixed to system selection)",
+        "path": "/Output Requirements/fields/Fix Strategy",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.reason",
+        "path": "/Output Requirements/fields/Description",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.components",
+        "path": "/Output Requirements/fields/Patch Targets",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.requirements",
+        "path": "/Output Requirements/fields/Prerequisites",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.context",
+        "path": "/Output Requirements/fields/Execution Scope",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "separate script block",
+        "path": "/Output Requirements/fields/Patch Script",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "permitted operations in separate script",
+        "path": "/Output Requirements/fields/Supporting Actions",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.evidence",
+        "path": "/Output Requirements/fields/Evidence References",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "metadata.requirements",
+        "path": "/Output Requirements/fields/Missing Evidence",
+        "selected": true,
+        "support": "LIMITED"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 has no dedicated risks field; preserve uncertainty in reason and requirements.",
+        "path": "/Output Requirements/fields/Risks",
+        "selected": false,
+        "support": "CONFLICT"
+      },
+      {
+        "condition": {
+          "ecosystems": [],
+          "origins": [],
+          "policies": [],
+          "predicates": [],
+          "strategies": []
+        },
+        "kind": "PROMPT_CONFIG",
+        "limitation": "v4 has no separate verification field.",
+        "path": "/Output Requirements/fields/Verification",
+        "selected": false,
+        "support": "CONFLICT"
+      }
+    ],
+    "selected": [
+      {
+        "definition": "Mechanism used to patch a software version or replace vulnerable software with a fixed version.",
+        "kind": "FIX_STRATEGY",
+        "path": "/definition"
+      },
+      {
+        "definition": {
+          "definition": "Remediation by changing installed software through a package manager that owns or manages the affected package or its installation environment.",
+          "id": "PACKAGE_CHANGE",
+          "parent_id": null
+        },
+        "kind": "FIX_STRATEGY",
+        "path": "/categories/0"
+      },
+      {
+        "definition": "Steps supporting a remediation mechanism; they are not automatically separate fix strategies.",
+        "kind": "FIX_STRATEGY",
+        "path": "/Supporting Actions/definition"
+      },
+      {
+        "definition": "Configuration Preservation",
+        "kind": "FIX_STRATEGY",
+        "path": "/Supporting Actions/examples/6"
+      },
+      {
+        "definition": "Information about software and its related environment.",
+        "kind": "CONTEXT",
+        "path": "/definition"
+      },
+      {
+        "definition": {
+          "definition": "Knowledge of software ecosystems and characteristics used to identify them.",
+          "examples": [
+            "Distribution identity",
+            "Language ecosystem",
+            "Build ecosystem"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Ecosystem Context/Ecosystem Identity"
+      },
+      {
+        "definition": {
+          "definition": "Knowledge of tools and mechanisms for installing, updating and managing packages and dependencies within an ecosystem.",
+          "examples": [
+            "APT/dpkg",
+            "pip",
+            "Maven/Gradle",
+            "npm",
+            "Conda/Mamba"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Ecosystem Context/Software Management"
+      },
+      {
+        "definition": {
+          "definition": "Knowledge of how software is stored, structured and packaged.",
+          "examples": [
+            "DEB",
+            "JAR/WAR/EAR",
+            "Wheel",
+            "Executable",
+            "Distribution archive"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Ecosystem Context/Artifact Structure"
+      },
+      {
+        "definition": {
+          "definition": "Information about the vulnerability affecting the target software.",
+          "examples": [
+            "Vulnerability ID",
+            "Affected Version",
+            "Fixed Version",
+            "Severity",
+            "Advisory"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Facts ~1 Evidence/Vulnerability Information"
+      },
+      {
+        "definition": {
+          "definition": "Information about the affected software component and instances.",
+          "examples": [
+            "Component Name",
+            "Installed Version",
+            "PURL",
+            "Component Location",
+            "Component Origin",
+            "Affected Instances"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Facts ~1 Evidence/Component Information"
+      },
+      {
+        "definition": {
+          "definition": "Information about the environment where the software is installed, built or used.",
+          "examples": [
+            "OS",
+            "Distribution/Release",
+            "CPU Architecture",
+            "Execution Environment",
+            "User Permission",
+            "Available Tools",
+            "Environment Variables"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Facts ~1 Evidence/Environment Information"
+      },
+      {
+        "definition": {
+          "definition": "Information about the actual mechanisms and declarations controlling the target software.",
+          "examples": [
+            "Package Manager",
+            "Package Ownership",
+            "Repository",
+            "Dependency Manager",
+            "Manifest",
+            "Dependency Graph",
+            "Version Constraints",
+            "Lockfile",
+            "Build Configuration"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Facts ~1 Evidence/Management Information"
+      },
+      {
+        "definition": {
+          "definition": "Information about the software while running, including its execution requirements.",
+          "examples": [
+            "Runtime Type/Version",
+            "Loaded Libraries",
+            "Classpath",
+            "Shared Library Dependencies",
+            "Running Processes",
+            "Runtime Configuration"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Facts ~1 Evidence/Runtime Information"
+      },
+      {
+        "definition": {
+          "definition": "Information about replacement software or other fix candidates and evidence about their suitability.",
+          "examples": [
+            "Fix Candidate",
+            "Candidate Version",
+            "Fix Source",
+            "Release Metadata",
+            "Repository Availability",
+            "Artifact Download Reference",
+            "Checksum/Signature",
+            "Dependency Requirements",
+            "Compatibility",
+            "Known Vulnerabilities",
+            "Installation Simulation Result"
+          ]
+        },
+        "kind": "CONTEXT",
+        "path": "/Facts ~1 Evidence/Remediation Information"
+      },
+      {
+        "definition": "Task-specific instructions, policies, constraints and output requirements.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/definition"
+      },
+      {
+        "definition": {
+          "Expected Outcome": "Address the vulnerability while preserving existing software behavior; this is a goal, not a claim of success.",
+          "Input Interpretation": "Use FIX_STRATEGY and CONTEXT according to task purpose.",
+          "Objective": "Analyze the assigned task; for patch generation, propose a remediation script.",
+          "Responsibility": "Propose remediation for review; do not execute or approve it.",
+          "Role": "Vulnerability Remediation Assistant",
+          "Task Scope": "Limit work to the specified component, CVE and authorized task."
+        },
+        "kind": "PROMPT_CONFIG",
+        "path": "/Task Instruction"
+      },
+      {
+        "definition": {
+          "Compatibility Constraints": "Preserve compatibility with the existing application.",
+          "Conflict Handling": "Report conflicting evidence.",
+          "Evidence Constraints": "Do not invent facts without evidence.",
+          "Insufficient Evidence Handling": "Identify missing information instead of guessing.",
+          "Preservation Constraints": "Preserve configuration and user data.",
+          "Scope Constraints": "Do not change unrelated software unnecessarily.",
+          "Source Constraints": "Use fixes from verified distribution sources.",
+          "Strategy Constraints": "Follow the specified fix strategy when the task provides one.",
+          "Unsupported Case Handling": "Report cases outside the supported scope.",
+          "Version Constraints": "Do not cross major versions without permission."
+        },
+        "kind": "PROMPT_CONFIG",
+        "path": "/General Constraints"
+      },
+      {
+        "definition": "Specify where the script is intended to run, such as the container or build environment.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Execution Scope"
+      },
+      {
+        "definition": "Use tools supported by evidence.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Tool Availability"
+      },
+      {
+        "definition": "Stop or handle failures in critical operations.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Error Handling"
+      },
+      {
+        "definition": "Change only what is necessary.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Minimal Modification"
+      },
+      {
+        "definition": "Reduce damage if the operation fails.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Failure Safety"
+      },
+      {
+        "definition": "Support repeated execution without additional side effects when feasible.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Idempotency"
+      },
+      {
+        "definition": "Do not embed credentials or secrets in scripts.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Script Constraints/Secret Handling"
+      },
+      {
+        "definition": "Define the response format and structure.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/groups/Response Structure"
+      },
+      {
+        "definition": "Describe what to fix, by which mechanism, and with which candidate.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/groups/Remediation Plan"
+      },
+      {
+        "definition": "Describe supporting actions, proposed script and prerequisites.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/groups/Execution Plan"
+      },
+      {
+        "definition": "Report evidence, readiness, missing information and risks.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/groups/Evidence & Assessment"
+      },
+      {
+        "definition": "Response representation, such as JSON.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Response Format"
+      },
+      {
+        "definition": "System-defined data structure.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Response Schema"
+      },
+      {
+        "definition": "Readiness or task outcome.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Response Status"
+      },
+      {
+        "definition": "Chosen fix candidate.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Selected Fix"
+      },
+      {
+        "definition": "Remediation mechanism.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Fix Strategy"
+      },
+      {
+        "definition": "Explanation of the remediation.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Description"
+      },
+      {
+        "definition": "Files or components to change.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Patch Targets"
+      },
+      {
+        "definition": "Conditions required before the proposed operation.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Prerequisites"
+      },
+      {
+        "definition": "Environment for execution.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Execution Scope"
+      },
+      {
+        "definition": "Proposed remediation script.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Patch Script"
+      },
+      {
+        "definition": "Supporting steps for the chosen method.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Supporting Actions"
+      },
+      {
+        "definition": "References to decision evidence.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Evidence References"
+      },
+      {
+        "definition": "Missing information.",
+        "kind": "PROMPT_CONFIG",
+        "path": "/Output Requirements/fields/Missing Evidence"
+      }
+    ]
+  },
+  "generation_config": {
+    "controls": {
+      "component_origin": "UNSPECIFIED",
+      "fix_selection_policy": "UNSPECIFIED",
+      "fix_source": "UNSPECIFIED",
+      "fix_strategy": "UNSPECIFIED"
+    },
+    "format": "JSON",
+    "max_output_chars": 16000,
+    "max_prompt_chars": 64000,
+    "mode": "PROPOSAL",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "readiness": "INFORMATION_REQUIRED",
+    "require_provenance": true,
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "missing_information": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "required_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "suggested_evidence_source": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "missing_information"
+      ],
+      "type": "object"
+    },
+    "safe_replay": false,
+    "source_requirements": [
+      "source_id",
+      "source_kind",
+      "locator"
+    ],
+    "strategy": "PACKAGE_CHANGE",
+    "version": "1.0.0"
+  },
+  "module_configuration": {
+    "modules": [
+      {
+        "definitions": {
+          "Supporting Actions": {
+            "definition": "Steps supporting a remediation mechanism; they are not automatically separate fix strategies.",
+            "examples": [
+              "Build",
+              "Dependency Resolution",
+              "Download",
+              "Integrity Verification",
+              "Backup",
+              "Deployment",
+              "Configuration Preservation",
+              "Verification"
+            ]
+          },
+          "cardinality_status": "MULTIPLE retained provisionally from earlier draft; not approved.",
+          "categories": [
+            {
+              "definition": "Remediation by changing installed software through a package manager that owns or manages the affected package or its installation environment.",
+              "id": "PACKAGE_CHANGE",
+              "parent_id": null
+            },
+            {
+              "definition": "Change to a package installed and managed by an operating-system package management system.",
+              "id": "SYSTEM_MANAGED_PACKAGE",
+              "parent_id": "PACKAGE_CHANGE"
+            },
+            {
+              "definition": "Change to an installed package managed by a language-specific package manager without using a changed dependency declaration or resolution constraint as the primary remediation mechanism.",
+              "id": "LANGUAGE_MANAGED_PACKAGE",
+              "parent_id": "PACKAGE_CHANGE"
+            },
+            {
+              "definition": "Change to an installed package through a package manager that manages a software environment and its package set.",
+              "id": "ENVIRONMENT_MANAGED_PACKAGE",
+              "parent_id": "PACKAGE_CHANGE"
+            },
+            {
+              "definition": "Remediation by changing a dependency declaration, version constraint, version-management mechanism or resolved dependency selection that controls the software included in an application or build.",
+              "id": "DEPENDENCY_CHANGE",
+              "parent_id": null
+            },
+            {
+              "definition": "Change to an explicit dependency declaration of the application or build, where the dependency version or constraint is controlled directly in that declaration.",
+              "id": "DIRECT_DEPENDENCY",
+              "parent_id": "DEPENDENCY_CHANGE"
+            },
+            {
+              "definition": "Change to a named property or variable that supplies a dependency version or constraint through indirection.",
+              "id": "PROPERTY_MANAGED_DEPENDENCY",
+              "parent_id": "DEPENDENCY_CHANGE"
+            },
+            {
+              "definition": "Change to a shared dependency-management declaration or constraint that determines dependency versions for consuming declarations or modules.",
+              "id": "CENTRAL_MANAGED_DEPENDENCY",
+              "parent_id": "DEPENDENCY_CHANGE"
+            },
+            {
+              "definition": "Change to an explicit dependency-resolution control targeting an indirectly included dependency, where the remediation is not better described by a more specific property, central-management or lockfile mechanism.",
+              "id": "TRANSITIVE_DEPENDENCY",
+              "parent_id": "DEPENDENCY_CHANGE"
+            },
+            {
+              "definition": "Change to the resolved dependency selection controlled by a lockfile, where updating that selection is the primary remediation action.",
+              "id": "LOCKFILE_MANAGED_DEPENDENCY",
+              "parent_id": "DEPENDENCY_CHANGE"
+            },
+            {
+              "definition": "Remediation by directly replacing a software artifact or distribution as a unit, outside a package-managed transaction or dependency-resolution change used as the primary mechanism.",
+              "id": "ARTIFACT_REPLACEMENT",
+              "parent_id": null
+            },
+            {
+              "definition": "Direct replacement of an independently deployed software file or artifact that is not being replaced as a complete application package, embedded component or distribution.",
+              "id": "STANDALONE_ARTIFACT",
+              "parent_id": "ARTIFACT_REPLACEMENT"
+            },
+            {
+              "definition": "Direct replacement of a packaged application as a whole deployable unit.",
+              "id": "PACKAGED_APPLICATION",
+              "parent_id": "ARTIFACT_REPLACEMENT"
+            },
+            {
+              "definition": "Direct replacement of a component artifact contained within a larger artifact, while retaining the enclosing application or distribution as the unit being modified.",
+              "id": "EMBEDDED_ARTIFACT",
+              "parent_id": "ARTIFACT_REPLACEMENT"
+            },
+            {
+              "definition": "Direct replacement of a preassembled software distribution containing a coordinated set of application files or components, as the distribution unit.",
+              "id": "PREBUILT_DISTRIBUTION",
+              "parent_id": "ARTIFACT_REPLACEMENT"
+            },
+            {
+              "definition": "Remediation by replacing the container base image selected for the relevant build stage with another image reference or resolved image identity.",
+              "id": "BASE_IMAGE_CHANGE",
+              "parent_id": null
+            },
+            {
+              "definition": "Change to a base image whose primary role in the target build is to provide an operating-system user space.",
+              "id": "OS_BASE_IMAGE",
+              "parent_id": "BASE_IMAGE_CHANGE"
+            },
+            {
+              "definition": "Change to a base image whose primary role is to provide a language runtime or general execution environment for the target application.",
+              "id": "RUNTIME_BASE_IMAGE",
+              "parent_id": "BASE_IMAGE_CHANGE"
+            },
+            {
+              "definition": "Change to a base image whose primary role is to supply a preinstalled application or application service used by the target build.",
+              "id": "APPLICATION_BASE_IMAGE",
+              "parent_id": "BASE_IMAGE_CHANGE"
+            },
+            {
+              "definition": "Change to a base image specifically built or maintained as a customized foundation for a project or organization.",
+              "id": "CUSTOM_BASE_IMAGE",
+              "parent_id": "BASE_IMAGE_CHANGE"
+            }
+          ],
+          "definition": "Mechanism used to patch a software version or replace vulnerable software with a fixed version.",
+          "taxonomy_file": "viper-taxonomy-draft-v02.json"
+        },
+        "id": "default-fix",
+        "kind": "FIX_STRATEGY",
+        "llm": "Use the relevant definitions below to explain and implement only REQUESTED STRATEGY. VIPER selects the strategy. Definition identifiers describe scope and do not request category selection. Supporting actions are descriptive and remain subject to the v4 script scope.\nSYSTEM RESEARCH DECISION (trusted FIX_STRATEGY binding): {\"applied_rules\": [\"SELF-OS-01\"], \"decision_reason\": \"Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.\", \"definition\": \"Remediation by changing installed software through a package manager that owns or manages the affected package or its installation environment.\", \"evidence_references\": [\"00000000-0000-4000-8000-000000000010\"], \"execution_mechanism\": \"PACKAGE_CHANGE\", \"profile\": \"self_patch@1.0.0\", \"research_strategy\": \"TARGETED_OS_PACKAGE\"}",
+        "system": {
+          "definition_rules": [
+            {
+              "ecosystems": [],
+              "note": "",
+              "origins": [],
+              "path": "/definition",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The caller-selected strategy determines this definition.",
+              "origins": [],
+              "path": "/categories/0",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "PACKAGE_CHANGE"
+              ],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [
+                "debian",
+                "alpine",
+                "redhat"
+              ],
+              "note": "OS package origin and ecosystem establish relevance; this is a definition, not a classification response.",
+              "origins": [
+                "OS_PACKAGE",
+                "PACKAGE",
+                "INSTALLED"
+              ],
+              "path": "/categories/1",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "PACKAGE_CHANGE"
+              ],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions.",
+              "origins": [],
+              "path": "/categories/2",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "PACKAGE_CHANGE"
+              ],
+              "support": "UNSUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; PACKAGE_CHANGE execution profiles currently support OS package transactions.",
+              "origins": [],
+              "path": "/categories/3",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "PACKAGE_CHANGE"
+              ],
+              "support": "UNSUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The caller-selected strategy determines this definition.",
+              "origins": [],
+              "path": "/categories/4",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/5",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/6",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/7",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/8",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/9",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The caller-selected strategy determines this definition.",
+              "origins": [],
+              "path": "/categories/10",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/11",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/12",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/13",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/14",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The caller-selected strategy determines this definition.",
+              "origins": [],
+              "path": "/categories/15",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/16",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/17",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/18",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "The current caller contract has no verified subtype selector; preserve this definition until case-specific binding is available.",
+              "origins": [],
+              "path": "/categories/19",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "Supporting actions describe the selected mechanism and never authorize execution.",
+              "origins": [],
+              "path": "/Supporting Actions/definition",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/0",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE",
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/1",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "DEPENDENCY_CHANGE"
+              ],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/2",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/3",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "ARTIFACT_REPLACEMENT"
+              ],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/4",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/5",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "STORED_ONLY"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/6",
+              "policies": [],
+              "predicates": [],
+              "strategies": [
+                "PACKAGE_CHANGE",
+                "ARTIFACT_REPLACEMENT",
+                "BASE_IMAGE_CHANGE"
+              ],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Illustrative action only. Deployment, backup and verification remain in the separate system/human workflow.",
+              "origins": [],
+              "path": "/Supporting Actions/examples/7",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "STORED_ONLY"
+            }
+          ],
+          "ecosystems": [],
+          "on_conflict": "PRESERVE_AND_BLOCK",
+          "on_missing": "INFORMATION_REQUIRED",
+          "optional_predicates": [],
+          "required_predicates": [
+            "vulnerability.id",
+            "component.name",
+            "component.ecosystem",
+            "component.version"
+          ],
+          "selection": "ALL_MATCHING_RECORDS",
+          "strategies": [
+            "PACKAGE_CHANGE",
+            "DEPENDENCY_CHANGE",
+            "ARTIFACT_REPLACEMENT",
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "version": "2"
+      },
+      {
+        "definitions": {
+          "Ecosystem Context": {
+            "Artifact Structure": {
+              "definition": "Knowledge of how software is stored, structured and packaged.",
+              "examples": [
+                "DEB",
+                "JAR/WAR/EAR",
+                "Wheel",
+                "Executable",
+                "Distribution archive"
+              ]
+            },
+            "Ecosystem Identity": {
+              "definition": "Knowledge of software ecosystems and characteristics used to identify them.",
+              "examples": [
+                "Distribution identity",
+                "Language ecosystem",
+                "Build ecosystem"
+              ]
+            },
+            "Software Management": {
+              "definition": "Knowledge of tools and mechanisms for installing, updating and managing packages and dependencies within an ecosystem.",
+              "examples": [
+                "APT/dpkg",
+                "pip",
+                "Maven/Gradle",
+                "npm",
+                "Conda/Mamba"
+              ]
+            }
+          },
+          "Facts / Evidence": {
+            "Artifact Information": {
+              "definition": "Information about the files, structures and components used to store or distribute the target software.",
+              "examples": [
+                "Artifact Name/Type",
+                "File Path",
+                "Archive Structure",
+                "Embedded Components",
+                "Ownership",
+                "Permission",
+                "Content Hash"
+              ]
+            },
+            "Component Information": {
+              "definition": "Information about the affected software component and instances.",
+              "examples": [
+                "Component Name",
+                "Installed Version",
+                "PURL",
+                "Component Location",
+                "Component Origin",
+                "Affected Instances"
+              ]
+            },
+            "Environment Information": {
+              "definition": "Information about the environment where the software is installed, built or used.",
+              "examples": [
+                "OS",
+                "Distribution/Release",
+                "CPU Architecture",
+                "Execution Environment",
+                "User Permission",
+                "Available Tools",
+                "Environment Variables"
+              ]
+            },
+            "Image Information": {
+              "definition": "Information about the container image and its build and execution metadata.",
+              "examples": [
+                "Image Name/Tag",
+                "Image Digest",
+                "Base Image",
+                "Image Lineage",
+                "Platform",
+                "Image Configuration",
+                "Dockerfile",
+                "Build Context",
+                "Entrypoint/Command"
+              ]
+            },
+            "Management Information": {
+              "definition": "Information about the actual mechanisms and declarations controlling the target software.",
+              "examples": [
+                "Package Manager",
+                "Package Ownership",
+                "Repository",
+                "Dependency Manager",
+                "Manifest",
+                "Dependency Graph",
+                "Version Constraints",
+                "Lockfile",
+                "Build Configuration"
+              ]
+            },
+            "Remediation Information": {
+              "definition": "Information about replacement software or other fix candidates and evidence about their suitability.",
+              "examples": [
+                "Fix Candidate",
+                "Candidate Version",
+                "Fix Source",
+                "Release Metadata",
+                "Repository Availability",
+                "Artifact Download Reference",
+                "Checksum/Signature",
+                "Dependency Requirements",
+                "Compatibility",
+                "Known Vulnerabilities",
+                "Installation Simulation Result"
+              ]
+            },
+            "Runtime Information": {
+              "definition": "Information about the software while running, including its execution requirements.",
+              "examples": [
+                "Runtime Type/Version",
+                "Loaded Libraries",
+                "Classpath",
+                "Shared Library Dependencies",
+                "Running Processes",
+                "Runtime Configuration"
+              ]
+            },
+            "Vulnerability Information": {
+              "definition": "Information about the vulnerability affecting the target software.",
+              "examples": [
+                "Vulnerability ID",
+                "Affected Version",
+                "Fixed Version",
+                "Severity",
+                "Advisory"
+              ]
+            }
+          },
+          "definition": "Information about software and its related environment.",
+          "evidence_note": "General knowledge is not evidence of case-specific facts. Actual facts are supplied via reviewed T02 projection; examples are descriptive, not required fields."
+        },
+        "id": "default-context",
+        "kind": "CONTEXT",
+        "llm": "The following knowledge and evidence-group definitions describe the supplied context. Examples are descriptions, never claims that those facts were collected. Use only the actual evidence and retain UNKNOWN or conflicting states.",
+        "system": {
+          "definition_rules": [
+            {
+              "ecosystems": [],
+              "note": "",
+              "origins": [],
+              "path": "/definition",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Static knowledge definitions and examples describe interpretation; a specific distribution/language/build ecosystem requires observed evidence. Build ecosystem has no dedicated predicate.",
+              "origins": [],
+              "path": "/Ecosystem Context/Ecosystem Identity",
+              "policies": [],
+              "predicates": [
+                "component.ecosystem",
+                "component.purl",
+                "target.os.name",
+                "target.os.version"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "APT/dpkg, pip, Maven/Gradle, npm and Conda/Mamba examples do not establish tool presence. Existing supported records may describe managers; arbitrary ecosystem-specific acquisition remains outside module support.",
+              "origins": [],
+              "path": "/Ecosystem Context/Software Management",
+              "policies": [],
+              "predicates": [
+                "package.manager",
+                "package.repository",
+                "dependency.name",
+                "dependency.constraint",
+                "source.path"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Media type and component location can inform structure. Wheel/executable/archive examples are descriptive; no universal archive-structure predicate exists.",
+              "origins": [],
+              "path": "/Ecosystem Context/Artifact Structure",
+              "policies": [],
+              "predicates": [
+                "artifact.media_type",
+                "artifact.url",
+                "component.location",
+                "component.ecosystem"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Severity and detailed advisory may exist in raw scanner/source records but are not dedicated normalized assembler predicates.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Vulnerability Information",
+              "policies": [],
+              "predicates": [
+                "vulnerability.id",
+                "vulnerability.affected_range",
+                "vulnerability.fixed_version",
+                "scanner.finding"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Instances are retained by subject references. Component Origin is an authoritative control and must not be inferred from these names alone.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Component Information",
+              "policies": [],
+              "predicates": [
+                "component.name",
+                "component.version",
+                "component.purl",
+                "component.location",
+                "component.namespace",
+                "component.ecosystem"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "User Permission, Available Tools and Environment Variables have no dedicated normalized predicates; do not transmit secrets or infer their values.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Environment Information",
+              "policies": [],
+              "predicates": [
+                "target.os.name",
+                "target.os.version",
+                "target.architecture",
+                "container.identifier"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Ownership, dependency declarations and lockfile contents depend on supplied provider records. Dedicated lockfile/ownership predicates are absent; their availability cannot be asserted from source.path alone.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Management Information",
+              "policies": [],
+              "predicates": [
+                "package.manager",
+                "package.installed_version",
+                "package.repository",
+                "repository.url",
+                "repository.distribution",
+                "repository.channel",
+                "dependency.name",
+                "dependency.version",
+                "dependency.constraint",
+                "dependency.graph",
+                "source.path",
+                "dockerfile.path",
+                "build.command",
+                "build.result"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Archive Structure, Embedded Components, Ownership and Permission are not dedicated normalized predicates. Provider/raw records may contain additional details; references must be inspected.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Artifact Information",
+              "policies": [],
+              "predicates": [
+                "artifact.url",
+                "artifact.digest",
+                "artifact.signature",
+                "artifact.media_type",
+                "component.location",
+                "source.checksum"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Classpath, runtime configuration and shared-library dependency closure have no dedicated normalized predicates. Runtime predicates describe supplied observations only; missing runtime data remains UNKNOWN.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Runtime Information",
+              "policies": [],
+              "predicates": [
+                "runtime.process",
+                "runtime.library",
+                "runtime.endpoint",
+                "runtime.version"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Image roles/lineage may also be exposed by existing structured metadata. Entrypoint/Command and complete Image Configuration have no dedicated normalized predicates; raw Trivy ArtifactID must not be called a registry digest.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Image Information",
+              "policies": [],
+              "predicates": [
+                "target.identity",
+                "target.image.reference",
+                "target.image.digest",
+                "target.architecture",
+                "dockerfile.path",
+                "build.command",
+                "build.result"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Candidates/resources are distinct assembler channels. Scanner fixed versions do not prove availability or compatibility. Installation Simulation Result and complete candidate vulnerability assessments have no dedicated normalized predicates.",
+              "origins": [],
+              "path": "/Facts ~1 Evidence/Remediation Information",
+              "policies": [],
+              "predicates": [
+                "vulnerability.fixed_version",
+                "package.available_version",
+                "package.repository",
+                "repository.version_available",
+                "repository.package_available",
+                "artifact.url",
+                "artifact.digest",
+                "artifact.signature",
+                "source.release",
+                "source.checksum",
+                "dependency.constraint",
+                "policy.constraint"
+              ],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "The T02 projection reference is historical; production validates EvidenceBundle through the existing assembler.",
+              "origins": [],
+              "path": "/evidence_note",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            }
+          ],
+          "ecosystems": [],
+          "on_conflict": "PRESERVE_AND_BLOCK",
+          "on_missing": "INFORMATION_REQUIRED",
+          "optional_predicates": [
+            "package.manager",
+            "runtime.version"
+          ],
+          "required_predicates": [],
+          "selection": "ALL_MATCHING_RECORDS",
+          "strategies": []
+        },
+        "version": "2"
+      },
+      {
+        "definitions": {
+          "Fix Selection Policy": {
+            "LATEST_IN_BRANCH": "Select the latest version in the existing version branch.",
+            "LATEST_STABLE": "Select the latest stable version.",
+            "MAXIMUM_COMPATIBILITY": "Prioritize compatibility with the existing system.",
+            "MINIMUM_CHANGE": "Select the approach requiring the least change to the system.",
+            "MINIMUM_FIXED": "Select the lowest version that fixes the vulnerability.",
+            "USER_DEFINED": "Apply the conditions or version specified by the user."
+          },
+          "General Constraints": {
+            "Compatibility Constraints": "Preserve compatibility with the existing application.",
+            "Conflict Handling": "Report conflicting evidence.",
+            "Evidence Constraints": "Do not invent facts without evidence.",
+            "Insufficient Evidence Handling": "Identify missing information instead of guessing.",
+            "Preservation Constraints": "Preserve configuration and user data.",
+            "Scope Constraints": "Do not change unrelated software unnecessarily.",
+            "Source Constraints": "Use fixes from verified distribution sources.",
+            "Strategy Constraints": "Follow the specified fix strategy when the task provides one.",
+            "Unsupported Case Handling": "Report cases outside the supported scope.",
+            "Version Constraints": "Do not cross major versions without permission."
+          },
+          "Output Requirements": {
+            "fields": {
+              "Description": "Explanation of the remediation.",
+              "Evidence References": "References to decision evidence.",
+              "Execution Scope": "Environment for execution.",
+              "Fix Strategy": "Remediation mechanism.",
+              "Missing Evidence": "Missing information.",
+              "Patch Script": "Proposed remediation script.",
+              "Patch Targets": "Files or components to change.",
+              "Prerequisites": "Conditions required before the proposed operation.",
+              "Response Format": "Response representation, such as JSON.",
+              "Response Schema": "System-defined data structure.",
+              "Response Status": "Readiness or task outcome.",
+              "Risks": "Possible adverse effects.",
+              "Selected Fix": "Chosen fix candidate.",
+              "Supporting Actions": "Supporting steps for the chosen method.",
+              "Verification": "Post-remediation verification approach."
+            },
+            "groups": {
+              "Evidence & Assessment": "Report evidence, readiness, missing information and risks.",
+              "Execution Plan": "Describe supporting actions, proposed script and prerequisites.",
+              "Remediation Plan": "Describe what to fix, by which mechanism, and with which candidate.",
+              "Response Structure": "Define the response format and structure.",
+              "Verification Plan": "Describe how the result should be verified after remediation."
+            }
+          },
+          "Script Constraints": {
+            "Error Handling": "Stop or handle failures in critical operations.",
+            "Execution Scope": "Specify where the script is intended to run, such as the container or build environment.",
+            "Failure Safety": "Reduce damage if the operation fails.",
+            "Idempotency": "Support repeated execution without additional side effects when feasible.",
+            "Integrity Verification": "Verify artifact integrity using the applicable mechanism.",
+            "Minimal Modification": "Change only what is necessary.",
+            "Path Validation": "Validate file paths before changes.",
+            "Post-patch Verification": "Check the initial result after the change.",
+            "Precondition Checking": "Check necessary conditions before changes.",
+            "Secret Handling": "Do not embed credentials or secrets in scripts.",
+            "Tool Availability": "Use tools supported by evidence."
+          },
+          "Task Instruction": {
+            "Expected Outcome": "Address the vulnerability while preserving existing software behavior; this is a goal, not a claim of success.",
+            "Input Interpretation": "Use FIX_STRATEGY and CONTEXT according to task purpose.",
+            "Objective": "Analyze the assigned task; for patch generation, propose a remediation script.",
+            "Responsibility": "Propose remediation for review; do not execute or approve it.",
+            "Role": "Vulnerability Remediation Assistant",
+            "Task Scope": "Limit work to the specified component, CVE and authorized task."
+          },
+          "definition": "Task-specific instructions, policies, constraints and output requirements."
+        },
+        "id": "default-config",
+        "kind": "PROMPT_CONFIG",
+        "llm": "Apply the selected task, policy and constraint definitions within the authoritative v4 contract. Output definitions explain existing fields and never add fields to the response. Choose a candidate only within the system-selected strategy and effective controls.",
+        "system": {
+          "config": {
+            "max_output_chars": 16000,
+            "max_prompt_chars": 64000
+          },
+          "definition_rules": [
+            {
+              "ecosystems": [],
+              "note": "",
+              "origins": [],
+              "path": "/definition",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "SUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Task guidance is configurable; the system-selected objective, strategy and v4 contract remain authoritative.",
+              "origins": [],
+              "path": "/Task Instruction",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+              "origins": [],
+              "path": "/Fix Selection Policy/MINIMUM_FIXED",
+              "policies": [
+                "MINIMUM_FIXED"
+              ],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+              "origins": [],
+              "path": "/Fix Selection Policy/LATEST_IN_BRANCH",
+              "policies": [
+                "LATEST_IN_BRANCH"
+              ],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+              "origins": [],
+              "path": "/Fix Selection Policy/LATEST_STABLE",
+              "policies": [
+                "LATEST_STABLE"
+              ],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+              "origins": [],
+              "path": "/Fix Selection Policy/MAXIMUM_COMPATIBILITY",
+              "policies": [
+                "MAXIMUM_COMPATIBILITY"
+              ],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+              "origins": [],
+              "path": "/Fix Selection Policy/MINIMUM_CHANGE",
+              "policies": [
+                "MINIMUM_CHANGE"
+              ],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Select only the explanation for the effective system control; candidate validity still requires evidence.",
+              "origins": [],
+              "path": "/Fix Selection Policy/USER_DEFINED",
+              "policies": [
+                "USER_DEFINED"
+              ],
+              "predicates": [],
+              "strategies": [],
+              "support": "UNSUPPORTED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Instructions support human review; automatic validators do not establish all semantic guarantees.",
+              "origins": [],
+              "path": "/General Constraints",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Execution Scope",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Tool Availability",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Precondition Checking",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Error Handling",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Preserved unchanged pending SA review of system-owned preflight against v4 script scope.",
+              "origins": [],
+              "path": "/Script Constraints/Path Validation",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            },
+            {
+              "ecosystems": [],
+              "note": "Preserved unchanged pending SA review of system-owned preflight against v4 script scope.",
+              "origins": [],
+              "path": "/Script Constraints/Integrity Verification",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Minimal Modification",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Failure Safety",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Idempotency",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Post-patch Verification",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            },
+            {
+              "ecosystems": [],
+              "note": "v4 keeps readiness/post-change verification with VIPER; other constraints guide only the permitted proposal operations.",
+              "origins": [],
+              "path": "/Script Constraints/Secret Handling",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+              "origins": [],
+              "path": "/Output Requirements/groups/Response Structure",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+              "origins": [],
+              "path": "/Output Requirements/groups/Remediation Plan",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+              "origins": [],
+              "path": "/Output Requirements/groups/Execution Plan",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+              "origins": [],
+              "path": "/Output Requirements/groups/Evidence & Assessment",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "Output meanings map to existing v4 fields; no extra response fields are introduced.",
+              "origins": [],
+              "path": "/Output Requirements/groups/Verification Plan",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            },
+            {
+              "ecosystems": [],
+              "note": "fenced JSON metadata plus separate raw script",
+              "origins": [],
+              "path": "/Output Requirements/fields/Response Format",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "system v4 schema",
+              "origins": [],
+              "path": "/Output Requirements/fields/Response Schema",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.status",
+              "origins": [],
+              "path": "/Output Requirements/fields/Response Status",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.candidate",
+              "origins": [],
+              "path": "/Output Requirements/fields/Selected Fix",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.strategy (fixed to system selection)",
+              "origins": [],
+              "path": "/Output Requirements/fields/Fix Strategy",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.reason",
+              "origins": [],
+              "path": "/Output Requirements/fields/Description",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.components",
+              "origins": [],
+              "path": "/Output Requirements/fields/Patch Targets",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.requirements",
+              "origins": [],
+              "path": "/Output Requirements/fields/Prerequisites",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.context",
+              "origins": [],
+              "path": "/Output Requirements/fields/Execution Scope",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "separate script block",
+              "origins": [],
+              "path": "/Output Requirements/fields/Patch Script",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "permitted operations in separate script",
+              "origins": [],
+              "path": "/Output Requirements/fields/Supporting Actions",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.evidence",
+              "origins": [],
+              "path": "/Output Requirements/fields/Evidence References",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "metadata.requirements",
+              "origins": [],
+              "path": "/Output Requirements/fields/Missing Evidence",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "LIMITED"
+            },
+            {
+              "ecosystems": [],
+              "note": "No dedicated v4 field; retain as an unresolved reference-to-contract issue for SA.",
+              "origins": [],
+              "path": "/Output Requirements/fields/Risks",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            },
+            {
+              "ecosystems": [],
+              "note": "No dedicated v4 field; retain as an unresolved reference-to-contract issue for SA.",
+              "origins": [],
+              "path": "/Output Requirements/fields/Verification",
+              "policies": [],
+              "predicates": [],
+              "strategies": [],
+              "support": "CONFLICT"
+            }
+          ]
+        },
+        "version": "2"
+      }
+    ],
+    "version": "2"
+  },
+  "modules_sha256": "ccb8ea6f598246bafa6ba4112fe98037f0a4c782d7167e582bd8fd200604c576",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "prompt_sha256": "3efbba42feea2ac10febe4f0671b7ff00e8fb97a3774fcfa8026878aa45f1cfc",
+  "response_schema_sha256": "dbbcbacc3048d41ce69ddad595262937e1f5830b1ff88657b8288456ba9a5d0f",
+  "schema": "viper.patch-generation-modules-manifest/v1",
+  "strategy": "PACKAGE_CHANGE"
+}

@@ -1,0 +1,56 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/struts2:2.3.30 (debian 9.11, amd64)",
+  "cve": "CVE-2020-27350",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apt 1.4.9 (pkg:deb/debian/apt@1.4.9?arch=amd64&distro=debian-9.11)"
+  ],
+  "candidate": {
+    "identity": "apt",
+    "version": "1.4.11",
+    "source": "Debian archive security repository (stretch/updates) evidenced at https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "reason": "Trivy and image metadata show apt 1.4.9 on Debian 9.11 is affected by CVE-2020-27350 with fixed version 1.4.11; Debian security tracker and the archive Packages metadata evidence the same fixed package/version in the stretch security repository. A targeted OS package upgrade is selected over whole-system upgrade. Execution remains conditional because the target is EOSL and repository/signing/network/runtime prerequisites are not fully verified in this prompt.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container with root privileges and working apt-get/dpkg tooling.",
+    "Network access to archive.debian.org is required.",
+    "Debian 9.11 (stretch) is EOSL; configured APT sources must be replaced with the evidenced archive sources before install.",
+    "Archive repository signing trust/key material must already be present and valid; do not disable signature verification.",
+    "The exact package version apt=1.4.11 must remain installable for amd64 from the evidenced repository at execution time."
+  ],
+  "human_review_required": true,
+  "language": "BASH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```bash
+#!/usr/bin/env bash
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+# Debian 9 (stretch) is EOSL; use evidenced archive repositories only.
+printf '%s\n' \
+  'deb http://archive.debian.org/debian stretch main' \
+  'deb http://archive.debian.org/debian-security stretch/updates main' \
+  > /etc/apt/sources.list
+
+rm -f /etc/apt/sources.list.d/*.list
+
+apt-get -o Acquire::Check-Valid-Until=false update
+apt-get -o Acquire::Check-Valid-Until=false install --only-upgrade -y --no-install-recommends apt=1.4.11
+
+# Remove temporary APT metadata artifacts created by update.
+apt-get clean
+rm -rf /var/lib/apt/lists/*
+```

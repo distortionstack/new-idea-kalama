@@ -1,0 +1,43 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "reason": "Trivy and image evidence show openjdk-8-jre-headless 8u141-b15-1~deb9u1 on Debian 9.1 (EOSL) is affected by CVE-2021-2163 with fixed version 8u292-b10-0+deb9u1. Archive.debian.org stretch security Packages metadata provides an evidenced same-package candidate 8u332-ga-1~deb9u1, but runtime package-management readiness is not verified.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Human review and approval before any execution; this script is a proposal only.",
+    "Target container must provide working apt-get/dpkg tooling and shell access; only dpkg package ownership is evidenced.",
+    "Network access to archive.debian.org is required, and archive signing trust/release validity must succeed without disabling signature verification.",
+    "Existing apt source configuration must be reviewed; replacement is limited to the evidenced archive.debian.org stretch security source and may not satisfy all dependencies.",
+    "Package transaction dependencies/conflicts for openjdk-8-jre-headless=8u332-ga-1~deb9u1 on amd64 Debian 9.1 are not verified.",
+    "VIPER must perform post-change verification; exit 0 indicates command completion only."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+set -e
+printf '%s\n' 'deb http://archive.debian.org/debian-security stretch/updates main' > /etc/apt/sources.list
+rm -f /etc/apt/sources.list.d/*
+apt-get update
+apt-get install -y --no-install-recommends 'openjdk-8-jre-headless=8u332-ga-1~deb9u1'
+```

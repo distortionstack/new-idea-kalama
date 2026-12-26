@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+
+# Update the package index to ensure repository metadata is current
+apt-get update -y
+
+# Install the exact fixed version of the package to remediate the vulnerability.
+# DEBIAN_FRONTEND=noninteractive prevents interactive prompts during container execution.
+# This operation preserves existing configuration files as per package manager defaults.
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openjdk-8-jre-headless=8u292-b10-0+deb9u1
+
+# Clean up apt cache to minimize image footprint changes
+apt-get clean
+rm -rf /var/lib/apt/lists/*

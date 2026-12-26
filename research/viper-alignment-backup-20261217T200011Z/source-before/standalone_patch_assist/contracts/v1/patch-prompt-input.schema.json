@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kalama:patch-prompt-input:v1",
+  "title": "Kalama PATCH_PROMPT_INPUT v1",
+  "description": "Standalone, evidence-grounded input contract for a patch prompt. It is not an execution or approval contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "contract_version",
+    "input_id",
+    "assembled_at",
+    "target_subject",
+    "collected_facts",
+    "user_controls",
+    "inferred_information",
+    "prompt_configuration"
+  ],
+  "properties": {
+    "schema": {"const": "kalama.patch-prompt-input/v1"},
+    "contract_version": {"const": "1.0.0"},
+    "input_id": {"$ref": "#/$defs/id"},
+    "assembled_at": {"$ref": "#/$defs/timestamp"},
+    "target_subject": {"$ref": "#/$defs/SubjectIdentity"},
+    "collected_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vulnerability", "component", "environment", "package_management",
+        "dependency", "artifact", "build", "runtime", "image",
+        "remediation_controls", "evidence", "constraints",
+        "supporting_patch_actions", "output_requirements"
+      ],
+      "properties": {
+        "vulnerability": {"$ref": "#/$defs/VulnerabilityGroup"},
+        "component": {"$ref": "#/$defs/ComponentGroup"},
+        "environment": {"$ref": "#/$defs/EnvironmentGroup"},
+        "package_management": {"$ref": "#/$defs/PackageManagementGroup"},
+        "dependency": {"$ref": "#/$defs/DependencyGroup"},
+        "artifact": {"$ref": "#/$defs/ArtifactGroup"},
+        "build": {"$ref": "#/$defs/BuildGroup"},
+        "runtime": {"$ref": "#/$defs/RuntimeGroup"},
+        "image": {"$ref": "#/$defs/ImageGroup"},
+        "remediation_controls": {"$ref": "#/$defs/RemediationControlsGroup"},
+        "evidence": {"$ref": "#/$defs/EvidenceGroup"},
+        "constraints": {"$ref": "#/$defs/ConstraintsGroup"},
+        "supporting_patch_actions": {"$ref": "#/$defs/SupportingPatchActionsGroup"},
+        "output_requirements": {"$ref": "#/$defs/OutputRequirementsGroup"}
+      }
+    },
+    "user_controls": {"$ref": "#/$defs/UserControls"},
+    "inferred_information": {"$ref": "#/$defs/InferenceMap"},
+    "prompt_configuration": {"$ref": "#/$defs/PromptConfiguration"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"user_controls": {"properties": {"remediation_controls": {"properties": {"fix_strategy": {"properties": {"value": {"const": "PACKAGE_CHANGE"}}}}}, "output_requirements": {"properties": {"mode": {"const": "PATCH_GENERATION"}}}}}}},
+      "then": {"allOf": [
+        {"properties": {"collected_facts": {"properties": {"vulnerability": {"properties": {"data": {"required": ["fixed_versions"]}}}}}}},
+        {"properties": {"collected_facts": {"properties": {"component": {"properties": {"data": {"required": ["name", "ecosystem", "installed_version"]}}}}}}},
+        {"properties": {"collected_facts": {"properties": {"environment": {"properties": {"data": {"required": ["os"]}}}}}}}
+      ]}
+    },
+    {
+      "if": {"properties": {"user_controls": {"properties": {"remediation_controls": {"properties": {"fix_strategy": {"properties": {"value": {"const": "DEPENDENCY_CHANGE"}}}}}, "output_requirements": {"properties": {"mode": {"const": "PATCH_GENERATION"}}}}}}},
+      "then": {"allOf": [
+        {"properties": {"collected_facts": {"properties": {"component": {"properties": {"data": {"required": ["name", "ecosystem", "installed_version", "purl"]}}}}}}},
+        {"properties": {"collected_facts": {"properties": {"dependency": {"properties": {"data": {"required": ["manifests"]}}}}}}}
+      ]}
+    },
+    {
+      "if": {"properties": {"user_controls": {"properties": {"remediation_controls": {"properties": {"fix_strategy": {"properties": {"value": {"const": "ARTIFACT_REPLACEMENT"}}}}}, "output_requirements": {"properties": {"mode": {"const": "PATCH_GENERATION"}}}}}}},
+      "then": {"allOf": [
+        {"properties": {"collected_facts": {"properties": {"component": {"properties": {"data": {"required": ["name", "installed_version"]}}}}}}},
+        {"properties": {"collected_facts": {"properties": {"component": {"properties": {"data": {"required": ["locations"]}}}}}}}
+      ]}
+    },
+    {
+      "if": {"properties": {"user_controls": {"properties": {"remediation_controls": {"properties": {"fix_strategy": {"properties": {"value": {"const": "BASE_IMAGE_CHANGE"}}}}}, "output_requirements": {"properties": {"mode": {"const": "PATCH_GENERATION"}}}}}}},
+      "then": {"allOf": [
+        {"properties": {"collected_facts": {"properties": {"image": {"properties": {"data": {"required": ["requested_reference", "platform"]}}}}}}}
+      ]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ValueType": {"type": "string", "enum": ["string", "integer", "number", "boolean", "null", "object", "array", "identity", "uri", "version", "digest"]},
+    "ref": {"type": "string", "minLength": 1, "maxLength": 2048},
+    "value": {"type": ["string", "number", "integer", "boolean", "array", "object", "null"]},
+    "status": {"type": "string", "enum": ["KNOWN", "UNKNOWN", "NOT_APPLICABLE", "CONFLICTING", "STALE"]},
+    "fact_state": {"type": "string", "enum": ["OBSERVED", "DERIVED", "INFERRED", "UNKNOWN", "CONFLICTING"]},
+    "verification_status": {"type": "string", "enum": ["PASSED", "FAILED", "INCONCLUSIVE", "NOT_CHECKED", "NOT_APPLICABLE"]},
+    "Verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["integrity", "authenticity", "identity", "applicability", "freshness"],
+      "properties": {
+        "integrity": {"$ref": "#/$defs/verification_status"},
+        "authenticity": {"$ref": "#/$defs/verification_status"},
+        "identity": {"$ref": "#/$defs/verification_status"},
+        "applicability": {"$ref": "#/$defs/verification_status"},
+        "freshness": {"$ref": "#/$defs/verification_status"},
+        "notes": {"type": "string", "maxLength": 4096}
+      }
+    },
+    "SubjectIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["subject_id", "subject_kind", "identity_state", "canonical_attributes", "provenance_refs"],
+      "properties": {
+        "subject_id": {"$ref": "#/$defs/id"},
+        "subject_kind": {"type": "string", "enum": ["TARGET", "VULNERABILITY", "COMPONENT", "COMPONENT_INSTANCE", "IMAGE", "CONTAINER", "CANDIDATE", "RESOURCE", "TASK", "SNAPSHOT"]},
+        "identity_state": {"type": "string", "enum": ["VERIFIED", "UNRESOLVED", "CONFLICTING"]},
+        "canonical_attributes": {"type": "object", "additionalProperties": true},
+        "external_identity": {"type": ["object", "null"]},
+        "provenance_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "uniqueItems": true, "minItems": 1},
+        "deduplication_key": {"type": ["string", "null"]}
+      }
+    },
+    "Provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provenance_id", "source_kind", "locator", "acquired_at", "trust"],
+      "properties": {
+        "provenance_id": {"$ref": "#/$defs/id"},
+        "source_kind": {"type": "string", "enum": ["SCANNER", "DOCKER", "FILESYSTEM", "PACKAGE_MANAGER", "REGISTRY", "ADVISORY", "BUILD", "RUNTIME", "USER", "DERIVED"]},
+        "locator": {"$ref": "#/$defs/ref"},
+        "acquired_at": {"$ref": "#/$defs/timestamp"},
+        "content_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "parent_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "uniqueItems": true},
+        "trust": {"type": "string", "enum": ["VERIFIED", "UNVERIFIED", "USER_PROVIDED", "DERIVED"]}
+      }
+    },
+    "Fact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fact_id", "subject_ref", "field", "value", "state", "provenance_refs", "verification"],
+      "properties": {
+        "fact_id": {"$ref": "#/$defs/id"},
+        "subject_ref": {"$ref": "#/$defs/id"},
+        "field": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+        "value": {"$ref": "#/$defs/value"},
+        "value_type": {"$ref": "#/$defs/ValueType"},
+        "state": {"$ref": "#/$defs/fact_state"},
+        "provenance_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "uniqueItems": true},
+        "verification": {"$ref": "#/$defs/Verification"},
+        "observed_at": {"$ref": "#/$defs/timestamp"}
+      },
+      "allOf": [
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"enum": ["string", "version", "digest", "uri"]}}}, "then": {"properties": {"value": {"type": "string"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "integer"}}}, "then": {"properties": {"value": {"type": "integer"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "number"}}}, "then": {"properties": {"value": {"type": "number"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "boolean"}}}, "then": {"properties": {"value": {"type": "boolean"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "null"}}}, "then": {"properties": {"value": {"type": "null"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "object"}}}, "then": {"properties": {"value": {"type": "object"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "array"}}}, "then": {"properties": {"value": {"type": "array"}}}},
+        {"if": {"required": ["value_type"], "properties": {"value_type": {"const": "identity"}}}, "then": {"properties": {"value": {"type": "object"}}}}
+      ]
+    },
+    "Conflict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["conflict_id", "field", "fact_refs", "resolution_status"],
+      "properties": {
+        "conflict_id": {"$ref": "#/$defs/id"},
+        "field": {"type": "string", "minLength": 1},
+        "fact_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 2, "uniqueItems": true},
+        "resolution_status": {"type": "string", "enum": ["UNRESOLVED", "RESOLVED_BY_POLICY", "RESOLVED_BY_USER"]},
+        "notes": {"type": "string", "maxLength": 4096}
+      }
+    },
+    "Missing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["field", "reason", "impact"],
+      "properties": {
+        "field": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "enum": ["NOT_COLLECTED", "SOURCE_UNAVAILABLE", "NOT_APPLICABLE", "UNRESOLVED", "STALE", "POLICY_BLOCKED", "CONFLICTING"]},
+        "impact": {"type": "string", "enum": ["NONE", "OPTIONAL", "ESSENTIAL"]},
+        "requested_from": {"type": "string", "enum": ["COLLECTOR", "USER", "SYSTEM", "UNKNOWN"]},
+        "notes": {"type": "string", "maxLength": 4096}
+      }
+    },
+    "Group": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "subject_identities", "data", "facts", "provenance", "verification", "conflicts", "missing"],
+      "properties": {
+        "status": {"type": "string", "enum": ["COLLECTED", "PARTIAL", "NOT_APPLICABLE", "BLOCKED", "FAILED", "STALE"]},
+        "subject_identities": {"type": "array", "items": {"$ref": "#/$defs/SubjectIdentity"}, "minItems": 1},
+        "data": {"type": "object"},
+        "facts": {"type": "array", "items": {"$ref": "#/$defs/Fact"}},
+        "provenance": {"type": "array", "items": {"$ref": "#/$defs/Provenance"}},
+        "verification": {"$ref": "#/$defs/Verification"},
+        "conflicts": {"type": "array", "items": {"$ref": "#/$defs/Conflict"}},
+        "missing": {"type": "array", "items": {"$ref": "#/$defs/Missing"}}
+      }
+    },
+    "VulnerabilityData": {"type": "object", "additionalProperties": false, "properties": {
+      "vulnerability_id": {"type": "string"}, "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}, "severity": {"type": "string"}, "affected_versions": {"type": "array", "items": {"type": "string"}}, "fixed_versions": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "status": {"type": "string"}, "applicability": {"type": "string"}, "references": {"type": "array", "items": {"$ref": "#/$defs/ref"}}, "cwe": {"type": "array", "items": {"type": "string"}}
+    }},
+    "ComponentData": {"type": "object", "additionalProperties": false, "properties": {
+      "component_instance_id": {"$ref": "#/$defs/id"}, "name": {"type": "string", "minLength": 1}, "namespace": {"type": "string"}, "ecosystem": {"type": "string", "minLength": 1}, "purl": {"type": "string"}, "installed_version": {"type": "string", "minLength": 1}, "locations": {"type": "array", "items": {"type": "string"}}, "origin": {"type": "string"}
+    }},
+    "EnvironmentData": {"type": "object", "additionalProperties": false, "properties": {
+      "os": {"type": "string"}, "distribution": {"type": "string"}, "distribution_version": {"type": "string"}, "architecture": {"type": "string"}, "platform": {"type": "string"}, "target_ref": {"$ref": "#/$defs/ref"}, "filesystem_ref": {"$ref": "#/$defs/ref"}, "repository_context": {"type": "object"}
+    }},
+    "PackageManagementData": {"type": "object", "additionalProperties": false, "properties": {
+      "manager": {"type": "string", "minLength": 1}, "package_name": {"type": "string"}, "package_key": {"type": "string"}, "database_ref": {"$ref": "#/$defs/ref"}, "repositories": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "available_versions": {"type": "array", "items": {"type": "string"}}, "transaction_simulation": {"type": "object"}
+    }},
+    "DependencyData": {"type": "object", "additionalProperties": false, "properties": {
+      "manifests": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1}, "lockfiles": {"type": "array", "items": {"$ref": "#/$defs/ref"}}, "direct": {"type": "array", "items": {"type": "object"}}, "transitive": {"type": "array", "items": {"type": "object"}}, "constraints": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "graph_ref": {"$ref": "#/$defs/ref"}, "closure_status": {"type": "string", "enum": ["COMPLETE", "PARTIAL", "UNKNOWN", "CONFLICTING"]}
+    }},
+    "ArtifactData": {"type": "object", "additionalProperties": false, "properties": {
+      "artifact_ref": {"$ref": "#/$defs/ref"}, "source": {"$ref": "#/$defs/ref"}, "format": {"type": "string"}, "version": {"type": "string"}, "digest": {"$ref": "#/$defs/sha256"}, "checksum": {"type": "object"}, "signature": {"type": "object"}, "media_type": {"type": "string"}, "size_bytes": {"type": "integer", "minimum": 0}, "location": {"type": "string"}
+    }},
+    "BuildData": {"type": "object", "additionalProperties": false, "properties": {
+      "dockerfile_ref": {"$ref": "#/$defs/ref"}, "build_context_ref": {"$ref": "#/$defs/ref"}, "stages": {"type": "array", "items": {"type": "object"}}, "build_system": {"type": "string"}, "commands": {"type": "array", "items": {"type": "string"}}, "base_images": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "dependency_files": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+    }},
+    "RuntimeData": {"type": "object", "additionalProperties": false, "properties": {
+      "processes": {"type": "array", "items": {"type": "object"}}, "binaries": {"type": "array", "items": {"type": "object"}}, "loaded_libraries": {"type": "array", "items": {"type": "object"}}, "endpoints": {"type": "array", "items": {"type": "object"}}, "runtime_version": {"type": "string"}, "deployment_path": {"type": "string"}, "observed_at": {"$ref": "#/$defs/timestamp"}
+    }},
+    "ImageData": {"type": "object", "additionalProperties": false, "properties": {
+      "requested_reference": {"type": "string", "minLength": 1}, "local_image_id": {"type": "string"}, "registry_manifest_digest": {"type": "string"}, "registry_index_digest": {"type": "string"}, "platform": {"type": "string", "minLength": 1}, "image_digest": {"type": "string"}, "layers": {"type": "array", "items": {"type": "string"}}, "architecture": {"type": "string"}, "os": {"type": "string"}
+    }},
+    "RemediationControlsData": {"type": "object", "additionalProperties": false, "properties": {"strategy": {"type": "string"}, "component_origin": {"type": "string"}, "fix_source": {"type": "string"}, "fix_selection_policy": {"type": "string"}}},
+    "EvidenceData": {"type": "object", "additionalProperties": false, "properties": {"source_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}, "bundle_ref": {"$ref": "#/$defs/ref"}, "freshness": {"type": "string"}, "collection_status": {"type": "string"}, "verification_summary": {"$ref": "#/$defs/Verification"}}},
+    "ConstraintsData": {"type": "object", "additionalProperties": false, "properties": {"compatibility": {"type": "array", "items": {"type": "string"}}, "security": {"type": "array", "items": {"type": "string"}}, "operational": {"type": "array", "items": {"type": "string"}}, "resource": {"type": "object"}, "forbidden_actions": {"type": "array", "items": {"type": "string"}}, "network_policy": {"type": "string"}}},
+    "SupportingPatchActionsData": {"type": "object", "additionalProperties": false, "properties": {"actions": {"type": "array", "items": {"$ref": "#/$defs/PatchAction"}}}},
+    "OutputRequirementsData": {"type": "object", "additionalProperties": false, "properties": {"mode": {"type": "string", "enum": ["PATCH_GENERATION", "INFORMATION_REQUIRED"]}, "required_sections": {"type": "array", "items": {"type": "string"}}, "response_schema": {"type": "object"}, "export_formats": {"type": "array", "items": {"type": "string"}}, "max_tokens": {"type": "integer", "minimum": 1}, "missing_information_behavior": {"type": "string"}, "include_commands": {"type": "boolean"}, "include_script": {"type": "boolean"}}},
+    "PatchAction": {"type": "object", "additionalProperties": false, "required": ["action_id", "action_type", "description", "depends_on", "evidence_refs"], "properties": {"action_id": {"$ref": "#/$defs/id"}, "action_type": {"type": "string"}, "description": {"type": "string"}, "depends_on": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}, "compatibility_constraints": {"type": "array", "items": {"type": "string"}}}},
+    "VulnerabilityGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/VulnerabilityData"}}}]},
+    "ComponentGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/ComponentData"}}}]},
+    "EnvironmentGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/EnvironmentData"}}}]},
+    "PackageManagementGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/PackageManagementData"}}}]},
+    "DependencyGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/DependencyData"}}}]},
+    "ArtifactGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/ArtifactData"}}}]},
+    "BuildGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/BuildData"}}}]},
+    "RuntimeGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/RuntimeData"}}}]},
+    "ImageGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/ImageData"}}}]},
+    "RemediationControlsGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/RemediationControlsData"}}}]},
+    "EvidenceGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/EvidenceData"}}}]},
+    "ConstraintsGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/ConstraintsData"}}}]},
+    "SupportingPatchActionsGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/SupportingPatchActionsData"}}}]},
+    "OutputRequirementsGroup": {"allOf": [{"$ref": "#/$defs/Group"}, {"properties": {"data": {"$ref": "#/$defs/OutputRequirementsData"}}}]},
+    "Control": {"type": "object", "additionalProperties": false, "required": ["value", "authority", "status"], "properties": {"value": {"$ref": "#/$defs/value"}, "authority": {"type": "string", "enum": ["USER", "SYSTEM", "POLICY"]}, "status": {"type": "string", "enum": ["SET", "UNSET", "NOT_APPLICABLE"]}, "provenance_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}}},
+    "UserControls": {"type": "object", "additionalProperties": false, "required": ["remediation_controls", "constraints", "output_requirements"], "properties": {"remediation_controls": {"type": "object", "additionalProperties": false, "required": ["fix_strategy", "component_origin", "fix_source", "fix_selection_policy"], "properties": {"fix_strategy": {"allOf": [{"$ref": "#/$defs/Control"}, {"properties": {"value": {"type": "string", "enum": ["PACKAGE_CHANGE", "DEPENDENCY_CHANGE", "ARTIFACT_REPLACEMENT", "BASE_IMAGE_CHANGE"]}}}]}, "component_origin": {"$ref": "#/$defs/Control"}, "fix_source": {"$ref": "#/$defs/Control"}, "fix_selection_policy": {"allOf": [{"$ref": "#/$defs/Control"}, {"properties": {"value": {"type": "string", "enum": ["MINIMUM_FIXED", "LATEST_IN_BRANCH", "LATEST_STABLE", "MAXIMUM_COMPATIBILITY", "MINIMUM_CHANGE","UNSPECIFIED"]}}}]}}}, "constraints": {"type": "array", "items": {"$ref": "#/$defs/Control"}}, "output_requirements": {"type": "object", "additionalProperties": false, "required": ["mode", "missing_information_behavior"], "properties": {"mode": {"type": "string", "enum": ["PATCH_GENERATION", "INFORMATION_REQUIRED"]}, "missing_information_behavior": {"type": "string", "enum": ["ABSTAIN", "REQUEST_USER_INPUT", "REPORT_GAPS"]}, "include_commands": {"type": "boolean"}, "include_script": {"type": "boolean"}}}}},
+    "Inference": {"type": "object", "additionalProperties": false, "required": ["inference_id", "field", "value", "basis_refs", "confidence", "status"], "properties": {"inference_id": {"$ref": "#/$defs/id"}, "field": {"type": "string"}, "value": {"$ref": "#/$defs/value"}, "basis_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1}, "confidence": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH"]}, "status": {"type": "string", "enum": ["PROPOSED", "SUPPORTED", "UNKNOWN", "CONFLICTING"]}}},
+    "InferenceMap": {"type": "object", "additionalProperties": false, "required": ["vulnerability", "component", "environment", "package_management", "dependency", "artifact", "build", "runtime", "image", "remediation_controls", "evidence", "constraints", "supporting_patch_actions", "output_requirements"], "properties": {"vulnerability": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "component": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "environment": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "package_management": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "dependency": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "artifact": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "build": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "runtime": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "image": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "remediation_controls": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "evidence": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "constraints": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "supporting_patch_actions": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}, "output_requirements": {"type": "array", "items": {"$ref": "#/$defs/Inference"}}}},
+    "PromptConfiguration": {"type": "object", "additionalProperties": false, "required": ["role", "objective", "global_constraints", "evidence_requirements", "output_requirements", "missing_information_behavior", "token_budget"], "properties": {"role": {"type": "string", "minLength": 1}, "objective": {"type": "string", "minLength": 1}, "global_constraints": {"type": "array", "items": {"type": "string"}}, "evidence_requirements": {"type": "array", "items": {"type": "string"}}, "output_requirements": {"type": "object"}, "missing_information_behavior": {"type": "string", "enum": ["ABSTAIN", "REQUEST_USER_INPUT", "REPORT_GAPS"]}, "token_budget": {"type": "integer", "minimum": 1}, "model_settings": {"type": "object"}}}
+  }
+}

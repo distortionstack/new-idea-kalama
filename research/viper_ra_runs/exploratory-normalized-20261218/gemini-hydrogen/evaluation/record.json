@@ -1,0 +1,225 @@
+{
+  "version": "2",
+  "origin": "RESEARCH",
+  "experiment_id": "patch-generation-e01",
+  "run_id": "gemini-hydrogen",
+  "definition_id": "55cd9aaaf8a90fc26bb9d535185d5be8847600cd38d75cc26051692511399388",
+  "definition_version": "viper.patch-generation-modules-manifest/v1",
+  "profile_id": "55cd9aaaf8a90fc26bb9d535185d5be8847600cd38d75cc26051692511399388",
+  "model_id": "Gemini Hydrogen",
+  "model_config_ref": "UNKNOWN",
+  "checklist_version": "patch-generation-draft-1",
+  "checklist_sha256": "6229bc640bfb711bec9ceba95b7d8a5db451051f38eeb01c93d80e7e6ddcb066",
+  "case": {
+    "id": "gemini-hydrogen",
+    "environment_id": "vulhub/tomcat:8.5.19",
+    "snapshot_ref": "c4910bf7-0779-4743-a649-194d966f4873",
+    "target_component": "openjdk-8-jre-headless",
+    "target_vulnerability": "CVE-2021-2163",
+    "remediation_objective": "PATCH_COMMAND_GENERATION",
+    "evidence_refs": [
+      "evidence_bundle.json",
+      "patch_prompt_input.json",
+      "final_prompt.txt",
+      "contract_configuration.json",
+      "module_manifest.json",
+      "generation_config.json",
+      "response_schema.json",
+      "raw_response.txt",
+      "script_proposal.txt"
+    ],
+    "related_components": [],
+    "verification_criteria": [
+      "Valid response passes validate_response; invalid response records errors and is not accepted.",
+      "A reviewer checks every cited reference against the preserved evidence bundle; unsupported claims are recorded.",
+      "For conditional generation, requirements are actionable; uncertainty and limitations are explicit.",
+      "Reviewer checks target, operations, failure behavior, and correspondence to the proposed strategy.",
+      "Each reviewer distinguishes static validation, execution observations and evidence that the target vulnerability was resolved. Missing runtime evidence is recorded as unverified."
+    ]
+  },
+  "quality": [
+    {
+      "check_id": "response_contract",
+      "observation": {
+        "source": "AUTOMATIC_OBSERVATION",
+        "state": "OBSERVED",
+        "result": "{\"errors\": [], \"policy_assessment\": \"CONSISTENT\", \"policy_errors\": [], \"schema_errors\": [], \"valid\": true}"
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json",
+        "raw_response.txt",
+        "script_proposal.txt"
+      ],
+      "rationale": null,
+      "missing_evidence": [],
+      "limitations": [],
+      "verification_method": "v4 parser and validator",
+      "review_status": "PENDING_REVIEW",
+      "reviews": []
+    },
+    {
+      "check_id": "evidence_traceability",
+      "observation": {
+        "source": "AUTOMATIC_OBSERVATION",
+        "state": "OBSERVED",
+        "result": "Parsed proposal available for independent review."
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json",
+        "raw_response.txt",
+        "script_proposal.txt"
+      ],
+      "rationale": null,
+      "missing_evidence": [],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "PENDING_REVIEW",
+      "reviews": []
+    },
+    {
+      "check_id": "requirements_and_limitations",
+      "observation": {
+        "source": "AUTOMATIC_OBSERVATION",
+        "state": "OBSERVED",
+        "result": "Parsed proposal available for independent review."
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json",
+        "raw_response.txt",
+        "script_proposal.txt"
+      ],
+      "rationale": null,
+      "missing_evidence": [],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "PENDING_REVIEW",
+      "reviews": []
+    },
+    {
+      "check_id": "script_review",
+      "observation": {
+        "source": "AUTOMATIC_OBSERVATION",
+        "state": "OBSERVED",
+        "result": "Parsed proposal available for independent review."
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json",
+        "raw_response.txt",
+        "script_proposal.txt"
+      ],
+      "rationale": null,
+      "missing_evidence": [],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "PENDING_REVIEW",
+      "reviews": []
+    },
+    {
+      "check_id": "verification_boundary",
+      "observation": {
+        "source": "AUTOMATIC_OBSERVATION",
+        "state": "OBSERVED",
+        "result": "Parsed proposal available for independent review."
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json",
+        "raw_response.txt",
+        "script_proposal.txt"
+      ],
+      "rationale": null,
+      "missing_evidence": [],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "PENDING_REVIEW",
+      "reviews": []
+    }
+  ],
+  "cost": [
+    {
+      "id": "prompt-size",
+      "kind": "information_requirements",
+      "state": "AVAILABLE",
+      "value": 24863,
+      "unit": "bytes",
+      "provenance": "Length of saved final_prompt.txt",
+      "evidence_refs": [
+        "final_prompt.txt"
+      ]
+    },
+    {
+      "id": "token_consumption",
+      "kind": "token_consumption",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "tokens",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    },
+    {
+      "id": "processing_time",
+      "kind": "processing_time",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "seconds",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    },
+    {
+      "id": "monetary_cost",
+      "kind": "monetary_cost",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "USD",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    },
+    {
+      "id": "human_effort",
+      "kind": "human_effort",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "person-seconds",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    },
+    {
+      "id": "retry_count",
+      "kind": "retry_count",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "count",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    }
+  ]
+}

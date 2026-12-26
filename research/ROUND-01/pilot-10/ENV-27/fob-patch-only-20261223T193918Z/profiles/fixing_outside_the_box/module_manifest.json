@@ -1,0 +1,176 @@
+{
+  "generation_config": {
+    "controls": {
+      "component_origin": "UNSPECIFIED",
+      "fix_selection_policy": "UNSPECIFIED",
+      "fix_source": "UNSPECIFIED",
+      "fix_strategy": "UNSPECIFIED"
+    },
+    "execution_mechanism_id": null,
+    "format": "JSON",
+    "max_output_chars": 16000,
+    "max_prompt_chars": 64000,
+    "mode": "PROPOSAL",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "profile_id": "fixing_outside_the_box",
+    "readiness": "INFORMATION_REQUIRED",
+    "require_provenance": true,
+    "research_strategy_id": "FOB-01",
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "missing_information": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "required_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "suggested_evidence_source": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "missing_information"
+      ],
+      "type": "object"
+    },
+    "safe_replay": false,
+    "source_requirements": [
+      "source_id",
+      "source_kind",
+      "locator"
+    ],
+    "strategy": "PROFILE_COMPOSITION",
+    "version": "1.0.0"
+  },
+  "profile_id": "fixing_outside_the_box",
+  "profile_strategy_config": {
+    "generation": {
+      "case_readiness": {
+        "evidence_requirements": [
+          "Manifest/dependency binding",
+          "correction and compatibility evidence."
+        ],
+        "status": "NOT_ADJUDICATED",
+        "unresolved": [
+          "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt."
+        ]
+      },
+      "implementation_status": "IMPLEMENTATION_READY",
+      "proposal_only_when_execution_unsupported": true,
+      "readiness": {
+        "case_readiness_status": "NOT_ADJUDICATED",
+        "optional": [],
+        "required": []
+      },
+      "reason": "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt.",
+      "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+      "status": "INCOMPLETE",
+      "validation": {
+        "allowed_execution_contexts": [
+          "BUILD_CONTEXT",
+          "MAVEN_PROJECT",
+          "TARGET_CONTAINER",
+          "TARGET_IMAGE_BUILD"
+        ],
+        "allowed_interpreters": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ],
+        "candidate_constraints": {
+          "allowed_component_origins": [],
+          "allowed_sources": [],
+          "required_fields": [
+            "candidate_id",
+            "identity",
+            "version",
+            "source"
+          ]
+        },
+        "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+        "remediation_step_recognizers": {
+          "direct": [],
+          "phased": []
+        },
+        "required_controls": [],
+        "required_evidence": [
+          "target, vulnerability, and affected-component context"
+        ],
+        "response_requirements": {
+          "candidate_binding": false,
+          "conditional_requires_requirements": true,
+          "human_review_required": true,
+          "max_reason_sentences": 3,
+          "minimum_evidence_references": 1,
+          "static_script_policy": true,
+          "trusted_target_cve_component_identity": true,
+          "unsupported_operations": "MANUAL_REVIEW"
+        }
+      }
+    },
+    "profile_strategy_prompt_definition": {
+      "implementation_status": "IMPLEMENTATION_READY",
+      "limitations": [
+        "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt."
+      ],
+      "objective": "Apply the FOB tactic “upgrading vulnerable library to a secure version” only when evidence supports that tactic for the identified issue.",
+      "prompt_sections": {
+        "instructions": [
+          "Use only a verified secure dependency candidate; bind it to the project dependency declaration.",
+          "Do not collapse this tactic into another FOB tactic merely because both could use the same execution mechanism."
+        ],
+        "required_evidence": [
+          "Manifest/dependency binding",
+          "correction and compatibility evidence."
+        ],
+        "response_contract": {
+          "existing_candidate": "VIPER_V4_DIRECT_RESPONSE",
+          "note": "The existing contract is recorded for compatibility review; this definition does not authorize reusing it if its semantics do not fit the strategy.",
+          "status": "REVIEW_REQUIRED_BEFORE_RUNTIME_USE"
+        },
+        "safety_boundaries": [
+          "Do not execute remediation.",
+          "Do not invent commands, files, package sources, or project capabilities."
+        ],
+        "unsupported_assumptions": [
+          "The paper label does not specify candidate selection or compatibility algorithm.",
+          "Do not claim patch success from tactic selection."
+        ],
+        "validation_expectations": [
+          "State tactic-specific evidence and unresolved prerequisites; classify non-actionable outcomes as no-generation."
+        ]
+      },
+      "provenance": [
+        {
+          "location": "arXiv:2503.23357v1, PDF pp. 7–9 §4.1.2 Fig. 2; leaf labels PAPER_DEFINED, per-leaf glosses are not supplied in prose",
+          "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+          "url": "https://arxiv.org/pdf/2503.23357"
+        }
+      ],
+      "readiness_basis": {
+        "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+        "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+        "status": "NOT_YET_ADJUDICATED"
+      },
+      "status": "INCOMPLETE",
+      "strategy_basis": "FOB taxonomy label PAPER_DEFINED; machine ID and concise gloss are project-defined/derived. Adjusting version; Fig. 2 does not provide a deterministic per-tactic procedure."
+    }
+  },
+  "prompt_sha256": "6be801154fa94ef1cbf308d13662f91c2c46d3e021c3dd59abd93f7280fb19c8",
+  "research_strategy_id": "FOB-01",
+  "response_schema_sha256": "edbe9cc4c9075eb717cd8aed426562f27074727bb503d58e9242fa920760f7c5",
+  "schema": "viper.profile-strategy-prompt-manifest/v1"
+}

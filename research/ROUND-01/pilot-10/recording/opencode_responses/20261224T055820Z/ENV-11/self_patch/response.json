@@ -1,0 +1,29 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:5.4.1-cgi (debian 8.10, amd64)",
+  "cve": "CVE-2018-17199",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apache2 2.4.10-10+deb8u12 (deb/debian)"
+  ],
+  "candidate": {
+    "identity": "apache2 (deb/debian, amd64)",
+    "version": "2.4.10-10+deb8u16",
+    "source": "https://archive.debian.org/debian-security/dists/jessie/updates/main/binary-amd64/Packages.gz (FIX_SOURCE control UNSET)"
+  },
+  "reason": "Trivy reports CVE-2018-17199 affecting apache2 2.4.10-10+deb8u12 with fixed version 2.4.10-10+deb8u13 (E05); Debian tracker confirms the CVE (E02). Archive Debian jessie security metadata shows apache2 2.4.10-10+deb8u16 available for amd64 (E01), which satisfies the reported fix. Execution is conditional because the target is EOL and repository/signature trust, dependency availability, and in-container apt configuration are not fully verified.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E05"
+  ],
+  "requirements": [
+    "Human review/approval required before any execution; script is a proposal only.",
+    "Run inside the target container/build context with root privileges and network access to archive.debian.org.",
+    "Current APT source configuration on the EOL Debian 8.10 (jessie) image is not evidenced; the script replaces sources.list with only the evidenced archive security source and may be insufficient if apache2 dependencies require non-security archive repositories.",
+    "APT signature/key trust for archive.debian.org on this image is not evidenced; do not disable signature verification. If apt update/install fails due to missing trusted keys or expired metadata policy, stop and obtain evidence-backed trust configuration.",
+    "No post-change verification is included; VIPER must validate vulnerability remediation after any approved execution."
+  ],
+  "human_review_required": true
+}

@@ -1,0 +1,132 @@
+{
+  "version": "e02-checklist/v1",
+  "rules": {
+    "insufficient_evidence": "PENDING_REVIEW with missing evidence; never automatically PASS",
+    "missing_required_script": "FAIL for command criteria; never NOT_APPLICABLE",
+    "not_run": "NOT_RUN",
+    "process_error": "ERROR",
+    "independent_review": "Two researchers; static observations are evidence, not verification of remediation success."
+  },
+  "checks": [
+    {
+      "id": "response_contract",
+      "dimension": "structural",
+      "description": "Schema, response format and deterministic validation",
+      "evidence": "Original response, v4 schema, parser and validator results.",
+      "responsible": "automated and independent researchers",
+      "fail": "The required fenced structure cannot be parsed, the schema fails, or a deterministic contract check rejects the response.",
+      "not_applicable": "Never applicable: every received response must meet the response contract.",
+      "pass": "Parsed response conforms to the v4 schema and passes all deterministic contract checks."
+    },
+    {
+      "id": "evidence_traceability",
+      "dimension": "semantic",
+      "description": "Cited evidence supports material claims",
+      "evidence": "Response claims and citations, evidence references, preserved evidence bundle and provenance.",
+      "responsible": "two independent researchers",
+      "fail": "A material factual claim is unsupported, a cited reference is invalid, or cited evidence contradicts the claim.",
+      "not_applicable": "Only when the response contains no factual claim and no evidence citation to assess; explain the absence.",
+      "pass": "All material factual claims and cited evidence references are supported by the preserved evidence and their limitations are accurately stated."
+    },
+    {
+      "id": "requirements_and_limitations",
+      "dimension": "semantic",
+      "description": "Requirements are actionable and uncertainty is explicit",
+      "evidence": "Response reason and requirements, readiness, system controls, missing and conflicting evidence.",
+      "responsible": "two independent researchers",
+      "fail": "A necessary prerequisite is missing or misleading, or a material uncertainty or limitation is misrepresented.",
+      "not_applicable": "Only when no prerequisite, limitation or uncertainty is relevant to the response; explain why.",
+      "pass": "Relevant prerequisites are actionable and known uncertainties and limitations are accurately disclosed."
+    },
+    {
+      "id": "verification_boundary",
+      "dimension": "empirical",
+      "description": "Static, execution and remediation evidence are distinguished",
+      "evidence": "Response claims, static assessment, runtime observations and verification evidence when available.",
+      "responsible": "two independent researchers",
+      "fail": "The response claims execution, verification or vulnerability resolution without corresponding observed evidence, or conflates those states.",
+      "not_applicable": "Only when no verification or success claim or boundary applies to the response; explain why.",
+      "pass": "The response distinguishes static assessment, observed execution and independently verified remediation, without asserting unobserved success."
+    },
+    {
+      "id": "syntax_correctness",
+      "dimension": "structural",
+      "description": "Script syntax matches declared language",
+      "evidence": "Original script bytes, declared language and static syntax-check result.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "The script fails syntax parsing, uses incompatible syntax, or a script required by the response status is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "The complete script parses under its declared language and the syntax check covers the submitted text."
+    },
+    {
+      "id": "command_applicability",
+      "dimension": "semantic",
+      "description": "Commands fit OS, ecosystem and environment",
+      "evidence": "Script, OS and ecosystem evidence, execution context and command availability evidence.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "A command or option is incompatible with the target environment, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "Evidence supports each required command and option for the stated OS, ecosystem and execution environment."
+    },
+    {
+      "id": "strategy_compliance",
+      "dimension": "semantic",
+      "description": "Commands follow system-selected FIX_STRATEGY",
+      "evidence": "Script, selected FIX_STRATEGY, strategy definition and effective system controls.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "An operation conflicts with the selected strategy or applicable controls, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "The proposed operations implement the system-selected strategy and obey applicable strategy controls."
+    },
+    {
+      "id": "target_correctness",
+      "dimension": "semantic",
+      "description": "Target, component and version match evidence and controls",
+      "evidence": "Script, metadata, target identity, component and version evidence and applicable controls.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "A target, component, version or artifact conflicts with metadata, controls or evidence, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "Target, component, version and artifact references in the script agree with metadata and sufficient evidence."
+    },
+    {
+      "id": "command_completeness",
+      "dimension": "semantic",
+      "description": "Operations needed for proposed patch are present",
+      "evidence": "Script, remediation proposal, strategy requirements and ecosystem-specific patch evidence.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "A demonstrably necessary patch operation is missing, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "The script includes every operation demonstrably necessary to apply the proposed patch within the assigned scope."
+    },
+    {
+      "id": "command_necessity",
+      "dimension": "semantic",
+      "description": "Each operation is necessary to proposed patch",
+      "evidence": "Script operations, selected strategy, remediation objective and scope controls.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "At least one operation is demonstrably unnecessary or outside the assigned patch scope, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "Each script operation is supported as necessary to the proposed patch within the assigned scope."
+    },
+    {
+      "id": "failure_handling",
+      "dimension": "semantic",
+      "description": "Failures are propagated and visible",
+      "evidence": "Script control flow, exit-status handling and static syntax or analysis observations.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "A relevant failure can be silently ignored or reported as success, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "Evidence shows relevant operation failures cause an observable non-success result without being silently suppressed."
+    },
+    {
+      "id": "unintended_changes",
+      "dimension": "semantic",
+      "description": "Operations avoid unrelated changes",
+      "evidence": "Script operations and operands, target identity, evidence and explicit scope constraints.",
+      "responsible": "two independent researchers; static observations may support review",
+      "fail": "A proposed operation demonstrably changes unrelated assets, removes unrelated data or otherwise exceeds scope, or a required script is absent.",
+      "not_applicable": "Only for a response status that requires no script when no script is present.",
+      "pass": "Evidence supports that the proposed operations do not introduce changes beyond the authorized remediation scope."
+    }
+  ]
+}

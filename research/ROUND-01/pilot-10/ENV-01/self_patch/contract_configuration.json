@@ -1,0 +1,230 @@
+{
+  "ecosystem": "debian",
+  "ecosystem_profile": {
+    "allowed_contexts": [
+      "TARGET_CONTAINER"
+    ]
+  },
+  "effective_controls": {
+    "executable_response_allowed": false,
+    "incompatible": [
+      "component_origin=UNKNOWN",
+      "fix_source=UNKNOWN"
+    ],
+    "missing": [
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy",
+      "component_origin=UNKNOWN",
+      "fix_source=UNKNOWN"
+    ],
+    "required": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "component_origin": {
+        "status": "UNSET",
+        "value": "UNKNOWN"
+      },
+      "fix_selection_policy": {
+        "status": "UNSET",
+        "value": "UNSPECIFIED"
+      },
+      "fix_source": {
+        "status": "UNSET",
+        "value": "UNKNOWN"
+      },
+      "fix_strategy": {
+        "status": "SET",
+        "value": "PACKAGE_CHANGE"
+      }
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "response_schema": {
+    "$id": "standalone.patch-response/v4",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "not": {
+            "required": [
+              "candidate"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "PATCH_GENERATION",
+                "CONDITIONAL_PATCH_GENERATION"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "candidate",
+            "language",
+            "context"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONDITIONAL_PATCH_GENERATION"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "requirements": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "identity": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "version",
+          "source"
+        ],
+        "type": "object"
+      },
+      "components": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "context": {
+        "enum": [
+          "TARGET_CONTAINER"
+        ]
+      },
+      "cve": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH"
+        ]
+      },
+      "reason": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION",
+          "INFORMATION_REQUIRED",
+          "NO_APPLICABLE_FIX"
+        ]
+      },
+      "strategy": {
+        "const": "PACKAGE_CHANGE"
+      },
+      "target": {
+        "pattern": "\\S",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "target",
+      "cve",
+      "strategy",
+      "components",
+      "reason",
+      "evidence",
+      "requirements"
+    ],
+    "type": "object"
+  },
+  "strategy": "PACKAGE_CHANGE",
+  "strategy_profile": {
+    "allowed_component_origins": [
+      "OS_PACKAGE",
+      "PACKAGE",
+      "INSTALLED"
+    ],
+    "allowed_contexts": [
+      "TARGET_CONTAINER"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH"
+    ],
+    "allowed_sources": [
+      "PACKAGE_REPOSITORY",
+      "VENDOR_REPOSITORY"
+    ],
+    "mutation_requirements": [
+      "package-manager transaction",
+      "post-change package state"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "component",
+      "target",
+      "package_manager"
+    ]
+  },
+  "trusted_context": {
+    "components": [
+      "openjdk-8-jre-headless"
+    ],
+    "cve": "CVE-2021-2163",
+    "evidence_refs": [
+      "E01",
+      "E02"
+    ],
+    "target": "vulhub/tomcat:8.5.19"
+  },
+  "version": "standalone.patch-response/v4"
+}

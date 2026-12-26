@@ -1,0 +1,18 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.1-full-upgrade",
+  "cve": "CVE-2019-3462",
+  "strategy": "PACKAGE_CHANGE",
+  "components": ["apt"],
+  "reason": "The affected Debian package and vulnerability are identified by E02 and E05, and the package manager is identified by E03. A correcting candidate cannot be proposed because the authoritative component_origin, fix_source, and fix_selection_policy controls are unset and repository transaction readiness is unverified.",
+  "evidence": ["E02", "E03", "E05"],
+  "requirements": [
+    "Set the authoritative component_origin control before selecting a candidate.",
+    "Set the authoritative fix_source control before selecting a candidate.",
+    "Set the authoritative fix_selection_policy control before selecting a candidate.",
+    "Verify repository signing trust and transaction availability for the target before execution."
+  ],
+  "human_review_required": true
+}
+```

@@ -1,0 +1,17 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:5.4.1-cgi",
+  "cve": "CVE-2018-17199",
+  "strategy": "PACKAGE_CHANGE",
+  "components": ["apache2"],
+  "reason": "The affected package and candidate evidence are present, but the authoritative component_origin, fix_source, and fix_selection_policy controls are unset, so an executable remediation proposal cannot be produced under the contract.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Set component_origin to an allowed authoritative value.",
+    "Set fix_source to an allowed authoritative source.",
+    "Set fix_selection_policy before proposing package mutation."
+  ],
+  "human_review_required": true
+}
+```

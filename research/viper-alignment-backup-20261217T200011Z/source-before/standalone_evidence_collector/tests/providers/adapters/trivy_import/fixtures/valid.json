@@ -1,0 +1,27 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {"Version": "0.72.0"},
+  "ArtifactID": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "ArtifactName": "example/web:1.0",
+  "Metadata": {
+    "OS": {"Family": "debian", "Name": "Debian GNU/Linux", "Version": "12"},
+    "ImageConfig": {"architecture": "amd64"}
+  },
+  "Results": [
+    {
+      "Target": "example/web:1.0 (debian 12)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-0001",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.0.11-1",
+          "FixedVersion": "3.0.11-2",
+          "AffectedRange": "< 3.0.11-2",
+          "PkgIdentifier": {"PURL": "pkg:deb/debian/openssl@3.0.11-1"}
+        }
+      ]
+    }
+  ]
+}

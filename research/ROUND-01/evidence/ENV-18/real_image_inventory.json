@@ -1,0 +1,23 @@
+{
+  "scope": "Local image filesystem layer metadata only; no container started, no vulnerability or runtime inference. Whiteouts and later overrides applied.",
+  "image_tag": "tomcat:9.0.98-jdk17-temurin",
+  "local_image_id": "sha256:baafc39d5598aac501d7b5e0d25ea0db46c1736fe598b2232e76c3de4ddbacac",
+  "archive_path": "/tmp/round01-tomcat-image.tar",
+  "archive_sha256": "48267eb3db66bb8a6e03b25f574676915872a0426cbb84385872a28916d3f1b7",
+  "component_path": "/usr/local/tomcat/lib/ecj-4.20.jar",
+  "source_layer": "blobs/sha256/f0febb4f5ba7d844d16a3a7f06acb4e535506468bb04cab485db932cd08da1e4",
+  "artifact_sha256": "ac0ba5876eaf7ebb47749a0d1be179c51f194b9dd0b875d1c09e1b530f5a2db5",
+  "size_bytes": 3133846,
+  "jar_manifest_fields": {
+    "Bundle-Name": "Eclipse Compiler for Java(TM)",
+    "Bundle-SymbolicName": "org.eclipse.jdt.core.compiler.batch",
+    "Bundle-Version": "3.26.0.v20210609-0549"
+  },
+  "missing": [
+    "package ownership and provenance beyond local image",
+    "source revision binding",
+    "runtime use",
+    "case-bound EvidenceBundle"
+  ],
+  "method": "docker image save of listed local image, then inspect tar layers in manifest order; apply whiteouts and replacements, hash final JAR and read META-INF/MANIFEST.MF; no filesystem extraction or execution."
+}

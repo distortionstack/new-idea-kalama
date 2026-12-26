@@ -1,0 +1,45 @@
+```json
+{
+  "status": "PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "candidate": {
+    "identity": "pkg:deb/debian/openjdk-8-jre-headless@8u292-b10-0+deb9u1?arch=amd64&distro=debian-9.1",
+    "version": "8u292-b10-0+deb9u1",
+    "source": "https://snapshot.debian.org/file/51aae9ee9d65179e8660c9728be26d7f5bb9fc93/ee8ec71443d7b687cd244e784b4014b49b65a08ceb531466f530f7aa47ffe9ff"
+  },
+  "language": "BASH",
+  "context": "TARGET_CONTAINER",
+  "reason": "The installed openjdk-8-jre-headless 8u141-b15-1~deb9u1 is affected by CVE-2021-2163 and the verified minimum fixed version is 8u292-b10-0+deb9u1 (E05). It is an OS-managed Debian package and the fixed candidate is available from the package repository in E04, so only that package is upgraded with APT (E01, E04).",
+  "evidence": [
+    "E05",
+    "E04",
+    "E01",
+    "E03"
+  ],
+  "requirements": [
+    "Human approval is required before executing this script (READINESS.execution.status=HUMAN_APPROVAL_REQUIRED).",
+    "VIPER must verify that the Debian snapshot repository in E04 is reachable and provides openjdk-8-jre-headless 8u292-b10-0+deb9u1 before execution.",
+    "VIPER must perform post-change verification that openjdk-8-jre-headless is at 8u292-b10-0+deb9u1 and that CVE-2021-2163 is resolved.",
+    "Evidence verification checks (applicability, authenticity, freshness, identity, integrity) are NOT_CHECKED for E01-E05."
+  ]
+}
+```
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+PACKAGE="openjdk-8-jre-headless"
+TARGET_VERSION="8u292-b10-0+deb9u1"
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y --only-upgrade \
+  -o Dpkg::Options::="--force-confold" \
+  "${PACKAGE}=${TARGET_VERSION}"
+```

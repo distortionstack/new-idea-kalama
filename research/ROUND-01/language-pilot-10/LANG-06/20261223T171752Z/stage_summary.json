@@ -1,0 +1,209 @@
+{
+  "case_id": "LANG-06",
+  "scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json",
+    "sha256": "2aa34368e984313915b3ba365859d1ea57f5101a3a9ee1c10b639d7d1f871314",
+    "exit_code": "0",
+    "metadata_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+    "expected_image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+    "finding_instances": [
+      {
+        "target": "Java",
+        "pkg_path": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+        "package": "org.eclipse.jetty:jetty-server",
+        "installed_version": "9.4.44.v20210927",
+        "fixed_version_lead": "9.4.57.v20241219"
+      }
+    ],
+    "finding_matches_selected": true
+  },
+  "collection": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/collection/evidence_bundle.json",
+    "sha256": "2aea048c83026d0b0342a38cb9ac17bbc601f7e392ae6105f8879172ff5b1d4c",
+    "exit_code": "0",
+    "status": "COLLECTED",
+    "observations": 24,
+    "warnings": [
+      {
+        "code": "UNKNOWN_VALUE",
+        "message": "package-context: evidence: no provider-compatible acquisition records are available",
+        "occurred_at": "2026-12-23T17:18:53Z",
+        "warning_id": "30feb32a-ddb1-49ae-b629-6ae19ec930e7"
+      },
+      {
+        "code": "UNKNOWN_VALUE",
+        "message": "advisory-lookup: evidence: no provider-compatible acquisition records are available",
+        "occurred_at": "2026-12-23T17:18:53Z",
+        "warning_id": "d6da1045-b3e5-4933-8df7-c21afca439e8"
+      },
+      {
+        "code": "UNKNOWN_VALUE",
+        "message": "dependency-graph: evidence: no provider-compatible acquisition records are available",
+        "occurred_at": "2026-12-23T17:18:53Z",
+        "warning_id": "d7b8d4ad-ee8b-4fac-9382-3e01a05fc15c"
+      },
+      {
+        "code": "UNKNOWN_VALUE",
+        "message": "candidate-availability: evidence: no provider-compatible acquisition records are available",
+        "occurred_at": "2026-12-23T17:18:53Z",
+        "warning_id": "dd297814-c6fc-4756-84e4-b2afe85598a5"
+      },
+      {
+        "code": "UNKNOWN_VALUE",
+        "message": "maven-registry-metadata: evidence: no provider-compatible acquisition records are available",
+        "occurred_at": "2026-12-23T17:18:53Z",
+        "warning_id": "e6c3bc96-8814-4971-b193-d7ffd921b2c5"
+      },
+      {
+        "code": "UNKNOWN_VALUE",
+        "message": "artifact-inspection: evidence: no provider-compatible acquisition records are available",
+        "occurred_at": "2026-12-23T17:18:53Z",
+        "warning_id": "ffc43e66-6a75-4c32-ad74-e6a7dc3d3387"
+      }
+    ],
+    "validation_path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/validation.json",
+    "validation_exit_code": "0",
+    "validation": {
+      "bundle_id": "824dd84c-2122-473a-be7e-d1a554c19115",
+      "collection_status": "COLLECTED",
+      "command": "validate",
+      "contract_version": "1.0.0",
+      "issue_count": 0,
+      "issues": [],
+      "valid": true
+    }
+  },
+  "authority": {
+    "availability": "UNKNOWN_BLOCKED_LIMIT",
+    "correction": "UNVERIFIED",
+    "compatibility": "UNVERIFIED",
+    "verified_relations": 0,
+    "reason": "Candidate availability metadata was acquired separately and was not integrated into the EvidenceBundle; no CVE correction or runtime compatibility relation was established."
+  },
+  "profiles": {
+    "viper": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "strategy": null,
+      "evidence_references": [],
+      "missing_evidence": [
+        "package ownership or dependency manifest or artifact context or base build context"
+      ],
+      "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+      "prompt": null,
+      "readiness": "NOT_READY_OR_NOT_GENERATED"
+    },
+    "self_patch": {
+      "decision": "NO_APPLICABLE_REMEDIATION",
+      "strategy": null,
+      "evidence_references": [
+        "33d86011-b4af-4b39-8824-4820e63d0620"
+      ],
+      "missing_evidence": [],
+      "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+      "prompt": null,
+      "readiness": "NOT_READY_OR_NOT_GENERATED"
+    },
+    "fixing_outside_the_box": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "strategy": null,
+      "evidence_references": [
+        "33d86011-b4af-4b39-8824-4820e63d0620",
+        "418f3bbf-a3de-4201-a365-314fc6df9125"
+      ],
+      "missing_evidence": [
+        "FOB-14 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+        "FOB-19 deferred by SA (external/stateful/orchestrator scope)",
+        "FOB-22 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+        "FOB-25 deferred by SA (external/stateful/orchestrator scope)",
+        "FOB-26 deferred by SA (external/stateful/orchestrator scope)",
+        "FOB-28 deferred by SA (external/stateful/orchestrator scope)",
+        "FOB-33 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)",
+        "FOB-34 original procedure evidence is unresolved (INSUFFICIENT_SOURCE)"
+      ],
+      "reason": "FOB tactics remain unresolved due to missing/deferred/unresolved evidence requirements.",
+      "prompt": null,
+      "readiness": "NOT_READY_OR_NOT_GENERATED"
+    },
+    "ponta": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "strategy": "UPDATE_SUITABILITY",
+      "evidence_references": [
+        "33d86011-b4af-4b39-8824-4820e63d0620",
+        "418f3bbf-a3de-4201-a365-314fc6df9125"
+      ],
+      "missing_evidence": [
+        "verified candidate correction and compatibility"
+      ],
+      "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+      "prompt": null,
+      "readiness": "NOT_READY_OR_NOT_GENERATED"
+    },
+    "death_is_not_the_end": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "strategy": null,
+      "evidence_references": [
+        "33d86011-b4af-4b39-8824-4820e63d0620"
+      ],
+      "missing_evidence": [
+        "verified candidate correction for the affected finding",
+        "verified fix/corrected candidate evidence for OVERWRITE"
+      ],
+      "reason": "Death mode applicability is not established by current evidence.",
+      "prompt": null,
+      "readiness": "NOT_READY_OR_NOT_GENERATED"
+    },
+    "universal": {
+      "decision": "NOT_APPLICABLE",
+      "strategy": "UNIVERSAL_STRATEGY",
+      "prompt": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/profiles/universal/final_prompt.txt",
+      "readiness": "READY",
+      "reason": "Universal generation is not a profile Decision."
+    }
+  },
+  "opencode": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode",
+    "exit_code": "0",
+    "input": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode/input.txt",
+    "response": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode/response.txt",
+    "stderr": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode/stderr.log",
+    "response_validation": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/opencode/response_validation.json"
+  },
+  "patch": {
+    "attempted": false,
+    "reason": "No response passed target/CVE/component/candidate/provenance/schema checks; no script executed."
+  },
+  "after_scan": {
+    "status": "NOT_RUN",
+    "reason": "No patch ran."
+  },
+  "jar_ownership": {
+    "status": "EMBEDDED_MAVEN_METADATA_MATCH",
+    "artifact_sha256": "d4f51fb02454b1c79489418f080d3409c557abca181f083881977b7a729a8f86",
+    "metadata_path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/target_component_inspection/embedded_maven_metadata.json",
+    "embedded_entries": [
+      "META-INF/maven/org.eclipse.jetty/jetty-server/pom.xml",
+      "META-INF/maven/org.eclipse.jetty/jetty-server/pom.properties"
+    ],
+    "identity_matches_selected_component": true,
+    "note": "Read-only extraction from the matching local image; no manifest or relation was invented."
+  },
+  "candidate_acquisition": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/candidate_acquisition.json",
+    "status": "BLOCKED",
+    "resource_usage": {
+      "network_requests": 1,
+      "download_bytes": 0,
+      "snapshot_bytes": 17208,
+      "candidates": 0,
+      "candidate_expansions": 0
+    },
+    "errors": [
+      {
+        "code": "LIMIT_EXCEEDED",
+        "message": "metadata versions exceed max_versions",
+        "source": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-server/maven-metadata.xml"
+      }
+    ],
+    "integrated_into_evidence_bundle": false
+  }
+}

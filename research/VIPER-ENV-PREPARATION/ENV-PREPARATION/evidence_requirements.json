@@ -1,0 +1,136 @@
+{
+  "common": [
+    "opaque case ID",
+    "actual source and provenance",
+    "observed identity and version if available",
+    "platform when relevant",
+    "package or artifact ownership",
+    "manifest or lockfile where relevant",
+    "evidence file hashes",
+    "collection scope",
+    "explicit missing fields"
+  ],
+  "case_specific": [
+    {
+      "case_id": "ENV-01",
+      "required_evidence": "Original archived bundle; component/target linkage; package database provenance; frontend availability; repository policy"
+    },
+    {
+      "case_id": "ENV-02",
+      "required_evidence": "OS release; package database ownership; manager identity; repository provenance; installed metadata; constraints"
+    },
+    {
+      "case_id": "ENV-03",
+      "required_evidence": "OS release; APK package ownership; manager availability; architecture; trust store metadata"
+    },
+    {
+      "case_id": "ENV-04",
+      "required_evidence": "OS release; RPM ownership; DNF or actual frontend identity; repository provenance"
+    },
+    {
+      "case_id": "ENV-05",
+      "required_evidence": "RPM metadata; actual frontend inventory; OS release; repository policy; restricted-network control"
+    },
+    {
+      "case_id": "ENV-06",
+      "required_evidence": "OS release; Pacman ownership; manager identity; repository snapshot and constraints"
+    },
+    {
+      "case_id": "ENV-07",
+      "required_evidence": "Interpreter/environment identity; distribution metadata; install provenance; location; constraints"
+    },
+    {
+      "case_id": "ENV-08",
+      "required_evidence": "Node/npm identity; installed module metadata; actual location and ownership; module constraints"
+    },
+    {
+      "case_id": "ENV-09",
+      "required_evidence": "Ruby and gem environment identity; installed gem metadata; actual install location; constraints"
+    },
+    {
+      "case_id": "ENV-10",
+      "required_evidence": "PHP identity; vendor metadata; package ownership; runtime constraints; documented install mechanism"
+    },
+    {
+      "case_id": "ENV-11",
+      "required_evidence": "Environment identity; conda metadata; channel/source provenance; build/platform constraints; consumer identity"
+    },
+    {
+      "case_id": "ENV-12",
+      "required_evidence": "Manager identity; environment ownership; channel/build/platform metadata; architecture"
+    },
+    {
+      "case_id": "ENV-13",
+      "required_evidence": "Manifest; resolved graph; component identity; source control; candidate compatibility evidence (later)"
+    },
+    {
+      "case_id": "ENV-14",
+      "required_evidence": "Manifest/property chain; effective declaration; graph; exact owner; constraints"
+    },
+    {
+      "case_id": "ENV-15",
+      "required_evidence": "BOM/catalog; imports; effective graph per consumer; compatibility constraints"
+    },
+    {
+      "case_id": "ENV-16",
+      "required_evidence": "Resolved graph including scoped parent/child identity; resolution source; component metadata"
+    },
+    {
+      "case_id": "ENV-17",
+      "required_evidence": "Manifest; lockfile; resolver identity; graph; component/lock correspondence; constraints"
+    },
+    {
+      "case_id": "ENV-18",
+      "required_evidence": "Inventory; artifact metadata and identity; exact placement; consumer linkage; provenance"
+    },
+    {
+      "case_id": "ENV-19",
+      "required_evidence": "Outer archive inventory; manifest; application identity; placement; consumer and configuration constraints"
+    },
+    {
+      "case_id": "ENV-20",
+      "required_evidence": "Nested archive inventory; inner metadata; host relationship; actual load/consumer linkage"
+    },
+    {
+      "case_id": "ENV-21",
+      "required_evidence": "Distribution manifest; component identity; source attribution; placement; binary platform; consumer constraints"
+    },
+    {
+      "case_id": "ENV-22",
+      "required_evidence": "Trusted component inventory; packaging/relocation map; host identity"
+    },
+    {
+      "case_id": "ENV-23",
+      "required_evidence": "Pinned parent/child identity evidence; layer/component lineage; verified FROM record; child source/context metadata"
+    },
+    {
+      "case_id": "ENV-24",
+      "required_evidence": "Parent/child identity; lineage; interpreter ownership; child requirements; FROM evidence"
+    },
+    {
+      "case_id": "ENV-25",
+      "required_evidence": "Lineage; parent service identity; child recipe/config; provenance; module constraints"
+    },
+    {
+      "case_id": "ENV-26",
+      "required_evidence": "Parent/child recipe IDs; lineage; component origin; immutable input records; policy constraints"
+    },
+    {
+      "case_id": "ENV-27",
+      "required_evidence": "Source identity/digest when prepared; recipe; toolchain metadata; install destination; ABI/consumer constraints"
+    },
+    {
+      "case_id": "ENV-28",
+      "required_evidence": "Vendor attribution; build manifest; host linkage; source provenance; compatibility constraints"
+    },
+    {
+      "case_id": "ENV-29",
+      "required_evidence": "Neutral inventory entry with scoped case/component ID; explicit missingness record"
+    },
+    {
+      "case_id": "ENV-30",
+      "required_evidence": "Scoped manifest/graph; deployment identity and location; origin linkage; common controls allowing either route; independent compatibility evidence"
+    }
+  ],
+  "contract": "Resolve exact schema and validators in current VIPER codebase; this file is not an EvidenceBundle."
+}

@@ -1,0 +1,28 @@
+{
+  "event_id": "ENV-03-start-20261222",
+  "status": "PREPARATION_BLOCKED",
+  "case_id": "ENV-03",
+  "image_candidate": "alpine:3.25.1",
+  "image_source": "https://hub.docker.com/_/alpine",
+  "source_status": "Official tag candidate; no target image digest observed in this workspace.",
+  "local_image_status": "UNKNOWN_DOCKER_SOCKET_ACCESS_DENIED",
+  "evidence_bundle": null,
+  "vulnerability_identity": null,
+  "component": {
+    "identity": "ca-certificates",
+    "status": "PROPOSED_NOT_OBSERVED",
+    "installed_version": "UNKNOWN"
+  },
+  "replay_status": "NOT_RUN",
+  "blockers": [
+    "No validated case-bound EvidenceBundle for ENV-03.",
+    "No CVE/finding selected or evidenced for the proposed component.",
+    "Docker daemon access denied, so local image presence and digest cannot be checked."
+  ],
+  "next_requirements": [
+    "Authorize Docker access or provide an existing image inspection/Trivy report.",
+    "Identify a real CVE/finding tied to ca-certificates in the chosen image, or select a different observed vulnerable component.",
+    "Record image digest, architecture, Alpine release, APK ownership and provenance before profile replay."
+  ],
+  "safety": "No image pull, container start, scan, patch or exploit was run."
+}

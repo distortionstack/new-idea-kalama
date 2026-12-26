@@ -1,0 +1,10 @@
+# Limitations and blockers
+
+- Experimental inference is BLOCKED: `opencode run --help` does not establish a tool-free environment, and a `bwrap --unshare-all` probe failed because unprivileged user namespaces are unavailable. We did not establish enforced filesystem, target and tool isolation. A prompt instructing the model not to use tools would not satisfy this requirement.
+- OpenCode CLI 1.18.25 lists `opencode/big-pickle`, but this does not establish successful inference or model configuration. A developer worker required approval to access the external log directory. Worker sessions are not experimental inference sessions.
+- No experimental inference was attempted. No original event streams, extracted responses, provider tokens, response bytes, inference durations or actual retry counts exist. All 12 runs remain BLOCKED; human evaluation remains PENDING.
+- In the unrun E05 packets, `static_assessment.json` records `parser_passed: false` because E05 passes `bool(parsed)` even when no response exists. The authoritative E01 `response_assessment.json` has `received: false`, `parsed: null`, `parse_error: null` and `validation: null`; the static flag must not be counted as a parser failure.
+- Offline evidence is a previously validated, partially collected snapshot. Runtime freshness is UNKNOWN, and no fresh scan, live target access, candidate availability check or remediation verification was performed.
+- P03's instruction may be ambiguous when no candidate is justified; system authority and INFORMATION_REQUIRED remain higher priority. It must be reviewed before inference.
+- Source snapshot contains relevant Python/JSON source and configurations, not a complete frozen operating system, installed dependency distribution or provider environment. Editable and untracked workspace files mean Git HEAD alone is insufficient for reproduction.
+- Planning-only statistics must not be treated as observed inference response or pass rates. Semantic checklist outcomes have no human decisions.

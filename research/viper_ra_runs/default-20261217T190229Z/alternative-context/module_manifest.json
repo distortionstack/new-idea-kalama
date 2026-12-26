@@ -1,0 +1,203 @@
+{
+  "assessment": {
+    "optional": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [],
+      "stale": [],
+      "unverified": []
+    },
+    "requests": [
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "vulnerability.id",
+        "record_ids": [
+          "e4cc83ae-ffa8-4709-b414-68b635975118"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "component.name",
+        "record_ids": [
+          "94c5d171-256c-4f68-96d5-239a102d8408",
+          "f441c89d-ca45-4484-bee3-4df6e4d75a51"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "component.ecosystem",
+        "record_ids": [
+          "23d9eb52-e5c9-4b92-9dd9-6221c0706991",
+          "ae3ebb69-2911-497c-bdef-787cf6a0d5f5"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "default-fix",
+        "predicate": "component.version",
+        "record_ids": [
+          "330f34e1-b5a8-4764-a3d7-2b8b67970fa6",
+          "af3c7234-6c84-445e-bd32-7e222a44b5be"
+        ]
+      },
+      {
+        "level": "required",
+        "module_id": "runtime-context",
+        "predicate": "runtime.version",
+        "record_ids": []
+      }
+    ],
+    "required": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [
+        "runtime.version"
+      ],
+      "stale": [],
+      "unverified": []
+    },
+    "selected_record_ids": [
+      "23d9eb52-e5c9-4b92-9dd9-6221c0706991",
+      "330f34e1-b5a8-4764-a3d7-2b8b67970fa6",
+      "94c5d171-256c-4f68-96d5-239a102d8408",
+      "ae3ebb69-2911-497c-bdef-787cf6a0d5f5",
+      "af3c7234-6c84-445e-bd32-7e222a44b5be",
+      "e4cc83ae-ffa8-4709-b414-68b635975118",
+      "f441c89d-ca45-4484-bee3-4df6e4d75a51"
+    ]
+  },
+  "generation_config": {
+    "controls": {
+      "component_origin": "UNSPECIFIED",
+      "fix_selection_policy": "UNSPECIFIED",
+      "fix_source": "UNSPECIFIED",
+      "fix_strategy": "UNSPECIFIED"
+    },
+    "format": "JSON",
+    "max_output_chars": 16000,
+    "max_prompt_chars": 64000,
+    "mode": "PROPOSAL",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "readiness": "INFORMATION_REQUIRED",
+    "require_provenance": true,
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "missing_information": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "required_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "suggested_evidence_source": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "missing_information"
+      ],
+      "type": "object"
+    },
+    "safe_replay": false,
+    "source_requirements": [
+      "source_id",
+      "source_kind",
+      "locator"
+    ],
+    "strategy": "PACKAGE_CHANGE",
+    "version": "1.0.0"
+  },
+  "module_configuration": {
+    "modules": [
+      {
+        "id": "default-fix",
+        "kind": "FIX_STRATEGY",
+        "llm": "Follow REQUESTED STRATEGY selected by VIPER. PACKAGE_CHANGE changes installed operating-system packages through the owning package manager. DEPENDENCY_CHANGE changes dependency declarations and performs required resolution or builds. ARTIFACT_REPLACEMENT replaces the affected artifact. BASE_IMAGE_CHANGE changes the base image reference and rebuilds. Use only the selected strategy, its authoritative controls and supplied evidence.",
+        "system": {
+          "ecosystems": [],
+          "on_conflict": "PRESERVE_AND_BLOCK",
+          "on_missing": "INFORMATION_REQUIRED",
+          "optional_predicates": [],
+          "required_predicates": [
+            "vulnerability.id",
+            "component.name",
+            "component.ecosystem",
+            "component.version"
+          ],
+          "selection": "ALL_MATCHING_RECORDS",
+          "strategies": [
+            "PACKAGE_CHANGE",
+            "DEPENDENCY_CHANGE",
+            "ARTIFACT_REPLACEMENT",
+            "BASE_IMAGE_CHANGE"
+          ]
+        },
+        "version": "1"
+      },
+      {
+        "id": "runtime-context",
+        "kind": "CONTEXT",
+        "llm": "Consider runtime compatibility using only supplied evidence.",
+        "system": {
+          "ecosystems": [],
+          "on_conflict": "PRESERVE_AND_BLOCK",
+          "on_missing": "INFORMATION_REQUIRED",
+          "optional_predicates": [],
+          "providers": [
+            "trivy-import",
+            "component-identity",
+            "trivy-image-binding",
+            "package-context",
+            "build-context",
+            "artifact-inspection",
+            "dependency-graph",
+            "candidate-availability",
+            "advisory-lookup",
+            "maven-registry-metadata",
+            "runtime-observation"
+          ],
+          "required_predicates": [
+            "runtime.version"
+          ],
+          "selection": "ALL_MATCHING_RECORDS",
+          "strategies": []
+        },
+        "version": "1"
+      },
+      {
+        "id": "default-config",
+        "kind": "PROMPT_CONFIG",
+        "llm": "Follow the fixed response contract.",
+        "system": {
+          "config": {
+            "max_output_chars": 16000,
+            "max_prompt_chars": 64000
+          }
+        },
+        "version": "1"
+      }
+    ],
+    "version": "1"
+  },
+  "modules_sha256": "05a5d60985397e8ac78224115194f264a138ef81d85fb984e7aa182d1b6b4ef9",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "prompt_sha256": "848a4f531222f2f24909bbd881c0601f0e4ca3e8490bca88ec8844a077627ebe",
+  "response_schema_sha256": "dbbcbacc3048d41ce69ddad595262937e1f5830b1ff88657b8288456ba9a5d0f",
+  "schema": "viper.patch-generation-modules-manifest/v1",
+  "strategy": "PACKAGE_CHANGE"
+}

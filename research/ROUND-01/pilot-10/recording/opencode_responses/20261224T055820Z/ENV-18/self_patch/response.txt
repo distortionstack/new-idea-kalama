@@ -1,0 +1,25 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.0-log4j-2.16.0 (debian 8.6, amd64)",
+  "cve": "CVE-2019-3462",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apt=1.0.9.8.3"
+  ],
+  "reason": "Candidate apt 1.0.9.8.6 is evidenced in the Debian jessie archive security repository and satisfies the Trivy fixed version (>=1.0.9.8.5) for CVE-2019-3462 (E02,E04,E05). The target image is EOSL Debian 8.6 and no current container APT sources or trusted archive signing configuration is evidenced, so safe repository-repair/install commands cannot be invented without risking signature-verification bypass. Provide a verified direct .deb URL or evidenced trusted APT source/signing configuration for this EOL target to generate a targeted install script.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Evidence of current APT source configuration in the target container/image or an approved replacement source configuration for this EOSL Debian 8.6 target.",
+    "Evidence of a trusted signing/key configuration for archive.debian.org on this target (signature verification must remain enabled).",
+    "Verified direct download URL for apt 1.0.9.8.6 amd64 .deb (or equivalent package-manager install path) if APT repo repair is not evidenced.",
+    "Confirmation of execution context (target container or isolated build context) with root and network access to the evidenced archive host."
+  ],
+  "human_review_required": true
+}
+```

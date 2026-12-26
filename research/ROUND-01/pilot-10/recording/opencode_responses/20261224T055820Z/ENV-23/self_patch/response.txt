@@ -1,0 +1,49 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "kalama/solr:8.11.1-full-upgrade",
+  "cve": "CVE-2019-3462",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "apt"
+  ],
+  "reason": "Trivy reports CVE-2019-3462 in installed apt 1.0.9.8.3 on Debian 8.6 (EOSL) with scanner fixed version 1.0.9.8.5, and archive.debian.org jessie-security Packages evidence shows apt 1.0.9.8.6 is available for amd64. A targeted apt-only upgrade from the evidenced archive source is applicable, but runtime source/key/dependency prerequisites are not fully verified.",
+  "evidence": [
+    "4f5cd4cb-5bbc-46ce-9791-fb7b73a60c71",
+    "690d153b-f031-4fba-94f0-1cad204899c2",
+    "906d0091-ac7d-4c51-9e8b-6789116bbe75",
+    "dea926bb-bb10-48cd-87b0-72af267905f0",
+    "f5cc5de1-db4f-4643-b4f7-6ebe222004e8"
+  ],
+  "requirements": [
+    "Run in the target container context with root privileges and working apt-get/dpkg tools.",
+    "Debian 8.6 (jessie) is EOSL; archive.debian.org APT signing keys and trust must remain valid in the image because signature verification is not disabled.",
+    "Only the evidenced jessie-security archive source is configured; apt=1.0.9.8.6 or its dependencies may require additional Debian archive sources not evidenced here.",
+    "VIPER must perform post-change validation; exit 0 indicates commands completed, not vulnerability removal."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "apt (debian amd64, pkg:deb/debian/apt@1.0.9.8.6?arch=amd64&distro=debian-8.6)",
+    "version": "1.0.9.8.6",
+    "source": "https://archive.debian.org/debian-security/dists/jessie/updates/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+
+```sh
+#!/bin/sh
+set -eu
+
+# Minimal EOL repository repair using evidenced archive.debian.org jessie-security source.
+cat > /etc/apt/sources.list.d/kalama-cve-2019-3462.list <<'EOF'
+deb http://archive.debian.org/debian-security jessie/updates main
+EOF
+
+apt-get -o Acquire::Check-Valid-Until=false update
+apt-get -o Acquire::Check-Valid-Until=false install -y --only-upgrade apt
+
+# Remove temporary repository artifact created by this script.
+rm -f /etc/apt/sources.list.d/kalama-cve-2019-3462.list
+```

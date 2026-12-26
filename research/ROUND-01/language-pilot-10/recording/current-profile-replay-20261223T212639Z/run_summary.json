@@ -1,0 +1,965 @@
+{
+  "run_id": "current-profile-replay-20261223T212639Z",
+  "run_kind": "CURRENT_PROFILE_REPLAY_REUSING_EXISTING_SCAN_AND_BUNDLE",
+  "scan_count": 0,
+  "reused_scan_count": 10,
+  "reused_bundle_count": 10,
+  "cases": 10,
+  "active_profiles": [
+    "viper",
+    "self_patch",
+    "fixing_outside_the_box",
+    "universal"
+  ],
+  "profile_outputs": 40,
+  "prompt_ready": 10,
+  "opencode_runs": 0,
+  "patch_attempts": 0,
+  "after_scans": 0,
+  "superseded_runner_attempts": [
+    "current-profile-replay-20261223T212428Z",
+    "current-profile-replay-20261223T212524Z"
+  ],
+  "cases_detail": [
+    {
+      "case_id": "LANG-01",
+      "reused_prior_run": "20261223T171739Z",
+      "image_reference": "vulhub/struts2:2.3.30",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+          "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30"
+        }
+      ],
+      "selected_cve": "CVE-2017-5638",
+      "component": "org.apache.struts:struts2-core",
+      "installed_version": "2.3.30",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/scan/trivy_report.json",
+        "sha256": "c20980bed19d0101410bb69948a57cb40476363f584b642898a170f621090950",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-01/20261223T171739Z/collection/evidence_bundle.json",
+        "sha256": "8504af10ac56af4f3c4deb244f5c46a8569fbf5055c3d1432bb983317b249a18",
+        "prior_validation": {
+          "bundle_id": "93b94808-e375-4286-8257-062a44148f8d",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-01/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-01/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "02772b41-b2c0-4dad-a935-4edf0f8cc5c7"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-01/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "02772b41-b2c0-4dad-a935-4edf0f8cc5c7",
+            "0b88dbd8-fffb-444c-8109-0093b28a2861"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-01/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "020018617ce9936f3d57498d85c4757b54658b7c42c20531ff7020ee6c58838d",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-01/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-01/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-02",
+      "reused_prior_run": "20261223T171748Z",
+      "image_reference": "vulhub/struts2:2.3.30",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+          "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30"
+        }
+      ],
+      "selected_cve": "CVE-2017-12611",
+      "component": "org.apache.struts:struts2-core",
+      "installed_version": "2.3.30",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/scan/trivy_report.json",
+        "sha256": "a45a05d84327f2357d41fa9a1ae204f51cf28722c2dea512c2756c3ae8ac4bf9",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-02/20261223T171748Z/collection/evidence_bundle.json",
+        "sha256": "3181b9a0dba9553daabccdfaaacc8f77808fb81721cf7c2fd4fcb108465615f8",
+        "prior_validation": {
+          "bundle_id": "4c1d4a81-f791-4a2a-993a-6576e3ce1960",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-02/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-02/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "070f5863-154e-4eed-97bc-3ca7b4abdceb"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-02/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "070f5863-154e-4eed-97bc-3ca7b4abdceb",
+            "b291d935-66f3-4543-80e8-c75b1a5ef27f"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-02/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "f6ad29d519201f08c3b90fe8a85c335771cf01c3c71d16860e6a09fa703629f3",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-02/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-02/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-03",
+      "reused_prior_run": "20261223T171748Z",
+      "image_reference": "vulhub/struts2:2.3.30",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar",
+          "purl": "pkg:maven/org.apache.struts/struts2-core@2.3.30"
+        }
+      ],
+      "selected_cve": "CVE-2019-0230",
+      "component": "org.apache.struts:struts2-core",
+      "installed_version": "2.3.30",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/scan/trivy_report.json",
+        "sha256": "680cbac8750b5e6ca5f092c03e9796f1faff3bd8067a42f5b66e7166a78c21af",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/collection/evidence_bundle.json",
+        "sha256": "2067941722b857bcbb419fb3f5e6e8e20f37eed774f077edb13dfb5fe0b9b44f",
+        "prior_validation": {
+          "bundle_id": "6bc99e51-f0b6-4cd9-818b-58c2ab1258a8",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-03/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-03/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "e59b88c6-ef5e-4a82-bacb-3be89accb864"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-03/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "8e0b9374-8371-41f8-b3de-377ef70b787b",
+            "e59b88c6-ef5e-4a82-bacb-3be89accb864"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-03/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "64d05cb93c48dc299f3ef6887c0e2a671fc08f6efdcac1e77fea1e01f1f2955f",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-03/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-03/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-04",
+      "reused_prior_run": "20261223T171748Z",
+      "image_reference": "vulhub/tomcat:8.5.19",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "usr/local/tomcat/lib/catalina.jar",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@8.5.19"
+        }
+      ],
+      "selected_cve": "CVE-2017-12617",
+      "component": "org.apache.tomcat:tomcat-catalina",
+      "installed_version": "8.5.19",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/scan/trivy_report.json",
+        "sha256": "4cc800f8efc826959012113cf1c7a18d9bb7abfd6609dd3cf2978102ebaeb184",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-04/20261223T171748Z/collection/evidence_bundle.json",
+        "sha256": "f57372f1a5bfdc95e1bf3c46ccc634cc69aca25d4be63028547652833a8ed6e8",
+        "prior_validation": {
+          "bundle_id": "ea984a06-97db-4311-9f10-67f46551b247",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-04/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-04/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "68bb9067-9c36-4ab6-89cf-80abbc360d71"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-04/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "68bb9067-9c36-4ab6-89cf-80abbc360d71",
+            "7053197f-5be5-4b54-a67e-c3acae82c5e8"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-04/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "8295d3c1869f6d330b35e3aba93f3dd68c067755dcf199d0a5290c832dbbb886",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-04/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-04/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-05",
+      "reused_prior_run": "20261223T171750Z",
+      "image_reference": "vulhub/tomcat:8.5.19",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "usr/local/tomcat/lib/catalina.jar",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@8.5.19"
+        }
+      ],
+      "selected_cve": "CVE-2023-46589",
+      "component": "org.apache.tomcat:tomcat-catalina",
+      "installed_version": "8.5.19",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/scan/trivy_report.json",
+        "sha256": "0ce3cfe6e04dd150eafd46c29ce021d0c34b3dc17fe94d67d57d2eb43c77a0f8",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/collection/evidence_bundle.json",
+        "sha256": "48c0fb365c7c78c2f9c6f47b68c30087d499a1ad0a847d6ea750df6110f17f3c",
+        "prior_validation": {
+          "bundle_id": "ae8dda3c-39b4-4554-a298-9bf7d5c3dc28",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-05/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-05/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "9133f23d-dd98-45b5-8ff9-145e603fbf60"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-05/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "9133f23d-dd98-45b5-8ff9-145e603fbf60",
+            "aa01017a-8d50-4ac6-99ea-412fdaf80897"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-05/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "830711ce13ae9796596b3e700d8c2759cd62d1bc077db38625faf224efd8fca6",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-05/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-05/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-06",
+      "reused_prior_run": "20261223T171752Z",
+      "image_reference": "solr:8.11.1",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "opt/solr-8.11.1/server/lib/jetty-server-9.4.44.v20210927.jar",
+          "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.44.v20210927"
+        }
+      ],
+      "selected_cve": "CVE-2024-13009",
+      "component": "org.eclipse.jetty:jetty-server",
+      "installed_version": "9.4.44.v20210927",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/scan/trivy_report.json",
+        "sha256": "2aa34368e984313915b3ba365859d1ea57f5101a3a9ee1c10b639d7d1f871314",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-06/20261223T171752Z/collection/evidence_bundle.json",
+        "sha256": "2aea048c83026d0b0342a38cb9ac17bbc601f7e392ae6105f8879172ff5b1d4c",
+        "prior_validation": {
+          "bundle_id": "824dd84c-2122-473a-be7e-d1a554c19115",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-06/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-06/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "33d86011-b4af-4b39-8824-4820e63d0620"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-06/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "33d86011-b4af-4b39-8824-4820e63d0620",
+            "418f3bbf-a3de-4201-a365-314fc6df9125"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-06/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "bac3ae05c4491e2e3c6aec6a75c1deda56b1e0c0fede6f2d1b10fd3e974dcae0",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-06/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-06/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-07",
+      "reused_prior_run": "20261223T171752Z",
+      "image_reference": "solr:8.11.1",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/commons-text-1.6.jar",
+          "purl": "pkg:maven/org.apache.commons/commons-text@1.6"
+        }
+      ],
+      "selected_cve": "CVE-2022-42889",
+      "component": "org.apache.commons:commons-text",
+      "installed_version": "1.6",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/scan/trivy_report.json",
+        "sha256": "a864e7380ff74842fef8a8cce0ff9b3d276febe0e25376c341d57843d6eb2c98",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/collection/evidence_bundle.json",
+        "sha256": "4492c18aeffc1d63c8efc8e61c62bd954ade9e0ff796e9d5d930b08f6ab18ab7",
+        "prior_validation": {
+          "bundle_id": "96cdd122-f307-4a3c-9dc0-f6407d15f9b5",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-07/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-07/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "42909294-1bb5-4533-a599-6b9a068440a7"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-07/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "42909294-1bb5-4533-a599-6b9a068440a7",
+            "820482ca-1357-4c6a-9c7c-3753e43c2ffb"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-07/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "2efcdd3f393f5e69e37a93494a103d7742e3b03b4bfdffbe5739fa0071e7d40f",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-07/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-07/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-08",
+      "reused_prior_run": "20261223T171753Z",
+      "image_reference": "solr:8.11.1",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/commons-configuration2-2.1.1.jar",
+          "purl": "pkg:maven/org.apache.commons/commons-configuration2@2.1.1"
+        }
+      ],
+      "selected_cve": "CVE-2024-29131",
+      "component": "org.apache.commons:commons-configuration2",
+      "installed_version": "2.1.1",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/scan/trivy_report.json",
+        "sha256": "2cc22cbe2a1b32daab6f407a3ebb93033cf5bdfdf678493df768211955a225f0",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-08/20261223T171753Z/collection/evidence_bundle.json",
+        "sha256": "f95a4b68c3bfdcec7b1b12fff114a4f770f2475b01039556db40639416681c92",
+        "prior_validation": {
+          "bundle_id": "4441928f-ce89-42aa-ad0d-205117a6789d",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-08/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-08/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "6f46dc5a-90f6-4c7c-9460-58b963e64789"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-08/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "1e762aa4-fff7-48bf-a42c-c3f054803a80",
+            "6f46dc5a-90f6-4c7c-9460-58b963e64789"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-08/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "a431e8d0e97f82c8d5623d38c198b9897949a7e78895f1a81da5dc4626d56d73",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-08/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-08/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-09",
+      "reused_prior_run": "20261223T171753Z",
+      "image_reference": "solr:8.11.1",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/json-path-2.4.0.jar",
+          "purl": "pkg:maven/com.jayway.jsonpath/json-path@2.4.0"
+        }
+      ],
+      "selected_cve": "CVE-2023-51074",
+      "component": "com.jayway.jsonpath:json-path",
+      "installed_version": "2.4.0",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/scan/trivy_report.json",
+        "sha256": "1c3c663a22a8ad553e5836beb802f70702b69a21e02ac612d175b1b7ffe59801",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-09/20261223T171753Z/collection/evidence_bundle.json",
+        "sha256": "400a122e3ad7022a8b5ed6718877c59ca1215f231a554744547bcaa274926374",
+        "prior_validation": {
+          "bundle_id": "3fad37a0-6861-41ad-b12b-1c331349b40b",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-09/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-09/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "ddb97bd2-bc0f-45a0-9e0b-623d95f2b9f4"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-09/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "1d57a1c9-4638-4e7f-9a63-7c34554d4467",
+            "ddb97bd2-bc0f-45a0-9e0b-623d95f2b9f4"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-09/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "5e0c20cb6515e1d5e68579d247b489b9400594605d433e57f76894dd4f9e7891",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-09/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-09/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    },
+    {
+      "case_id": "LANG-10",
+      "reused_prior_run": "20261223T171753Z",
+      "image_reference": "solr:8.11.1",
+      "image_id_match": true,
+      "finding_match_count": 1,
+      "finding_matches": [
+        {
+          "target": "Java",
+          "package_path": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar",
+          "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0"
+        }
+      ],
+      "selected_cve": "CVE-2022-39135",
+      "component": "org.apache.calcite:calcite-core",
+      "installed_version": "1.27.0",
+      "scan": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json",
+        "sha256": "7e7f67d7a69ba7637be0d202ee745721e7326d4bd2246758aa837d880a0d4748",
+        "exit_code": "0"
+      },
+      "bundle": {
+        "path": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/collection/evidence_bundle.json",
+        "sha256": "5ebbea1dbca0436b8653d909fdbdcdc4c0e3ccef37ac26f7c690394cd52afa1c",
+        "prior_validation": {
+          "bundle_id": "db2a1560-d2af-40fb-8823-5c20b2468e2a",
+          "collection_status": "COLLECTED",
+          "command": "validate",
+          "contract_version": "1.0.0",
+          "issue_count": 0,
+          "issues": [],
+          "valid": true
+        }
+      },
+      "profiles": {
+        "viper": {
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-10/profiles/viper/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": "No mechanism is established by the available evidence; applicability remains unresolved."
+        },
+        "self_patch": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-10/profiles/self_patch/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+          ],
+          "missing_evidence": [],
+          "reason": "No approved Self-Patch approach is applicable for the verified evidence."
+        },
+        "fixing_outside_the_box": {
+          "decision": "NO_APPLICABLE_REMEDIATION",
+          "readiness": "UNKNOWN",
+          "prompt": null,
+          "prompt_sha256": null,
+          "cli_exit_code": 0,
+          "decision_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-10/profiles/fixing_outside_the_box/decision_result.json",
+          "readiness_artifact": null,
+          "evidence_references": [
+            "5c281f0b-a1b7-460c-af9a-8a5cd038e9da",
+            "c843ff84-de43-4cbe-bcd4-b61be2006e06"
+          ],
+          "missing_evidence": [],
+          "reason": "No active patch tactic is applicable to the available evidence."
+        },
+        "universal": {
+          "decision": "UNIVERSAL",
+          "readiness": "READY",
+          "prompt": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-10/profiles/universal/final_prompt.txt",
+          "prompt_sha256": "d7656dc38a45216c2ea2e3767f7eed3f58caf3b944cd3272de9b46008e96dd48",
+          "cli_exit_code": 0,
+          "decision_artifact": null,
+          "readiness_artifact": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-10/profiles/universal/readiness.json",
+          "evidence_references": [],
+          "missing_evidence": [],
+          "reason": null
+        }
+      },
+      "llm_response": "research/ROUND-01/language-pilot-10/recording/current-profile-replay-20261223T212639Z/LANG-10/llm_response.json",
+      "opencode": "NOT_INVOKED",
+      "patch_attempts": 0,
+      "after_scan": "NOT_RUN"
+    }
+  ]
+}

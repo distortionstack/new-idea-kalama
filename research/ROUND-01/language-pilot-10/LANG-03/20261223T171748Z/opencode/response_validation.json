@@ -1,0 +1,38 @@
+{
+  "status": "REJECTED",
+  "schema_validation": "PASS",
+  "schema_errors": [],
+  "field_errors": [
+    "Candidate availability, correction, and compatibility are unverified in case-bound Authority evidence.",
+    "Candidate provenance is not established by the EvidenceBundle; FixedVersion is not candidate proof."
+  ],
+  "proposal": {
+    "status": "CONDITIONAL_PATCH_GENERATION",
+    "target": "vulhub/struts2:2.3.30",
+    "cve": "CVE-2019-0230",
+    "strategy": "UNIVERSAL_STRATEGY",
+    "components": [
+      "org.apache.struts:struts2-core@2.3.30 (root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar)"
+    ],
+    "candidate": {
+      "identity": "pkg:maven/org.apache.struts/struts2-core@2.5.22",
+      "version": "2.5.22",
+      "source": "UNKNOWN"
+    },
+    "language": "POSIX_SH",
+    "context": "TARGET_CONTAINER",
+    "reason": "Trivy evidence identifies maven org.apache.struts:struts2-core 2.3.30 as affected by CVE-2019-0230 with fixed version 2.5.22 (E01,E02). The proposed remediation replaces the evidenced vulnerable JAR in place with the 2.5.22 artifact derived from evidenced Maven coordinates, but execution prerequisites and Struts 2.3.x-to-2.5.x compatibility are not verified.",
+    "evidence": [
+      "E01",
+      "E02"
+    ],
+    "requirements": [
+      "Run inside the target container with write access to /root/.m2/repository/org/apache/struts/struts2-core/2.3.30/struts2-core-2.3.30.jar.",
+      "Network access to https://repo.maven.apache.org and an available HTTPS fetch tool (curl) are required; artifact authenticity/integrity is not independently verified by this script.",
+      "Struts 2.5.22 is a cross-minor upgrade from 2.3.30; application compatibility, additional Struts/xwork dependency alignment, and service restart/reload are outside this script and must be handled/verified by VIPER."
+    ],
+    "human_review_required": true
+  },
+  "script_artifact": "research/ROUND-01/language-pilot-10/LANG-03/20261223T171748Z/opencode/proposed_script.txt",
+  "script_run": false
+}

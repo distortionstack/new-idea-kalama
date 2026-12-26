@@ -1,0 +1,17 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.1-full-upgrade",
+  "cve": "CVE-2019-3462",
+  "strategy": "FOB-01",
+  "components": ["apt"],
+  "reason": "FOB-01 requires a verified manifest/dependency binding and correction and compatibility evidence for the affected component. The supplied evidence identifies apt, its installed and fixed versions, and repository availability, but does not provide the required project dependency binding or compatibility evidence.",
+  "evidence": ["E01", "E02", "E03", "E05"],
+  "requirements": [
+    "Provide a verified project or dependency manifest binding apt to the target component.",
+    "Provide correction and compatibility evidence for the selected apt candidate.",
+    "Confirm repository signing trust and applicability for the target before execution."
+  ],
+  "human_review_required": true
+}
+```

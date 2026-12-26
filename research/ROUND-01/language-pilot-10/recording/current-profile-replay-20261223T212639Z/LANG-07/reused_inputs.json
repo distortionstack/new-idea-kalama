@@ -1,0 +1,36 @@
+{
+  "case_id": "LANG-07",
+  "reused_prior_run": "20261223T171752Z",
+  "image_reference": "solr:8.11.1",
+  "image_id_match": true,
+  "finding_match_count": 1,
+  "finding_matches": [
+    {
+      "target": "Java",
+      "package_path": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/commons-text-1.6.jar",
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.6"
+    }
+  ],
+  "selected_cve": "CVE-2022-42889",
+  "component": "org.apache.commons:commons-text",
+  "installed_version": "1.6",
+  "scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/scan/trivy_report.json",
+    "sha256": "a864e7380ff74842fef8a8cce0ff9b3d276febe0e25376c341d57843d6eb2c98",
+    "exit_code": "0"
+  },
+  "bundle": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-07/20261223T171752Z/collection/evidence_bundle.json",
+    "sha256": "4492c18aeffc1d63c8efc8e61c62bd954ade9e0ff796e9d5d930b08f6ab18ab7",
+    "prior_validation": {
+      "bundle_id": "96cdd122-f307-4a3c-9dc0-f6407d15f9b5",
+      "collection_status": "COLLECTED",
+      "command": "validate",
+      "contract_version": "1.0.0",
+      "issue_count": 0,
+      "issues": [],
+      "valid": true
+    }
+  },
+  "profiles": {}
+}

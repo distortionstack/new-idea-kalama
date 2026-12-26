@@ -1,0 +1,32 @@
+{
+  "target": "vulhub/tomcat:8.5.19",
+  "baseline": {
+    "report": "research/ROUND-01/pilot-10/ENV-01/manual-patch-20261223T164323Z/baseline/trivy_report.json",
+    "sha256": "035d14ca544ca2b77843e164ae4f08875f1cf693686ea06673160cbe18cb91a5",
+    "source_image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91"
+  },
+  "before": [
+    {
+      "package": "openjdk-8-jre-headless",
+      "installed": "8u141-b15-1~deb9u1",
+      "fixed": "8u292-b10-0+deb9u1"
+    }
+  ],
+  "after": [
+    {
+      "package": "openjdk-8-jre-headless",
+      "installed": "8u141-b15-1~deb9u1",
+      "fixed": "8u292-b10-0+deb9u1"
+    }
+  ],
+  "before_package_version": "8u141-b15-1~deb9u1",
+  "after_package_version": "8u141-b15-1~deb9u1",
+  "patch_exit_code": 100,
+  "after_scan_exit_code": 0,
+  "after_scan_kind": "failed-attempt after-scan",
+  "before_total_findings": 800,
+  "after_total_findings": 800,
+  "container_cleanup_exit_code": 0,
+  "image_cleanup_exit_code": 0,
+  "conclusion": "NOT_FIXED"
+}

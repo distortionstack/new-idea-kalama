@@ -1,0 +1,28 @@
+{
+  "read_only": true,
+  "automatic_acquisition": true,
+  "acquisition": {
+    "enabled": true,
+    "package": {
+      "allow_network": true
+    },
+    "debian_repository_metadata": {
+      "distribution": "debian",
+      "release": "11.5",
+      "architecture": "amd64",
+      "urls": [
+        "https://archive.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"
+      ],
+      "allowed_http_hosts": [
+        "archive.debian.org"
+      ]
+    }
+  },
+  "relation_production": {
+    "enabled": true,
+    "advisory_urls": [
+      "https://security-tracker.debian.org/tracker/CVE-2023-25690"
+    ],
+    "advisory_host": "security-tracker.debian.org"
+  }
+}

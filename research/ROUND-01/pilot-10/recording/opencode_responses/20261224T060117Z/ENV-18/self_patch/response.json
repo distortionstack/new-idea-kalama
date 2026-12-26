@@ -1,0 +1,16 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.0-log4j-2.16.0",
+  "cve": "CVE-2019-3462",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": ["apt"],
+  "reason": "A candidate package and repository are evidenced, but the authoritative component_origin, fix_source, and fix_selection_policy controls are unset, so a targeted installation command cannot be proposed safely.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Set the user-authoritative component_origin control.",
+    "Set the user-authoritative fix_source control.",
+    "Set the user-authoritative fix_selection_policy control.",
+    "Confirm the configured repository and signing trust for the target before execution."
+  ],
+  "human_review_required": true
+}

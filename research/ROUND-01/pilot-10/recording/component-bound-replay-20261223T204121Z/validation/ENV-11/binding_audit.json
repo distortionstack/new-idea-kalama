@@ -1,0 +1,56 @@
+{
+  "case_id": "ENV-11",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-11/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "f22e69ea-303a-4993-a335-72804c4f9044",
+  "bundle_sha256": "53f5f8f33ed6fd3e5c8a9230d1cbb3fd710e29f5c52f14e553df45cb2138bfbb",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "f22e69ea-303a-4993-a335-72804c4f9044",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "vulhub/php:5.4.1-cgi",
+    "image_id": "sha256:dc9ef2d0cafcf9583b682e0cbfdbd75ecf9d4689a05c7c30804273f2eecf5c53",
+    "cve": "CVE-2018-17199",
+    "component": "apache2",
+    "installed_version": "2.4.10-10+deb8u12"
+  },
+  "observed": {
+    "image_references": [
+      "vulhub/php:5.4.1-cgi"
+    ],
+    "image_identity_ids": [
+      "1b529f0a-1cf1-474b-b567-a5ae10fce859"
+    ],
+    "vulnerability_scope": [
+      "CVE-2018-17199"
+    ],
+    "finding_subject_ids": [
+      "6633abb4-823b-44a4-813c-27b2a176b0d5"
+    ],
+    "component_subject_ids": [
+      "7d79e583-c3d1-4249-bfef-9114cd956531"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "ef66cc26-25ee-4e80-a06b-db1fd9fbd850",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "9d0847eb-e039-481b-9249-acef8612406c"
+        ],
+        "finding_id": "6633abb4-823b-44a4-813c-27b2a176b0d5",
+        "component_id": "7d79e583-c3d1-4249-bfef-9114cd956531"
+      }
+    ]
+  },
+  "binding_status": "VERIFIED"
+}

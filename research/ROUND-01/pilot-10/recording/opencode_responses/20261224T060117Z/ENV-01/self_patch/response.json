@@ -1,0 +1,24 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "reason": "A candidate version and package repository are observed, but the authoritative component_origin, fix_source, and fix_selection_policy controls are unset, so a targeted installation script cannot be proposed safely.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Set component_origin for the bound OS package.",
+    "Set fix_source to an authorized package or vendor repository.",
+    "Set fix_selection_policy for candidate selection.",
+    "Confirm package-manager transaction prerequisites before any installation."
+  ],
+  "human_review_required": true
+}

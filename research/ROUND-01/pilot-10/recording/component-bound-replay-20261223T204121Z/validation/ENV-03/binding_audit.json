@@ -1,0 +1,56 @@
+{
+  "case_id": "ENV-03",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-03/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "a1cf2c06-490c-4c92-a348-e64676aff599",
+  "bundle_sha256": "dc882ef7ac21e007d314144c6ee073d56d351a1f518ef67870f5eb01d042648c",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "a1cf2c06-490c-4c92-a348-e64676aff599",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "vulhub/php:7.4.33-apache",
+    "image_id": "sha256:3f9f71d6c079dd5d92d68cc2905096c6b9c9a42bd270cd7fe6b01892cd552241",
+    "cve": "CVE-2022-36760",
+    "component": "apache2",
+    "installed_version": "2.4.54-1~deb11u1"
+  },
+  "observed": {
+    "image_references": [
+      "vulhub/php:7.4.33-apache"
+    ],
+    "image_identity_ids": [
+      "99a337fa-9e8a-475e-befb-32b1c2883774"
+    ],
+    "vulnerability_scope": [
+      "CVE-2022-36760"
+    ],
+    "finding_subject_ids": [
+      "c8d54e11-93cf-4bf5-a349-5ebe0f32bc8b"
+    ],
+    "component_subject_ids": [
+      "7145f026-fc3b-47df-8ca1-e619d26e0060"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "30a53339-740a-41e2-b36b-14c5a6cecd7d",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "3065059e-4c18-42ee-96ff-65c1a14273f0"
+        ],
+        "finding_id": "c8d54e11-93cf-4bf5-a349-5ebe0f32bc8b",
+        "component_id": "7145f026-fc3b-47df-8ca1-e619d26e0060"
+      }
+    ]
+  },
+  "binding_status": "VERIFIED"
+}

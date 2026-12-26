@@ -1,0 +1,309 @@
+{
+  "case_id": "ENV-04",
+  "run_id": "ENV-04-replay-again-20261223",
+  "replay_input": "artifacts/pilot10_env04_20261223T050815Z/collection_with_package_db/evidence_bundle.json",
+  "replay_input_sha256": "5ada1275c0dab4c984567ca78d8bb644a2a10ba87b6f66095389c92723679fbf",
+  "evidence_bundle_id": "690bd5e6-b6fd-4036-a298-72a2da54191f",
+  "profile_results": {
+    "viper": {
+      "decision": {
+        "alternatives": [],
+        "applied_rule_ids": [
+          "VIPER-PACKAGE-01"
+        ],
+        "evidence_references": [
+          "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+          "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+          "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+          "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+        ],
+        "execution_mechanism_id": "PACKAGE_CHANGE",
+        "missing_requirements": [
+          "apt/repository metadata or package transaction evidence"
+        ],
+        "profile_id": "viper",
+        "profile_version": "1.0.0",
+        "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+        "research_strategy_id": "PACKAGE_CHANGE",
+        "status": "SELECTED"
+      },
+      "generation_readiness": "READY",
+      "readiness_artifact": "artifacts/pilot10_env04_20261223T050815Z/replay_again/viper/readiness.json",
+      "prompt_artifact": "artifacts/pilot10_env04_20261223T050815Z/replay_again/viper/final_prompt.txt",
+      "prompt_sha256": "de460df0ed747e47bd7c48a22d9858ec7aa79cb867976e97b93d8f0cb5f3a695",
+      "cli_exit_code": 0,
+      "llm_invoked": false,
+      "patch_status": "NOT_RUN",
+      "after_scan": "NOT_RUN"
+    },
+    "self_patch": {
+      "decision": {
+        "alternatives": [],
+        "applied_rule_ids": [
+          "SELF-OS-01"
+        ],
+        "evidence_references": [
+          "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+          "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+          "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+          "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5",
+          "eab5b7a8-ce6c-4029-a90b-a6a5b95f8a7f"
+        ],
+        "execution_mechanism_id": "PACKAGE_CHANGE",
+        "missing_requirements": [],
+        "profile_id": "self_patch",
+        "profile_version": "1.0.0",
+        "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+        "research_strategy_id": "TARGETED_OS_PACKAGE",
+        "status": "SELECTED"
+      },
+      "generation_readiness": "READY",
+      "readiness_artifact": "artifacts/pilot10_env04_20261223T050815Z/replay_again/self_patch/readiness.json",
+      "prompt_artifact": "artifacts/pilot10_env04_20261223T050815Z/replay_again/self_patch/final_prompt.txt",
+      "prompt_sha256": "4e5b4d45f8bc04821dc1494abbdf01568e08479443d81c71523b46f9eccf20e7",
+      "cli_exit_code": 0,
+      "llm_invoked": false,
+      "patch_status": "NOT_RUN",
+      "after_scan": "NOT_RUN"
+    },
+    "fixing_outside_the_box": {
+      "decision": {
+        "alternatives": [
+          {
+            "applied_rule_id": "FOB-35",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-35 waiting for upstream fixes: no executable patch when no verified fixed candidate is available.",
+            "research_strategy_id": "FOB-35"
+          },
+          {
+            "applied_rule_id": "FOB-36",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-36 verifying and diagnosing issues: diagnostic-only when applicability is unresolved.",
+            "research_strategy_id": "FOB-36"
+          },
+          {
+            "applied_rule_id": "FOB-37",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-37 reposting to relevant repository: workflow escalation, not target remediation.",
+            "research_strategy_id": "FOB-37"
+          },
+          {
+            "applied_rule_id": "FOB-38",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-38 ignoring non-critical issues: human risk acceptance only, never auto-selected as fix.",
+            "research_strategy_id": "FOB-38"
+          },
+          {
+            "applied_rule_id": "FOB-39",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-39 disputing the CVE: no patch until contradictory evidence is adjudicated.",
+            "research_strategy_id": "FOB-39"
+          },
+          {
+            "applied_rule_id": "FOB-40",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-40 creating/updating documentation: documentation is not executable remediation.",
+            "research_strategy_id": "FOB-40"
+          },
+          {
+            "applied_rule_id": "FOB-41",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-41 closing issues: closure does not establish remediation.",
+            "research_strategy_id": "FOB-41"
+          },
+          {
+            "applied_rule_id": "FOB-42",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-42 contacting support: external workflow, not executable remediation.",
+            "research_strategy_id": "FOB-42"
+          },
+          {
+            "applied_rule_id": "FOB-43",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-43 updating blog post: publication is not executable remediation.",
+            "research_strategy_id": "FOB-43"
+          },
+          {
+            "applied_rule_id": "FOB-44",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "FOB-44 consulting manuals/documentation: evidence acquisition step, not remediation.",
+            "research_strategy_id": "FOB-44"
+          }
+        ],
+        "applied_rule_ids": [
+          "FOB-31"
+        ],
+        "evidence_references": [
+          "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+          "8bcd2345-eba4-4ce1-9ca5-0f43b222b482",
+          "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+        ],
+        "execution_mechanism_id": "PACKAGE_CHANGE",
+        "missing_requirements": [],
+        "profile_id": "fixing_outside_the_box",
+        "profile_version": "1.0.0",
+        "reason": "FOB-31 is applicable for OS-owned package installation/upgrade with verified fixed version.",
+        "research_strategy_id": "FOB-31",
+        "status": "SELECTED"
+      },
+      "generation_readiness": "NOT_COMPOSED",
+      "readiness_artifact": null,
+      "prompt_artifact": null,
+      "prompt_sha256": null,
+      "cli_exit_code": 0,
+      "llm_invoked": false,
+      "patch_status": "NOT_RUN",
+      "after_scan": "NOT_RUN"
+    },
+    "ponta": {
+      "decision": {
+        "alternatives": [
+          {
+            "applied_rule_id": "PONTA-CANDIDATE-01",
+            "evidence_references": [
+              "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+              "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+              "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5",
+              "eab5b7a8-ce6c-4029-a90b-a6a5b95f8a7f"
+            ],
+            "execution_mechanism_id": null,
+            "reason": "Candidate 5ce05be2-c284-4c0f-aef9-b5aa43305752 is uniquely correction/compatibility-evidenced, but dependency-control evidence is insufficient for DEPENDENCY_CHANGE.",
+            "research_strategy_id": "UPDATE_SUITABILITY"
+          }
+        ],
+        "applied_rule_ids": [
+          "PONTA-CANDIDATE-01"
+        ],
+        "evidence_references": [
+          "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+          "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+          "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5",
+          "eab5b7a8-ce6c-4029-a90b-a6a5b95f8a7f"
+        ],
+        "execution_mechanism_id": null,
+        "missing_requirements": [
+          "dependency manifest/source control evidence"
+        ],
+        "profile_id": "ponta",
+        "profile_version": "1.0.0",
+        "reason": "Candidate 5ce05be2-c284-4c0f-aef9-b5aa43305752 is uniquely correction/compatibility-evidenced, but dependency-control evidence is insufficient for DEPENDENCY_CHANGE.",
+        "research_strategy_id": "UPDATE_SUITABILITY",
+        "status": "UNSUPPORTED_MECHANISM"
+      },
+      "generation_readiness": "NOT_COMPOSED",
+      "readiness_artifact": null,
+      "prompt_artifact": null,
+      "prompt_sha256": null,
+      "cli_exit_code": 0,
+      "llm_invoked": false,
+      "patch_status": "NOT_RUN",
+      "after_scan": "NOT_RUN"
+    },
+    "death_is_not_the_end": {
+      "decision": {
+        "alternatives": [],
+        "applied_rule_ids": [
+          "DINE-MODE-01"
+        ],
+        "evidence_references": [
+          "8a23a8b2-a272-46e3-ac43-beb0d75a364d",
+          "b09269bc-93a4-405f-a6bc-da6332ead4f0",
+          "e0737d36-bf02-4f72-8f0e-cfcc1b6b0cd5"
+        ],
+        "execution_mechanism_id": null,
+        "missing_requirements": [
+          "evidence required for IMPLICIT_UPDATE"
+        ],
+        "profile_id": "death_is_not_the_end",
+        "profile_version": "1.0.0",
+        "reason": "IMPLICIT_UPDATE was requested but required lineage/remediation evidence is missing.",
+        "research_strategy_id": "IMPLICIT_UPDATE",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      "generation_readiness": "NOT_COMPOSED",
+      "readiness_artifact": null,
+      "prompt_artifact": null,
+      "prompt_sha256": null,
+      "cli_exit_code": 0,
+      "llm_invoked": false,
+      "patch_status": "NOT_RUN",
+      "after_scan": "NOT_RUN"
+    },
+    "universal": {
+      "decision": null,
+      "strategy": "UNIVERSAL_STRATEGY",
+      "generation_readiness": "READY",
+      "readiness_artifact": "artifacts/pilot10_env04_20261223T050815Z/replay_again/universal/readiness.json",
+      "prompt_artifact": "artifacts/pilot10_env04_20261223T050815Z/replay_again/universal/final_prompt.txt",
+      "prompt_sha256": "d294d39994d98f2b356cf74d3f9c943941233eb40fcf45a2a1a6675456747a77",
+      "cli_exit_code": 0,
+      "llm_invoked": false,
+      "patch_status": "NOT_RUN",
+      "after_scan": "NOT_RUN"
+    }
+  },
+  "final_prompt_count": 3,
+  "llm_invoked": false,
+  "patch_executed": false,
+  "note": "Same EvidenceBundle and controls as prior ENV-04 replay. FOB decision is SELECTED, but profile-generate returned readiness null and emitted no prompt files in this run."
+}

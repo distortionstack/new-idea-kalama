@@ -1,0 +1,44 @@
+{
+  "target_image": "vulhub/tomcat:8.5.19",
+  "source_image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+  "cve": "CVE-2021-2163",
+  "script": "patch.sh",
+  "script_sha256": "1728b218e041d86a2246abcecbde9c383160b8f1abd4ecc9f7b77fec84a22574",
+  "baseline_scan": {
+    "report": "baseline/trivy_report.json",
+    "exit_code": 0,
+    "finding": [
+      {
+        "target": "vulhub/tomcat:8.5.19 (debian 9.1)",
+        "package": "openjdk-8-jre-headless",
+        "installed": "8u141-b15-1~deb9u1",
+        "fixed": "8u292-b10-0+deb9u1"
+      }
+    ]
+  },
+  "patch": {
+    "exit_code": 100,
+    "stdout": "patch.stdout.log",
+    "stderr": "patch.stderr.log",
+    "package_before": "8u141-b15-1~deb9u1",
+    "package_after": "8u141-b15-1~deb9u1",
+    "failure_stage": "apt-get update"
+  },
+  "after_scan": {
+    "kind": "failed-attempt after-scan",
+    "report": "after_scan_retry.trivy_report.json",
+    "exit_code": 0,
+    "finding": [
+      {
+        "target": "sha256:e9fe08a19dba56caa136c3a90fbd02f97458c5b0f70997fa149ae0247e757cd5 (debian 9.1)",
+        "package": "openjdk-8-jre-headless",
+        "installed": "8u141-b15-1~deb9u1",
+        "fixed": "8u292-b10-0+deb9u1"
+      }
+    ]
+  },
+  "initial_after_scan_error": "after_scan.stderr.log",
+  "container_cleanup_exit_code": 0,
+  "image_cleanup_exit_code": 0,
+  "conclusion": "NOT_FIXED"
+}

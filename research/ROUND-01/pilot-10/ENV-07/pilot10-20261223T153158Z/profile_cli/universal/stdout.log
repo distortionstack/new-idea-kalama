@@ -1,0 +1,80 @@
+{
+  "command": "generate",
+  "files": {
+    "evidence_bundle.json": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/profiles/universal/evidence_bundle.json",
+    "evidence_coverage.json": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/profiles/universal/evidence_coverage.json",
+    "final_prompt.txt": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/profiles/universal/final_prompt.txt",
+    "patch_prompt_input.json": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/profiles/universal/patch_prompt_input.json",
+    "readiness.json": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/profiles/universal/readiness.json",
+    "response_schema.json": "research/ROUND-01/pilot-10/ENV-07/pilot10-20261223T153158Z/profiles/universal/response_schema.json"
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [
+        "vulnerability identity",
+        "affected component identity"
+      ],
+      "ready": false,
+      "status": "INFORMATION_REQUIRED"
+    },
+    "inapplicable": [],
+    "missing": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "missing_evidence": [
+      {
+        "classification": "BLOCKING",
+        "item": "vulnerability identity",
+        "required_for": "GENERATION"
+      },
+      {
+        "classification": "BLOCKING",
+        "item": "affected component identity",
+        "required_for": "GENERATION"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "known fixed version",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "component ecosystem",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "installed component version",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "known fixed version",
+      "component ecosystem",
+      "installed component version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "vulnerability identity",
+      "affected component identity"
+    ],
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "UNIVERSAL_STRATEGY",
+    "unverified": []
+  }
+}

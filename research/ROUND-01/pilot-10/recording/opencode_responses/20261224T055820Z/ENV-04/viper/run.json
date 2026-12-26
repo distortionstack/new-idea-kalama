@@ -1,0 +1,33 @@
+{
+  "case_id": "ENV-04",
+  "profile_id": "viper",
+  "status": "RESPONSE_INVALID",
+  "reason": "SCHEMA_INVALID:ValidationError",
+  "prompt_path": "research/ROUND-01/pilot-10/ENV-04/component-bound-replay-20261223T204339Z/profiles/viper/final_prompt.txt",
+  "prompt_sha256": "3621c92830d900096b9a00fd64d642e4f598838fe8c1736fb06228afef71c4db",
+  "schema_path": "research/ROUND-01/pilot-10/ENV-04/component-bound-replay-20261223T204339Z/profiles/viper/response_schema.json",
+  "schema_sha256": "907875fca60b1901497176d24dd347e6cc6fc9c1dfab41adb408b96e8239fc75",
+  "contract_path": "research/ROUND-01/pilot-10/ENV-04/component-bound-replay-20261223T204339Z/profiles/viper/contract_configuration.json",
+  "contract_sha256": "6f72733520df745e1afff88bc06210cf007b216b28f98e42b3da437b622b5c5b",
+  "command": [
+    "/home/distorion/.opencode/bin/opencode",
+    "run",
+    "--format",
+    "default",
+    "--dir",
+    "/home/distorion/kalama-labs-area/new-idea-kalama"
+  ],
+  "started_utc": "2026-12-24T06:03:18Z",
+  "finished_utc": "2026-12-24T06:04:13Z",
+  "exit_code": 0,
+  "response_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-04/viper/response.txt",
+  "stderr_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-04/viper/stderr.txt",
+  "json_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-04/viper/response.json",
+  "script_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-04/viper/patch.sh",
+  "parse_status": "JSON_PARSED",
+  "parse_error": " | schema:'language' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['then']:\n    {'required': ['candidate', 'language', 'context']}\n\nOn instance:\n    {'candidate': {'identity': 'apt '\n                               '(pkg:deb/debian/apt@1.4.11?arch=amd64&distro=debian-9.5)',\n                   'source': 'https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz',\n                   'version': '1.4.11'},\n     'components': ['apt (installed 1.4.8, debian)'],\n     'cve': 'CVE-2019-3462',\n     'evidence': ['E01', 'E02', 'E03', 'E04', 'E05'],\n     'human_review_required': True,\n     'reason': 'Trivy and OS metadata show apt 1.4.8 on Debian 9.5 is '\n               'affected by CVE-2019-3462 with fixed version 1.4.9, and '\n               'the archive.debian.org stretch security Packages index '\n               'shows apt 1.4.11 available for the same target. Because '\n               'Debian 9.5 is EOSL and only dpkg ownership (not apt/source '\n               'configuration, keyring trust, or transaction readiness) is '\n               'evidenced, the package-change script is conditional on '\n               'execution prerequisites.',\n     'requirements': ['Run inside the target container with root '\n                      'privileges and outbound network access to '\n                      'archive.debian.org.',\n                      'Confirm apt-get/dpkg package tooling is present and '\n                      'functional; only dpkg ownership was evidenced '\n                      '(E04), not apt transaction readiness.',\n                      'Target OS is EOSL (Debian 9.5/stretch); existing '\n                      'APT sources are not evidenced. The script replaces '\n                      'sources with the evidenced archive.debian.org '\n                      'security source only; confirm archive signing '\n                      'trust/keyring and any needed main archive source or '\n                      'Valid-Until handling without disabling signature '\n                      'verification.',\n                      'Validate after the change in a separate VIPER step '\n                      'that apt version is >= 1.4.9 and CVE-2019-3462 is '\n                      'no longer reported.'],\n     'status': 'CONDITIONAL_PATCH_GENERATION',\n     'strategy': 'PACKAGE_CHANGE',\n     'target': 'vulhub/php:7.2.10-fpm (debian 9.5, amd64)'}",
+  "validation_status": "SCHEMA_INVALID:ValidationError",
+  "json_kind": "fenced_json",
+  "script_kind": "sh",
+  "response_sha256": "8b5b89e4276348299cd05d9a1a3c911cb63e939dfcf87becb16a94656675dfb7"
+}

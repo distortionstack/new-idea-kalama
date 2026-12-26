@@ -1,0 +1,30 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.4.33-apache (debian 11.5, amd64)",
+  "cve": "CVE-2022-36760",
+  "strategy": "FOB-01",
+  "components": [
+    "apache2 2.4.54-1~deb11u1 (deb/debian)"
+  ],
+  "reason": "Trivy evidence shows apache2 2.4.54-1~deb11u1 is affected by CVE-2022-36760 (fixed 2.4.56-1~deb11u1); Debian security repo evidence shows apache2 2.4.67-1~deb11u3 is available for amd64. A version-upgrade script is proposed conditionally because target EOSL/repo configuration and package-set consistency are not fully evidenced.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04"
+  ],
+  "requirements": [
+    "Run in the target container/build context with root privileges, dpkg/apt-get, and network access to the evidenced Debian security repository.",
+    "Target OS is Debian 11.5 (bullseye, EOSL per image identity); configured APT sources and signing trust on the target are not evidenced. If configured repositories cannot serve the fix, evidence-backed repository repair is required before this script (not invented here).",
+    "Only apache2=2.4.67-1~deb11u3 is evidenced as an available candidate; related Apache packages (e.g., apache2-bin/apache2-data/apache2-utils) may need matching-version upgrades but are not separately evidenced."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "candidate_id": "f101f78f-1a71-464b-b8c6-6c39a313e928",
+    "identity": "apache2 (deb/debian, pkg:deb/debian/apache2@2.4.67-1~deb11u3?arch=amd64&distro=debian-11.5)",
+    "version": "2.4.67-1~deb11u3",
+    "source": "https://security.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}

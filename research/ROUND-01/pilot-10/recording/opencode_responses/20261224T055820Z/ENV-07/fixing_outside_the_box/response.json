@@ -1,0 +1,32 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.1-xdebug (debian 10.2 buster, amd64)",
+  "cve": "CVE-2020-11984",
+  "strategy": "FOB-01",
+  "components": [
+    "apache2 2.4.38-3+deb10u3 (debian, dpkg)"
+  ],
+  "candidate": {
+    "candidate_id": "ebc51cbc-281d-43b2-9d4a-8ced673b872d",
+    "identity": "apache2 (debian buster/updates)",
+    "version": "2.4.59-1~deb10u1",
+    "source": "https://archive.debian.org/debian-security/dists/buster/updates/main/binary-amd64/Packages.gz (E01; FIX_SOURCE control UNSET)"
+  },
+  "reason": "Evidence supports FOB-01 for CVE-2020-11984 in apache2: installed 2.4.38-3+deb10u3 is below scanner fixed version 2.4.38-3+deb10u4 (E05), and candidate apache2 2.4.59-1~deb10u1 is observed available in an archive.debian.org buster security repository (E01, E04). Script is conditional because EOSL buster repo repair/signing validity and all apache2 dependency availability are not fully evidenced.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Target is Debian 10.2 (buster, EOSL); current configured APT sources may not serve the candidate and only the archive.debian.org security repository URL is evidenced (E01). Main buster archive source/dependency availability is not evidenced.",
+    "No evidence confirms APT signing trust/Release validity behavior on this EOSL image; script does not disable signature verification and may fail if keys/valid-until checks block update.",
+    "Only apache2 package availability is evidenced; matching apache2-bin/data/utils dependencies and service restart/compatibility in the running container are not verified.",
+    "Human review/approval required before any execution; VIPER must verify remediation after any approved run."
+  ],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}

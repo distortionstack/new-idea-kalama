@@ -1,0 +1,15 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/struts2:2.3.30",
+  "cve": "CVE-2020-27350",
+  "strategy": "FOB-01",
+  "components": ["apt"],
+  "reason": "The supplied evidence identifies apt and a fixed package version, but it does not provide the manifest/dependency binding or correction and compatibility evidence required by FOB-01. No executable remediation script can be justified without those tactic-specific artifacts.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Provide a verified project or image manifest/dependency binding for apt.",
+    "Provide correction and compatibility evidence for candidate apt version 1.4.11 on the target.",
+    "Confirm the target repository configuration and signing trust before execution."
+  ],
+  "human_review_required": true
+}

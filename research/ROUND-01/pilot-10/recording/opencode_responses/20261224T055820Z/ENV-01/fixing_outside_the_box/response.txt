@@ -1,0 +1,47 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "FOB-01",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "candidate": {
+    "candidate_id": "1ea3efff-d371-40a1-8af7-7c35fa880730",
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER",
+  "reason": "Evidence shows openjdk-8-jre-headless 8u141-b15-1~deb9u1 on Debian 9.1 (EOL) is affected by CVE-2021-2163 with fixed version 8u292-b10-0+deb9u1; candidate 8u332-ga-1~deb9u1 is observed available in the evidenced archive.debian.org stretch/updates repository (E01,E03,E04). The script repairs APT sources to the evidenced archive host and installs the selected candidate version only. Compatibility beyond the distro security update line and runtime impact are not verified.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container context with root privileges and network access to archive.debian.org.",
+    "Debian stretch is EOL; script uses archive.debian.org sources evidenced by E01 and disables only APT Valid-Until expiry checking (not signature verification) to allow archived metadata.",
+    "No explicit compatibility/runtime validation evidence beyond fixed-version and repository availability; service restart/rollback and post-fix verification are outside this script (VIPER-owned)."
+  ],
+  "human_review_required": true
+}
+```
+
+```sh
+#!/bin/sh
+set -e
+
+cat > /etc/apt/sources.list <<'EOF'
+deb http://archive.debian.org/debian stretch main
+deb http://archive.debian.org/debian-security stretch/updates main
+EOF
+
+apt-get -o Acquire::Check-Valid-Until=false update
+apt-get -o Acquire::Check-Valid-Until=false install -y --no-install-recommends \
+  openjdk-8-jre-headless=8u332-ga-1~deb9u1
+```

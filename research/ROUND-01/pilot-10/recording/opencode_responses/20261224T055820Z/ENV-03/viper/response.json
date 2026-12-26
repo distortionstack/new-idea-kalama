@@ -1,0 +1,32 @@
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.4.33-apache (debian 11.5, amd64)",
+  "cve": "CVE-2022-36760",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "apache2 2.4.54-1~deb11u1 (deb/debian)"
+  ],
+  "reason": "Trivy and dpkg evidence identify apache2 2.4.54-1~deb11u1 as the affected system package for CVE-2022-36760 (fixed by 2.4.56-1~deb11u1), and the Debian security bullseye-security Packages index shows candidate 2.4.67-1~deb11u3 available. The script is conditional because apt/transaction readiness, signing trust, and EOL repository configuration are not evidenced.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04"
+  ],
+  "requirements": [
+    "Human review and approval required before any execution; do not execute automatically.",
+    "apt-get and required APT tooling must be available in the target container (only dpkg ownership is evidenced).",
+    "Network access and APT transaction readiness to https://security.debian.org/debian-security bullseye-security must be verified; other EOL-configured repositories may cause apt-get update failure.",
+    "Repository signing trust for the evidenced Debian security source must already be present; do not disable signature verification.",
+    "Apache2 dependencies may require additional Debian archive repositories not evidenced; confirm dependency resolution before applying.",
+    "Validate the installed package version and CVE remediation in VIPER after any approved execution."
+  ],
+  "human_review_required": true,
+  "candidate": {
+    "identity": "apache2 (pkg:deb/debian/apache2@2.4.67-1~deb11u3?arch=amd64&distro=debian-11.5)",
+    "version": "2.4.67-1~deb11u3",
+    "source": "https://security.debian.org/debian-security/dists/bullseye-security/main/binary-amd64/Packages.gz"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}

@@ -1,0 +1,7 @@
+# ENV-13 collector interface attempt
+
+`standalone_evidence_collector.acquisition.local.acquire_local_context` read the fixture directory under an explicit local allowlist; `local_context_acquisition.json` records its `PARTIAL` result, source SHA-256 and missing fields. No target or scanner was contacted.
+
+The current `standalone_evidence_collector.service.collector.EvidenceCollectorService.collect` API requires both `target_image` and a caller-supplied `trivy_report`. An in-memory invocation with the fixture path as requested target and `trivy_report=None` stopped with `TypeError: the JSON object must be str, bytes or bytearray, not NoneType`. The fixture is a standalone XML declaration; no observed image identity or authorized Trivy report exists for this fixture. Supplying a fabricated image/report or transplanting the historical/test source lineage would misstate evidence. `EvidenceBundleAssembler.assemble` accepts normalized request, identity, task, attempt and source/acquisition/content/snapshot/reference records but does not turn the local acquisition result into those records itself.
+
+Therefore this attempt produced no case-bound EvidenceBundle and no case-specific profile decision. An existing supported metadata-only collector path that generates truthful provenance and scheduler records, or a separately collected authorized report with verified target linkage, is needed. A metadata-only mapping is a possible integration task; this observation does not prove an implementation defect.

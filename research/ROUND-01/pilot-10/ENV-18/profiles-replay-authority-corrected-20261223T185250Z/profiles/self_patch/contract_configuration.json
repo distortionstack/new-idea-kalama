@@ -1,0 +1,290 @@
+{
+  "ecosystem": "debian",
+  "ecosystem_profile": {
+    "allowed_contexts": [
+      "TARGET_CONTAINER"
+    ]
+  },
+  "effective_controls": {
+    "executable_response_allowed": true,
+    "incompatible": [],
+    "missing": [],
+    "required": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "component_origin": {
+        "status": "SET",
+        "value": "OS_PACKAGE"
+      },
+      "fix_selection_policy": {
+        "status": "SET",
+        "value": "MINIMUM_FIXED"
+      },
+      "fix_source": {
+        "status": "SET",
+        "value": "PACKAGE_REPOSITORY"
+      },
+      "fix_strategy": {
+        "status": "SET",
+        "value": "PROFILE_COMPOSITION"
+      }
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "response_schema": {
+    "$id": "standalone.patch-response/v4",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "not": {
+            "required": [
+              "candidate"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "PATCH_GENERATION",
+                "CONDITIONAL_PATCH_GENERATION"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "candidate",
+            "language",
+            "context"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONDITIONAL_PATCH_GENERATION"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "requirements": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "identity": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "version",
+          "source"
+        ],
+        "type": "object"
+      },
+      "components": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "context": {
+        "enum": [
+          "TARGET_CONTAINER"
+        ]
+      },
+      "cve": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "human_review_required": {
+        "const": true
+      },
+      "language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH"
+        ]
+      },
+      "reason": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION",
+          "INFORMATION_REQUIRED",
+          "NO_APPLICABLE_FIX"
+        ]
+      },
+      "strategy": {
+        "const": "TARGETED_OS_PACKAGE"
+      },
+      "target": {
+        "pattern": "\\S",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "target",
+      "cve",
+      "strategy",
+      "components",
+      "reason",
+      "evidence",
+      "requirements",
+      "human_review_required"
+    ],
+    "type": "object"
+  },
+  "strategy": "TARGETED_OS_PACKAGE",
+  "strategy_profile": {
+    "allowed_component_origins": [
+      "OS_PACKAGE",
+      "PACKAGE",
+      "INSTALLED"
+    ],
+    "allowed_contexts": [
+      "TARGET_CONTAINER"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH"
+    ],
+    "allowed_sources": [
+      "PACKAGE_REPOSITORY",
+      "VENDOR_REPOSITORY"
+    ],
+    "mutation_requirements": [],
+    "required_evidence": [
+      "vulnerability",
+      "component",
+      "target",
+      "package_manager"
+    ]
+  },
+  "trusted_context": {
+    "candidates": [],
+    "components": [
+      "apt"
+    ],
+    "cve": "CVE-2019-3462",
+    "evidence_refs": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "target": "kalama/solr:8.11.0-log4j-2.16.0"
+  },
+  "validation_config": {
+    "allowed_execution_contexts": [
+      "TARGET_CONTAINER"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH"
+    ],
+    "candidate_constraints": {
+      "allowed_component_origins": [
+        "OS_PACKAGE",
+        "PACKAGE",
+        "INSTALLED"
+      ],
+      "allowed_sources": [
+        "PACKAGE_REPOSITORY",
+        "VENDOR_REPOSITORY"
+      ],
+      "required_fields": [
+        "identity",
+        "version",
+        "source"
+      ]
+    },
+    "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+    "remediation_step_recognizers": {
+      "direct": [
+        "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm|zypper)\\b[^\\n]*(?:install|upgrade)\\b"
+      ],
+      "phased": [
+        [
+          "MUTATION",
+          "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm)\\b.*\\b(?:install|upgrade|update)\\b"
+        ],
+        [
+          "VALIDATION",
+          "\\b(?:dpkg-query\\s+-W|dpkg\\s+-s|rpm\\s+-q|apk\\s+info|apt-cache\\s+policy)\\b"
+        ]
+      ]
+    },
+    "required_controls": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "component",
+      "target",
+      "package_manager"
+    ],
+    "response_requirements": {
+      "candidate_binding": true,
+      "conditional_requires_requirements": true,
+      "human_review_required": true,
+      "max_reason_sentences": 3,
+      "minimum_evidence_references": 1,
+      "static_script_policy": true,
+      "trusted_target_cve_component_identity": true,
+      "unsupported_operations": "MANUAL_REVIEW"
+    }
+  },
+  "version": "standalone.patch-response/v4"
+}

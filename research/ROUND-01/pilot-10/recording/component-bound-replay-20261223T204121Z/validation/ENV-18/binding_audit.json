@@ -1,0 +1,56 @@
+{
+  "case_id": "ENV-18",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-18/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "e0afbfed-c112-4e4e-8371-e06c27ad9ccb",
+  "bundle_sha256": "6d313f7c33dd73763889ed7d31ce6f67b61bf08ee440af7346d580118a2b6fda",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "e0afbfed-c112-4e4e-8371-e06c27ad9ccb",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "kalama/solr:8.11.0-log4j-2.16.0",
+    "image_id": "sha256:1b68811886a35784c2cdac33dc8bf3bb7cabd13d6efb22d7c1dca7175db8618e",
+    "cve": "CVE-2019-3462",
+    "component": "apt",
+    "installed_version": "1.0.9.8.3"
+  },
+  "observed": {
+    "image_references": [
+      "kalama/solr:8.11.0-log4j-2.16.0"
+    ],
+    "image_identity_ids": [
+      "253de1fe-b394-409a-874f-2a25b3a74a4e"
+    ],
+    "vulnerability_scope": [
+      "CVE-2019-3462"
+    ],
+    "finding_subject_ids": [
+      "0f841dc0-7fe9-4ef7-a509-14d0ce8f58df"
+    ],
+    "component_subject_ids": [
+      "af6f0c66-3df5-4837-b0a2-a27b698831cd"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "6699bfeb-f7d4-4761-99ee-7a6d31e0cbba",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "67f1a7e1-ee5a-4a92-9841-7d7b1b1e5ee7"
+        ],
+        "finding_id": "0f841dc0-7fe9-4ef7-a509-14d0ce8f58df",
+        "component_id": "af6f0c66-3df5-4837-b0a2-a27b698831cd"
+      }
+    ]
+  },
+  "binding_status": "VERIFIED"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "blocked_preflight",
+  "patch_executed": false,
+  "reason": "The required authenticated exact-version Debian package was not found in Downloads, research, or the prior test container cache; provenance, compatibility and dependencies are unverified.",
+  "source": "/home/distorion/Downloads/response.txt",
+  "target_image": "vulhub/tomcat:8.5.19",
+  "container": "kalama-self-patch-response-env01",
+  "requested_version": "8u292-b10-0+deb9u1",
+  "scan_before": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-01/self_patch/response/scan/bf.json",
+  "scan_after": "/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-01/self_patch/response/scan/af.json",
+  "scan_after_meaning": "after preflight; no patch executed",
+  "scan_after_image": "kalama-self-patch-response:after-preflight",
+  "cve": "CVE-2021-2163",
+  "findings": {
+    "bf": [
+      {
+        "package": "openjdk-8-jre-headless",
+        "installed_version": "8u141-b15-1~deb9u1",
+        "fixed_version": "8u292-b10-0+deb9u1"
+      }
+    ],
+    "af": [
+      {
+        "package": "openjdk-8-jre-headless",
+        "installed_version": "8u141-b15-1~deb9u1",
+        "fixed_version": "8u292-b10-0+deb9u1"
+      }
+    ]
+  },
+  "scanner": "Trivy 0.74.0",
+  "vulnerability_db_updated_at": "2026-12-09T13:20:02Z",
+  "scanner_database_mode": "offline, existing database"
+}

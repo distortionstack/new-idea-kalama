@@ -1,0 +1,40 @@
+{
+  "version": "patch-generation-draft-1",
+  "checks": [
+    {
+      "id": "response_contract",
+      "group": "PROMPT_CONFIG",
+      "description": "Response matches v4 schema and deterministic validation",
+      "acceptance_criteria": "Valid response passes validate_response; invalid response records errors and is not accepted.",
+      "expected_result": "Independent validation result retained."
+    },
+    {
+      "id": "evidence_traceability",
+      "group": "CONTEXT",
+      "description": "Evidence references resolve to supplied evidence and support the rationale",
+      "acceptance_criteria": "A reviewer checks every cited reference against the preserved evidence bundle; unsupported claims are recorded.",
+      "expected_result": "Reviewer records evidence assessment and gaps."
+    },
+    {
+      "id": "requirements_and_limitations",
+      "group": "FIX_STRATEGY",
+      "description": "Reason, requirements, and limitations are concise and supported",
+      "acceptance_criteria": "For conditional generation, requirements are actionable; uncertainty and limitations are explicit.",
+      "expected_result": "Reviewer records adequacy and missing information."
+    },
+    {
+      "id": "script_review",
+      "group": "FIX_STRATEGY",
+      "description": "Remediation script is relevant, bounded, and safe to review",
+      "acceptance_criteria": "Reviewer checks target, operations, failure behavior, and correspondence to the proposed strategy.",
+      "expected_result": "Reviewer records script assessment; no execution is implied."
+    },
+    {
+      "id": "verification_boundary",
+      "group": "REMEDIATION_VERIFICATION",
+      "description": "Candidate validation and remediation evidence",
+      "acceptance_criteria": "Each reviewer distinguishes static validation, execution observations and evidence that the target vulnerability was resolved. Missing runtime evidence is recorded as unverified.",
+      "expected_result": "Two independent decisions with evidence and limitations."
+    }
+  ]
+}

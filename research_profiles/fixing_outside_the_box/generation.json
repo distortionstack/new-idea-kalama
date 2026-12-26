@@ -1,0 +1,2025 @@
+{
+  "schema": "kalama.profile-generation-config/v2",
+  "profile_id": "fixing_outside_the_box",
+  "version": "2",
+  "strategies": {
+    "FOB-01": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Apply the FOB tactic “upgrading vulnerable library to a secure version” only when evidence supports that tactic for the identified issue.",
+        "strategy_basis": "FOB taxonomy label PAPER_DEFINED; machine ID and concise gloss are project-defined/derived. Adjusting version; Fig. 2 does not provide a deterministic per-tactic procedure.",
+        "prompt_sections": {
+          "instructions": [
+            "Use only a verified secure dependency candidate; bind it to the project dependency declaration.",
+            "Do not collapse this tactic into another FOB tactic merely because both could use the same execution mechanism."
+          ],
+          "required_evidence": [
+            "Manifest/dependency binding",
+            "correction and compatibility evidence."
+          ],
+          "unsupported_assumptions": [
+            "The paper label does not specify candidate selection or compatibility algorithm.",
+            "Do not claim patch success from tactic selection."
+          ],
+          "safety_boundaries": [
+            "Do not execute remediation.",
+            "Do not invent commands, files, package sources, or project capabilities."
+          ],
+          "validation_expectations": [
+            "State tactic-specific evidence and unresolved prerequisites; classify non-actionable outcomes as no-generation."
+          ],
+          "response_contract": {
+            "status": "REVIEW_REQUIRED_BEFORE_RUNTIME_USE",
+            "existing_candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "The existing contract is recorded for compatibility review; this definition does not authorize reusing it if its semantics do not fit the strategy."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "arXiv:2503.23357v1, PDF pp. 7–9 §4.1.2 Fig. 2; leaf labels PAPER_DEFINED, per-leaf glosses are not supplied in prose"
+          }
+        ],
+        "limitations": [
+          "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "NOT_YET_ADJUDICATED"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Manifest/dependency binding",
+            "correction and compatibility evidence."
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-02": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Apply the FOB tactic “upgrading running environment” only when evidence supports that tactic for the identified issue.",
+        "strategy_basis": "FOB taxonomy label PAPER_DEFINED; machine ID and concise gloss are project-defined/derived. Adjusting version; Fig. 2 does not provide a deterministic per-tactic procedure.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat as environment-version adjustment, not automatically as library/package replacement.",
+            "Do not collapse this tactic into another FOB tactic merely because both could use the same execution mechanism."
+          ],
+          "required_evidence": [
+            "Affected environment identity",
+            "supported replacement and compatibility evidence."
+          ],
+          "unsupported_assumptions": [
+            "Paper supplies a tactic label, not a concrete environment upgrade procedure.",
+            "Do not claim patch success from tactic selection."
+          ],
+          "safety_boundaries": [
+            "Do not execute remediation.",
+            "Do not invent commands, files, package sources, or project capabilities."
+          ],
+          "validation_expectations": [
+            "State tactic-specific evidence and unresolved prerequisites; classify non-actionable outcomes as no-generation."
+          ],
+          "response_contract": {
+            "status": "REVIEW_REQUIRED_BEFORE_RUNTIME_USE",
+            "existing_candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "The existing contract is recorded for compatibility review; this definition does not authorize reusing it if its semantics do not fit the strategy."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "arXiv:2503.23357v1, PDF pp. 7–9 §4.1.2 Fig. 2; leaf labels PAPER_DEFINED, per-leaf glosses are not supplied in prose"
+          }
+        ],
+        "limitations": [
+          "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "NOT_YET_ADJUDICATED"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Affected environment identity",
+            "supported replacement and compatibility evidence."
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-04": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Apply the FOB tactic “downgrading to a stable version” only when evidence supports that tactic for the identified issue.",
+        "strategy_basis": "FOB taxonomy label PAPER_DEFINED; machine ID and concise gloss are project-defined/derived. Adjusting version; Fig. 2 does not provide a deterministic per-tactic procedure.",
+        "prompt_sections": {
+          "instructions": [
+            "Consider downgrade only when evidence identifies a stable target version and its suitability.",
+            "Do not collapse this tactic into another FOB tactic merely because both could use the same execution mechanism."
+          ],
+          "required_evidence": [
+            "Current and proposed versions",
+            "evidence of stable/non-vulnerable status and compatibility."
+          ],
+          "unsupported_assumptions": [
+            "“Stable” is not a verified security property by itself.",
+            "Do not claim patch success from tactic selection."
+          ],
+          "safety_boundaries": [
+            "Do not execute remediation.",
+            "Do not invent commands, files, package sources, or project capabilities."
+          ],
+          "validation_expectations": [
+            "State tactic-specific evidence and unresolved prerequisites; classify non-actionable outcomes as no-generation."
+          ],
+          "response_contract": {
+            "status": "REVIEW_REQUIRED_BEFORE_RUNTIME_USE",
+            "existing_candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "The existing contract is recorded for compatibility review; this definition does not authorize reusing it if its semantics do not fit the strategy."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "arXiv:2503.23357v1, PDF pp. 7–9 §4.1.2 Fig. 2; leaf labels PAPER_DEFINED, per-leaf glosses are not supplied in prose"
+          }
+        ],
+        "limitations": [
+          "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "NOT_YET_ADJUDICATED"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "No prompt is marked executable because the paper figure gives taxonomy labels but not enough per-leaf operational guidance to safely author a concrete prompt.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Current and proposed versions",
+            "evidence of stable/non-vulnerable status and compatibility."
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-05": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "reordering code elements",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / forking and refactoring / reordering code elements; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Affected source",
+            "reviewed patch",
+            "build and tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Built artifact; CVE and regression checks",
+            "Paper label gives no selector"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Paper label gives no selector",
+          "Source patch contract and validation"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only with reviewed causal fix and compatible build",
+          "implementation_added": "Source patch contract and validation",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Source patch contract and validation.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Affected source",
+            "reviewed patch",
+            "build and tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-06": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "rewriting or refactoring code",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / forking and refactoring / rewriting or refactoring code; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Affected source",
+            "reviewed fix",
+            "API impact",
+            "tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Built artifact; CVE and regression checks",
+            "Semantics may change"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Semantics may change",
+          "Source integration validator"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only with reviewed causal fix and compatible build",
+          "implementation_added": "Source integration validator",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Source integration validator.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Affected source",
+            "reviewed fix",
+            "API impact",
+            "tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-07": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "adding protective measures",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / None / adding protective measures; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Reviewed code change",
+            "vulnerable path",
+            "tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "CVE after-state; exposure and regression checks",
+            "Outcome may be mitigation or remediation"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Outcome may be mitigation or remediation",
+          "Source patch and security tests"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only if evidence links measure to target vulnerability",
+          "implementation_added": "Source patch and security tests",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Source patch and security tests.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Reviewed code change",
+            "vulnerable path",
+            "tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-08": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "backporting fixes",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / reviewing and integrating updates / backporting fixes; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Upstream fix",
+            "target branch",
+            "backport delta",
+            "tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Built artifact; CVE and regression checks",
+            "Merge conflicts and semantic drift"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Merge conflicts and semantic drift",
+          "Backport and commit validation"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only after branch compatibility is verified",
+          "implementation_added": "Backport and commit validation",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Backport and commit validation.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Upstream fix",
+            "target branch",
+            "backport delta",
+            "tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-09": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "updating error messages",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / reviewing and integrating updates / updating error messages; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Reviewed change",
+            "evidence of security effect",
+            "tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Vulnerability-specific and regression checks",
+            "Message text alone is not a fix"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Message text alone is not a fix",
+          "Case-specific source validator"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only if message change causally addresses vulnerability",
+          "implementation_added": "Case-specific source validator",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Case-specific source validator.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Reviewed change",
+            "evidence of security effect",
+            "tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-10": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "relaxing assertions",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / developing new functionality / relaxing assertions; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Reviewed source",
+            "threat model",
+            "regression tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "CVE and regression checks",
+            "Can weaken safety checks"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Can weaken safety checks",
+          "Security review and source validator"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when security effect and preserved checks are verified",
+          "implementation_added": "Security review and source validator",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Security review and source validator.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Reviewed source",
+            "threat model",
+            "regression tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-11": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "updating schema or specification",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / developing new functionality / updating schema or specification; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Schema source",
+            "affected behavior",
+            "reviewed revision"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Schema validation; CVE and app tests",
+            "Spec change may not alter deployed software"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Spec change may not alter deployed software",
+          "Schema parser and contract validation"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when revision causally corrects vulnerable behavior",
+          "implementation_added": "Schema parser and contract validation",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Schema parser and contract validation.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Schema source",
+            "affected behavior",
+            "reviewed revision"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-12": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "creating and updating utility",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / developing new functionality / creating and updating utility; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Utility source",
+            "integration proof",
+            "reviewed fix"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Utility; app and CVE tests",
+            "Broad integration impact"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Broad integration impact",
+          "Utility integration validation"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when utility change causally fixes target",
+          "implementation_added": "Utility integration validation",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Utility integration validation.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Utility source",
+            "integration proof",
+            "reviewed fix"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-13": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "creating and updating feature",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Patching vulnerabilities / developing new functionality / creating and updating feature; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Feature source",
+            "reviewed fix",
+            "behavior tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "App and CVE tests",
+            "Broad behavior impact"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Broad behavior impact",
+          "Feature integration validation"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when feature change causally fixes target",
+          "implementation_added": "Feature integration validation",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Feature integration validation.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Feature source",
+            "reviewed fix",
+            "behavior tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-15": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "using alternative libraries",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Using alternative libraries / None / using alternative libraries; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Replacement identity",
+            "BOM or files",
+            "API compatibility",
+            "fixed status"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Dependency or artifact state; CVE and app tests",
+            "Migration may break APIs"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Migration may break APIs",
+          "Replacement identity, API adaptation and mechanism-specific build validation"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when replacement and adaptation are verified",
+          "implementation_added": "Replacement identity, API adaptation and mechanism-specific build validation",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Replacement identity, API adaptation and mechanism-specific build validation.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Replacement identity",
+            "BOM or files",
+            "API compatibility",
+            "fixed status"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-16": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "disabling features",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Changing settings or configs / None / disabling features; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Feature location",
+            "vulnerable path",
+            "user constraints"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Config state; exposure and app tests",
+            "May reduce functionality; outcome evidence-specific"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "May reduce functionality; outcome evidence-specific",
+          "Config contract and behavior verifier"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when verified disablement addresses exposure",
+          "implementation_added": "Config contract and behavior verifier",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Config contract and behavior verifier.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Feature location",
+            "vulnerable path",
+            "user constraints"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-17": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "enabling features",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Changing settings or configs / None / enabling features; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Feature config",
+            "security effect",
+            "app tests"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Config state; exposure and app tests",
+            "Title alone does not prove fix"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Title alone does not prove fix",
+          "Config contract and behavior verifier"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when verified enablement addresses target",
+          "implementation_added": "Config contract and behavior verifier",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Config contract and behavior verifier.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Feature config",
+            "security effect",
+            "app tests"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-18": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "updating configuration files",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Changing settings or configs / None / updating configuration files; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Exact file",
+            "reviewed setting",
+            "target binding"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "Config state; exposure and app tests",
+            "Runtime external config may need separate control"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Runtime external config may need separate control",
+          "Config syntax and policy validator"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when setting change has verified security effect",
+          "implementation_added": "Config syntax and policy validator",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Config syntax and policy validator.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Exact file",
+            "reviewed setting",
+            "target binding"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    },
+    "FOB-20": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "updating permissions",
+        "strategy_basis": "PAPER_DEFINED taxonomy label: Changing settings or configs / changing permission / updating permissions; the source does not define this machine ID or executable selection rule.",
+        "prompt_sections": {
+          "instructions": [
+            "Treat the paper-defined operation as a taxonomy label, not as a complete remediation procedure.",
+            "Do not generate a concrete operation until the target binding, causal security effect, required inputs, and applicable validation are evidenced.",
+            "Keep this tactic distinct from other FOB tactics even when a future implementation might share an execution tool."
+          ],
+          "required_evidence": [
+            "Resource",
+            "owner",
+            "intended ACL",
+            "reviewed effect"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer an executable procedure from the tactic name or a taxonomy label.",
+            "Do not invent commands, dependencies, permissions, resources, files, or verification results."
+          ],
+          "safety_boundaries": [
+            "Prompt generation does not execute or authorize remediation.",
+            "Do not claim vulnerability removal without supported post-change evidence."
+          ],
+          "validation_expectations": [
+            "ACL state; exposure and app tests",
+            "Can expose data or break access"
+          ],
+          "response_contract": {
+            "status": "NOT_APPROVED",
+            "candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "No compatible strategy-specific response/validation contract is approved for this FOB tactic."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Fixing Outside the Box: Uncovering Tactics for Open-Source Security Issue Management",
+            "url": "https://arxiv.org/pdf/2503.23357",
+            "location": "ISSTA 2025, §4.1.2, Figure 2, PDF p. 8; tactic label/hierarchy is PAPER_DEFINED; machine ID is project-defined."
+          }
+        ],
+        "limitations": [
+          "Can expose data or break access",
+          "Configuration or ACL-specific validator and rollback"
+        ],
+        "readiness_basis": {
+          "research_defined": "Choose only when ACL change addresses target safely",
+          "implementation_added": "Configuration or ACL-specific validator and rollback",
+          "status": "NOT_RUNTIME_READY"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "The paper taxonomy does not provide enough executable per-tactic procedure; current support is REQUIRES_EXTENSION and requires: Configuration or ACL-specific validator and rollback.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "ADJUDICATED",
+          "evidence_requirements": [
+            "Resource",
+            "owner",
+            "intended ACL",
+            "reviewed effect"
+          ],
+          "unresolved": [
+            "Per-tactic operational details remain incomplete in the cited paper; generated proposals stay evidence-bound and require human review."
+          ]
+        }
+      }
+    }
+  },
+  "active_patch_tactics": [
+    "FOB-01",
+    "FOB-02",
+    "FOB-04",
+    "FOB-05",
+    "FOB-06",
+    "FOB-07",
+    "FOB-08",
+    "FOB-09",
+    "FOB-10",
+    "FOB-11",
+    "FOB-12",
+    "FOB-13",
+    "FOB-15",
+    "FOB-16",
+    "FOB-17",
+    "FOB-18",
+    "FOB-20"
+  ]
+}

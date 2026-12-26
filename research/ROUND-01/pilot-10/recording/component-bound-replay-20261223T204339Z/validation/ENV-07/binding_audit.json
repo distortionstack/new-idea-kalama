@@ -1,0 +1,74 @@
+{
+  "case_id": "ENV-07",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-07/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "49c43496-16a6-478f-ab48-15592a0ee5bb",
+  "bundle_sha256": "b7c6e2ce3a02665cf65b0c286e495b3ce020173de2f8d30aea2c6880f6a989c5",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "49c43496-16a6-478f-ab48-15592a0ee5bb",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "vulhub/php:7.1-xdebug",
+    "image_id": "sha256:124970735914e844da291f87246dc5d4898228f5137d20d5d3fbced32fcfe032",
+    "cve": "CVE-2020-11984",
+    "component": "apache2",
+    "installed_version": "2.4.38-3+deb10u3"
+  },
+  "observed": {
+    "image_references": [
+      "vulhub/php:7.1-xdebug"
+    ],
+    "image_identity_ids": [
+      "5b85e541-fd2d-439d-861e-2f8c2d0cebc5"
+    ],
+    "vulnerability_scope": [
+      "CVE-2020-11984"
+    ],
+    "finding_subject_ids": [
+      "f0a7a2fe-e5bd-4d5e-9800-4ff60c9700dd"
+    ],
+    "component_subject_ids": [
+      "04c1a79e-2a0f-4ff8-a8d4-2ad7487c3b11"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "b8b9aede-669c-4214-b5a9-5fc629e89a30",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "716b74fe-0ee4-4b95-990c-36fc8f683d0a"
+        ],
+        "finding_id": "f0a7a2fe-e5bd-4d5e-9800-4ff60c9700dd",
+        "component_id": "04c1a79e-2a0f-4ff8-a8d4-2ad7487c3b11"
+      }
+    ],
+    "bound_component_details": {
+      "component_subject_ids": [
+        "04c1a79e-2a0f-4ff8-a8d4-2ad7487c3b11"
+      ],
+      "installed_versions_bound_to_component": [
+        "2.4.38-3+deb10u3"
+      ],
+      "expected_installed_version": "2.4.38-3+deb10u3",
+      "installed_version_matches": true,
+      "relation_id": "b8b9aede-669c-4214-b5a9-5fc629e89a30",
+      "relation_evidence_reference_ids": [
+        "716b74fe-0ee4-4b95-990c-36fc8f683d0a"
+      ],
+      "relation_verification": {
+        "method": "trivy-json-pointer-v1",
+        "status": "VERIFIED"
+      }
+    }
+  },
+  "binding_status": "VERIFIED"
+}

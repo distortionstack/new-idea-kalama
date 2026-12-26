@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/cli.py", line 280, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/cli.py", line 273, in main
+    return _run_command(_unified_parser().parse_args(raw))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/cli.py", line 259, in _run_command
+    result = compose_validated_bundle(bundle, _config(args.config, args.strategy, getattr(args, "objective", None)), _controls(args.controls), modules=modules)
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/pipeline.py", line 119, in compose_validated_bundle
+    return compose_patch_prompt(
+        bundle, validate_config(config), controls, modules=modules,
+        research_profile_module=research_profile_module,
+        profile_id=profile_id, research_strategy_id=research_strategy_id,
+    )
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/composer.py", line 1301, in compose_patch_prompt
+    return PatchPromptComposer().compose(evidence_bundle, config, controls, modules=modules, research_profile_module=research_profile_module, profile_id=profile_id, research_strategy_id=research_strategy_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/composer.py", line 1082, in compose
+    formatted = format_patch_prompt_input(formatting_input, limits=FormattingLimits(max_facts=128, max_observations=8, max_evidence=128, max_conflicts=128, max_unknowns=128, max_output_chars=max(1, min(24_000, config.max_prompt_chars - 8_000)), max_output_tokens=max(1, config.max_prompt_chars // 4)))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/formatting/formatter.py", line 1346, in format_patch_prompt_input
+    prompt, omitted = _fit(payload, limits, [*context_projection["omitted"], *count_omitted])
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/formatting/formatter.py", line 1190, in _fit
+    raise FormattingLimitError(f"essential formatted output exceeds bounds: chars={len(prompt)}/{limits.max_output_chars}, tokens={_tokens(prompt)}/{limits.max_output_tokens}")
+standalone_patch_assist.formatting.formatter.FormattingLimitError: essential formatted output exceeds bounds: chars=26426/24000, tokens=6607/16000

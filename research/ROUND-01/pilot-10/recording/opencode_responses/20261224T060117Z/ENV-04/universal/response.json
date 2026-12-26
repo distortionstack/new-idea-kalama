@@ -1,0 +1,22 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:7.2.10-fpm",
+  "cve": "CVE-2019-3462",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "apt"
+  ],
+  "reason": "A fixed version and repository availability are observed in E03, but authoritative controls component_origin, fix_source, and fix_selection_policy remain UNSET. A remediation candidate and executable script cannot be selected without those controls.",
+  "evidence": [
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Set component_origin",
+    "Set fix_source",
+    "Set fix_selection_policy"
+  ],
+  "human_review_required": true
+}

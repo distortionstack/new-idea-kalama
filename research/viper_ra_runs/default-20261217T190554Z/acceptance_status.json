@@ -1,0 +1,30 @@
+{
+  "status": "DEFAULT_PROMPT_READY_EVALUATION_AWAITING_MODEL",
+  "default_mode": "PATCH_GENERATION",
+  "contract": "standalone.patch-response/v4",
+  "source_backup": "research/viper-ra-backup-20261217T185617Z",
+  "source_snapshot": "source-snapshot.tar.gz",
+  "source_manifest_verified": true,
+  "generation_replay_verified": true,
+  "classification_modules_loaded": false,
+  "model_response_received": false,
+  "validator_valid": null,
+  "human_reviews_recorded": 0,
+  "remediation_success": null,
+  "regression": {
+    "passed": 183,
+    "deselected": 2,
+    "subtests_passed": 191,
+    "excluded": [
+      "test_collect_has_actionable_import_boundary_when_service_is_unavailable",
+      "test_run_replays_real_b02_report_without_manual_bundle"
+    ]
+  },
+  "environment_evidence": "live Docker image metadata and preserved Trivy/rootfs snapshots",
+  "runtime_freshness": "UNKNOWN",
+  "remaining": [
+    "model selection or supplied baseline response",
+    "independent review by two researchers",
+    "pilot inference and comparison after default evaluation"
+  ]
+}

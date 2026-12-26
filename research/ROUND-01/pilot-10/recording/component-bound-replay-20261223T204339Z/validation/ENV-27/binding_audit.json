@@ -1,0 +1,56 @@
+{
+  "case_id": "ENV-27",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-27/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "c3b67385-0d9f-4027-8adf-e793ce9a3e5e",
+  "bundle_sha256": "1569c7fe0ca84ced131eeaf7341009517a71e08878a61e043b2bdcad7ac9f539",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "c3b67385-0d9f-4027-8adf-e793ce9a3e5e",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "solr:8.11.1",
+    "image_id": "sha256:8c5f7881cebb283d8230203db2083eef2a64d604d0f6020d74de63e2645f0aec",
+    "cve": "CVE-2024-28085",
+    "component": "bsdutils",
+    "installed_version": "1:2.36.1-8+deb11u1"
+  },
+  "observed": {
+    "image_references": [
+      "solr:8.11.1"
+    ],
+    "image_identity_ids": [
+      "529efdd5-654b-49f9-b90d-3be0a8c03003"
+    ],
+    "vulnerability_scope": [
+      "CVE-2024-28085"
+    ],
+    "finding_subject_ids": [
+      "db27fd49-fdc4-4a38-9d15-2cebbf984d37"
+    ],
+    "component_subject_ids": [
+      "e45fc862-2172-4752-96fd-9019084b1b63"
+    ],
+    "matching_finding_affects_relations": [],
+    "bound_component_details": {
+      "component_subject_ids": [
+        "e45fc862-2172-4752-96fd-9019084b1b63"
+      ],
+      "installed_versions_bound_to_component": [
+        "1:2.36.1-8+deb11u1"
+      ],
+      "expected_installed_version": "1:2.36.1-8+deb11u1",
+      "installed_version_matches": true,
+      "relation_id": null,
+      "relation_evidence_reference_ids": [],
+      "relation_verification": null
+    }
+  },
+  "binding_status": "BLOCKED_COMPONENT_BINDING"
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "ENV-11",
+  "profile_id": "self_patch",
+  "status": "RESPONSE_INVALID",
+  "reason": "SCHEMA_INVALID:ValidationError",
+  "prompt_path": "research/ROUND-01/pilot-10/ENV-11/component-bound-replay-20261223T204339Z/profiles/self_patch/final_prompt.txt",
+  "prompt_sha256": "edb5790642a437e93ba1f58a5d69696a1a5d7278f9b3788258e284c52a18e4b1",
+  "schema_path": "research/ROUND-01/pilot-10/ENV-11/component-bound-replay-20261223T204339Z/profiles/self_patch/response_schema.json",
+  "schema_sha256": "36a107946321aad0787fd2c34b517b4cdd32a3f671dc4bc9735ff6e2e1b4c495",
+  "contract_path": "research/ROUND-01/pilot-10/ENV-11/component-bound-replay-20261223T204339Z/profiles/self_patch/contract_configuration.json",
+  "contract_sha256": "1205805553d03676f7dbe2c38faade9f67cbec3fafa3019c049a255d3261fdfd",
+  "command": [
+    "/home/distorion/.opencode/bin/opencode",
+    "run",
+    "--format",
+    "default",
+    "--dir",
+    "/home/distorion/kalama-labs-area/new-idea-kalama"
+  ],
+  "started_utc": "2026-12-24T06:10:44Z",
+  "finished_utc": "2026-12-24T06:11:37Z",
+  "exit_code": 0,
+  "response_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-11/self_patch/response.txt",
+  "stderr_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-11/self_patch/stderr.txt",
+  "json_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-11/self_patch/response.json",
+  "script_path": "research/ROUND-01/pilot-10/recording/opencode_responses/20261224T055820Z/ENV-11/self_patch/patch.sh",
+  "parse_status": "JSON_PARSED",
+  "parse_error": " | schema:'language' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['then']:\n    {'required': ['candidate', 'language', 'context']}\n\nOn instance:\n    {'candidate': {'identity': 'apache2 (deb/debian, amd64)',\n                   'source': 'https://archive.debian.org/debian-security/dists/jessie/updates/main/binary-amd64/Packages.gz '\n                             '(FIX_SOURCE control UNSET)',\n                   'version': '2.4.10-10+deb8u16'},\n     'components': ['apache2 2.4.10-10+deb8u12 (deb/debian)'],\n     'cve': 'CVE-2018-17199',\n     'evidence': ['E01', 'E02', 'E03', 'E05'],\n     'human_review_required': True,\n     'reason': 'Trivy reports CVE-2018-17199 affecting apache2 '\n               '2.4.10-10+deb8u12 with fixed version 2.4.10-10+deb8u13 '\n               '(E05); Debian tracker confirms the CVE (E02). Archive '\n               'Debian jessie security metadata shows apache2 '\n               '2.4.10-10+deb8u16 available for amd64 (E01), which '\n               'satisfies the reported fix. Execution is conditional '\n               'because the target is EOL and repository/signature trust, '\n               'dependency availability, and in-container apt '\n               'configuration are not fully verified.',\n     'requirements': ['Human review/approval required before any '\n                      'execution; script is a proposal only.',\n                      'Run inside the target container/build context with '\n                      'root privileges and network access to '\n                      'archive.debian.org.',\n                      'Current APT source configuration on the EOL Debian '\n                      '8.10 (jessie) image is not evidenced; the script '\n                      'replaces sources.list with only the evidenced '\n                      'archive security source and may be insufficient if '\n                      'apache2 dependencies require non-security archive '\n                      'repositories.',\n                      'APT signature/key trust for archive.debian.org on '\n                      'this image is not evidenced; do not disable '\n                      'signature verification. If apt update/install fails '\n                      'due to missing trusted keys or expired metadata '\n                      'policy, stop and obtain evidence-backed trust '\n                      'configuration.',\n                      'No post-change verification is included; VIPER must '\n                      'validate vulnerability remediation after any '\n                      'approved execution.'],\n     'status': 'CONDITIONAL_PATCH_GENERATION',\n     'strategy': 'TARGETED_OS_PACKAGE',\n     'target': 'vulhub/php:5.4.1-cgi (debian 8.10, amd64)'}",
+  "validation_status": "SCHEMA_INVALID:ValidationError",
+  "json_kind": "fenced_json",
+  "script_kind": "sh",
+  "response_sha256": "b3e60f969a522f58ab867769794b66a51e6c0404a047f1999ba62a7e4e92e4a9"
+}

@@ -1,0 +1,44 @@
+{
+  "P00": null,
+  "P01": {
+    "kind": "FIX_STRATEGY",
+    "path": [
+      "categories",
+      0,
+      "definition"
+    ],
+    "original": "Remediation by changing installed software through a package manager that owns or manages the affected package or its installation environment.",
+    "alternative": "Remediation by changing installed software through its managing package manager, limiting the transaction to the affected package and necessary dependencies while avoiding unrelated package upgrades.",
+    "definition_id": "default-fix",
+    "definition_version": "2",
+    "alternative_sha256": "e8afe4d6708dca510672ab85adf342e4e26cca376a5a77c8da08d08ed5e3f792",
+    "only_intended_prompt_difference": true
+  },
+  "P02": {
+    "kind": "CONTEXT",
+    "path": [
+      "Ecosystem Context",
+      "Software Management",
+      "definition"
+    ],
+    "original": "Knowledge of tools and mechanisms for installing, updating and managing packages and dependencies within an ecosystem.",
+    "alternative": "Knowledge of software management tools and mechanisms, distinguishing the installed package database from repository metadata: package-manager identity alone does not establish that a fixed candidate is available.",
+    "definition_id": "default-context",
+    "definition_version": "2",
+    "alternative_sha256": "053854372c63736d4a04bcffa8fdb1de3a1011104c92adacb2c332902476d6dd",
+    "only_intended_prompt_difference": true
+  },
+  "P03": {
+    "kind": "PROMPT_CONFIG",
+    "path": [
+      "Task Instruction",
+      "Input Interpretation"
+    ],
+    "original": "Use FIX_STRATEGY and CONTEXT according to task purpose.",
+    "alternative": "Use FIX_STRATEGY and CONTEXT according to task purpose. In the reason, connect the affected component, proposed version and supplied evidence; identify unresolved candidate availability as an execution prerequisite.",
+    "definition_id": "default-config",
+    "definition_version": "2",
+    "alternative_sha256": "2814ebb216147e4399650990d4806ab44486ed8100c04d16ea573dc890be2e54",
+    "only_intended_prompt_difference": true
+  }
+}

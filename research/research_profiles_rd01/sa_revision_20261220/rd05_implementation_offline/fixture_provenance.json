@@ -1,0 +1,270 @@
+{
+  "base_fixture": "standalone_evidence_collector/fixtures/valid/complete_partial_bundle.json",
+  "base_fixture_sha256": "ef5a9024a57cfb32f53a3632559064ff3901e6b36497edcb25ac57870c932efc",
+  "cases": [
+    {
+      "case": "self_patch_os_ready",
+      "controls": {},
+      "facts": [
+        [
+          "package.installed_version",
+          "3.1.4"
+        ],
+        [
+          "package.manager",
+          "apk"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ],
+        [
+          "component.ecosystem",
+          "apk"
+        ],
+        [
+          "component.version",
+          "3.1.4"
+        ],
+        [
+          "target.os.name",
+          "alpine"
+        ],
+        [
+          "package.repository",
+          "main"
+        ]
+      ],
+      "profile": "self_patch"
+    },
+    {
+      "case": "self_patch_os_missing",
+      "controls": {},
+      "facts": [
+        [
+          "package.installed_version",
+          "3.1.4"
+        ],
+        [
+          "package.manager",
+          "apk"
+        ]
+      ],
+      "profile": "self_patch"
+    },
+    {
+      "case": "self_patch_pip_unsupported",
+      "controls": {},
+      "facts": [
+        [
+          "package.installed_version",
+          "3.1.4"
+        ],
+        [
+          "package.manager",
+          "pip"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ],
+        [
+          "runtime.process",
+          "/usr/bin/python3"
+        ],
+        [
+          "component.location",
+          "/opt/app/site-packages/pkg"
+        ]
+      ],
+      "profile": "self_patch"
+    },
+    {
+      "case": "fob01_package_ready",
+      "controls": {
+        "tactic_id": "FOB-01"
+      },
+      "facts": [
+        [
+          "package.installed_version",
+          "3.1.4"
+        ],
+        [
+          "package.manager",
+          "apk"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ],
+        [
+          "component.ecosystem",
+          "apk"
+        ],
+        [
+          "component.version",
+          "3.1.4"
+        ],
+        [
+          "target.os.name",
+          "alpine"
+        ]
+      ],
+      "profile": "fixing_outside_the_box"
+    },
+    {
+      "case": "fob14_unresolved",
+      "controls": {
+        "tactic_id": "FOB-14"
+      },
+      "facts": [
+        [
+          "package.installed_version",
+          "3.1.4"
+        ],
+        [
+          "package.manager",
+          "apk"
+        ]
+      ],
+      "profile": "fixing_outside_the_box"
+    },
+    {
+      "case": "fob19_deferred",
+      "controls": {
+        "tactic_id": "FOB-19"
+      },
+      "facts": [
+        [
+          "package.installed_version",
+          "3.1.4"
+        ],
+        [
+          "package.manager",
+          "apk"
+        ]
+      ],
+      "profile": "fixing_outside_the_box"
+    },
+    {
+      "case": "ponta_unique_ready",
+      "controls": {},
+      "facts": [
+        [
+          "component.purl",
+          "pkg:maven/example/openssl@3.1.4"
+        ],
+        [
+          "source.path",
+          "/app/pom.xml"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ],
+        [
+          "component.ecosystem",
+          "maven"
+        ],
+        [
+          "component.version",
+          "3.1.4"
+        ],
+        [
+          "dependency.constraint",
+          "compatible"
+        ]
+      ],
+      "profile": "ponta"
+    },
+    {
+      "case": "ponta_multiple",
+      "controls": {},
+      "facts": [
+        [
+          "component.purl",
+          "pkg:maven/example/openssl@3.1.4"
+        ],
+        [
+          "source.path",
+          "/app/pom.xml"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ],
+        [
+          "dependency.version",
+          "3.1.6"
+        ],
+        [
+          "dependency.constraint",
+          "compatible"
+        ]
+      ],
+      "profile": "ponta"
+    },
+    {
+      "case": "death_explicit_ready",
+      "controls": {
+        "research_strategy": "EXPLICIT_UPDATE"
+      },
+      "facts": [
+        [
+          "target.image.reference",
+          "alpine:3.18"
+        ],
+        [
+          "dockerfile.path",
+          "/app/Dockerfile"
+        ],
+        [
+          "target.image.digest",
+          "sha256:base"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ]
+      ],
+      "profile": "death_is_not_the_end"
+    },
+    {
+      "case": "death_implicit_unsupported",
+      "controls": {},
+      "facts": [
+        [
+          "target.image.reference",
+          "alpine:3.18"
+        ],
+        [
+          "target.image.digest",
+          "sha256:base"
+        ],
+        [
+          "vulnerability.fixed_version",
+          "3.1.5"
+        ]
+      ],
+      "profile": "death_is_not_the_end"
+    }
+  ],
+  "generation": "deterministic offline replay; no current timestamps",
+  "schema": "viper.rd05-offline-provenance/v1",
+  "source_sha256": {
+    "composer.py": "6d269d8062da6f0de375abcfcc18f500d12a8f0e1335200b184f2614115f5876",
+    "death_is_not_the_end_decision.py": "63fdedd23576ad211859126a177a127184336ebb4369836d5d17c5abee972eb1",
+    "death_is_not_the_end_definitions.json": "989ffecc6e880140e028faab2aa67d4493e4431d69f46baca14e8796a28e080b",
+    "death_is_not_the_end_mapping.json": "697554cb10537729fb3e8459b3af7de7b89a522c1fbcddfd7d840d9d56e31fca",
+    "fixing_outside_the_box_decision.py": "c91fba0171ce24ae5654049f0876a07fa8b16d84bfb6f6629c29df7440290d91",
+    "fixing_outside_the_box_definitions.json": "3194a0a57d9f224a9c278bf3583541de3c2619225738046a05ab4abab8f436f2",
+    "fixing_outside_the_box_mapping.json": "0691a2e57cda40618b62b244854b668f3cf21e35764609761f2c74a026e468bd",
+    "ponta_decision.py": "f82e25fef5d56e5ff9a99a7217466fe4455cc029d7069831a9800b5478134ba3",
+    "ponta_definitions.json": "0f62c96d91a3f7febc5495e159b2faa83161831ec939509bad9ad5778adbf173",
+    "ponta_mapping.json": "4c78323e3b35756e814661c0363e60871bb81cf550bd78536f62cfbacd6f773f",
+    "profile_pipeline.py": "e02d745a9743c4e0af490a4ccee7d40b2b386f07f5ca041f6f956e564c65b378",
+    "self_patch_decision.py": "1a9bf5c2104b2a1446cc58e6c5dab42ae26b786daeaa4c4c11f481f2ce2e6569",
+    "self_patch_definitions.json": "aafe571309acd456a8a5ada41536f016a27c5e9e8c10bd10d4f7962025e2e0bf",
+    "self_patch_mapping.json": "cd01acff11a5c4e22c4b431225830b76d0e4e00315378ca892bbb518aeb3cfb7"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "profile_id": "viper",
+  "version": "1.0.0",
+  "origin": "VIPER_EXTENSION",
+  "definition_source": {
+    "path": "standalone_patch_assist/prompt_configs/patch_generation/default.json",
+    "sha256": "08b42ca88c998c568814b1a909621b2623cfc8948070fb665264de259faef9ea",
+    "json_pointers": [
+      "/modules/0/definitions",
+      "/modules/1/definitions",
+      "/modules/2/definitions"
+    ]
+  },
+  "prompt_modules": [
+    "FIX_STRATEGY",
+    "CONTEXT",
+    "PROMPT_CONFIG"
+  ],
+  "research_strategies": [
+    "PACKAGE_CHANGE",
+    "DEPENDENCY_CHANGE",
+    "ARTIFACT_REPLACEMENT",
+    "BASE_IMAGE_CHANGE"
+  ],
+  "strategy_config": {
+    "PACKAGE_CHANGE": {
+      "readiness_required_fields": ["vulnerability.fixed_version", "component.name", "component.ecosystem", "component.version", "target.os.name"],
+      "prompt_template": "PACKAGE_CHANGE",
+      "response_validation": "VIPER_V4_DIRECT_RESPONSE"
+    }
+  },
+  "note": "These four identifiers are the accepted VIPER baseline; deterministic selection rules were added in RD-04.",
+  "package_change_semantics": {
+    "ownership_identity": "dpkg is sufficient evidence that a Debian package is system-managed.",
+    "research_strategy": "A verified dpkg-owned affected package may select PACKAGE_CHANGE.",
+    "execution_readiness": "dpkg does not establish apt, repository metadata, or package-upgrade transaction readiness; those prerequisites remain explicit and separate from prompt generation."
+  }
+}

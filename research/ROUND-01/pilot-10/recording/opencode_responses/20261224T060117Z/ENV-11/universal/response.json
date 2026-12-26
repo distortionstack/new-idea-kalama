@@ -1,0 +1,23 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:5.4.1-cgi",
+  "cve": "CVE-2018-17199",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": [
+    "apache2"
+  ],
+  "reason": "The evidence identifies an affected apache2 component and an available candidate, but the target is an end-of-life Debian system and the current repository configuration and signing trust for the archived source were not verified. The required source and execution prerequisites are therefore unresolved.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Verify the target's configured package source and signing trust for the evidenced Debian archive.",
+    "Verify candidate applicability and authenticity for this target before execution.",
+    "Confirm the user-authoritative fix_source and fix_selection_policy controls before execution."
+  ],
+  "human_review_required": true
+}

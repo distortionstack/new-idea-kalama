@@ -1,0 +1,48 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/tomcat:8.5.19 (Debian 9.1, amd64, target container)",
+  "cve": "CVE-2021-2163",
+  "strategy": "TARGETED_OS_PACKAGE",
+  "components": [
+    "openjdk-8-jre-headless 8u141-b15-1~deb9u1 (debian, amd64)"
+  ],
+  "candidate": {
+    "identity": "openjdk-8-jre-headless",
+    "version": "8u332-ga-1~deb9u1",
+    "source": "PACKAGE_REPOSITORY"
+  },
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER",
+  "reason": "CVE-2021-2163 affects installed openjdk-8-jre-headless 8u141-b15-1~deb9u1 (E05,E03); the evidenced Debian archive security repository provides openjdk-8-jre-headless 8u332-ga-1~deb9u1 for stretch (E02), which is above the Trivy-reported fixed version 8u292-b10-0+deb9u1 (E05) but is the only evidenced repository-available candidate (minimum-fixed version availability not evidenced). The script targets only this OS package using the evidenced repository source; unresolved runtime prerequisites make execution conditional.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container with root privileges and outbound network access to archive.debian.org.",
+    "apt-get and dpkg tooling must be available in the target container (dpkg evidenced; apt-get not evidenced).",
+    "The archive.debian.org stretch/updates repository must remain reachable and provide the exact package binary and dependencies for amd64; package filename/URL not evidenced beyond Packages metadata.",
+    "Dependency resolution for openjdk-8-jre-headless=8u332-ga-1~deb9u1 on Debian 9.1 may require additional archived stretch repositories not evidenced.",
+    "Human review and approval required before execution; post-change vulnerability validation is not included."
+  ],
+  "human_review_required": true
+}
+```
+
+```sh
+#!/bin/sh
+set -e
+
+TMP_SRC=/etc/apt/sources.list.d/viper-cve-2021-2163.list
+cleanup() {
+	rm -f "$TMP_SRC"
+}
+trap cleanup EXIT
+
+printf '%s\n' 'deb http://archive.debian.org/debian-security stretch/updates main' > "$TMP_SRC"
+apt-get -o Acquire::Check-Valid-Until=false update
+apt-get -o Acquire::Check-Valid-Until=false install -y --no-install-recommends --only-upgrade openjdk-8-jre-headless=8u332-ga-1~deb9u1
+```

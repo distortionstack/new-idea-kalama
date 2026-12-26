@@ -1,0 +1,22 @@
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/tomcat:8.5.19",
+  "cve": "CVE-2021-2163",
+  "strategy": "FOB-01",
+  "components": [
+    "openjdk-8-jre-headless"
+  ],
+  "reason": "FOB-01 requires a verified secure dependency candidate bound to a project dependency declaration, but the supplied evidence establishes only an installed Debian package and repository candidate. The supplied evidence does not establish the required project manifest/dependency binding and correction or compatibility evidence for this tactic.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Verified manifest or dependency declaration binding openjdk-8-jre-headless to the target project",
+    "Verified correction and compatibility evidence for the selected secure dependency version"
+  ],
+  "human_review_required": true
+}

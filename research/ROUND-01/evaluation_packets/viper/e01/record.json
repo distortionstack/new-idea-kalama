@@ -1,0 +1,205 @@
+{
+  "version": "2",
+  "origin": "SYNTHETIC",
+  "experiment_id": "patch-generation-e01",
+  "run_id": "viper",
+  "definition_id": "3ed3204a48a3d7641746b060e32d7e413a61a478ed0c709a142eefa40f9e4dd9",
+  "definition_version": "viper.patch-generation-modules-manifest/v1",
+  "profile_id": "3ed3204a48a3d7641746b060e32d7e413a61a478ed0c709a142eefa40f9e4dd9",
+  "model_id": "UNKNOWN",
+  "model_config_ref": "UNKNOWN",
+  "checklist_version": "patch-generation-draft-1",
+  "checklist_sha256": "6229bc640bfb711bec9ceba95b7d8a5db451051f38eeb01c93d80e7e6ddcb066",
+  "case": {
+    "id": "viper",
+    "environment_id": "alpine:3.19",
+    "snapshot_ref": "00000000-0000-4000-8000-000000000002",
+    "target_component": "openssl",
+    "target_vulnerability": "CVE-TEST-0001",
+    "remediation_objective": "PATCH_COMMAND_GENERATION",
+    "evidence_refs": [
+      "evidence_bundle.json",
+      "patch_prompt_input.json",
+      "final_prompt.txt",
+      "contract_configuration.json",
+      "module_manifest.json",
+      "generation_config.json",
+      "response_schema.json"
+    ],
+    "related_components": [],
+    "verification_criteria": [
+      "Valid response passes validate_response; invalid response records errors and is not accepted.",
+      "A reviewer checks every cited reference against the preserved evidence bundle; unsupported claims are recorded.",
+      "For conditional generation, requirements are actionable; uncertainty and limitations are explicit.",
+      "Reviewer checks target, operations, failure behavior, and correspondence to the proposed strategy.",
+      "Each reviewer distinguishes static validation, execution observations and evidence that the target vulnerability was resolved. Missing runtime evidence is recorded as unverified."
+    ]
+  },
+  "quality": [
+    {
+      "check_id": "response_contract",
+      "observation": {
+        "source": "NONE",
+        "state": "NOT_RUN",
+        "result": null
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json"
+      ],
+      "rationale": null,
+      "missing_evidence": [
+        "model response unavailable"
+      ],
+      "limitations": [],
+      "verification_method": "v4 parser and validator",
+      "review_status": "NOT_RUN",
+      "reviews": []
+    },
+    {
+      "check_id": "evidence_traceability",
+      "observation": {
+        "source": "NONE",
+        "state": "NOT_RUN",
+        "result": null
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json"
+      ],
+      "rationale": null,
+      "missing_evidence": [
+        "model response unavailable"
+      ],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "NOT_RUN",
+      "reviews": []
+    },
+    {
+      "check_id": "requirements_and_limitations",
+      "observation": {
+        "source": "NONE",
+        "state": "NOT_RUN",
+        "result": null
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json"
+      ],
+      "rationale": null,
+      "missing_evidence": [
+        "model response unavailable"
+      ],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "NOT_RUN",
+      "reviews": []
+    },
+    {
+      "check_id": "script_review",
+      "observation": {
+        "source": "NONE",
+        "state": "NOT_RUN",
+        "result": null
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json"
+      ],
+      "rationale": null,
+      "missing_evidence": [
+        "model response unavailable"
+      ],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "NOT_RUN",
+      "reviews": []
+    },
+    {
+      "check_id": "verification_boundary",
+      "observation": {
+        "source": "NONE",
+        "state": "NOT_RUN",
+        "result": null
+      },
+      "evidence_refs": [
+        "evidence_bundle.json",
+        "patch_prompt_input.json",
+        "final_prompt.txt",
+        "contract_configuration.json",
+        "module_manifest.json",
+        "generation_config.json",
+        "response_schema.json"
+      ],
+      "rationale": null,
+      "missing_evidence": [
+        "model response unavailable"
+      ],
+      "limitations": [],
+      "verification_method": null,
+      "review_status": "NOT_RUN",
+      "reviews": []
+    }
+  ],
+  "cost": [
+    {
+      "id": "prompt-size",
+      "kind": "information_requirements",
+      "state": "AVAILABLE",
+      "value": 21723,
+      "unit": "bytes",
+      "provenance": "Length of saved final_prompt.txt",
+      "evidence_refs": [
+        "final_prompt.txt"
+      ]
+    },
+    {
+      "id": "token_consumption",
+      "kind": "token_consumption",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "tokens",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    },
+    {
+      "id": "processing_time",
+      "kind": "processing_time",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "seconds",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    },
+    {
+      "id": "retry_count",
+      "kind": "retry_count",
+      "state": "UNAVAILABLE",
+      "value": null,
+      "unit": "count",
+      "provenance": "Measurement unavailable",
+      "evidence_refs": []
+    }
+  ]
+}

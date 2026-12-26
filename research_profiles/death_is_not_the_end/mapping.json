@@ -1,0 +1,48 @@
+{
+  "profile_id": "death_is_not_the_end",
+  "version": "1.0.0",
+  "mappings": {
+    "IMPLICIT_UPDATE": [],
+    "EXPLICIT_UPDATE": [
+      "BASE_IMAGE_CHANGE"
+    ],
+    "OVERWRITE": []
+  },
+  "proposed_mappings": [
+    {
+      "research_strategy_id": "EXPLICIT_UPDATE",
+      "execution_mechanism_id": "BASE_IMAGE_CHANGE",
+      "origin": "VIPER_EXTENSION",
+      "status": "REFERENCE_ONLY",
+      "condition": "Independent verified FROM migration and original Dockerfile/build context; existing image mutation is insufficient."
+    },
+    {
+      "research_strategy_id": "OVERWRITE",
+      "execution_mechanism_id": null,
+      "origin": "UNRESOLVED",
+      "status": "REFERENCE_ONLY",
+      "condition": "Independent fix evidence and approved applicability rules required; lifecycle label alone selects no mechanism."
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "APPLICATION_EOL",
+      "origin": "PAPER_DEFINED",
+      "gap": "EOL is not proof of no applicable remediation."
+    },
+    {
+      "id": "BASE_IMAGE_EOL",
+      "origin": "PAPER_DEFINED",
+      "gap": "EOL does not exclude an independently verified overwrite."
+    }
+  ],
+  "selection_rules": {
+    "origin": "VIPER_EXTENSION",
+    "status": "REFERENCE_ONLY",
+    "note": "EXPLICIT_UPDATE may map to BASE_IMAGE_CHANGE only with verified lineage+dockerfile+target image+fixed evidence. IMPLICIT_UPDATE uses direct profile-strategy prompt composition with no execution-mechanism mapping; OVERWRITE still has no approved response validator."
+  },
+  "scope": {
+    "origin": "PAPER_DERIVED",
+    "note": "Poster lifecycle events are not strategy weights or execution algorithms."
+  }
+}

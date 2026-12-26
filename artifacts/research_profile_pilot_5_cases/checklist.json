@@ -1,0 +1,31 @@
+{
+  "schema": "research-profile-pilot/checklist/v1",
+  "case_id": "CASE-01",
+  "checks": [
+    {"id":"case_identity_and_scope","status":"RECORDED","evidence":"cases.json CASE-01"},
+    {"id":"bundle_path_and_sha256","status":"RECORDED","evidence":"cases.json; runs.json"},
+    {"id":"bundle_contract_validation","status":"RECORDED","result":"valid EvidenceBundle v2.0.0; CLI validation exit 0","evidence":"artifacts/research_profile_pilot_revalidation/REPORT.md"},
+    {"id":"host_authority_relations","status":"RECORDED","result":"finding.affects, candidate.corrects, candidate.compatible accepted in CASE-01 replay","evidence":"artifacts/research_profile_pilot_revalidation/REPORT.md"},
+    {"id":"profile_decision_and_controls","status":"PARTIAL","result":"all five profile outcomes recorded; exact replay controls are in each run output controls.json","evidence":"runs.json"},
+    {"id":"selected_profile_prompt_readiness","status":"RECORDED","result":"Self-Patch, FOB and later VIPER replay are READY","evidence":"runs.json; corresponding decision_manifest.json"},
+    {"id":"prompt_file_hash","status":"RECORDED","evidence":"runs.json"},
+    {"id":"response_contract_validation","status":"NOT_RUN","reason":"No LLM response exists"},
+    {"id":"evidence_traceability_review_of_response","status":"NOT_RUN","reason":"No LLM response exists"},
+    {"id":"quality_review","status":"NOT_RUN","reason":"No LLM response exists; no quality score inferred"},
+    {"id":"token_usage_and_model_latency","status":"UNAVAILABLE","reason":"No model inference was performed for this CASE-01 replay"},
+    {"id":"patch_execution_or_exploit","status":"NOT_RUN","reason":"Outside current run; no remediation success claim"},
+    {"id":"independent_human_review","status":"PENDING","reason":"No reviewer assessment is recorded in this new 5-case register"}
+  ],
+  "cases_02_to_05": {
+    "status": "NOT_READY_OR_NOT_REPLAYED",
+    "actionable_checklist": [
+      "Preserve original bundle and raw evidence; record SHA-256.",
+      "Validate bundle using its declared contract version.",
+      "Verify affected component and instance binding.",
+      "Verify candidate correction, availability, compatibility and provenance independently.",
+      "Replay only where current v2 evidence is sufficient; record exact command, exit code and output paths.",
+      "Generate prompt only for SELECTED and READY.",
+      "Keep model response, token/time, quality, patch and remediation verification as NOT_RUN until actually observed."
+    ]
+  }
+}

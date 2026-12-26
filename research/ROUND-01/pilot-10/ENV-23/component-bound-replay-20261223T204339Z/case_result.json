@@ -1,0 +1,212 @@
+{
+  "run_id": "component-bound-replay-20261223T204339Z",
+  "case_id": "ENV-23",
+  "case_input": {
+    "image_reference": "kalama/solr:8.11.1-full-upgrade",
+    "cve": "CVE-2019-3462",
+    "component": "apt",
+    "installed_version": "1.0.9.8.3"
+  },
+  "bundle": {
+    "path": "ENV-23/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+    "bundle_id": "16fa87c0-5763-4be8-86b4-71b6bf35f62d",
+    "sha256": "76b9c03e71f19a80815102017bc7d5090353931e3499b6ee557032ed68d9b5c6",
+    "validation_exit_code": 0
+  },
+  "component_binding_status": "VERIFIED",
+  "profiles": [
+    {
+      "profile_id": "viper",
+      "component_binding_status": "VERIFIED",
+      "opencode_status": "NOT_INVOKED",
+      "patch_status": "NOT_RUN",
+      "after_scan_status": "NOT_RUN",
+      "decision_status": "SELECTED",
+      "strategy": "PACKAGE_CHANGE",
+      "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+      "missing_evidence": [
+        "apt/repository metadata or package transaction evidence"
+      ],
+      "readiness": "READY",
+      "prompt_ready": true,
+      "prompt_path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/final_prompt.txt",
+      "exit_code": 0,
+      "output_dir": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper",
+      "artifact_paths": {
+        "decision_result": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/decision_result.json",
+          "sha256": "b8f3a13001df90af565230f50f7817c5113eef499f8bc034f7dc2d0571cb6795"
+        },
+        "readiness": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/readiness.json",
+          "sha256": "58f92b41e12472c61d07f39041827a1bd80a788b48f0c20c57c8391edeb90f65"
+        },
+        "final_prompt": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/final_prompt.txt",
+          "sha256": "f7e0a3a1df75e9d25ae31bead8147f92ffce48e0ca58da78557c33ce00bed2d4"
+        },
+        "stdout": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/stdout.log",
+          "sha256": "e48dc102433d22145e76048f122f72d2b97d5a5c6c866daf9e10d14d5a3b68f7"
+        },
+        "stderr": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/viper/command.json",
+          "sha256": "4f6425469055895f27f1e9c0c252a94d1eb91662944d1dac013ec5e68b497628"
+        }
+      },
+      "binding_evidence_reference_cited_by_decision": true
+    },
+    {
+      "profile_id": "self_patch",
+      "component_binding_status": "VERIFIED",
+      "opencode_status": "NOT_INVOKED",
+      "patch_status": "NOT_RUN",
+      "after_scan_status": "NOT_RUN",
+      "decision_status": "SELECTED",
+      "strategy": "TARGETED_OS_PACKAGE",
+      "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+      "missing_evidence": [],
+      "readiness": "READY",
+      "prompt_ready": true,
+      "prompt_path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/final_prompt.txt",
+      "exit_code": 0,
+      "output_dir": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch",
+      "artifact_paths": {
+        "decision_result": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/decision_result.json",
+          "sha256": "d18f5b8dc354ae35ad3ece3b580a446633342e1927271cef9aa030a9f434ebba"
+        },
+        "readiness": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/readiness.json",
+          "sha256": "e0df622783868b7e061c66a926646163571b41531a7992f6a6c422db575b6192"
+        },
+        "final_prompt": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/final_prompt.txt",
+          "sha256": "a43ff66a8b9af0dcfbc84b259f2fb15890e5790619f4b438822a194f19c4c20b"
+        },
+        "stdout": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/stdout.log",
+          "sha256": "88143c4887ad05639c1cf92dede860cefdef57c8528d0e34d5055752b59baae9"
+        },
+        "stderr": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/self_patch/command.json",
+          "sha256": "3a7d34cdc540e00735ad596d8909d04945c46e8b92b1515dbed7dd8a92afcd0b"
+        }
+      },
+      "binding_evidence_reference_cited_by_decision": true
+    },
+    {
+      "profile_id": "fixing_outside_the_box",
+      "component_binding_status": "VERIFIED",
+      "opencode_status": "NOT_INVOKED",
+      "patch_status": "NOT_RUN",
+      "after_scan_status": "NOT_RUN",
+      "decision_status": "SELECTED",
+      "strategy": "FOB-01",
+      "reason": "FOB-01 is applicable conditionally via verified package ownership and fixed version (VIPER_EXTENSION mapping).",
+      "missing_evidence": [],
+      "readiness": "READY",
+      "prompt_ready": true,
+      "prompt_path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/final_prompt.txt",
+      "exit_code": 0,
+      "output_dir": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box",
+      "artifact_paths": {
+        "decision_result": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/decision_result.json",
+          "sha256": "2a64f6cb39d4662e76ff448b3afe9c7d6cdace04c741d49c76b6e28c8361a961"
+        },
+        "readiness": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/readiness.json",
+          "sha256": "f44343bf7c070b95b59d481db4b1b00d8a54ed9512ef7b36870ab26e0b51df38"
+        },
+        "final_prompt": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/final_prompt.txt",
+          "sha256": "caa5f0905fe160a28e7bd504a155f10b4845ab3ca6b1a092f2d61a7ec74d1a28"
+        },
+        "stdout": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/stdout.log",
+          "sha256": "ae4e5f4aed4b2404aad8ff404021948536c03ecc4a6dcfbdd52e7a71f7799b7e"
+        },
+        "stderr": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/fixing_outside_the_box/command.json",
+          "sha256": "e905983f01c1471037c0709fed53a457775861d130c31e8e5b17315f7f908a42"
+        }
+      },
+      "binding_evidence_reference_cited_by_decision": true
+    },
+    {
+      "profile_id": "universal",
+      "component_binding_status": "VERIFIED",
+      "opencode_status": "NOT_INVOKED",
+      "patch_status": "NOT_RUN",
+      "after_scan_status": "NOT_RUN",
+      "decision_status": "UNIVERSAL",
+      "strategy": "UNIVERSAL_STRATEGY",
+      "reason": "READY",
+      "missing_evidence": [],
+      "readiness": "READY",
+      "prompt_ready": true,
+      "prompt_path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal/final_prompt.txt",
+      "exit_code": 0,
+      "output_dir": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal",
+      "artifact_paths": {
+        "readiness": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal/readiness.json",
+          "sha256": "b99fb7a57f68b8d0592b5506b91748f74dce97fb8d35ef0a5fc9a4b3f57b0068"
+        },
+        "final_prompt": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal/final_prompt.txt",
+          "sha256": "bc7fd7e438df1e7c3e13cb614625a3128fd019cbc45f83e49663c57871db3084"
+        },
+        "stdout": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal/stdout.log",
+          "sha256": "c495546c9d549cc6e3e0f151b6ce7c9136c8f5da6501c231d704d30b9295324d"
+        },
+        "stderr": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command": {
+          "path": "research/ROUND-01/pilot-10/ENV-23/component-bound-replay-20261223T204339Z/profiles/universal/command.json",
+          "sha256": "db53c25f0241a6529fd8793ecb9dc92ba0970402c18fb282cd21a724af4bc4e5"
+        }
+      },
+      "binding_evidence_reference_cited_by_decision": "NOT_APPLICABLE_UNIVERSAL"
+    }
+  ],
+  "opencode_invoked": false,
+  "patch_attempts": 0,
+  "patch_successes": 0,
+  "after_scans": 0,
+  "llm_response_artifact": "research/ROUND-01/pilot-10/recording/ENV-23/component-bound-replay-20261223T204339Z/llm_response.json",
+  "component_binding": {
+    "component_subject_ids": [
+      "8f3d53ae-634d-49f2-a64b-9acd9acd7e02"
+    ],
+    "installed_versions_bound_to_component": [
+      "1.0.9.8.3"
+    ],
+    "expected_installed_version": "1.0.9.8.3",
+    "installed_version_matches": true,
+    "relation_id": "6451f817-4e20-43b6-bfd8-eb310168d543",
+    "relation_evidence_reference_ids": [
+      "dea926bb-bb10-48cd-87b0-72af267905f0"
+    ],
+    "relation_verification": {
+      "method": "trivy-json-pointer-v1",
+      "status": "VERIFIED"
+    }
+  }
+}

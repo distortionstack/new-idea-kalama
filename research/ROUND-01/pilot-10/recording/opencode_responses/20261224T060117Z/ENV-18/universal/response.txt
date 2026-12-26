@@ -1,0 +1,17 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "kalama/solr:8.11.0-log4j-2.16.0",
+  "cve": "CVE-2019-3462",
+  "strategy": "UNIVERSAL_STRATEGY",
+  "components": ["apt"],
+  "reason": "The evidence identifies apt 1.0.9.8.3 as affected, but the target is an end-of-life Debian 8.6 image and the evidenced archive repository, signing trust, applicability, authenticity, freshness, identity, and integrity are not verified. User-authoritative component_origin, fix_source, and fix_selection_policy controls are also unset, so no evidence-grounded remediation script can be proposed.",
+  "evidence": ["E01", "E02", "E03", "E04", "E05"],
+  "requirements": [
+    "Set the user-authoritative component_origin, fix_source, and fix_selection_policy controls.",
+    "Verify the configured archive repository and signing trust for this target.",
+    "Verify candidate applicability, authenticity, freshness, identity, and integrity before execution."
+  ],
+  "human_review_required": true
+}
+```

@@ -1,0 +1,54 @@
+{
+  "status": "DRAFT_SA_REVIEW_REVISED",
+  "profile_id": "self_patch",
+  "source": {
+    "title": "Self-Patch: Beyond Patch Tuesday for Containerized Applications",
+    "version": "ACSOS 2020, pp. 21–27",
+    "url": "https://dance.csc.ncsu.edu/papers/ACSOS20.pdf"
+  },
+  "remediation_unit": "specific vulnerable library or application in a victim container",
+  "definitions": [
+    {
+      "id": "TARGETED_PATCHING",
+      "meaning": "Install only software needed to address the identified vulnerability; download, install, then clean up in a quarantined container.",
+      "origin": "PAPER_DEFINED",
+      "location": "p. 23, §II-D, Fig. 2"
+    },
+    {
+      "id": "WHOLE_UPGRADE",
+      "meaning": "Update manager-visible packages; used as an experimental comparator in the paper.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 21, 24, §I, §III-A.4"
+    },
+    {
+      "id": "WHOLE_UPGRADE_EXPERIMENTAL_USE",
+      "meaning": "Retain Whole Upgrade as a selectable VIPER experimental approach only when applicability is established for the environment.",
+      "origin": "VIPER_EXTENSION",
+      "location": "SA Directive — Research Scope Revision, §2"
+    },
+    {
+      "id": "SYSTEM_PACKAGE_PROCEDURE",
+      "meaning": "APT can install an available correction with apt-get install --only-upgrade.",
+      "origin": "PAPER_DEFINED",
+      "location": "p. 23, §II-D, Fig. 2"
+    },
+    {
+      "id": "LANGUAGE_PACKAGE_PROCEDURE",
+      "meaning": "pip install can download and install software in a pip-managed environment.",
+      "origin": "PAPER_DEFINED",
+      "location": "p. 23, §II-D, relevant paragraph after Fig. 2"
+    },
+    {
+      "id": "SOURCE_BUILD_PROCEDURE",
+      "meaning": "Obtain source by wget or git, then configure, make and make install where documented for that project.",
+      "origin": "PAPER_DEFINED",
+      "location": "p. 23, §II-D, Fig. 2 and following paragraph"
+    }
+  ],
+  "decision_criteria": [],
+  "unresolved": [
+    "No complete rule for choosing APT, pip, or source build from environmental evidence.",
+    "APT, pip and source build are documented procedures, not a formal paper taxonomy.",
+    "Whole Upgrade requires verified package-manager ownership and upgrade impact; applicability cannot be presumed from the presence of apt or apk."
+  ]
+}

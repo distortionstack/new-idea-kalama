@@ -1,0 +1,36 @@
+{
+  "case_id": "LANG-10",
+  "reused_prior_run": "20261223T171753Z",
+  "image_reference": "solr:8.11.1",
+  "image_id_match": true,
+  "finding_match_count": 1,
+  "finding_matches": [
+    {
+      "target": "Java",
+      "package_path": "opt/solr-8.11.1/server/solr-webapp/webapp/WEB-INF/lib/calcite-core-1.27.0.jar",
+      "purl": "pkg:maven/org.apache.calcite/calcite-core@1.27.0"
+    }
+  ],
+  "selected_cve": "CVE-2022-39135",
+  "component": "org.apache.calcite:calcite-core",
+  "installed_version": "1.27.0",
+  "scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/scan/trivy_report.json",
+    "sha256": "7e7f67d7a69ba7637be0d202ee745721e7326d4bd2246758aa837d880a0d4748",
+    "exit_code": "0"
+  },
+  "bundle": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-10/20261223T171753Z/collection/evidence_bundle.json",
+    "sha256": "5ebbea1dbca0436b8653d909fdbdcdc4c0e3ccef37ac26f7c690394cd52afa1c",
+    "prior_validation": {
+      "bundle_id": "db2a1560-d2af-40fb-8823-5c20b2468e2a",
+      "collection_status": "COLLECTED",
+      "command": "validate",
+      "contract_version": "1.0.0",
+      "issue_count": 0,
+      "issues": [],
+      "valid": true
+    }
+  },
+  "profiles": {}
+}

@@ -1,0 +1,346 @@
+{
+  "schema": "viper.llm-response-record/v1",
+  "case_id": "ENV-01",
+  "run_id": "fresh-rescan-env01-20261223T020130Z",
+  "responses": [
+    {
+      "profile_id": "viper",
+      "response_source": "subagent",
+      "subagent_task": "viper_prompt_response",
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/viper/final_prompt.txt",
+      "response_schema": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/viper/response_schema.json",
+      "response_status": "RETURNED",
+      "json_response": {
+        "status": "CONDITIONAL_PATCH_GENERATION",
+        "target": "vulhub/tomcat:8.5.19",
+        "cve": "CVE-2021-2163",
+        "strategy": "PACKAGE_CHANGE",
+        "components": [
+          "openjdk-8-jre-headless"
+        ],
+        "candidate": {
+          "identity": "openjdk-8-jre-headless",
+          "version": "8u332-ga-1~deb9u1",
+          "source": "PACKAGE_REPOSITORY"
+        },
+        "language": "POSIX_SH",
+        "context": "TARGET_CONTAINER",
+        "reason": "Evidence E02 identifies candidate version 8u332-ga-1~deb9u1 in the Debian Stretch security package index, and E03 verifies the candidate corrects CVE-2021-2163. E01 confirms dpkg ownership, but configured apt repository and transaction readiness remain unverified.",
+        "evidence": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05"
+        ],
+        "requirements": [
+          "Confirm the target's configured apt repository serves openjdk-8-jre-headless=8u332-ga-1~deb9u1 before applying the command."
+        ],
+        "human_review_required": true
+      },
+      "patch_command": "#!/bin/sh\nset -eu\n\nexport DEBIAN_FRONTEND=noninteractive\napt-get update\napt-get install -y --no-install-recommends openjdk-8-jre-headless=8u332-ga-1~deb9u1",
+      "runtime_result": {
+        "status": "FAILED",
+        "failure_stage": "APT_UPDATE",
+        "failure": "Configured Debian Stretch repositories returned 404 Not Found; package installation was not reached.",
+        "log": "output/trivy/tomcat-cve-2021-2163/profile-runs/viper.log",
+        "exit_code": null,
+        "exit_code_note": "No exit code was recorded with this patch log.",
+        "after_scan": "NOT_RUN",
+        "vulnerability_resolution": "UNKNOWN",
+        "proposed_command_source": "research/ROUND-01/pilot-10/recording/llm_response.json"
+      }
+    },
+    {
+      "profile_id": "self_patch",
+      "response_source": "subagent",
+      "subagent_task": "self_patch_prompt_response",
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/self_patch/final_prompt.txt",
+      "response_schema": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/self_patch/response_schema.json",
+      "response_status": "RETURNED",
+      "json_response": {
+        "status": "CONDITIONAL_PATCH_GENERATION",
+        "target": "vulhub/tomcat:8.5.19",
+        "cve": "CVE-2021-2163",
+        "strategy": "PACKAGE_CHANGE",
+        "components": [
+          "openjdk-8-jre-headless"
+        ],
+        "candidate": {
+          "identity": "openjdk-8-jre-headless",
+          "version": "8u332-ga-1~deb9u1",
+          "source": "PACKAGE_REPOSITORY"
+        },
+        "language": "POSIX_SH",
+        "context": "TARGET_CONTAINER",
+        "reason": "Trivy evidence E04/E05 identifies openjdk-8-jre-headless 8u141-b15-1~deb9u1 as affected by CVE-2021-2163. Evidence E02 supports availability and compatibility of candidate 8u332-ga-1~deb9u1, and E03 supports its correction of the finding. Repository configuration and transaction readiness in the target remain unverified.",
+        "evidence": [
+          "E02",
+          "E03",
+          "E04",
+          "E05"
+        ],
+        "requirements": [
+          "Confirm the target's configured APT sources can retrieve 8u332-ga-1~deb9u1 from the authorized Debian Stretch security repository before running the upgrade."
+        ],
+        "human_review_required": true
+      },
+      "patch_command": "#!/bin/sh\nset -eu\n\napt-get install -y --only-upgrade openjdk-8-jre-headless=8u332-ga-1~deb9u1",
+      "runtime_result": {
+        "status": "FAILED",
+        "failure_stage": "APT_INSTALL",
+        "failure": "APT could not find openjdk-8-jre-headless=8u332-ga-1~deb9u1 in the target's configured package lists.",
+        "log": "output/trivy/tomcat-cve-2021-2163/profile-runs/self_patch.log",
+        "exit_code": null,
+        "exit_code_note": "No exit code was recorded with this patch log.",
+        "after_scan": "NOT_RUN",
+        "vulnerability_resolution": "UNKNOWN",
+        "proposed_command_source": "research/ROUND-01/pilot-10/recording/llm_response.json"
+      }
+    },
+    {
+      "profile_id": "fixing_outside_the_box",
+      "response_source": "subagent",
+      "subagent_task": "fob_prompt_response",
+      "prompt_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/fixing_outside_the_box/final_prompt.txt",
+      "response_schema": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/fixing_outside_the_box/response_schema.json",
+      "response_status": "RETURNED",
+      "json_response": {
+        "status": "CONDITIONAL_PATCH_GENERATION",
+        "target": "vulhub/tomcat:8.5.19",
+        "cve": "CVE-2021-2163",
+        "strategy": "PACKAGE_CHANGE",
+        "components": [
+          "openjdk-8-jre-headless"
+        ],
+        "candidate": {
+          "identity": "openjdk-8-jre-headless",
+          "version": "8u332-ga-1~deb9u1",
+          "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+        },
+        "language": "POSIX_SH",
+        "context": "TARGET_CONTAINER",
+        "reason": "The fresh Trivy finding identifies openjdk-8-jre-headless 8u141-b15-1~deb9u1 as affected by CVE-2021-2163, while the supplied Debian package metadata reports 8u332-ga-1~deb9u1 as available and compatible (evidence 73d9d36c-2f5d-4bb8-ae23-934e654ceca1, 0c1557a6-d3aa-45fc-ab91-948679d8f6d1). Debian Security Tracker evidence confirms the candidate corrects the finding (54554e8e-6220-4d9b-b873-ddb2fc1591e2). Package transaction readiness remains unverified, so human review is required before execution.",
+        "evidence": [
+          "73d9d36c-2f5d-4bb8-ae23-934e654ceca1",
+          "0c1557a6-d3aa-45fc-ab91-948679d8f6d1",
+          "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+          "01bd9760-0a7c-40d3-95a7-ae617424b3b5"
+        ],
+        "requirements": [
+          "Before execution, confirm that the target's configured APT repository and package transaction can install openjdk-8-jre-headless=8u332-ga-1~deb9u1; dpkg ownership evidence does not establish APT readiness."
+        ],
+        "human_review_required": true
+      },
+      "patch_command": "#!/bin/sh\nset -eu\n\nexport DEBIAN_FRONTEND=noninteractive\napt-get install -y --no-install-recommends 'openjdk-8-jre-headless=8u332-ga-1~deb9u1'",
+      "runtime_result": {
+        "status": "FAILED",
+        "failure_stage": "APT_INSTALL",
+        "failure": "APT could not find openjdk-8-jre-headless=8u332-ga-1~deb9u1 in the target's configured package lists.",
+        "log": "output/trivy/tomcat-cve-2021-2163/profile-runs/fixing_outside_the_box.log",
+        "exit_code": null,
+        "exit_code_note": "No exit code was recorded with this patch log.",
+        "after_scan": "NOT_RUN",
+        "vulnerability_resolution": "UNKNOWN",
+        "proposed_command_source": "research/ROUND-01/pilot-10/recording/llm_response.json"
+      }
+    },
+    {
+      "profile_id": "universal",
+      "response_source": "subagent",
+      "subagent_task": "universal_prompt_response",
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/universal/final_prompt.txt",
+      "response_schema": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/universal/response_schema.json",
+      "response_status": "RETURNED",
+      "json_response": {
+        "status": "CONDITIONAL_PATCH_GENERATION",
+        "target": "vulhub/tomcat:8.5.19",
+        "cve": "CVE-2021-2163",
+        "strategy": "UNIVERSAL_STRATEGY",
+        "components": [
+          "openjdk-8-jre-headless"
+        ],
+        "candidate": {
+          "identity": "openjdk-8-jre-headless",
+          "version": "8u332-ga-1~deb9u1",
+          "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz"
+        },
+        "language": "POSIX_SH",
+        "context": "TARGET_CONTAINER",
+        "reason": "The supplied evidence identifies openjdk-8-jre-headless 8u141-b15-1~deb9u1 as affected and verifies candidate 8u332-ga-1~deb9u1 as available, compatible, and correcting CVE-2021-2163. The target's configured APT sources and package transaction readiness are not established.",
+        "evidence": [
+          "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+          "73d9d36c-2f5d-4bb8-ae23-934e654ceca1",
+          "0c1557a6-d3aa-45fc-ab91-948679d8f6d1",
+          "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+          "f26b197f-3b67-454f-974f-3a9cff9ab39a"
+        ],
+        "requirements": [
+          "Confirm the target's configured APT repository serves openjdk-8-jre-headless=8u332-ga-1~deb9u1 before applying the command."
+        ],
+        "human_review_required": true
+      },
+      "patch_command": "#!/bin/sh\nset -eu\n\napt-get update\napt-get install -y --no-install-recommends 'openjdk-8-jre-headless=8u332-ga-1~deb9u1'",
+      "runtime_result": {
+        "status": "FAILED",
+        "failure_stage": "APT_UPDATE",
+        "failure": "Configured Debian Stretch repositories returned 404 Not Found; package installation was not reached.",
+        "log": "output/trivy/tomcat-cve-2021-2163/universal-replay/patch.log",
+        "exit_code": null,
+        "exit_code_note": "No exit code was recorded with this patch log.",
+        "after_scan": "NOT_RUN",
+        "vulnerability_resolution": "UNKNOWN",
+        "proposed_command_source": "research/ROUND-01/pilot-10/recording/llm_response.json"
+      }
+    }
+  ],
+  "profiles_without_final_prompt": [
+    {
+      "profile_id": "ponta",
+      "decision": "UNSUPPORTED_MECHANISM",
+      "response_status": "NOT_INVOKED"
+    },
+    {
+      "profile_id": "death_is_not_the_end",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "response_status": "NOT_INVOKED"
+    }
+  ],
+  "execution_status": "PATCH_ATTEMPTED_FAILED; AFTER_SCAN_NOT_RUN",
+  "latest_opencode_run_id": "env01-opencode-patch-attempt-20261223",
+  "latest_opencode_responses": [
+    {
+      "profile_id": "viper",
+      "response_source": "opencode_cli",
+      "opencode_command": "opencode run with profile final prompt and output instruction; exact argv not stored in artifacts",
+      "opencode_exit_code": 0,
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/viper/final_prompt.txt",
+      "prompt_sha256": "7ecd1ec2205876480f85e700b9d4eca8aaad59e821e73baf11ba36c9ee9919ce",
+      "opencode_input_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/viper/opencode_input.txt",
+      "opencode_input_sha256": "341048d9e4a2ff7fcd00190e20c403a10d19121f9b77cddc3c349a7412c6b0d1",
+      "response_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/viper/opencode_response.txt",
+      "response_sha256": "e77c72c9eca58afc8123868b254d161347a49771a1d32fb413fa8984b4016e87",
+      "response_status": "RETURNED",
+      "response_text": "บันทึกคำตอบตามรูปแบบที่กำหนดแล้วที่ `artifacts/fresh_rescan_env01_20261223T020130Z/profiles/viper/opencode_response.txt` (JSON + สคริปต์ POSIX_SH แบบ proposal, ไม่ได้ execute)\n~deb9u1 on Debian 9.1 (amd64) is affected by CVE-2021-2163 with fixed version 8u292-b10-0+deb9u1, and package metadata confirms dpkg ownership. Debian archive security Packages metadata provides a matching candidate 8u332-ga-1~deb9u1 that satisfies the fixed-version threshold, but repository/apt transaction readiness in the target container is not independently verified.\",\n  \"evidence\": [\n    \"E01\",\n    \"E02\",\n    \"E03\",\n    \"E04\",\n    \"E05\"\n  ],\n  \"requirements\": [\n    \"Human review and approval required before any execution; script is proposal only.\",\n    \"Target container must have apt-get/dpkg tooling and network access to archive.debian.org; apt repository configuration and transaction readiness are unverified.\",\n    \"Archive Debian stretch repository availability and package index compatibility for the target must be confirmed at execution time.\",\n    \"No post-change verification is included; VIPER must validate remediation after any approved execution.\"\n  ],\n  \"human_review_required\": true,\n  \"candidate\": {\n    \"identity\": \"openjdk-8-jre-headless\",\n    \"version\": \"8u332-ga-1~deb9u1\",\n    \"source\": \"https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz\"\n  },\n  \"language\": \"POSIX_SH\",\n  \"context\": \"TARGET_CONTAINER\"\n}\n```\n\n```sh\nset -e\nprintf 'deb http://archive.debian.org/debian stretch main\\n deb http://archive.debian.org/debian-security stretch/updates main\\n' > /etc/apt/sources.list\napt-get -o Acquire::Check-Valid-Until=false update\nDEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openjdk-8-jre-headless=8u332-ga-1~deb9u1\n```\n",
+      "stderr_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/viper/opencode_stderr.log",
+      "stderr_sha256": "061b4aaefa04572887890797569db2179d6b13cf61d3fd4ae11941176bf87b0f",
+      "patch_execution": {
+        "status": "FAILED",
+        "exit_code": 100,
+        "log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/viper.log",
+        "log_sha256": "1714760ae17f885562dc9594a2ed0f2d5fae05fc9ec54958c7483afdb0e7a406",
+        "before_scan": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/before.json",
+        "before_scan_log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/before-scan.log",
+        "before_cve_findings": [
+          {
+            "cve": "CVE-2021-2163",
+            "package": "openjdk-8-jre-headless",
+            "installed_version": "8u141-b15-1~deb9u1"
+          }
+        ],
+        "after_scan": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/viper-after.json",
+        "after_scan_log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/viper-scan.log",
+        "after_scan_exit_code": 0,
+        "after_cve_findings": [
+          {
+            "cve": "CVE-2021-2163",
+            "package": "openjdk-8-jre-headless",
+            "installed_version": "8u141-b15-1~deb9u1"
+          }
+        ],
+        "cve_remains": true,
+        "installed_version_unchanged": true,
+        "failure_reason": "APT refused unauthenticated openjdk-8-jre-headless package; package signature could not be authenticated."
+      }
+    },
+    {
+      "profile_id": "self_patch",
+      "response_source": "opencode_cli",
+      "opencode_command": "opencode run with profile final prompt and output instruction; exact argv not stored in artifacts",
+      "opencode_exit_code": 0,
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/self_patch/final_prompt.txt",
+      "prompt_sha256": "8d25b165d0a833e696350c117c6d316b3cd3b01c8116fa228425a7fff9ec37c3",
+      "opencode_input_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/self_patch/opencode_input.txt",
+      "opencode_input_sha256": "e20c355e472a3994dc1e2424b79ebc05248e32cfb7c96bbf1bd9f7083dfb77cb",
+      "response_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/self_patch/opencode_response.txt",
+      "response_sha256": "bd00ac13f0feef8ecdb1eeffa5e3e13fccff5cd6a8eeb3858784d070d40a7ea1",
+      "response_status": "RETURNED",
+      "response_text": "```json\n{\n  \"status\": \"CONDITIONAL_PATCH_GENERATION\",\n  \"target\": \"vulhub/tomcat:8.5.19 (Debian 9.1, amd64, target container)\",\n  \"cve\": \"CVE-2021-2163\",\n  \"strategy\": \"TARGETED_OS_PACKAGE\",\n  \"components\": [\n    \"openjdk-8-jre-headless 8u141-b15-1~deb9u1 (debian, amd64)\"\n  ],\n  \"candidate\": {\n    \"identity\": \"openjdk-8-jre-headless\",\n    \"version\": \"8u332-ga-1~deb9u1\",\n    \"source\": \"PACKAGE_REPOSITORY\"\n  },\n  \"language\": \"POSIX_SH\",\n  \"context\": \"TARGET_CONTAINER\",\n  \"reason\": \"CVE-2021-2163 affects installed openjdk-8-jre-headless 8u141-b15-1~deb9u1 (E05,E03); the evidenced Debian archive security repository provides openjdk-8-jre-headless 8u332-ga-1~deb9u1 for stretch (E02), which is above the Trivy-reported fixed version 8u292-b10-0+deb9u1 (E05) but is the only evidenced repository-available candidate (minimum-fixed version availability not evidenced). The script targets only this OS package using the evidenced repository source; unresolved runtime prerequisites make execution conditional.\",\n  \"evidence\": [\n    \"E01\",\n    \"E02\",\n    \"E03\",\n    \"E05\"\n  ],\n  \"requirements\": [\n    \"Run inside the target container with root privileges and outbound network access to archive.debian.org.\",\n    \"apt-get and dpkg tooling must be available in the target container (dpkg evidenced; apt-get not evidenced).\",\n    \"The archive.debian.org stretch/updates repository must remain reachable and provide the exact package binary and dependencies for amd64; package filename/URL not evidenced beyond Packages metadata.\",\n    \"Dependency resolution for openjdk-8-jre-headless=8u332-ga-1~deb9u1 on Debian 9.1 may require additional archived stretch repositories not evidenced.\",\n    \"Human review and approval required before execution; post-change vulnerability validation is not included.\"\n  ],\n  \"human_review_required\": true\n}\n```\n\n```sh\n#!/bin/sh\nset -e\n\nTMP_SRC=/etc/apt/sources.list.d/viper-cve-2021-2163.list\ncleanup() {\n\trm -f \"$TMP_SRC\"\n}\ntrap cleanup EXIT\n\nprintf '%s\\n' 'deb http://archive.debian.org/debian-security stretch/updates main' > \"$TMP_SRC\"\napt-get -o Acquire::Check-Valid-Until=false update\napt-get -o Acquire::Check-Valid-Until=false install -y --no-install-recommends --only-upgrade openjdk-8-jre-headless=8u332-ga-1~deb9u1\n```\n",
+      "stderr_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/self_patch/opencode_stderr.log",
+      "stderr_sha256": "c5426271256fa09c8cc8ac23807335227a049b07ce7d3845d986fb5028454b0c",
+      "patch_execution": {
+        "status": "FAILED",
+        "exit_code": 100,
+        "log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/self_patch.log",
+        "log_sha256": "4e25ff31d508d200d034e89377c04b849c843ba28dc73ec452228c8fa81c3f90",
+        "before_scan": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/before.json",
+        "before_scan_log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/before-scan.log",
+        "before_cve_findings": [
+          {
+            "cve": "CVE-2021-2163",
+            "package": "openjdk-8-jre-headless",
+            "installed_version": "8u141-b15-1~deb9u1"
+          }
+        ],
+        "after_scan": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/self_patch-after.json",
+        "after_scan_log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/self_patch-scan.log",
+        "after_scan_exit_code": 0,
+        "after_cve_findings": [
+          {
+            "cve": "CVE-2021-2163",
+            "package": "openjdk-8-jre-headless",
+            "installed_version": "8u141-b15-1~deb9u1"
+          }
+        ],
+        "cve_remains": true,
+        "installed_version_unchanged": true,
+        "failure_reason": "Archive key verification reported EXPKEYSIG/NO_PUBKEY and configured Debian Stretch sources returned 404."
+      }
+    },
+    {
+      "profile_id": "universal",
+      "response_source": "opencode_cli",
+      "opencode_command": "opencode run with profile final prompt and output instruction; exact argv not stored in artifacts",
+      "opencode_exit_code": 0,
+      "prompt_artifact": "research/ROUND-01/pilot-10/ENV-01/universal/final_prompt.txt",
+      "prompt_sha256": "215412fdaffd94552460b09d8ef35b0efde5cfc39d9f52bbb56562c4292e9559",
+      "opencode_input_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/universal/opencode_input.txt",
+      "opencode_input_sha256": "9a83ea50e17ad3461af0902ee6b4906b6f1d13ef70170b50a7a855ab94056495",
+      "response_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/universal/opencode_response.txt",
+      "response_sha256": "9a449ed1725310ff55ef69836dab644e6348f74195c87c829dbc0de8967eb221",
+      "response_status": "RETURNED",
+      "response_text": "```json\n{\n  \"status\": \"CONDITIONAL_PATCH_GENERATION\",\n  \"target\": \"vulhub/tomcat:8.5.19\",\n  \"cve\": \"CVE-2021-2163\",\n  \"strategy\": \"UNIVERSAL_STRATEGY\",\n  \"components\": [\n    \"openjdk-8-jre-headless\"\n  ],\n  \"reason\": \"Trivy evidence shows openjdk-8-jre-headless 8u141-b15-1~deb9u1 on Debian 9.1 is affected by CVE-2021-2163 (fixed per scan at 8u292-b10-0+deb9u1). Archive repository evidence shows candidate 8u332-ga-1~deb9u1 is available for amd64 from the Debian stretch security archive, so upgrading to that version is the evidence-supported remediation. Execution remains conditional on container runtime access and archive repository reachability.\",\n  \"evidence\": [\n    \"E01\",\n    \"E02\",\n    \"E05\"\n  ],\n  \"requirements\": [\n    \"Run inside the target container (or equivalent isolated build context) with root privileges and apt-get/dpkg available.\",\n    \"Outbound network access to archive.debian.org is required to fetch package indexes and the openjdk-8-jre-headless package.\",\n    \"Debian stretch archive sources must be usable; script sets archive sources but environment must allow replacing /etc/apt/sources.list.\",\n    \"Human review and approval required before execution; VIPER must perform post-change verification.\"\n  ],\n  \"human_review_required\": true,\n  \"candidate\": {\n    \"identity\": \"openjdk-8-jre-headless\",\n    \"version\": \"8u332-ga-1~deb9u1\",\n    \"source\": \"https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz\"\n  },\n  \"language\": \"BASH\",\n  \"context\": \"TARGET_CONTAINER\"\n}\n```\n\n```bash\nset -e\nprintf 'deb http://archive.debian.org/debian stretch main\\ndeb http://archive.debian.org/debian-security stretch/updates main\\n' > /etc/apt/sources.list\napt-get -o Acquire::Check-Valid-Until=false update\nDEBIAN_FRONTEND=noninteractive apt-get -y --allow-downgrades --allow-change-held-packages install openjdk-8-jre-headless=8u332-ga-1~deb9u1\n```\n",
+      "stderr_artifact": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/universal/opencode_stderr.log",
+      "stderr_sha256": "c5426271256fa09c8cc8ac23807335227a049b07ce7d3845d986fb5028454b0c",
+      "patch_execution": {
+        "status": "FAILED",
+        "exit_code": 100,
+        "log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/universal.log",
+        "log_sha256": "fbba6687e8fe349f4c713f210bb34a0957523887de22e8fdc383065cd27082dc",
+        "before_scan": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/before.json",
+        "before_scan_log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/before-scan.log",
+        "before_cve_findings": [
+          {
+            "cve": "CVE-2021-2163",
+            "package": "openjdk-8-jre-headless",
+            "installed_version": "8u141-b15-1~deb9u1"
+          }
+        ],
+        "after_scan": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/universal-after.json",
+        "after_scan_log": "artifacts/fresh_rescan_env01_20261223T020130Z/profiles/patch_runs/universal-scan.log",
+        "after_scan_exit_code": 0,
+        "after_cve_findings": [
+          {
+            "cve": "CVE-2021-2163",
+            "package": "openjdk-8-jre-headless",
+            "installed_version": "8u141-b15-1~deb9u1"
+          }
+        ],
+        "cve_remains": true,
+        "installed_version_unchanged": true,
+        "failure_reason": "APT refused unauthenticated openjdk-8-jre-headless package; package signature could not be authenticated."
+      }
+    }
+  ],
+  "latest_opencode_execution_status": "OPENCODE_RETURNED; PATCH_FAILED_EXIT_100; AFTER_SCAN_CONFIRMED_CVE_REMAINS"
+}

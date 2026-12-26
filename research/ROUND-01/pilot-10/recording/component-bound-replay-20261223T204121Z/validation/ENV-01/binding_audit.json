@@ -1,0 +1,56 @@
+{
+  "case_id": "ENV-01",
+  "run_id": "component-bound-replay-20261223T204121Z",
+  "bundle_path": "ENV-01/viper-replay-target-bound-20261223T184307Z/collection/evidence_bundle.json",
+  "bundle_id": "8284f0c1-308e-4213-a610-3c582b548e8a",
+  "bundle_sha256": "b825bd4fe4d4df235a61fcd018a9c890f1b23e31b244eec064228586ea306862",
+  "bundle_validation_exit_code": 0,
+  "bundle_validation": {
+    "bundle_id": "8284f0c1-308e-4213-a610-3c582b548e8a",
+    "collection_status": "PARTIAL",
+    "command": "validate",
+    "contract_version": "2.0.0",
+    "issue_count": 0,
+    "issues": [],
+    "valid": true
+  },
+  "expected": {
+    "image_reference": "vulhub/tomcat:8.5.19",
+    "image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+    "cve": "CVE-2021-2163",
+    "component": "openjdk-8-jre-headless",
+    "installed_version": "8u141-b15-1~deb9u1"
+  },
+  "observed": {
+    "image_references": [
+      "vulhub/tomcat:8.5.19"
+    ],
+    "image_identity_ids": [
+      "ccceb746-81c6-4b69-a74d-fd6b71b2b7b5"
+    ],
+    "vulnerability_scope": [
+      "CVE-2021-2163"
+    ],
+    "finding_subject_ids": [
+      "14975907-f1fc-4c49-9ce5-fb6374829f32"
+    ],
+    "component_subject_ids": [
+      "277dc58c-28fc-48e3-9cdd-73faafd14d69"
+    ],
+    "matching_finding_affects_relations": [
+      {
+        "relation_id": "d6f037bc-64ce-499f-a92a-6d07d07a4d75",
+        "verification": {
+          "method": "trivy-json-pointer-v1",
+          "status": "VERIFIED"
+        },
+        "evidence_reference_ids": [
+          "817722af-9547-4f24-921b-f3c0498e17ac"
+        ],
+        "finding_id": "14975907-f1fc-4c49-9ce5-fb6374829f32",
+        "component_id": "277dc58c-28fc-48e3-9cdd-73faafd14d69"
+      }
+    ]
+  },
+  "binding_status": "VERIFIED"
+}

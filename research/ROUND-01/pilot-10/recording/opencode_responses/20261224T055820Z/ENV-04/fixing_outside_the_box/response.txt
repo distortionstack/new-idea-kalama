@@ -1,0 +1,48 @@
+```json
+{
+  "status": "CONDITIONAL_PATCH_GENERATION",
+  "target": "vulhub/php:7.2.10-fpm (debian 9.5 stretch, amd64)",
+  "cve": "CVE-2019-3462",
+  "strategy": "FOB-01",
+  "components": [
+    "apt=1.4.8 (pkg:deb/debian/apt@1.4.8?arch=amd64&distro=debian-9.5, debian/dpkg)"
+  ],
+  "candidate": {
+    "candidate_id": "c4220a10-298f-4bb3-94bc-9f9a596c70af",
+    "identity": "apt (pkg:deb/debian/apt@1.4.11?arch=amd64&distro=debian-9.5)",
+    "version": "1.4.11",
+    "source": "https://archive.debian.org/debian-security/dists/stretch/updates/main/binary-amd64/Packages.gz (debian-security stretch/updates main)"
+  },
+  "reason": "Trivy reports CVE-2019-3462 in apt 1.4.8 on Debian 9.5 with fixed version 1.4.9; archive.debian.org security metadata shows apt 1.4.11 available for the same stretch/amd64 context (E02,E03,E04). FOB-01 package-upgrade is conditionally applicable, but the target is EOSL and the evidenced fix source is an archive security repo, so repo repair and execution prerequisites remain unresolved.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "requirements": [
+    "Run inside the target container/build context as root with network access to archive.debian.org.",
+    "Debian 9.5 (stretch) is EOSL; the existing apt sources are likely unusable and must be replaced with the evidenced archive source before install.",
+    "Archive Release metadata/keys for stretch may be expired; signature verification must remain enabled and any trust/key validity issue must be resolved without disabling signature checks.",
+    "Only the debian-security stretch/updates archive source is evidenced; if apt=1.4.11 has dependencies outside that repo, an additional evidence-backed archive source is required.",
+    "Post-change vulnerability verification is not performed by this script and requires separate VIPER/human review."
+  ],
+  "human_review_required": true,
+  "language": "POSIX_SH",
+  "context": "TARGET_CONTAINER"
+}
+```
+```sh
+#!/bin/sh
+set -eu
+
+# Evidence-backed EOL repo repair (Debian stretch security archive) for CVE-2019-3462 apt upgrade.
+cat > /etc/apt/sources.list <<'EOF'
+deb https://archive.debian.org/debian-security stretch/updates main
+EOF
+
+rm -rf /var/lib/apt/lists/*
+apt-get update
+apt-get install -y --only-upgrade apt=1.4.11
+```

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kalama:classification-evidence-projection:v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_version", "case_id", "dataset_version", "bundle_sha256", "policy_id", "policy_sha256", "methods", "records", "evidence"],
+  "properties": {
+    "contract_version": {"const": "1"}, "case_id": {"$ref": "#/$defs/id"}, "dataset_version": {"$ref": "#/$defs/id"},
+    "bundle_sha256": {"$ref": "#/$defs/hash"}, "policy_id": {"$ref": "#/$defs/id"}, "policy_sha256": {"$ref": "#/$defs/hash"},
+    "methods": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/method"}},
+    "records": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/record"}},
+    "evidence": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/evidence"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 128, "not": {"pattern": "[^A-Za-z0-9._:-]"}},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64},
+    "ids": {"type": "array", "minItems": 1, "maxItems": 10000, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "method": {"type": "object", "additionalProperties": false, "required": ["method_id", "evidence_state", "record_ids", "evidence_refs"], "properties": {
+      "method_id": {"$ref": "#/$defs/id"}, "evidence_state": {"enum": ["DOCUMENTED", "OBSERVED_EXECUTION"]}, "record_ids": {"$ref": "#/$defs/ids"}, "evidence_refs": {"$ref": "#/$defs/ids"}
+    }},
+    "record": {"type": "object", "additionalProperties": false, "required": ["record_id", "kind", "predicate", "subject_ref", "value", "state", "evidence_refs", "origin_attempt_id", "verification"], "properties": {
+      "record_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["fact", "observation"]}, "predicate": {"$ref": "#/$defs/id"},
+      "subject_ref": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "value": {"type": "object"},
+      "state": {"enum": ["OBSERVED", "DERIVED", "INFERRED", "UNKNOWN", "CONFLICTING"]}, "evidence_refs": {"$ref": "#/$defs/ids"},
+      "origin_attempt_id": {"$ref": "#/$defs/id"}, "verification": {"type": ["object", "null"]}
+    }},
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["ref", "source_identity_id", "acquisition_event_id", "snapshot_identity_id", "content_identity_id"], "properties": {
+      "ref": {"$ref": "#/$defs/id"}, "source_identity_id": {"$ref": "#/$defs/id"}, "acquisition_event_id": {"$ref": "#/$defs/id"}, "snapshot_identity_id": {"$ref": "#/$defs/id"}, "content_identity_id": {"$ref": "#/$defs/id"}
+    }}
+  }
+}

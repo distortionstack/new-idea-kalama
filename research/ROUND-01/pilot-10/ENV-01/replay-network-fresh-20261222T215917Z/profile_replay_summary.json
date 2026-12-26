@@ -1,0 +1,60 @@
+[
+  {
+    "profile": "viper",
+    "exit_code": 0,
+    "decision": "SELECTED",
+    "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+    "missing_requirements": [
+      "apt/repository metadata or package transaction evidence"
+    ],
+    "prompt_ready": true,
+    "prompt_generated": true,
+    "prompt_sha256": "5b8af1968952c6c3b0f3ed7a77e8518e728f0ec46742bf97d20ae7dc155da00e"
+  },
+  {
+    "profile": "self_patch",
+    "exit_code": 0,
+    "decision": "INSUFFICIENT_EVIDENCE",
+    "reason": "Self-Patch applicability is not established by current evidence.",
+    "missing_requirements": [
+      "applicability evidence for TARGETED_OS_PACKAGE"
+    ],
+    "prompt_ready": null,
+    "prompt_generated": false,
+    "prompt_sha256": null
+  },
+  {
+    "profile": "fixing_outside_the_box",
+    "exit_code": 0,
+    "decision": "SELECTED",
+    "reason": "FOB-31 is applicable for OS-owned package installation/upgrade with verified fixed version.",
+    "missing_requirements": [],
+    "prompt_ready": true,
+    "prompt_generated": true,
+    "prompt_sha256": "2258799aa9e8ca1daf4b03da44a6d9ce63789e5db53aa789d0d444c0a991895b"
+  },
+  {
+    "profile": "ponta",
+    "exit_code": 0,
+    "decision": "INSUFFICIENT_EVIDENCE",
+    "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+    "missing_requirements": [
+      "verified candidate correction and compatibility"
+    ],
+    "prompt_ready": null,
+    "prompt_generated": false,
+    "prompt_sha256": null
+  },
+  {
+    "profile": "death_is_not_the_end",
+    "exit_code": 0,
+    "decision": "INSUFFICIENT_EVIDENCE",
+    "reason": "IMPLICIT_UPDATE was requested but required lineage/remediation evidence is missing.",
+    "missing_requirements": [
+      "evidence required for IMPLICIT_UPDATE"
+    ],
+    "prompt_ready": null,
+    "prompt_generated": false,
+    "prompt_sha256": null
+  }
+]

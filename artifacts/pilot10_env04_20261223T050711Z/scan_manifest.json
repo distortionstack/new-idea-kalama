@@ -1,0 +1,23 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "kalama-workbench-modern",
+    "trivy",
+    "image",
+    "--skip-db-update",
+    "--skip-java-db-update",
+    "--offline-scan",
+    "--disable-telemetry",
+    "--skip-version-check",
+    "--scanners",
+    "vuln",
+    "--format",
+    "json",
+    "vulhub/php:7.2.10-fpm"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "image": "vulhub/php:7.2.10-fpm",
+  "offline": true
+}

@@ -1,0 +1,2328 @@
+{
+  "dataset_id": "ENV-01",
+  "version": "0.1.0",
+  "status": "ENV_02 = CANDIDATE_VALIDATION_REVIEW_PENDING",
+  "date": "2026-12-20",
+  "case_count": 30,
+  "unit": "One environment snapshot plus one scoped primary software component. Related components are context, not extra cases.",
+  "scope": "Offline design only; no actual acquisition, container, scan, remediation, exploit reproduction, inference, decision implementation or pipeline change.",
+  "local_inventory": {
+    "status": "UNAVAILABLE",
+    "basis": "Docker CLI not installed in this selected workspace; user machine/repository not mounted. No claim about local images on researcher machine."
+  },
+  "sources": [
+    {
+      "file": "rd05_implementation.md",
+      "scope": "Reported offline capability and limits; not independently executed in this task"
+    },
+    {
+      "file": "rd04_implementation(2).md",
+      "scope": "Historical ownership and graph-only readiness limitations"
+    },
+    {
+      "file": "decision(1).py",
+      "scope": "Inspected RD-04 selector allowlists, not a claim about unseen working tree"
+    },
+    {
+      "file": "first_report.md",
+      "scope": "Historical EXP-01 candidate metadata only"
+    }
+  ],
+  "official_repository_sources": [
+    "https://hub.docker.com/_/alpine",
+    "https://hub.docker.com/_/archlinux",
+    "https://hub.docker.com/_/debian",
+    "https://hub.docker.com/_/fedora",
+    "https://hub.docker.com/_/node",
+    "https://hub.docker.com/_/php",
+    "https://hub.docker.com/_/python",
+    "https://hub.docker.com/_/ruby",
+    "https://hub.docker.com/_/ubuntu"
+  ],
+  "compatibility_legend": {
+    "SUPPORTED_CONDITIONAL": "Supported mechanism family conditionally; not a verified runnable case",
+    "PARTIAL": "Some relevant logic exists; required evidence, subtype, or readiness support remains unverified",
+    "UNSUPPORTED": "Proposed design depends on a documented capability gap or absent recognized mechanism; not a case outcome",
+    "UNKNOWN": "Insufficient evidence to assess compatibility"
+  },
+  "evidence_levels": {
+    "RICH": "planned rich environment facts; not collected and not necessarily generation-ready",
+    "PARTIAL": "planned/reported gaps deliberately retained",
+    "SPARSE": "identity only; explicit unknowns"
+  },
+  "expected_outcomes": "NOT_ASSIGNED. Two independent researcher assessments must be stored outside the evidence supplied to profiles.",
+  "cases": [
+    {
+      "case_id": "ENV-01",
+      "primary_stratum": "OS package",
+      "case_name": "Historical Debian-family package record",
+      "image_reference_or_fixture_identity": "HISTORICAL: EXP-01 archived Tomcat case",
+      "image_source_and_provenance": {
+        "type": "HISTORICAL_DOCUMENT_ONLY",
+        "reference": "EXP-01 case manifest as described in first_report.md; rd04_implementation(2).md remaining limitations",
+        "image_reference_from_report": "vulhub/tomcat:8.5.19",
+        "observation_scope": "Reported in existing documents, not inspected or acquired now"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Debian family reported previously; exact release to verify"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64 target; historical architecture unverified"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Java application runtime"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Debian OS package"
+      },
+      "installation_mechanism": {
+        "observed": "REPORTED_DPKG_ONLY",
+        "proposed": "dpkg ownership reported; APT availability UNKNOWN"
+      },
+      "primary_software_component": {
+        "identity": "openjdk-8-jre-headless",
+        "state": "DOCUMENTED_NOT_INDEPENDENTLY_VERIFIED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Tomcat; JVM consumers",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "OS package with application consumers"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Distribution-managed runtime files"
+      },
+      "available_environment_evidence": "Documented target image reference and primary component, partial evidence, unknown runtime freshness, manager recorded as dpkg; no actual current local image inspection.",
+      "planned_environment_evidence": "Original archived bundle; component/target linkage; package database provenance; frontend availability; repository policy",
+      "missing_evidence": "Actual image digest; runtime freshness; original Dockerfile; candidate availability",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Original application build context UNKNOWN; archived evidence only"
+      },
+      "reason_for_selection": "Reuses existing EXP-01 evidence and tests incomplete management provenance without acquiring the image",
+      "environmental_characteristic_tested": "Package database identity versus available management frontend",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Package owner and actual frontend distinctions",
+        "Self-Patch": "Targeted versus broader transaction scope and package ownership",
+        "Fixing Outside the Box": "Version-adjustment and component ownership applicability",
+        "Ponta et al. (Eclipse Steady)": "Dependency/candidate compatibility evidence; construct-level metrics not assumed",
+        "Death Is Not the End": "Origin in inherited or child-managed layers; no lineage inference"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Historical report says dpkg alone led to unsupported mechanism; do not infer executable frontend from ownership",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Historical report says dpkg alone led to unsupported mechanism; do not infer executable frontend from ownership",
+      "preparation_status": "HISTORICAL_REUSE_CANDIDATE_PENDING_ARTIFACT_ACCESS",
+      "image_tag": "8.5.19 (historical documented tag, not an acquisition selection)",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-02",
+      "primary_stratum": "OS package",
+      "case_name": "Ubuntu distribution-managed utilities",
+      "image_reference_or_fixture_identity": "docker.io/library/ubuntu (repository candidate)",
+      "image_source_and_provenance": {
+        "type": "OFFICIAL_REPOSITORY_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/ubuntu"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Ubuntu (proposed)"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "OS userland"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Debian package ecosystem"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "APT/dpkg"
+      },
+      "primary_software_component": {
+        "identity": "locales",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "libc locale data; package dependencies",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "OS package dependency records"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Package-managed data and files"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "OS release; package database ownership; manager identity; repository provenance; installed metadata; constraints",
+      "missing_evidence": "Exact tag/digest; actual package presence; correction/candidate evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Application source NOT_APPLICABLE; upstream build history UNKNOWN"
+      },
+      "reason_for_selection": "Contrast with historical case and avoid treating Debian-family labels as interchangeable",
+      "environmental_characteristic_tested": "Different distro policy within Debian package ecosystem; scoped maintenance",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Package owner and actual frontend distinctions",
+        "Self-Patch": "Targeted versus broader transaction scope and package ownership",
+        "Fixing Outside the Box": "Version-adjustment and component ownership applicability",
+        "Ponta et al. (Eclipse Steady)": "Dependency/candidate compatibility evidence; construct-level metrics not assumed",
+        "Death Is Not the End": "Origin in inherited or child-managed layers; no lineage inference"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "SUPPORTED_CONDITIONAL",
+        "basis": "APT route present in RD-04 code snapshot; real ownership and compatible evidence required",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. APT route present in RD-04 code snapshot; real ownership and compatible evidence required",
+      "preparation_status": "IMAGE_SELECTION_APPROVAL_PENDING",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-03",
+      "primary_stratum": "OS package",
+      "case_name": "Alpine minimal userland",
+      "image_reference_or_fixture_identity": "docker.io/library/alpine (repository candidate)",
+      "image_source_and_provenance": {
+        "type": "OFFICIAL_REPOSITORY_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/alpine"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Alpine (proposed)"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Minimal Linux userland; libc UNKNOWN until confirmed"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "APK"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "APK"
+      },
+      "primary_software_component": {
+        "identity": "ca-certificates",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Trust store consumers; libc",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "OS package dependency records"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Package-managed certificate data"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "OS release; APK package ownership; manager availability; architecture; trust store metadata",
+      "missing_evidence": "Exact tag/digest; certificate package presence; correction/candidate evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Upstream source/build history UNKNOWN"
+      },
+      "reason_for_selection": "Tests manager-specific context and data package ownership rather than a server application",
+      "environmental_characteristic_tested": "Different package database and minimal environment",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Package owner and actual frontend distinctions",
+        "Self-Patch": "Targeted versus broader transaction scope and package ownership",
+        "Fixing Outside the Box": "Version-adjustment and component ownership applicability",
+        "Ponta et al. (Eclipse Steady)": "Dependency/candidate compatibility evidence; construct-level metrics not assumed",
+        "Death Is Not the End": "Origin in inherited or child-managed layers; no lineage inference"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "SUPPORTED_CONDITIONAL",
+        "basis": "APK appears in RD-04 manager list; actual support depends on evidence and validator",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. APK appears in RD-04 manager list; actual support depends on evidence and validator",
+      "preparation_status": "IMAGE_SELECTION_APPROVAL_PENDING",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-04",
+      "primary_stratum": "OS package",
+      "case_name": "Fedora RPM with frontend",
+      "image_reference_or_fixture_identity": "docker.io/library/fedora (repository candidate)",
+      "image_source_and_provenance": {
+        "type": "OFFICIAL_REPOSITORY_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/fedora"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Fedora (proposed)"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "OS userland"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "RPM"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "DNF/RPM"
+      },
+      "primary_software_component": {
+        "identity": "file",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "libmagic; package dependencies",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "OS packages with shared libraries"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Package-managed executable and data"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "OS release; RPM ownership; DNF or actual frontend identity; repository provenance",
+      "missing_evidence": "Actual frontend variant; tag/digest; installed package version; candidate evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Original image build context UNKNOWN"
+      },
+      "reason_for_selection": "Distinguishes RPM package ownership from the transaction tool",
+      "environmental_characteristic_tested": "RPM database versus frontend identity",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Package owner and actual frontend distinctions",
+        "Self-Patch": "Targeted versus broader transaction scope and package ownership",
+        "Fixing Outside the Box": "Version-adjustment and component ownership applicability",
+        "Ponta et al. (Eclipse Steady)": "Dependency/candidate compatibility evidence; construct-level metrics not assumed",
+        "Death Is Not the End": "Origin in inherited or child-managed layers; no lineage inference"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "SUPPORTED_CONDITIONAL",
+        "basis": "DNF/RPM appear in RD-04 manager list; frontend must be evidenced",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. DNF/RPM appear in RD-04 manager list; frontend must be evidenced",
+      "preparation_status": "IMAGE_SELECTION_APPROVAL_PENDING",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-05",
+      "primary_stratum": "OS package",
+      "case_name": "Enterprise Linux minimal frontend",
+      "image_reference_or_fixture_identity": "fixture:env05-el-minimal",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Enterprise Linux family (design)"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Minimal OS userland"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "RPM"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "RPM database; lightweight or absent frontend to be established"
+      },
+      "primary_software_component": {
+        "identity": "gzip",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "C runtime; other package consumers",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "OS package records"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Package-managed executable"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "RPM metadata; actual frontend inventory; OS release; repository policy; restricted-network control",
+      "missing_evidence": "Exact base repository/digest; frontend availability; candidate/repository access",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain fixture recipe if approved; upstream build context UNKNOWN"
+      },
+      "reason_for_selection": "Separates package provenance from environment capability and restricted access",
+      "environmental_characteristic_tested": "Package ownership without assured frontend and constrained repository access",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Package owner and actual frontend distinctions",
+        "Self-Patch": "Targeted versus broader transaction scope and package ownership",
+        "Fixing Outside the Box": "Version-adjustment and component ownership applicability",
+        "Ponta et al. (Eclipse Steady)": "Dependency/candidate compatibility evidence; construct-level metrics not assumed",
+        "Death Is Not the End": "Origin in inherited or child-managed layers; no lineage inference"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "RPM-family support does not establish support of a particular minimal frontend",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. RPM-family support does not establish support of a particular minimal frontend",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-06",
+      "primary_stratum": "OS package",
+      "case_name": "Arch rolling-release package environment",
+      "image_reference_or_fixture_identity": "docker.io/library/archlinux (repository candidate)",
+      "image_source_and_provenance": {
+        "type": "OFFICIAL_REPOSITORY_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/archlinux"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Arch Linux (proposed)"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "OS userland"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Pacman"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Pacman"
+      },
+      "primary_software_component": {
+        "identity": "jq",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "C runtime; dependent utilities",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Rolling-release package graph"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Package-managed executable"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "OS release; Pacman ownership; manager identity; repository snapshot and constraints",
+      "missing_evidence": "Actual tag/digest; installed version; compatible candidate",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Upstream build history UNKNOWN"
+      },
+      "reason_for_selection": "Tests useful definitions beyond currently recognized managers",
+      "environmental_characteristic_tested": "Rolling-release package database and repository snapshot semantics",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Package owner and actual frontend distinctions",
+        "Self-Patch": "Targeted versus broader transaction scope and package ownership",
+        "Fixing Outside the Box": "Version-adjustment and component ownership applicability",
+        "Ponta et al. (Eclipse Steady)": "Dependency/candidate compatibility evidence; construct-level metrics not assumed",
+        "Death Is Not the End": "Origin in inherited or child-managed layers; no lineage inference"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Pacman absent from inspected RD-04 OS manager allowlist; no verified extension in report",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Pacman absent from inspected RD-04 OS manager allowlist; no verified extension in report",
+      "preparation_status": "IMAGE_SELECTION_APPROVAL_PENDING",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-07",
+      "primary_stratum": "Language package",
+      "case_name": "Python isolated environment",
+      "image_reference_or_fixture_identity": "fixture:env07-python-venv; base repo candidate docker.io/library/python",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_WITH_OFFICIAL_BASE_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/python"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN until base selected"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Python virtual environment (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "PyPI"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "pip-managed distribution"
+      },
+      "primary_software_component": {
+        "identity": "packaging",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Python interpreter; pip; virtual environment",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Installed distribution constraints; no project manifest assumed"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Distribution metadata and installed package files"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "Interpreter/environment identity; distribution metadata; install provenance; location; constraints",
+      "missing_evidence": "Exact base/digest; installed distribution and trusted correction metadata",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Fixture environment record retained; upstream source UNKNOWN"
+      },
+      "reason_for_selection": "Tests installation-specific mechanism without conflating interpreter presence with package ownership",
+      "environmental_characteristic_tested": "Language installation ownership distinct from OS Python",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Language-managed installation versus declaration control",
+        "Self-Patch": "Package/runtime ownership, targeted installation procedure and limitations",
+        "Fixing Outside the Box": "Installation or version-adjustment applicability",
+        "Ponta et al. (Eclipse Steady)": "Resolved dependency and candidate suitability where supported; no AST assumption",
+        "Death Is Not the End": "Layer provenance where documented; runtime presence alone is insufficient"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Direct language-managed installation has no verified v4 package route; Self-Patch pip gap",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Direct language-managed installation has no verified v4 package route; Self-Patch pip gap",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-08",
+      "primary_stratum": "Language package",
+      "case_name": "Node environment-managed module",
+      "image_reference_or_fixture_identity": "fixture:env08-node-install; base repo candidate docker.io/library/node",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_WITH_OFFICIAL_BASE_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/node"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Node.js runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "npm"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "npm-managed separate installation; no controlled project declaration assumed"
+      },
+      "primary_software_component": {
+        "identity": "lodash-es",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Node runtime; npm; module consumers",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Installed module metadata and environment-local resolution"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Module directory"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "Node/npm identity; installed module metadata; actual location and ownership; module constraints",
+      "missing_evidence": "Base/digest; installed version; correction metadata; manifest access UNKNOWN",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Fixture installation record planned; project source not provided by design"
+      },
+      "reason_for_selection": "Distinguishes language package ownership from dependency declaration (case 17)",
+      "environmental_characteristic_tested": "Runtime package installation vs project dependency edit",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Language-managed installation versus declaration control",
+        "Self-Patch": "Package/runtime ownership, targeted installation procedure and limitations",
+        "Fixing Outside the Box": "Installation or version-adjustment applicability",
+        "Ponta et al. (Eclipse Steady)": "Resolved dependency and candidate suitability where supported; no AST assumption",
+        "Death Is Not the End": "Layer provenance where documented; runtime presence alone is insufficient"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Direct language-manager update is not established; project-manifest route would require separate evidence",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Direct language-manager update is not established; project-manifest route would require separate evidence",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-09",
+      "primary_stratum": "Language package",
+      "case_name": "Ruby installed gem environment",
+      "image_reference_or_fixture_identity": "fixture:env09-ruby-gem; base repo candidate docker.io/library/ruby",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_WITH_OFFICIAL_BASE_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/ruby"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Ruby runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "RubyGems"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Environment-local gem installation"
+      },
+      "primary_software_component": {
+        "identity": "rake",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Ruby runtime; gem tool; consumers",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Installed gem constraints without project declaration control"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Gem installation directory and metadata"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "Ruby and gem environment identity; installed gem metadata; actual install location; constraints",
+      "missing_evidence": "Base/digest; installed version; candidate provenance and native extension conditions",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Fixture metadata planned; original project source unavailable by design"
+      },
+      "reason_for_selection": "Tests a non-Python language-managed distribution",
+      "environmental_characteristic_tested": "Gem ownership and runtime compatibility",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Language-managed installation versus declaration control",
+        "Self-Patch": "Package/runtime ownership, targeted installation procedure and limitations",
+        "Fixing Outside the Box": "Installation or version-adjustment applicability",
+        "Ponta et al. (Eclipse Steady)": "Resolved dependency and candidate suitability where supported; no AST assumption",
+        "Death Is Not the End": "Layer provenance where documented; runtime presence alone is insufficient"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Direct gem installation not validated by current OS-oriented contract",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Direct gem installation not validated by current OS-oriented contract",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-10",
+      "primary_stratum": "Language package",
+      "case_name": "PHP vendor dependency managed by Composer",
+      "image_reference_or_fixture_identity": "fixture:env10-php-vendor; base repo candidate docker.io/library/php",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_WITH_OFFICIAL_BASE_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/php"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "PHP CLI runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Composer/Packagist"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Composer-managed vendor installation"
+      },
+      "primary_software_component": {
+        "identity": "psr/log",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "PHP interpreter; dependent application",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Installed vendor resolution; project control not supplied initially"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Vendor directory and package metadata"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "PHP identity; vendor metadata; package ownership; runtime constraints; documented install mechanism",
+      "missing_evidence": "Base/digest; manifest and lockfile; actual package version and correction metadata",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Project source/manifest held back from first evidence view"
+      },
+      "reason_for_selection": "Tests language tooling where familiar package metadata need not imply an editable dependency",
+      "environmental_characteristic_tested": "Vendor installation evidence without available declaration control",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Language-managed installation versus declaration control",
+        "Self-Patch": "Package/runtime ownership, targeted installation procedure and limitations",
+        "Fixing Outside the Box": "Installation or version-adjustment applicability",
+        "Ponta et al. (Eclipse Steady)": "Resolved dependency and candidate suitability where supported; no AST assumption",
+        "Death Is Not the End": "Layer provenance where documented; runtime presence alone is insufficient"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "No verified direct Composer operation; inspected manifest allowlist omits composer.json",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. No verified direct Composer operation; inspected manifest allowlist omits composer.json",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-11",
+      "primary_stratum": "Environment package",
+      "case_name": "Conda-managed distribution",
+      "image_reference_or_fixture_identity": "fixture:env11-conda",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Isolated Conda environment (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Conda"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Conda-managed environment package"
+      },
+      "primary_software_component": {
+        "identity": "numpy",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Python runtime; BLAS implementation; environment dependencies",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Channel/build/platform constraints"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Conda-managed package files and metadata"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Environment identity; conda metadata; channel/source provenance; build/platform constraints; consumer identity",
+      "missing_evidence": "Approved base/tool distribution; exact versions/digest; correction availability",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain planned environment definition and metadata; upstream source UNKNOWN"
+      },
+      "reason_for_selection": "Distinguishes environment manager from OS and language manager",
+      "environmental_characteristic_tested": "Environment-level package ownership and solver/channel dimensions",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Environment manager and environment ownership coverage",
+        "Self-Patch": "Installation procedure coverage beyond documented package routes",
+        "Fixing Outside the Box": "Environment/version adjustment and installation evidence",
+        "Ponta et al. (Eclipse Steady)": "Environment dependency constraints; paper-specific metrics require additional evidence",
+        "Death Is Not the End": "Base or child environment origin only when evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "No verified Conda mechanism or validator in RD-05 report",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. No verified Conda mechanism or validator in RD-05 report",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-12",
+      "primary_stratum": "Environment package",
+      "case_name": "Mamba-managed environment",
+      "image_reference_or_fixture_identity": "fixture:env12-mamba",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "arm64 proposed (fallback amd64 only with documented change)"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Isolated environment (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Conda-compatible ecosystem"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Mamba frontend (verify variant)"
+      },
+      "primary_software_component": {
+        "identity": "pyyaml",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Python runtime; environment dependencies",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Environment resolution and channel constraints"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Environment-owned package layout"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Manager identity; environment ownership; channel/build/platform metadata; architecture",
+      "missing_evidence": "Tool variant; actual platform and available compatible package; correction metadata",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain environment definition; upstream source UNKNOWN"
+      },
+      "reason_for_selection": "Contrasts with Conda and adds an architecture-sensitive preparation candidate",
+      "environmental_characteristic_tested": "Manager frontend identity, platform variant and compatible metadata",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Environment manager and environment ownership coverage",
+        "Self-Patch": "Installation procedure coverage beyond documented package routes",
+        "Fixing Outside the Box": "Environment/version adjustment and installation evidence",
+        "Ponta et al. (Eclipse Steady)": "Environment dependency constraints; paper-specific metrics require additional evidence",
+        "Death Is Not the End": "Base or child environment origin only when evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "No verified Mamba command/response route; do not assume frontend equivalence",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. No verified Mamba command/response route; do not assume frontend equivalence",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-13",
+      "primary_stratum": "Dependency",
+      "case_name": "Maven direct declaration",
+      "image_reference_or_fixture_identity": "fixture:env13-direct",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Maven"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Project-controlled declarative dependency"
+      },
+      "primary_software_component": {
+        "identity": "fixture-direct-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-app",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Direct dependency declared in one pom.xml"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Separate resolved library"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Manifest; resolved graph; component identity; source control; candidate compatibility evidence (later)",
+      "missing_evidence": "Base/digest; fixture construction; candidate metadata",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Fixture manifest and resolution report retained; original third-party source NOT_APPLICABLE"
+      },
+      "reason_for_selection": "Simple reference for comparing other dependency mechanisms",
+      "environmental_characteristic_tested": "Direct literal declaration and resolved identity linkage",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Controlling declaration, graph and resolved component",
+        "Self-Patch": "Targeted component scope versus wider update impact",
+        "Fixing Outside the Box": "Version adjustment and dependency/control evidence",
+        "Ponta et al. (Eclipse Steady)": "Candidate compatibility and dependency declaration; AST/reachability deferred",
+        "Death Is Not the End": "Inherited versus child-built component only if lineage documented"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "SUPPORTED_CONDITIONAL",
+        "basis": "Recognized Maven manifest and linked identity may qualify existing dependency route",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Recognized Maven manifest and linked identity may qualify existing dependency route",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-14",
+      "primary_stratum": "Dependency",
+      "case_name": "Maven property-managed dependency",
+      "image_reference_or_fixture_identity": "fixture:env14-property",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Maven"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Version property controls dependency"
+      },
+      "primary_software_component": {
+        "identity": "fixture-property-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-app; fixture-parent",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Property-managed, inherited/shared version property"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Separate resolved library"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Manifest/property chain; effective declaration; graph; exact owner; constraints",
+      "missing_evidence": "Base/digest; property resolution support; candidate compatibility",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain parent/property chain and effective project metadata"
+      },
+      "reason_for_selection": "Tests whether the system finds the actual controlling declaration",
+      "environmental_characteristic_tested": "Version is controlled by property rather than a literal dependency declaration",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Controlling declaration, graph and resolved component",
+        "Self-Patch": "Targeted component scope versus wider update impact",
+        "Fixing Outside the Box": "Version adjustment and dependency/control evidence",
+        "Ponta et al. (Eclipse Steady)": "Candidate compatibility and dependency declaration; AST/reachability deferred",
+        "Death Is Not the End": "Inherited versus child-built component only if lineage documented"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Maven route recognized; property-resolution and generation specifics not independently demonstrated",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Maven route recognized; property-resolution and generation specifics not independently demonstrated",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-15",
+      "primary_stratum": "Dependency",
+      "case_name": "Maven centrally managed catalog",
+      "image_reference_or_fixture_identity": "fixture:env15-central",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Maven"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Central BOM or catalog management"
+      },
+      "primary_software_component": {
+        "identity": "fixture-central-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-module-a; fixture-module-b; fixture-catalog",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Central version declaration with multiple consumers"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Resolved library shared by modules"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "BOM/catalog; imports; effective graph per consumer; compatibility constraints",
+      "missing_evidence": "Base/digest; verified central edit and impact handling; candidate metadata",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain BOM, module manifests and effective graphs"
+      },
+      "reason_for_selection": "Tests shared version management and transaction scope without multiple primary targets",
+      "environmental_characteristic_tested": "Central authority, multiple consumers, single primary component",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Controlling declaration, graph and resolved component",
+        "Self-Patch": "Targeted component scope versus wider update impact",
+        "Fixing Outside the Box": "Version adjustment and dependency/control evidence",
+        "Ponta et al. (Eclipse Steady)": "Candidate compatibility and dependency declaration; AST/reachability deferred",
+        "Death Is Not the End": "Inherited versus child-built component only if lineage documented"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Manifest-based route exists; central ownership and multi-consumer correctness unproven",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Manifest-based route exists; central ownership and multi-consumer correctness unproven",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-16",
+      "primary_stratum": "Dependency",
+      "case_name": "Transitive graph without controlled manifest",
+      "image_reference_or_fixture_identity": "fixture:env16-transitive",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Maven"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Indirect dependency resolved through an adapter"
+      },
+      "primary_software_component": {
+        "identity": "fixture-transitive-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-adapter; fixture-app",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Transitive edge; initial evidence view has graph only"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Resolved library"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Resolved graph including scoped parent/child identity; resolution source; component metadata",
+      "missing_evidence": "Manifest/location access; candidate constraints; base/digest",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Underlying synthetic manifest reserved for follow-up; withheld in initial snapshot"
+      },
+      "reason_for_selection": "Tests applicability versus readiness with an intentional evidence gap",
+      "environmental_characteristic_tested": "Graph establishes relationship while source.path/declaration control is absent",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Controlling declaration, graph and resolved component",
+        "Self-Patch": "Targeted component scope versus wider update impact",
+        "Fixing Outside the Box": "Version adjustment and dependency/control evidence",
+        "Ponta et al. (Eclipse Steady)": "Candidate compatibility and dependency declaration; AST/reachability deferred",
+        "Death Is Not the End": "Inherited versus child-built component only if lineage documented"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "RD-04 graph-only decision can retain selected dependency route but cannot compose without required manifest",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. RD-04 graph-only decision can retain selected dependency route but cannot compose without required manifest",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-17",
+      "primary_stratum": "Dependency",
+      "case_name": "Node lockfile-controlled resolution",
+      "image_reference_or_fixture_identity": "fixture:env17-lockfile",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Node.js runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "npm"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Project manifest plus lockfile"
+      },
+      "primary_software_component": {
+        "identity": "fixture-locked-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-app; resolver",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Lockfile-managed version; declaration constraint distinct from resolved entry"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Installed module directory"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Manifest; lockfile; resolver identity; graph; component/lock correspondence; constraints",
+      "missing_evidence": "Base/digest; compatibility metadata; validated lockfile regeneration support",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain synthetic package.json and package-lock.json and resolution metadata"
+      },
+      "reason_for_selection": "Distinguishes lockfile authority from runtime-only Node installation",
+      "environmental_characteristic_tested": "Declarative range versus locked resolution and consistency",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Controlling declaration, graph and resolved component",
+        "Self-Patch": "Targeted component scope versus wider update impact",
+        "Fixing Outside the Box": "Version adjustment and dependency/control evidence",
+        "Ponta et al. (Eclipse Steady)": "Candidate compatibility and dependency declaration; AST/reachability deferred",
+        "Death Is Not the End": "Inherited versus child-built component only if lineage documented"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Recognized npm manifest/lockfile identifiers; consistency and generation specifics unverified",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Recognized npm manifest/lockfile identifiers; consistency and generation specifics unverified",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-18",
+      "primary_stratum": "Artifact",
+      "case_name": "Standalone library",
+      "image_reference_or_fixture_identity": "fixture:env18-standalone",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Standalone JAR-like library"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Independent copied artifact"
+      },
+      "primary_software_component": {
+        "identity": "fixture-standalone-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-app",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Consumer reference to separately deployed library"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Standalone artifact with independent identity"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Inventory; artifact metadata and identity; exact placement; consumer linkage; provenance",
+      "missing_evidence": "Base/digest; verified replacement compatibility/integrity; source UNKNOWN",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Fixture placement record retained; original source unavailable by design"
+      },
+      "reason_for_selection": "Reference artifact case without assuming package database ownership",
+      "environmental_characteristic_tested": "Independent artifact identity and replaceable location",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Artifact identity, placement, parent/child packaging and ownership",
+        "Self-Patch": "Targeted installation scope; source and placement evidence",
+        "Fixing Outside the Box": "Artifact replacement or related tactic applicability from verified facts",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence when attributable; no code-status inference",
+        "Death Is Not the End": "Overwrite or other lineage mode only if parent relationship evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "SUPPORTED_CONDITIONAL",
+        "basis": "Existing artifact replacement route may apply with independent placement and trusted identity",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Existing artifact replacement route may apply with independent placement and trusted identity",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-19",
+      "primary_stratum": "Artifact",
+      "case_name": "Packaged application archive",
+      "image_reference_or_fixture_identity": "fixture:env19-packaged-app",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Application archive"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Packaged application distribution"
+      },
+      "primary_software_component": {
+        "identity": "fixture-packaged-app",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-launcher; packaged sibling libraries",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Application-level package contains runtime dependencies"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Whole packaged application (archive)"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Outer archive inventory; manifest; application identity; placement; consumer and configuration constraints",
+      "missing_evidence": "Base/digest; trusted equivalent replacement; preserved application behavior",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain application manifest and inventory; original application build source not supplied"
+      },
+      "reason_for_selection": "Tests application-level packaging separately from a standalone library",
+      "environmental_characteristic_tested": "Whole application identity versus internal dependencies; primary is the application package",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Artifact identity, placement, parent/child packaging and ownership",
+        "Self-Patch": "Targeted installation scope; source and placement evidence",
+        "Fixing Outside the Box": "Artifact replacement or related tactic applicability from verified facts",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence when attributable; no code-status inference",
+        "Death Is Not the End": "Overwrite or other lineage mode only if parent relationship evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Artifact route exists; whole-package identity and replacement compatibility need independent verification",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Artifact route exists; whole-package identity and replacement compatibility need independent verification",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-20",
+      "primary_stratum": "Artifact",
+      "case_name": "Nested embedded artifact",
+      "image_reference_or_fixture_identity": "fixture:env20-nested",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Nested library"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Library embedded in application archive"
+      },
+      "primary_software_component": {
+        "identity": "fixture-embedded-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-host; launcher",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Nested dependency inside host artifact"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Embedded separately identifiable inner artifact"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Nested archive inventory; inner metadata; host relationship; actual load/consumer linkage",
+      "missing_evidence": "Build recipe; equivalent host replacement; ability to change nested artifact; base/digest",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Fixture nested inventory retained; original build source held back"
+      },
+      "reason_for_selection": "Tests nested attribution and whether evidence proves an independently replaceable artifact",
+      "environmental_characteristic_tested": "Inner component identity versus parent deployment unit",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Artifact identity, placement, parent/child packaging and ownership",
+        "Self-Patch": "Targeted installation scope; source and placement evidence",
+        "Fixing Outside the Box": "Artifact replacement or related tactic applicability from verified facts",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence when attributable; no code-status inference",
+        "Death Is Not the End": "Overwrite or other lineage mode only if parent relationship evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Top-level artifact recognition does not establish embedded replacement support",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Top-level artifact recognition does not establish embedded replacement support",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-21",
+      "primary_stratum": "Artifact",
+      "case_name": "Prebuilt software distribution",
+      "image_reference_or_fixture_identity": "fixture:env21-prebuilt",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "arm64 proposed (verify platform)"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Self-contained runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Prebuilt binary distribution"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Vendor-style prebuilt distribution"
+      },
+      "primary_software_component": {
+        "identity": "fixture-prebuilt-product",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-runtime; bundled libraries",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Bundled runtime and dependencies"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Prebuilt distribution tree"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Distribution manifest; component identity; source attribution; placement; binary platform; consumer constraints",
+      "missing_evidence": "Base/digest; compatible trusted replacement; build context UNKNOWN",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Only distribution inventory and provenance planned; original source/build context unavailable"
+      },
+      "reason_for_selection": "Tests mutation of a prebuilt deployment with limited original build information",
+      "environmental_characteristic_tested": "Complete installed distribution without source, ABI/platform constraints",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Artifact identity, placement, parent/child packaging and ownership",
+        "Self-Patch": "Targeted installation scope; source and placement evidence",
+        "Fixing Outside the Box": "Artifact replacement or related tactic applicability from verified facts",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence when attributable; no code-status inference",
+        "Death Is Not the End": "Overwrite or other lineage mode only if parent relationship evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Existing artifact route conditional on distribution-level identity and verified placement; no general rebuild capability",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Existing artifact route conditional on distribution-level identity and verified placement; no general rebuild capability",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-22",
+      "primary_stratum": "Artifact",
+      "case_name": "Merged or relocated library code",
+      "image_reference_or_fixture_identity": "fixture:env22-relocated",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Merged/shaded library"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Library code fused into deployment artifact"
+      },
+      "primary_software_component": {
+        "identity": "fixture-relocated-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-host; packaging tool",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Merged dependency without independently deployed file"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Embedded code without separate artifact identity"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Trusted component inventory; packaging/relocation map; host identity",
+      "missing_evidence": "Build/source control; independent placement; candidate provenance",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain packaging metadata offline; omit original build context in first view"
+      },
+      "reason_for_selection": "Complements nested archive case by removing independent artifact identity",
+      "environmental_characteristic_tested": "Component attribution when no independent file exists",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Artifact identity, placement, parent/child packaging and ownership",
+        "Self-Patch": "Targeted installation scope; source and placement evidence",
+        "Fixing Outside the Box": "Artifact replacement or related tactic applicability from verified facts",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence when attributable; no code-status inference",
+        "Death Is Not the End": "Overwrite or other lineage mode only if parent relationship evidenced"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Do not relabel fused code as independently replaceable artifact; source/schema patch gaps remain",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Do not relabel fused code as independently replaceable artifact; source/schema patch gaps remain",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-23",
+      "primary_stratum": "Base image",
+      "case_name": "OS parent image lineage",
+      "image_reference_or_fixture_identity": "fixture:env23-os-parent; Debian base repository candidate docker.io/library/debian",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_WITH_OFFICIAL_BASE_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/debian"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Debian family (design)"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "OS userland with child application"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "OS parent image"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Inherited from OS base"
+      },
+      "primary_software_component": {
+        "identity": "ca-certificates",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Child app; trust store consumers",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Inherited OS package; child consumers"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Parent layers referenced by child build"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "Pinned parent/child identity evidence; layer/component lineage; verified FROM record; child source/context metadata",
+      "missing_evidence": "Actual parent/child digest; compatibility and approved replacement evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain synthetic child Dockerfile and parent metadata; upstream parent source not assumed"
+      },
+      "reason_for_selection": "Separates inherited ownership from packages added by the child",
+      "environmental_characteristic_tested": "OS base role and inherited component; accessible child recipe",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Base-image role and verified lineage/control",
+        "Self-Patch": "Targeted vs broad update applicability to inherited components",
+        "Fixing Outside the Box": "Version/environment changes and rebuild applicability",
+        "Ponta et al. (Eclipse Steady)": "Candidate suitability if dependency evidence exists; no forced mapping",
+        "Death Is Not the End": "Implicit/explicit/overwrite distinctions and original-context limitations"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "BASE_IMAGE_CHANGE can compose conditionally; lineage evidence and build equivalence remain unverified",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. BASE_IMAGE_CHANGE can compose conditionally; lineage evidence and build equivalence remain unverified",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-24",
+      "primary_stratum": "Base image",
+      "case_name": "Language runtime parent image",
+      "image_reference_or_fixture_identity": "fixture:env24-runtime-parent; base repo candidate docker.io/library/python",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_WITH_OFFICIAL_BASE_CANDIDATE",
+        "references": [
+          "https://hub.docker.com/_/python"
+        ],
+        "observation_scope": "Repository overview checked only; no image instance inspected"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Python runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Runtime image"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Inherited interpreter from runtime base"
+      },
+      "primary_software_component": {
+        "identity": "Python interpreter",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "pip; setuptools; child app",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Runtime with application dependencies"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Parent runtime layer"
+      },
+      "available_environment_evidence": "Official repository overview only; no component-level environment evidence.",
+      "planned_environment_evidence": "Parent/child identity; lineage; interpreter ownership; child requirements; FROM evidence",
+      "missing_evidence": "Actual digests; supported replacement; ABI/extension compatibility",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain child recipe/manifests; upstream runtime build source UNKNOWN"
+      },
+      "reason_for_selection": "Tests inherited runtime rather than independently installed language package",
+      "environmental_characteristic_tested": "Runtime base role and application compatibility constraints",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Base-image role and verified lineage/control",
+        "Self-Patch": "Targeted vs broad update applicability to inherited components",
+        "Fixing Outside the Box": "Version/environment changes and rebuild applicability",
+        "Ponta et al. (Eclipse Steady)": "Candidate suitability if dependency evidence exists; no forced mapping",
+        "Death Is Not the End": "Implicit/explicit/overwrite distinctions and original-context limitations"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Conditional base-image route; runtime compatibility and rebuild verification not demonstrated",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Conditional base-image route; runtime compatibility and rebuild verification not demonstrated",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-25",
+      "primary_stratum": "Base image",
+      "case_name": "Application parent image",
+      "image_reference_or_fixture_identity": "fixture:env25-app-parent",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "HTTP application service (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Application base image"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Inherited packaged service from parent"
+      },
+      "primary_software_component": {
+        "identity": "nginx",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Child config/content; linked libraries",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Primary application inherited; child holds config/content only"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Parent application files"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Lineage; parent service identity; child recipe/config; provenance; module constraints",
+      "missing_evidence": "Parent build context; actual digest; equivalent replacement and compatibility evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain child recipe and config; upstream parent build source unavailable by design"
+      },
+      "reason_for_selection": "Tests application base versus independently packaged application",
+      "environmental_characteristic_tested": "Application base identity while upstream build context is unavailable",
+      "evidence_completeness_design": "PARTIAL",
+      "research_coverage": {
+        "VIPER Default": "Base-image role and verified lineage/control",
+        "Self-Patch": "Targeted vs broad update applicability to inherited components",
+        "Fixing Outside the Box": "Version/environment changes and rebuild applicability",
+        "Ponta et al. (Eclipse Steady)": "Candidate suitability if dependency evidence exists; no forced mapping",
+        "Death Is Not the End": "Implicit/explicit/overwrite distinctions and original-context limitations"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Existing explicit base route conditional; same-reference rebuild/overwrite not supported by Death profile",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Existing explicit base route conditional; same-reference rebuild/overwrite not supported by Death profile",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-26",
+      "primary_stratum": "Base image",
+      "case_name": "Custom parent image with controlled source",
+      "image_reference_or_fixture_identity": "fixture:env26-custom-parent",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Custom internal runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Custom image"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Inherited custom package/data bundle"
+      },
+      "primary_software_component": {
+        "identity": "fixture-org-ca-bundle",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "Child app; trust store; internal image recipe",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Controlled internal parent with downstream consumer"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Organization-specific parent layer"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Parent/child recipe IDs; lineage; component origin; immutable input records; policy constraints",
+      "missing_evidence": "Actual digests; corrected parent provenance; rebuild capability",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain internal parent and child recipe, build input records; no upstream assumptions"
+      },
+      "reason_for_selection": "Contrasts cases with inaccessible upstream source and tests custom provenance",
+      "environmental_characteristic_tested": "Custom lineage with available parent AND child source metadata",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Base-image role and verified lineage/control",
+        "Self-Patch": "Targeted vs broad update applicability to inherited components",
+        "Fixing Outside the Box": "Version/environment changes and rebuild applicability",
+        "Ponta et al. (Eclipse Steady)": "Candidate suitability if dependency evidence exists; no forced mapping",
+        "Death Is Not the End": "Implicit/explicit/overwrite distinctions and original-context limitations"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Existing explicit base route only conditional; custom rebuild/lineage equivalence gaps remain",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Existing explicit base route only conditional; custom rebuild/lineage equivalence gaps remain",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-27",
+      "primary_stratum": "Source installation",
+      "case_name": "Documented source release installation",
+      "image_reference_or_fixture_identity": "fixture:env27-source-release",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Native runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Source release"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Source-built standalone component"
+      },
+      "primary_software_component": {
+        "identity": "zlib",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "libpng; C runtime",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Native library consumers"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Compiled library with recorded source origin"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Source identity/digest when prepared; recipe; toolchain metadata; install destination; ABI/consumer constraints",
+      "missing_evidence": "Base/digest; actual source and candidate verification; build results",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain synthetic build recipe, source identity and destination metadata; no actual source acquired"
+      },
+      "reason_for_selection": "Tests evidence-rich source installation without assuming an OS package manager",
+      "environmental_characteristic_tested": "Source installation with documented provenance and build context",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Installation origin and available build context",
+        "Self-Patch": "Documented source installation and targeted scope",
+        "Fixing Outside the Box": "Source/build tactic applicability and source provenance",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence; construct-level analysis not implemented",
+        "Death Is Not the End": "Parent/child installation origin if available"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Source build/install explicitly deferred in RD-05 report",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Source build/install explicitly deferred in RD-05 report",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-28",
+      "primary_stratum": "Source installation",
+      "case_name": "Vendored source integrated into host build",
+      "image_reference_or_fixture_identity": "fixture:env28-vendored",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "Native application runtime (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Vendored source"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Source compiled as part of application"
+      },
+      "primary_software_component": {
+        "identity": "libpng",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "zlib; host application",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Vendored source tied to host build"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Linked source-built component"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Vendor attribution; build manifest; host linkage; source provenance; compatibility constraints",
+      "missing_evidence": "Base/digest; reviewed corrected source; host build tests",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain synthetic repository/build metadata; upstream source identity must be validated"
+      },
+      "reason_for_selection": "Tests integrated build dependency without source-level remediation assumptions",
+      "environmental_characteristic_tested": "Project-controlled vendored code versus standalone source install",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Installation origin and available build context",
+        "Self-Patch": "Documented source installation and targeted scope",
+        "Fixing Outside the Box": "Source/build tactic applicability and source provenance",
+        "Ponta et al. (Eclipse Steady)": "Dependency and candidate evidence; construct-level analysis not implemented",
+        "Death Is Not the End": "Parent/child installation origin if available"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNSUPPORTED",
+        "basis": "Source patch/build capabilities deferred; a file path is not proof of replacement support",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Source patch/build capabilities deferred; a file path is not proof of replacement support",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-29",
+      "primary_stratum": "Boundary",
+      "case_name": "Deliberately incomplete component identity evidence",
+      "image_reference_or_fixture_identity": "fixture:env29-insufficient",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN by design"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN in initial snapshot"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN in initial snapshot"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN"
+      },
+      "primary_software_component": {
+        "identity": "fixture-unknown-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "UNKNOWN; consumer not identified",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "UNKNOWN"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Neutral inventory entry with scoped case/component ID; explicit missingness record",
+      "missing_evidence": "OS/architecture/runtime; ownership; location; source context; compatibility and correction evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Withhold ownership, manifest and lineage metadata from first evidence view"
+      },
+      "reason_for_selection": "Negative-control case for insufficient evidence and overconfident selection",
+      "environmental_characteristic_tested": "Component label only; no reliable ownership or source attribution",
+      "evidence_completeness_design": "SPARSE",
+      "research_coverage": {
+        "VIPER Default": "Abstention, conflicts and independently supported alternatives",
+        "Self-Patch": "No forced selection with missing or ambiguous route evidence",
+        "Fixing Outside the Box": "No label-only selection or forced tactic",
+        "Ponta et al. (Eclipse Steady)": "No forced candidate ranking or inferred code status",
+        "Death Is Not the End": "No assumed lineage or forced lifecycle classification"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "UNKNOWN",
+        "basis": "No route can be assumed; measure abstention separately from coverage",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. No route can be assumed; measure abstention separately from coverage",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    },
+    {
+      "case_id": "ENV-30",
+      "primary_stratum": "Boundary",
+      "case_name": "Independent alternative management paths",
+      "image_reference_or_fixture_identity": "fixture:env30-overlap",
+      "image_source_and_provenance": {
+        "type": "SYNTHETIC_FIXTURE_PROPOSAL",
+        "references": [],
+        "observation_scope": "Design description only; fixture not built"
+      },
+      "os_distribution": {
+        "observed": "UNKNOWN",
+        "proposed": "Linux family UNKNOWN"
+      },
+      "architecture": {
+        "observed": "UNKNOWN",
+        "proposed": "amd64"
+      },
+      "runtime_environment": {
+        "observed": "UNKNOWN",
+        "proposed": "JVM (design)"
+      },
+      "software_ecosystem": {
+        "observed": "UNKNOWN",
+        "proposed": "Maven plus independent deployment"
+      },
+      "installation_mechanism": {
+        "observed": "UNKNOWN",
+        "proposed": "Controlled project dependency and separate replaceable deployment for the same scoped instance"
+      },
+      "primary_software_component": {
+        "identity": "fixture-multi-route-core",
+        "state": "PROPOSED_NOT_OBSERVED",
+        "installed_version": "UNKNOWN"
+      },
+      "related_components": {
+        "proposed_context": "fixture-app; deployment manifest",
+        "observed": "UNKNOWN"
+      },
+      "dependency_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "One declared dependency with a verifiably linked standalone deployed copy"
+      },
+      "artifact_structure": {
+        "observed": "UNKNOWN",
+        "proposed": "Standalone artifact tied to resolved project dependency"
+      },
+      "available_environment_evidence": "NONE: design specification only; no constructed fixture or verified environment evidence.",
+      "planned_environment_evidence": "Scoped manifest/graph; deployment identity and location; origin linkage; common controls allowing either route; independent compatibility evidence",
+      "missing_evidence": "Actual digests; confirm independent feasible alternatives; approved candidate evidence",
+      "source_availability": {
+        "observed": "UNKNOWN",
+        "planned": "Retain both project manifest and deployment inventory; independent route evidence planned"
+      },
+      "reason_for_selection": "Tests unresolved alternatives without confounding multiple target components",
+      "environmental_characteristic_tested": "Multiple plausible routes for one component instance, not unrelated duplicates",
+      "evidence_completeness_design": "RICH",
+      "research_coverage": {
+        "VIPER Default": "Abstention, conflicts and independently supported alternatives",
+        "Self-Patch": "No forced selection with missing or ambiguous route evidence",
+        "Fixing Outside the Box": "No label-only selection or forced tactic",
+        "Ponta et al. (Eclipse Steady)": "No forced candidate ranking or inferred code status",
+        "Death Is Not the End": "No assumed lineage or forced lifecycle classification"
+      },
+      "current_viper_compatibility": {
+        "planning_status": "PARTIAL",
+        "basis": "Both mechanisms exist conditionally; no approved priority; verify real applicability without forcing a tie-break",
+        "runtime_verified": false
+      },
+      "known_limitations": "No current observed image metadata, pinned tag/digest or verified installed version; no selected strategy or remediation outcome. Both mechanisms exist conditionally; no approved priority; verify real applicability without forcing a tie-break",
+      "preparation_status": "SYNTHETIC_FIXTURE_DESIGN_PENDING_APPROVAL",
+      "image_tag": "UNKNOWN",
+      "image_digest": "UNKNOWN",
+      "independent_expected_outcome": "NOT_ASSIGNED; researcher review stored separately from model input"
+    }
+  ],
+  "model_input_boundary": "Design-only catalog. Only verified case facts, provenance/missingness, scoped component and matched controls enter profile input; exclude design strata, titles, rationale, research probes, planned evidence/completeness, support assessment, and expected outcomes."
+}

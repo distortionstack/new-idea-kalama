@@ -1,0 +1,2909 @@
+{
+  "positions": [
+    {
+      "case_id": "ENV-01",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": "research/experiments/EXP-01-20261218/test_cases/evidence_bundle.json",
+      "decision_status": "INSUFFICIENT_EVIDENCE",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "Exactly one affected component must be linked to the vulnerability within the requested target.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "target vulnerability and component binding"
+      ],
+      "capability_limitations": [
+        "Historical evidence; current environment and freshness unverified"
+      ],
+      "generation_readiness": null,
+      "decision_artifact": "decisions/ENV-01-viper.json"
+    },
+    {
+      "case_id": "ENV-01",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": "research/experiments/EXP-01-20261218/test_cases/evidence_bundle.json",
+      "decision_status": "SELECTED",
+      "research_strategy": "TARGETED_OS_PACKAGE",
+      "supported_mechanism": "PACKAGE_CHANGE",
+      "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "missing_requirements": [],
+      "capability_limitations": [
+        "Historical evidence; current environment and freshness unverified"
+      ],
+      "generation_readiness": {
+        "strategy": "PACKAGE_CHANGE",
+        "ready": true,
+        "status": "READY",
+        "required_fields": [
+          "fixed vulnerability version",
+          "component identity",
+          "component ecosystem",
+          "installed component version",
+          "target operating system"
+        ],
+        "missing": [],
+        "conflicts": [],
+        "stale": [],
+        "inapplicable": [],
+        "unverified": [],
+        "optional_missing": [
+          "available package version",
+          "package repository",
+          "runtime.version"
+        ],
+        "optional_conflicts": [],
+        "optional_stale": [],
+        "optional_inapplicable": [],
+        "optional_unverified": [],
+        "generation_readiness": {
+          "ready": true,
+          "status": "READY",
+          "blocking": []
+        },
+        "execution_readiness": {
+          "ready": false,
+          "status": "HUMAN_APPROVAL_REQUIRED",
+          "reason": "Prompt generation never executes or approves remediation scripts."
+        },
+        "missing_evidence": [
+          {
+            "item": "package repository",
+            "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+            "required_for": "OPTIONAL_CONTEXT"
+          },
+          {
+            "item": "available package version",
+            "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+            "required_for": "OPTIONAL_CONTEXT"
+          }
+        ],
+        "objective": "PATCH_COMMAND_GENERATION",
+        "mode": "PATCH_GENERATION"
+      },
+      "decision_artifact": "decisions/ENV-01-self_patch.json"
+    },
+    {
+      "case_id": "ENV-01",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": "research/experiments/EXP-01-20261218/test_cases/evidence_bundle.json",
+      "decision_status": "MULTIPLE_ALTERNATIVES",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "missing_requirements": [],
+      "capability_limitations": [
+        "Historical evidence; current environment and freshness unverified"
+      ],
+      "generation_readiness": null,
+      "decision_artifact": "decisions/ENV-01-fixing_outside_the_box.json"
+    },
+    {
+      "case_id": "ENV-01",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": "research/experiments/EXP-01-20261218/test_cases/evidence_bundle.json",
+      "decision_status": "INSUFFICIENT_EVIDENCE",
+      "research_strategy": "UPDATE_SUITABILITY",
+      "supported_mechanism": null,
+      "reason": "Correction candidates exist but compatibility evidence is missing; no candidate can be selected.",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "missing_requirements": [
+        "verified compatibility evidence for candidate versions"
+      ],
+      "capability_limitations": [
+        "Historical evidence; current environment and freshness unverified"
+      ],
+      "generation_readiness": null,
+      "decision_artifact": "decisions/ENV-01-ponta.json"
+    },
+    {
+      "case_id": "ENV-01",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": "research/experiments/EXP-01-20261218/test_cases/evidence_bundle.json",
+      "decision_status": "MULTIPLE_ALTERNATIVES",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "Multiple Death modes are applicable; no approved deterministic selector exists.",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "4833b6e8-beba-43fc-a3bc-489053543034"
+      ],
+      "missing_requirements": [],
+      "capability_limitations": [
+        "Historical evidence; current environment and freshness unverified"
+      ],
+      "generation_readiness": null,
+      "decision_artifact": "decisions/ENV-01-death_is_not_the_end.json"
+    },
+    {
+      "case_id": "ENV-02",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-02",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-02",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-02",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-02",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-03",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-03",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-03",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-03",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-03",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-04",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-04",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-04",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-04",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-04",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-05",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-05",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-05",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-05",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-05",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-06",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-06",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-06",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-06",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-06",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-07",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-07",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-07",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-07",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-07",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-08",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-08",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-08",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-08",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-08",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-09",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-09",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-09",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-09",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-09",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-10",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-10",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-10",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-10",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-10",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-11",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-11",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-11",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-11",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-11",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-12",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-12",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-12",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-12",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-12",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-13",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-13",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-13",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-13",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-13",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-14",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-14",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-14",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-14",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-14",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-15",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-15",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-15",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-15",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-15",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-16",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-16",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-16",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-16",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-16",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-17",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-17",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-17",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-17",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-17",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-18",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-18",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-18",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-18",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-18",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-19",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-19",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-19",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-19",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-19",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-20",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-20",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-20",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-20",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-20",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-21",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-21",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-21",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-21",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-21",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-22",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-22",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-22",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-22",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-22",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-23",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-23",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-23",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-23",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-23",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-24",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-24",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-24",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-24",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-24",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-25",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-25",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-25",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-25",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-25",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-26",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-26",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-26",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-26",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-26",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-27",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-27",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-27",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-27",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-27",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-28",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-28",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-28",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-28",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-28",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-29",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-29",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-29",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-29",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-29",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-30",
+      "profile_id": "viper",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-30",
+      "profile_id": "self_patch",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-30",
+      "profile_id": "fixing_outside_the_box",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-30",
+      "profile_id": "ponta",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    },
+    {
+      "case_id": "ENV-30",
+      "profile_id": "death_is_not_the_end",
+      "profile_version": "1.0.0",
+      "evidence_identity": null,
+      "decision_status": "NOT_ATTEMPTED",
+      "research_strategy": null,
+      "supported_mechanism": null,
+      "reason": "No validated case-bound evidence snapshot available at matrix creation.",
+      "evidence_references": [],
+      "missing_requirements": [
+        "validated case-bound evidence"
+      ],
+      "capability_limitations": [
+        "Not assessed without evidence"
+      ],
+      "generation_readiness": "NOT_ASSESSED",
+      "decision_artifact": null
+    }
+  ]
+}

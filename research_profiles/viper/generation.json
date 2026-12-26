@@ -1,0 +1,579 @@
+{
+  "schema": "kalama.profile-generation-config/v2",
+  "profile_id": "viper",
+  "version": "2",
+  "strategies": {
+    "PACKAGE_CHANGE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Remediate the verified affected system-managed package using a candidate supported by evidence.",
+        "strategy_basis": "VIPER_EXTENSION: approved PACKAGE_CHANGE definition; not derived from other papers.",
+        "prompt_sections": {
+          "instructions": [
+            "Address only the bound affected package and CVE.",
+            "Use a candidate only when its identity, correction, availability, target binding, and required compatibility facts are independently supported.",
+            "Keep execution prerequisites separate from package ownership and strategy selection.",
+            "A repository metadata URL or Packages index is not a .deb download; use apt with an evidenced archive source, or require a separately verified package-file URL and digest before proposing dpkg -i.",
+            "EOL_REPOSITORY_PLAN: For PACKAGE_CHANGE on an end-of-life Debian or Ubuntu target, if evidence identifies the official archive and the selected package version, repair the archive source before the package install. If archive signatures are expired or unavailable and the user explicitly authorized an isolated test, use apt-get -o Acquire::Check-Valid-Until=false -o Acquire::AllowInsecureRepositories=true update and apt-get --allow-unauthenticated install only for that package and version; disclose that package authenticity was not verified. If the archive source or selected version is not evidenced, return INFORMATION_REQUIRED."
+          ],
+          "required_evidence": [
+            "verified vulnerability and affected component identity",
+            "target OS and installed version",
+            "verified correcting candidate and its source",
+            "availability/transaction evidence when proposing repository-backed operations"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer apt/APK/repository/transaction availability from dpkg, package identity, or fixed_version.",
+            "Do not infer candidate correction from availability alone."
+          ],
+          "safety_boundaries": [
+            "Do not execute installation, upgrade, or image rebuild.",
+            "Do not claim remediation success before validation."
+          ],
+          "validation_expectations": [
+            "Tie every proposed operation to evidence and state unresolved prerequisites."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "Selected directly by profile_id and research_strategy_id; execution mechanism is not a selector."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Approved VIPER project definition",
+            "url": "research_profiles/viper/references.md; research/research_profiles_rd01/sa_revision_20261220/viper_decision_table.md",
+            "location": "VIPER_EXTENSION; approved project baseline, not external-paper taxonomy"
+          }
+        ],
+        "limitations": [
+          "Exact prompt prose and readiness are not runtime-selected by this new definition field yet."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.fixed_version",
+              "fixed vulnerability version"
+            ],
+            [
+              "component.name",
+              "component identity"
+            ],
+            [
+              "component.ecosystem",
+              "component ecosystem"
+            ],
+            [
+              "component.version",
+              "installed component version"
+            ],
+            [
+              "target.os.name",
+              "target operating system"
+            ]
+          ],
+          "optional": [
+            [
+              "package.manager",
+              "package manager"
+            ],
+            [
+              "package.repository",
+              "package repository"
+            ],
+            [
+              "package.available_version",
+              "available package version"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH"
+          ],
+          "allowed_execution_contexts": [
+            "TARGET_CONTAINER"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "OS_PACKAGE",
+              "PACKAGE",
+              "INSTALLED"
+            ],
+            "allowed_sources": [
+              "PACKAGE_REPOSITORY",
+              "VENDOR_REPOSITORY"
+            ],
+            "required_fields": [
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "fix_strategy",
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "vulnerability",
+            "component",
+            "target",
+            "package_manager"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm)\\b.*\\b(?:install|upgrade|update)\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\b(?:dpkg-query\\s+-W|dpkg\\s+-s|rpm\\s+-q|apk\\s+info|apt-cache\\s+policy)\\b"
+              ]
+            ],
+            "direct": [
+              "\\b(?:apt(?:-get)?|apk|dnf|yum|rpm|zypper)\\b[^\\n]*(?:install|upgrade)\\b"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    },
+    "DEPENDENCY_CHANGE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Change a project-controlled direct or transitive dependency when evidence establishes that control path.",
+        "strategy_basis": "VIPER_EXTENSION: approved VIPER dependency strategy.",
+        "prompt_sections": {
+          "instructions": [
+            "Target the bound vulnerable dependency and its project-controlled declaration or lock context.",
+            "Use an evidence-backed corrected candidate and preserve dependency constraints.",
+            "Require build/test validation only when the supplied environment supports it."
+          ],
+          "required_evidence": [
+            "vulnerability and component identity",
+            "manifest/source path or dependency graph bound to affected component",
+            "verified correction candidate and compatibility context"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer a manifest, transitive path, candidate compatibility, or package manager from a component PURL."
+          ],
+          "safety_boundaries": [
+            "Do not modify unrelated dependencies or claim tests/build tools exist without evidence."
+          ],
+          "validation_expectations": [
+            "Explain binding to manifest/graph and list unavailable validation evidence."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "Selected directly by profile_id and research_strategy_id; execution mechanism is not a selector."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Approved VIPER project definition",
+            "url": "research_profiles/viper/references.md; research/research_profiles_rd01/sa_revision_20261220/viper_decision_table.md",
+            "location": "VIPER_EXTENSION; approved project baseline, not external-paper taxonomy"
+          }
+        ],
+        "limitations": [
+          "Exact prompt prose and readiness are not runtime-selected by this new definition field yet."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.fixed_version",
+              "fixed vulnerability version"
+            ],
+            [
+              "component.name",
+              "component identity"
+            ],
+            [
+              "component.ecosystem",
+              "component ecosystem"
+            ],
+            [
+              "component.version",
+              "installed component version"
+            ],
+            [
+              "component.purl",
+              "component package identity"
+            ],
+            [
+              "source.path",
+              "source or manifest location"
+            ]
+          ],
+          "optional": [
+            [
+              "dependency.graph",
+              "dependency graph"
+            ],
+            [
+              "dependency.constraint",
+              "dependency constraints"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "MAVEN_PROJECT",
+            "TARGET_IMAGE_BUILD",
+            "BUILD_CONTEXT"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "SOURCE_MANIFEST",
+              "DEPENDENCY"
+            ],
+            "allowed_sources": [
+              "MAVEN_REGISTRY",
+              "PACKAGE_REPOSITORY",
+              "VENDOR_REPOSITORY"
+            ],
+            "required_fields": [
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "fix_strategy",
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "vulnerability",
+            "component",
+            "manifest",
+            "dependency constraints"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\b(?:sed|python3?|perl)\\b.*\\b(?:pom\\.xml|package\\.json|requirements\\.txt|lock)\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\b(?:mvn|npm|pip)\\b.*\\b(?:resolve|install)\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\b(?:mvn|npm|pip)\\b.*\\b(?:tree|verify|test|check)\\b"
+              ]
+            ],
+            "direct": [
+              "\\b(?:sed|python3?|perl|xmlstarlet|npm|yarn|mvn)\\b[^\\n]*(?:pom\\.xml|package\\.json|requirements\\.txt|lock|versions:set|install|add)",
+              "\\b(?:mvn|npm|pip|yarn|gradle)\\b[^\\n]*(?:resolve|install|build|package|compile)\\b"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    },
+    "ARTIFACT_REPLACEMENT": {
+      "profile_strategy_prompt_definition": {
+        "status": "INCOMPLETE",
+        "objective": "Replace an identified vulnerable artifact with a verified, appropriate replacement.",
+        "strategy_basis": "VIPER_EXTENSION: approved VIPER artifact strategy.",
+        "prompt_sections": {
+          "instructions": [
+            "Only describe replacement when artifact identity and target instance are bound and replacement provenance is verified."
+          ],
+          "required_evidence": [
+            "affected artifact identity and instance",
+            "verified replacement identity, provenance, and applicability evidence"
+          ],
+          "unsupported_assumptions": [
+            "Do not infer artifact provenance or target binding from a filename, URL, or digest alone."
+          ],
+          "safety_boundaries": [
+            "No replacement operation is authorized by prompt generation."
+          ],
+          "validation_expectations": [
+            "Require evidence references for source artifact and replacement; report missing binding."
+          ],
+          "response_contract": {
+            "status": "REVIEW_REQUIRED_BEFORE_RUNTIME_USE",
+            "existing_candidate": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "The existing contract is recorded for compatibility review; this definition does not authorize reusing it if its semantics do not fit the strategy."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Approved VIPER project definition",
+            "url": "research_profiles/viper/references.md; research/research_profiles_rd01/sa_revision_20261220/viper_decision_table.md",
+            "location": "VIPER_EXTENSION; approved project baseline, not external-paper taxonomy"
+          }
+        ],
+        "limitations": [
+          "The approved project materials do not define a sufficiently complete strategy-specific replacement procedure or readiness contract."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "NOT_YET_ADJUDICATED"
+        },
+        "implementation_status": "IMPLEMENTATION_READY"
+      },
+      "generation": {
+        "status": "INCOMPLETE",
+        "reason": "A prompt contract for exact file/artifact replacement is not validated; package-oriented candidate fields do not establish file ownership, replacement provenance, or safe placement.",
+        "readiness": {
+          "required": [],
+          "optional": [],
+          "case_readiness_status": "NOT_ADJUDICATED"
+        },
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH",
+            "PYTHON"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "MAVEN_PROJECT",
+            "TARGET_CONTAINER",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "required_fields": [
+              "candidate_id",
+              "identity",
+              "version",
+              "source"
+            ],
+            "allowed_component_origins": [],
+            "allowed_sources": []
+          },
+          "required_controls": [],
+          "required_evidence": [
+            "target, vulnerability, and affected-component context"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [],
+            "direct": []
+          },
+          "response_requirements": {
+            "candidate_binding": false,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        },
+        "implementation_status": "IMPLEMENTATION_READY",
+        "proposal_only_when_execution_unsupported": true,
+        "case_readiness": {
+          "status": "NOT_ADJUDICATED",
+          "evidence_requirements": [
+            "affected artifact identity and instance",
+            "verified replacement identity, provenance, and applicability evidence"
+          ],
+          "unresolved": [
+            "A prompt contract for exact file/artifact replacement is not validated; package-oriented candidate fields do not establish file ownership, replacement provenance, or safe placement."
+          ]
+        }
+      }
+    },
+    "BASE_IMAGE_CHANGE": {
+      "profile_strategy_prompt_definition": {
+        "status": "READY_FOR_COMPOSITION",
+        "objective": "Propose a base-image reference change only when the current lineage and replacement image are evidenced.",
+        "strategy_basis": "VIPER_EXTENSION: approved VIPER base-image strategy.",
+        "prompt_sections": {
+          "instructions": [
+            "Bind the target image, current base image, platform, and candidate base image.",
+            "Distinguish image identity from verified lineage and candidate availability."
+          ],
+          "required_evidence": [
+            "target image and current base identity/lineage",
+            "platform/architecture",
+            "verified candidate base reference and provenance",
+            "build-context evidence when proposing a rebuild"
+          ],
+          "unsupported_assumptions": [
+            "Do not treat an image tag or digest identity alone as lineage or compatibility proof."
+          ],
+          "safety_boundaries": [
+            "Do not build/publish images or claim inherited CVEs are resolved without post-build validation."
+          ],
+          "validation_expectations": [
+            "State lineage and build validation gaps explicitly."
+          ],
+          "response_contract": {
+            "status": "CONFIGURED",
+            "id": "VIPER_V4_DIRECT_RESPONSE",
+            "note": "Selected directly by profile_id and research_strategy_id; execution mechanism is not a selector."
+          }
+        },
+        "provenance": [
+          {
+            "title": "Approved VIPER project definition",
+            "url": "research_profiles/viper/references.md; research/research_profiles_rd01/sa_revision_20261220/viper_decision_table.md",
+            "location": "VIPER_EXTENSION; approved project baseline, not external-paper taxonomy"
+          }
+        ],
+        "limitations": [
+          "Exact prompt prose and readiness are not runtime-selected by this new definition field yet."
+        ],
+        "readiness_basis": {
+          "research_defined": "Only requirements explicitly supported by the cited research or approved VIPER definition belong here; the source does not necessarily define a runtime readiness gate.",
+          "implementation_added": "Current pipeline readiness/validation requirements are implementation constraints and must be documented separately from research requirements before runtime wiring.",
+          "status": "SEPARATED_FOR_RUNTIME"
+        }
+      },
+      "generation": {
+        "status": "READY_FOR_COMPOSITION",
+        "response_contract": "VIPER_V4_DIRECT_RESPONSE",
+        "readiness": {
+          "required": [
+            [
+              "vulnerability.fixed_version",
+              "fixed vulnerability version"
+            ],
+            [
+              "target.image.reference",
+              "current image reference"
+            ]
+          ],
+          "optional": [
+            [
+              "target.architecture",
+              "target platform"
+            ],
+            [
+              "dockerfile.path",
+              "Dockerfile or build context"
+            ]
+          ]
+        },
+        "validation": {
+          "contract_id": "VIPER_V4_DIRECT_RESPONSE",
+          "allowed_interpreters": [
+            "POSIX_SH",
+            "BASH"
+          ],
+          "allowed_execution_contexts": [
+            "BUILD_CONTEXT",
+            "TARGET_IMAGE_BUILD"
+          ],
+          "candidate_constraints": {
+            "allowed_component_origins": [
+              "BASE_IMAGE",
+              "IMAGE"
+            ],
+            "allowed_sources": [
+              "BASE_IMAGE_REGISTRY",
+              "CONTAINER_REGISTRY",
+              "VENDOR_REPOSITORY"
+            ],
+            "required_fields": [
+              "identity",
+              "version",
+              "source"
+            ]
+          },
+          "required_controls": [
+            "fix_strategy",
+            "component_origin",
+            "fix_source",
+            "fix_selection_policy"
+          ],
+          "required_evidence": [
+            "vulnerability",
+            "target image",
+            "base image",
+            "platform"
+          ],
+          "remediation_step_recognizers": {
+            "phased": [
+              [
+                "MUTATION",
+                "\\b(?:sed|python3?|perl)\\b.*\\bFROM\\b.*\\bDockerfile\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\b(?:docker|podman)\\s+build\\b"
+              ],
+              [
+                "VALIDATION",
+                "\\b(?:docker|podman)\\s+(?:inspect|image inspect)\\b|\\b(?:trivy|grype)\\b"
+              ]
+            ],
+            "direct": [
+              "\\b(?:sed|python3?|perl)\\b[^\\n]*FROM[^\\n]*Dockerfile\\b",
+              "\\b(?:docker|podman)\\s+build\\b"
+            ]
+          },
+          "response_requirements": {
+            "candidate_binding": true,
+            "trusted_target_cve_component_identity": true,
+            "minimum_evidence_references": 1,
+            "human_review_required": true,
+            "max_reason_sentences": 3,
+            "conditional_requires_requirements": true,
+            "unsupported_operations": "MANUAL_REVIEW",
+            "static_script_policy": true
+          }
+        }
+      }
+    }
+  }
+}

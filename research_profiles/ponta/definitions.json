@@ -1,0 +1,73 @@
+{
+  "status": "REFERENCE_ONLY",
+  "profile_id": "ponta",
+  "version": "1.0.0",
+  "source": {
+    "title": "Detection, assessment and mitigation of vulnerabilities in open source dependencies",
+    "version": "Empirical Software Engineering 25 (2020), pp. 3175–3215",
+    "url": "https://link.springer.com/content/pdf/10.1007/s10664-020-09830-x.pdf"
+  },
+  "remediation_unit": "direct or transitive OSS library dependency of an application",
+  "definitions": [
+    {
+      "id": "VULNERABLE_CODE_STATUS",
+      "meaning": "Classify a library release by whether vulnerable or fixed code constructs are present using fix-commit code evidence.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3180–3185, §2.2"
+    },
+    {
+      "id": "REACHABILITY",
+      "meaning": "Assess whether vulnerable constructs can be reached from the dependent application.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3185–3191, §§2.3–2.5"
+    },
+    {
+      "id": "UPDATE_SUITABILITY",
+      "meaning": "Use CS, DE, RBS and OBS metrics to support developer comparison of non-vulnerable library versions.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3191–3192, §3"
+    }
+  ],
+  "decision_criteria": [
+    {
+      "id": "AST equality",
+      "meaning": "Compare code constructs with vulnerable and fixed ASTs; mixed evidence requires manual review.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3180–3181, §2.2, Definition 3"
+    },
+    {
+      "id": "Intersection",
+      "meaning": "Compare adjacent releases using relative AST edit distance to vulnerable and fixed constructs.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3182–3183, §2.2, Definition 5"
+    },
+    {
+      "id": "Major release",
+      "meaning": "Propagate a fixed-code finding to later releases in the same release tree.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3183–3184, §2.2, Definition 6"
+    },
+    {
+      "id": "Minor release",
+      "meaning": "Propagate a vulnerable-code finding to earlier releases in the same release tree.",
+      "origin": "PAPER_DEFINED",
+      "location": "p. 3184, §2.2, Definition 7"
+    },
+    {
+      "id": "Greater release",
+      "meaning": "Evaluate a later release tree against known fixed releases and their dates.",
+      "origin": "PAPER_DEFINED",
+      "location": "pp. 3184–3185, §2.2, relevant paragraph"
+    },
+    {
+      "id": "PONTA-CANDIDATE-01",
+      "origin": "VIPER_EXTENSION",
+      "status": "REFERENCE_ONLY",
+      "meaning": "Select a dependency update candidate only when correction evidence and compatibility evidence are verified and the candidate is uniquely eligible; multiple eligible candidates remain MULTIPLE_ALTERNATIVES; map to DEPENDENCY_CHANGE only with manifest/source control evidence."
+    }
+  ],
+  "unresolved": [
+    "No ranking, tie-break, threshold, AST/code-status, or reachability proof is implemented.",
+    "Version metadata/network reachability cannot prove code status or remediation success."
+  ]
+}

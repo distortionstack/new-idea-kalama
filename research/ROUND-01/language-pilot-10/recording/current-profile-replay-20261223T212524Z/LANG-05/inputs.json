@@ -1,0 +1,50 @@
+{
+  "case": {
+    "case_id": "LANG-05",
+    "characteristic": "runtime JAR; source manifest not yet bound",
+    "observed_component": "org.apache.tomcat:tomcat-catalina",
+    "observed_version": "8.5.19",
+    "selected_cve": "CVE-2023-46589",
+    "preparation_status": "LOCAL_IMAGE_AND_PRIOR_TRIVY_FINDING_CONFIRMED_REPLAY_NOT_RUN",
+    "preparation_reason": "Prior Trivy JAR finding and matching local image ID support case selection only; fresh collection, Authority, decision and prompt are not run.",
+    "required_next_input": "Case-bound fresh scan if authorized; Maven manifest or exact JAR ownership and instance binding; candidate availability, correction and compatibility evidence.",
+    "researcher_action": "Verify exact local image ID; collect fresh case-bound evidence and run all profiles. Do not promote the prior scan to Verified Relations.",
+    "image_reference_or_fixture_identity": "vulhub/tomcat:8.5.19",
+    "image_source_and_provenance": {
+      "type": "LOCAL_DOCKER_IMAGE_MATCHED_TO_PRIOR_TRIVY_REPORT",
+      "reference": "vulhub/tomcat:8.5.19",
+      "local_image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+      "verification": "docker image inspect ID equals Trivy Metadata.ImageID",
+      "selection_report": "research/ROUND-01/pilot-10/ENV-01/pilot10-20261223T153149Z/scan/trivy_report.json",
+      "selection_report_sha256": "d3791ae5e3b929c91fad3ba58c86b677e8cb6d42ec7a7e15f85dbf9d58394e87"
+    },
+    "image_tag": "8.5.19",
+    "image_digest": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+    "image_recommendation": {
+      "reference": "vulhub/tomcat:8.5.19",
+      "kind": "local_maven_jar_case",
+      "host_status": "LOCAL_IMAGE_PRESENT",
+      "source": "local Docker image inspect and prior Trivy report",
+      "source_url": null
+    },
+    "selection_evidence_ref": "sources/selection_evidence.json#LANG-05",
+    "selected_component_purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@8.5.19",
+    "selected_component_location": "usr/local/tomcat/lib/catalina.jar",
+    "scanner_fixed_version_lead": "11.0.0-M11, 10.1.16, 9.0.83, 8.5.96",
+    "manifest_hint": null,
+    "manifest_binding_status": "MISSING",
+    "latest_evidence_bundle": null,
+    "latest_runtime_record": null
+  },
+  "reused_scan": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/scan/trivy_report.json",
+    "sha256": "0ce3cfe6e04dd150eafd46c29ce021d0c34b3dc17fe94d67d57d2eb43c77a0f8",
+    "prior_exit_code": "0",
+    "matching_finding_count": 0
+  },
+  "reused_bundle": {
+    "path": "research/ROUND-01/language-pilot-10/LANG-05/20261223T171750Z/collection/evidence_bundle.json",
+    "sha256": "48c0fb365c7c78c2f9c6f47b68c30087d499a1ad0a847d6ea750df6110f17f3c",
+    "prior_exit_code": "0"
+  }
+}

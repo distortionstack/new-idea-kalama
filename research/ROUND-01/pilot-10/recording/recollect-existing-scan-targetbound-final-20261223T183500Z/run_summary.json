@@ -1,0 +1,80 @@
+{
+  "run_id": "recollect-existing-scan-targetbound-final-20261223T183500Z",
+  "scans_run": 0,
+  "cases": [
+    {
+      "case": "ENV-03",
+      "collection_exit": 0,
+      "collection": "PARTIAL",
+      "observations": 28,
+      "providers": [
+        [
+          "trivy-import",
+          "COLLECTED"
+        ],
+        [
+          "component-identity",
+          "COLLECTED"
+        ],
+        [
+          "trivy-image-binding",
+          "COLLECTED"
+        ],
+        [
+          "candidate-availability",
+          "COLLECTED"
+        ],
+        [
+          "package-context",
+          "PARTIAL"
+        ]
+      ],
+      "validation_exit": 0,
+      "viper_exit": 0,
+      "decision": "SELECTED",
+      "strategy": "PACKAGE_CHANGE",
+      "missing": [
+        "apt/repository metadata or package transaction evidence"
+      ],
+      "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+      "prompt": true
+    },
+    {
+      "case": "ENV-08",
+      "collection_exit": 0,
+      "collection": "PARTIAL",
+      "observations": 28,
+      "providers": [
+        [
+          "package-context",
+          "PARTIAL"
+        ],
+        [
+          "component-identity",
+          "COLLECTED"
+        ],
+        [
+          "trivy-import",
+          "COLLECTED"
+        ],
+        [
+          "candidate-availability",
+          "COLLECTED"
+        ],
+        [
+          "trivy-image-binding",
+          "COLLECTED"
+        ]
+      ],
+      "validation_exit": 0,
+      "viper_exit": 0,
+      "decision": "SELECTED",
+      "strategy": "PACKAGE_CHANGE",
+      "missing": [
+        "apt/repository metadata or package transaction evidence"
+      ],
+      "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+      "prompt": true
+    }
+  ]
+}

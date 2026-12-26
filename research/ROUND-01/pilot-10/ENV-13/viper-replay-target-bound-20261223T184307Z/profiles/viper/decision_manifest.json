@@ -1,0 +1,78 @@
+{
+  "composer_sha256": "9b2b6d0a6259494bb4131fa3d0107bf52b3e89ba4b8b8591a199e590ee626a42",
+  "controls_sha256": "6b8f829ababdae0f11c4aac8d73cf58f2f5c84291b0a6cb0980e0200e8eafbfe",
+  "decision_result": {
+    "alternatives": [],
+    "applied_rule_ids": [
+      "VIPER-PACKAGE-01"
+    ],
+    "evidence_references": [
+      "7d9d2f26-4521-4bdd-b0c8-8a7b16cc3127",
+      "a237618d-bb64-49c8-a49d-b44bc81d05e3",
+      "a2524f98-0b3b-4710-ad84-4ea313857b9e",
+      "da6cfba3-812f-46b4-82d6-54f40b00865c"
+    ],
+    "missing_requirements": [
+      "apt/repository metadata or package transaction evidence"
+    ],
+    "profile_id": "viper",
+    "profile_version": "1.0.0",
+    "reason": "Affected component has package ownership and an identified package manager. dpkg proves system-package ownership only; apt, repository, and transaction readiness remain unverified.",
+    "research_strategy_id": "PACKAGE_CHANGE",
+    "status": "SELECTED"
+  },
+  "decision_result_sha256": "af6d64f9596bdeab232a56fa3ddf653c9855492bc1de150a7c6f446fa5e48448",
+  "definitions_sha256": "74b6dfa148255a952c62a440bccc8dcc7fd5e826525bab0d9230482e3e702336",
+  "evidence_bundle_sha256": "7f313654a3ca7da4d0765bab8b3af1ea914d88eac80f0eb0ae877c240a8fbe94",
+  "execution_controls": {},
+  "final_prompt_file_sha256": "8fd4ede7abd61f80fbfb258bd8582c1bd1fa113dd505b88b92ff639a380dd931",
+  "generation_config_sha256": "add64d005e6b1cdaf995252c4fbefb7ef092e7827b0e56b95bcf937264a3638f",
+  "generation_readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "component ecosystem",
+      "installed component version",
+      "target operating system"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "PACKAGE_CHANGE",
+    "unverified": []
+  },
+  "generation_status": "COMPOSED",
+  "orchestrator_sha256": "ab626c12bdd4ad30244f09400f642910b04e4824f5fad767d737122e5ed4ac38",
+  "profile_id": "viper",
+  "profile_version": "1.0.0",
+  "prompt_composition": "COMPOSED",
+  "prompt_sha256": "3cef38fb98bd52fa6c6ae5bb20296566f0c2901b2c3709fb0be3302595d8e71a",
+  "proposal_only": false,
+  "research_controls": {
+    "fix_strategy": "PACKAGE_CHANGE"
+  },
+  "research_strategy": "PACKAGE_CHANGE",
+  "rules_sha256": "bb039a37bcfb129e8ca57d06ad57ba7d187d49d889bcbea183e8e88ac3e3ca23",
+  "schema": "viper.research-decision-manifest/v1"
+}

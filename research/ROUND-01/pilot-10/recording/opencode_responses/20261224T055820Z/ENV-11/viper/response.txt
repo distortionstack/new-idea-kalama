@@ -1,0 +1,24 @@
+```json
+{
+  "status": "INFORMATION_REQUIRED",
+  "target": "vulhub/php:5.4.1-cgi (debian 8.10, amd64)",
+  "cve": "CVE-2018-17199",
+  "strategy": "PACKAGE_CHANGE",
+  "components": [
+    "apache2 2.4.10-10+deb8u12 (deb/debian)"
+  ],
+  "reason": "Candidate apache2 2.4.10-10+deb8u16 from the evidenced archive.debian.org jessie-security repository satisfies fixed_version 2.4.10-10+deb8u13 for CVE-2018-17199, but the target OS is EOL and there is no evidence-backed current source configuration or trusted replacement signing trust for repository repair. Apt/transaction readiness is also unverified (only dpkg ownership observed), so an executable remediation script cannot be safely proposed.",
+  "evidence": [
+    "E01",
+    "E02",
+    "E03",
+    "E05"
+  ],
+  "requirements": [
+    "Evidence-backed apt/sources configuration for this EOL jessie target, including archive source and signing trust, without disabling signature verification.",
+    "Confirmation that apt-get (or equivalent package transaction tooling) is available and usable in the target container context.",
+    "Confirmation of repository/network access and package transaction prerequisites/dependencies for installing apache2 2.4.10-10+deb8u16 on debian 8.10 amd64."
+  ],
+  "human_review_required": true
+}
+```
