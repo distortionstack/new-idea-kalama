@@ -1,0 +1,159 @@
+{
+  "evidence_map": {
+    "E01": {
+      "fact_refs": [
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "locator": {
+        "kind": "json_pointer",
+        "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+      },
+      "locators": [
+        {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+        }
+      ],
+      "original_ref": "00000000-0000-4000-8000-000000000010",
+      "original_refs": [
+        "00000000-0000-4000-8000-000000000010"
+      ],
+      "snapshot_id": "00000000-0000-4000-8000-000000000009",
+      "snapshot_ids": [
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    "E02": {
+      "fact_refs": [
+        "F01"
+      ],
+      "locators": [],
+      "original_ref": "bundle:00000000-0000-4000-8000-000000000002",
+      "original_refs": [
+        "bundle:00000000-0000-4000-8000-000000000002"
+      ],
+      "snapshot_ids": []
+    }
+  },
+  "omitted": [
+    {
+      "field": "component.name",
+      "kind": "observation",
+      "observation_id": "00000000-0000-4000-8000-000000000016",
+      "reason": "represented_by_context_fact"
+    },
+    {
+      "field": "component.version",
+      "kind": "observation",
+      "observation_id": "00000000-0000-4000-8000-000000000015",
+      "reason": "represented_by_context_fact"
+    }
+  ],
+  "selected_evidence": [
+    {
+      "locator": {
+        "kind": "json_pointer",
+        "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+      },
+      "locators": [
+        {
+          "kind": "json_pointer",
+          "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+        }
+      ],
+      "original_ref": "00000000-0000-4000-8000-000000000010",
+      "ref": "E01",
+      "snapshot_id": "00000000-0000-4000-8000-000000000009",
+      "snapshot_ids": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "text": "3.1.4"
+    },
+    {
+      "original_ref": "bundle:00000000-0000-4000-8000-000000000002",
+      "ref": "E02",
+      "status": "MISSING",
+      "text": "[UNKNOWN: evidence record unavailable]"
+    }
+  ],
+  "selected_facts": [
+    {
+      "essential": true,
+      "evidence_refs": [
+        "E02"
+      ],
+      "fact_ids": [
+        "target-image-reference-00000000-0000-4000-8000-000000000002"
+      ],
+      "fact_ref": "F01",
+      "field": "target.image.reference",
+      "origin": "COLLECTED",
+      "state": "DERIVED",
+      "subject": "00000000-0000-4000-8000-000000000002",
+      "value": "alpine:3.19"
+    },
+    {
+      "essential": true,
+      "evidence_refs": [
+        "E01"
+      ],
+      "fact_ids": [
+        "00000000-0000-4000-8000-000000000015",
+        "00000000-0000-4000-8000-000000000017"
+      ],
+      "fact_ref": "F02",
+      "field": "component.version",
+      "observation_ids": [
+        "00000000-0000-4000-8000-000000000015"
+      ],
+      "origin": "COLLECTED",
+      "origins": [
+        "COLLECTED",
+        "OBSERVATION"
+      ],
+      "state": "OBSERVED",
+      "subject": "00000000-0000-4000-8000-000000000003",
+      "value": "3.1.4"
+    },
+    {
+      "essential": true,
+      "evidence_refs": [
+        "E01"
+      ],
+      "fact_ids": [
+        "00000000-0000-4000-8000-000000000016"
+      ],
+      "fact_ref": "F03",
+      "field": "component.name",
+      "origin": "COLLECTED",
+      "state": "OBSERVED",
+      "subject": "target",
+      "value": "openssl"
+    },
+    {
+      "essential": true,
+      "evidence_refs": [
+        "E01"
+      ],
+      "fact_ref": "F04",
+      "field": "component.name",
+      "observation_ids": [
+        "00000000-0000-4000-8000-000000000016"
+      ],
+      "origin": "OBSERVATION",
+      "state": "OBSERVED",
+      "value": "openssl"
+    },
+    {
+      "essential": true,
+      "evidence_refs": [],
+      "fact_ref": "F05",
+      "field": "strategy",
+      "origin": "COLLECTED",
+      "state": "OBSERVED",
+      "value": "BASE_IMAGE_CHANGE"
+    }
+  ]
+}

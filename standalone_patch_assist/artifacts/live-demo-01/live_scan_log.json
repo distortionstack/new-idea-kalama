@@ -1,0 +1,89 @@
+[
+  {
+    "utc": "2026-12-09T18:43:05.595546+00:00",
+    "command": [
+      "docker",
+      "image",
+      "ls",
+      "--no-trunc"
+    ],
+    "exit_code": 0,
+    "stdout": "see local_images.txt",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:43:05.625077+00:00",
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "cve-2021-40438-apache:latest"
+    ],
+    "exit_code": 0,
+    "stdout": "see image_inspect.json",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:43:05.793699+00:00",
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--network",
+      "none",
+      "--name",
+      "patch-assist-live-demo-01",
+      "cve-2021-40438-apache:latest"
+    ],
+    "exit_code": 0,
+    "stdout": "fca55a2dbf21da2f6c9af5c86eb33a73ac53745035e10721e05f04f8792b29ef\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:43:05.806395+00:00",
+    "command": [
+      "docker",
+      "inspect",
+      "patch-assist-live-demo-01"
+    ],
+    "exit_code": 0,
+    "stdout": "see container_inspect.json",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:43:05.920326+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "kalama-workbench-modern",
+      "trivy",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "see trivy_version.txt",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:43:08.102918+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "kalama-workbench-modern",
+      "trivy",
+      "image",
+      "--skip-db-update",
+      "--skip-java-db-update",
+      "--offline-scan",
+      "--disable-telemetry",
+      "--skip-version-check",
+      "--scanners",
+      "vuln",
+      "--format",
+      "json",
+      "cve-2021-40438-apache:latest"
+    ],
+    "exit_code": 0,
+    "stdout": "see trivy_report.json",
+    "stderr": "2026-12-09T18:43:06Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-12-09T18:43:07Z\tINFO\tDetected OS\tfamily=\"debian\" version=\"10.5\"\n2026-12-09T18:43:07Z\tINFO\t[debian] Detecting vulnerabilities...\tos_version=\"10\" pkg_num=120\n2026-12-09T18:43:07Z\tINFO\tNumber of language-specific files\tnum=0\n2026-12-09T18:43:07Z\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.\n2026-12-09T18:43:07Z\tWARN\tThis OS version is no longer supported by the distribution\tfamily=\"debian\" version=\"10.5\"\n2026-12-09T18:43:07Z\tWARN\tThe vulnerability detection may be insufficient because security updates are not provided\n"
+  }
+]

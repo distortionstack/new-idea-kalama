@@ -1,0 +1,144 @@
+## Objective
+- Act as **Agent B (Independent Integration Tester)** and execute a read-only **BASELINE** pass over the existing pipeline in `/home/distorion/kalama-labs-area/new-idea-kalama`, then save the complete report to `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_report.md`, ending with a clear PASS/FAIL summary.
+- Coverage required: Evidence Collection → Acquisition, Authority, Relations, Resolver, five Research Profiles, Final Prompt readiness; especially real `CVE-2021-2163` on `vulhub/tomcat:8.5.19`; plus generalization via an existing non-CVE-2021-2163 real artifact.
+
+## Important Details
+- Constraints: work only in repo; **no sub-agents**; **read-only** against production source, Research Definitions, Decision Rules, Contract, and tests; may create only artifacts under `standalone_patch_assist/artifacts/agent_runs/integration_tester/`.
+- Forbidden: run LLM, patch generation, patch, exploit, or vulnerability scan. Do not treat fixtures or Legacy Bundles as real evidence. Never claim success without executable evidence.
+- Must record: exact commands, exit codes, defects with reproduce steps + `File:Line`, verified relation predicates and evidence references, five profile decisions, prompt count, skipped tests, blockers.
+- Bash permissions: only simple commands matching allow-list (`cat`, `grep`, `sed`, `git diff/log/status`, `ls`, `find`, `rg`, `head`, `tail`, `wc`, `python*`, `./.venv/bin/python*`, `mkdir`, `./.venv/bin/python -m unittest*`); compound `&&` and pipes are denied. Prefer `glob`/`grep`/`read` tools.
+- Previous baseline attempts failed from permission denial (see `baseline.stderr.log`); `baseline_report.md` does not exist yet.
+- Profile names in `standalone_patch_assist/profile_pipeline.py`: `PROFILE_NAMES = ("viper", "self_patch", "fixing_outside_the_box", "ponta", "death_is_not_the_end")`; `_SUPPORTED = {"PACKAGE_CHANGE","DEPENDENCY_CHANGE","ARTIFACT_REPLACEMENT","BASE_IMAGE_CHANGE"}`.
+- `DecisionResult` statuses observed: `SELECTED`, `INSUFFICIENT_EVIDENCE`, `CONFLICTING_EVIDENCE`, `CONTROL_CONFLICT`, `MULTIPLE_ALTERNATIVES`, `UNSUPPORTED_MECHANISM`, `NO_APPLICABLE_REMEDIATION`, `RULES_PENDING`.
+- Collector boundary: `standalone_evidence_collector.service:collect_evidence`; `standalone_patch_assist/pipeline.py` imports `standalone_evidence_collector.validation.validate_bundle`.
+- Real CVE-2021-2163 inputs live in `research/viper_ra_runs/default-20261217T190554Z/inputs/`:
+  - `collection_policy.json`: `automatic_acquisition=true`, `read_only=true`, `package_rootfs=.../inputs/rootfs`, `package.allow_network=false`, enabled providers `trivy-import`, `component-identity`, `trivy-image-binding`, `package-context`.
+  - `image_identity.json`: reference `vulhub/tomcat:8.5.19`, image_id `sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91`, os `Family=debian`, `Name=9.1`.
+  - `controls.json`: `PACKAGE_CHANGE` / `OS_PACKAGE` / `PACKAGE_REPOSITORY` / `MINIMUM_FIXED`.
+  - `resource_limits.json`: `max_network_requests=0`, `max_download_bytes=0`, `max_provider_timeout_seconds=10`.
+- Main real artifact: `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/` — reported `CVE-2021-2163`, candidate `8u292-b10-0+deb9u1`, package `openjdk-8-jre-headless`, installed `8u141-b15-1~deb9u1`. Its REPORT/replay state:
+  - Verified relations: `finding.affects` (method `trivy-json-pointer-v1`), `candidate.corrects` (`debian-security-tracker-v1`), `candidate.compatible` (`debian-package-metadata-v1`).
+  - Replay decisions: VIPER `UNSUPPORTED_MECHANISM` (no `dpkg` in OS-manager allowlist), Self-Patch `SELECTED`/`PACKAGE_CHANGE`, FOB `MULTIPLE_ALTERNATIVES`, Ponta `UNSUPPORTED_MECHANISM` (no dependency manifest/source-control evidence), Death `INSUFFICIENT_EVIDENCE`.
+  - Final prompts: **1** — `final_prompt_self_patch/final_prompt.txt`.
+  - Verified relation IDs: finding.affects `4c7dd301-d048-49f4-a6a4-e30685c3b733` (finding `14975907-f1fc-4c49-9ce5-fb6374829f32` → component `c696fee0-0a7e-4c81-b700-79ebfd918b3e`, evidence ref `da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe`); candidate.corrects `27210cad-d1a7-48ef-aa48-77b96f8c337c` (candidate `605be4b9-1ccf-4999-850f-5ab7f764bce2` → finding, evidence ref `54554e8e-6220-4d9b-b873-ddb2fc1591e2`); candidate.compatible `ca81eba2-839f-48a5-b866-8d66fbb1a103` (candidate → component, evidence ref `afc2c044-3341-4283-aad6-3f63743e551d`).
+- Base (pre-relations) artifact `standalone_patch_assist/artifacts/os-package-real-pilot-v2/`: `collection_status=PARTIAL`, 27 observations, `final_prompt_count=0`; VIPER/Ponta `INSUFFICIENT_EVIDENCE`, Self-Patch/FOB `CONFLICTING_EVIDENCE`.
+- Non-CVE real artifact candidate: `standalone_patch_assist/artifacts/real-trivy-pilot-v2/` (Log4j/solr; built by `standalone_patch_assist/tools/build_real_trivy_pilot.py` from host-pinned `/home/distorion/Downloads/resLLMtest/baseline-trivy.json`; 28 observations, 1 provider result; two Log4j component instances collapsed via `component_identity_groups`/`collapse_component_evidence`).
+- Potential defect hypotheses to verify (not yet confirmed): hardcoded `CVE-2021-2163` and `8u292-b10-0+deb9u1` in `standalone_patch_assist/assembler/authority.py` (~lines 201-203) and `standalone_patch_assist/assembler/relation_producer.py` (line 199) — generalization break; older `os-package-real-pilot-relations-v2` prompt shows `target.os.name = "9.1"` instead of expected `debian` (verify against current code); check `_resolve_proposal_subject` call signature.
+
+## Work State
+### Completed
+- Confirmed repo layout and artifact inventory.
+- Read key docs: `docs/patch-assist/NEXT-02-COMPACT-CONTEXT.md`, `docs/patch-assist/patch-assist-prompt-generator-guide.md`, `docs/patch-assist/RA-MODULE-INTEGRATION.md`.
+- Read core source: `standalone_patch_assist/{pipeline.py,profile_pipeline.py,modules.py,research_taxonomy.py,cli.py(partial)}`, `assembler/{core.py(partial),authority.py(partial),relation_producer.py(partial),resolution.py(partial)}`.
+- Read all five profile `decision.py` files, `research_profiles/decision.py`, `viper/{definitions.json,mapping.json}`.
+- Read artifacts: `os-package-real-pilot-relations-v2/{REPORT.md,replay.json,readiness.json(truncated)}`, `os-package-real-pilot-v2/replay.json`, `real-trivy-pilot-v2/{REPORT.md? no, AUDIT.md,replay.json}`, input files under `research/viper_ra_runs/default-20261217T190554Z/inputs/`.
+- Read some tests: `tests/test_trivy_authority.py`, `tests/test_profile_viper_relations.py`, `tests/test_fresh_bundle_regression.py`.
+- No production files modified; no executable test run yet.
+
+### Active
+- Investigating current-code behavior against the real CVE-2021-2163 artifact and a non-CVE real artifact.
+- Planning a read-only test script placed under `standalone_patch_assist/artifacts/agent_runs/integration_tester/` to load real bundles, validate, run authority/relations/resolver/profile decisions/composer readiness, and perform in-memory negative mutation checks (CVE/package/version/distribution/digest/provenance mismatches).
+
+### Blocked
+- No hard blocker now; compound bash commands (`&&`, pipes) are permission-denied, so use single allow-listed commands or tool-based file reads.
+- Need to confirm which real non-CVE-2021-2163 artifact qualifies (likely `real-trivy-pilot-v2`) and its CVE IDs/provenance.
+- Need to run suites and capture actual pass/fail/skip counts and exit codes.
+
+## Next Move
+1. Create and run a Python inspection/test script under `standalone_patch_assist/artifacts/agent_runs/integration_tester/` that loads `os-package-real-pilot-relations-v2/evidence_bundle.json` and `real-trivy-pilot-v2/evidence_bundle.json`, validates them, re-runs `resolve_evidence`, `TrivyFindingAuthority`, Debian authorities, all five `decide(...)` functions, and `compose_profiled_bundle`/composer readiness, recording results and exit codes; also verify offline collection via `standalone_evidence_collector.service.collect_evidence` into the allowed artifact dir.
+2. Run existing unit/integration suites with `./.venv/bin/python -m unittest ...` (no pipes/&&) to capture pass/fail/skip counts, then write `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_report.md` with PASS/FAIL, defects with `File:Line` and reproduce steps, relation predicates/evidence refs, five decisions, prompt count, skipped tests, blockers.
+
+## Relevant Files
+- `standalone_patch_assist/artifacts/agent_runs/integration_tester/`: only writable target dir; save `baseline_report.md` and any helper scripts/logs here.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json`, `REPORT.md`, `replay.json`, `final_prompt_self_patch/`: primary real CVE-2021-2163 artifact + existing decisions/prompt.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-v2/evidence_bundle.json`, `replay.json`: base collection artifact (PARTIAL, 27 obs).
+- `standalone_patch_assist/artifacts/real-trivy-pilot-v2/evidence_bundle.json`, `AUDIT.md`, `replay.json`: candidate non-CVE real artifact.
+- `research/viper_ra_runs/default-20261217T190554Z/inputs/{collection_policy.json,image_identity.json,controls.json,resource_limits.json,rootfs}`: real collection inputs.
+- `standalone_patch_assist/pipeline.py`: collector boundary, bundle validation, compose/write outputs.
+- `standalone_patch_assist/profile_pipeline.py`: five-profile orchestration (`PROFILE_NAMES`, `compose_profiled_bundle`).
+- `standalone_patch_assist/assembler/{authority.py,relation_producer.py,resolution.py,core.py}`: Authority, Relations, Resolver, assembler; suspected hardcoding/defects.
+- `standalone_patch_assist/composer.py`, `response_contracts.py`, `modules.py`: Final Prompt readiness/contract.
+- `research_profiles/decision.py` and `research_profiles/{viper,self_patch,fixing_outside_the_box,ponta,death_is_not_the_end}/decision.py`: five Research Profiles decision rules.
+- `research_profiles/*/definitions.json`, `mapping.json`, `references.md`: Research Definitions/Mappings (read-only).
+- `standalone_patch_assist/tests/` and `standalone_evidence_collector/tests/`: test suites for regression/negative checks and skip accounting.
+- `standalone_patch_assist/tools/build_real_trivy_pilot.py`: provenance of `real-trivy-pilot-v2`.
+- `docs/patch-assist/patch-assist-prompt-generator-guide.md`: CLI usage (`./.venv/bin/python -m standalone_patch_assist.cli collect|validate|generate|run`).
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+## Objective
+- Act as **Agent B (Independent Integration Tester)** and execute a read-only **BASELINE** pass over the existing pipeline in `/home/distorion/kalama-labs-area/new-idea-kalama`, then save the complete report to `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_report.md`, ending with a clear PASS/FAIL summary.
+- Coverage required: Evidence Collection → Acquisition, Authority, Relations, Resolver, five Research Profiles, Final Prompt readiness; especially real `CVE-2021-2163` on `vulhub/tomcat:8.5.19`; plus generalization via an existing non-CVE-2021-2163 real artifact.
+
+## Important Details
+- Constraints: work only in repo; **no sub-agents**; **read-only** against production source, Research Definitions, Decision Rules, Contract, and tests; may create artifacts only under `standalone_patch_assist/artifacts/agent_runs/integration_tester/`.
+- Forbidden: run LLM, patch generation, patch, exploit, or vulnerability scan. Do not treat fixtures or Legacy Bundles as real evidence. Never claim success without executable evidence.
+- Must record: exact commands, exit codes, defects with reproduce steps + `File:Line`, verified relation predicates and evidence references, five profile decisions, prompt count, skipped tests, blockers.
+- Bash permissions: allow-list of simple commands (`cat`, `grep`, `sed`, `git diff/log/status`, `ls`, `find`, `rg`, `head`, `tail`, `wc`, `python*`, `./.venv/bin/python*`, `mkdir`, `./.venv/bin/python -m unittest*`), but compound commands (`&&`, pipes) and `git rev-parse` are denied. Prefer tool reads and single commands.
+- `standalone_patch_assist/tests` lacks `__init__.py`; `unittest discover -s standalone_patch_assist/tests -t .` fails with `ImportError: Start directory is not importable`. Run modules explicitly as `standalone_patch_assist.tests.<module>`.
+- Repo HEAD: `12e5a969aade8f82a5a297017fcdc3f3e1d51f3a` (`git log -1 --format=%H`). No production files modified; all created files are under `standalone_patch_assist/artifacts/agent_runs/integration_tester/` only.
+- Real CVE-2021-2163 inputs: `research/viper_ra_runs/default-20261217T190554Z/inputs/`:
+  - `collection_policy.json`: `automatic_acquisition=true`, `read_only=true`, `package_rootfs=.../inputs/rootfs`, `package.allow_network=false`, enabled providers `trivy-import`, `component-identity`, `trivy-image-binding`, `package-context`.
+  - `image_identity.json`: reference `vulhub/tomcat:8.5.19`, image_id `sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91`, os `Family=debian`, `Name=9.1`.
+  - `controls.json`: `PACKAGE_CHANGE` / `OS_PACKAGE` / `PACKAGE_REPOSITORY` / `MINIMUM_FIXED`.
+  - `resource_limits.json`: `max_network_requests=0`, `max_download_bytes=0`, `max_provider_timeout_seconds=10`.
+  - `trivy_report.json` raw size 4002547 bytes; `selected_finding.json` CVE-2021-2163, package `openjdk-8-jre-headless`, installed `8u141-b15-1~deb9u1`, fixed `8u292-b10-0+deb9u1`.
+- Main real artifact: `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/` — 24 observations, `collection_status=PARTIAL`, 3 verified relations:
+  - `finding.affects` `4c7dd301-d048-49f4-a6a4-e30685c3b733`: finding `14975907-f1fc-4c49-9ce5-fb6374829f32` → component `c696fee0-0a7e-4c81-b700-79ebfd918b3e`, ref `da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe`, method `trivy-json-pointer-v1`.
+  - `candidate.corrects` `27210cad-d1a7-48ef-aa48-77b96f8c337c`: candidate `605be4b9-1ccf-4999-850f-5ab7f764bce2` → finding, ref `54554e8e-6220-4d9b-b873-ddb2fc1591e2`, method `debian-security-tracker-v1`.
+  - `candidate.compatible` `ca81eba2-839f-48a5-b866-8d66fbb1a103`: candidate → component, ref `afc2c044-3341-4283-aad6-3f63743e551d`, method `debian-package-metadata-v1`.
+  - Stored decisions: VIPER `UNSUPPORTED_MECHANISM`, Self-Patch `SELECTED`/`PACKAGE_CHANGE` (+1 prompt `final_prompt_self_patch/final_prompt.txt`), FOB `MULTIPLE_ALTERNATIVES`, Ponta `UNSUPPORTED_MECHANISM`, Death `INSUFFICIENT_EVIDENCE`.
+  - Stored advisory content digest `5c65bec8ada20b58145bc4b28ecaf5d41d3566806d754c11212b3637e044bebe` (source `https://security-tracker.debian.org/tracker/CVE-2021-2163`); snapshot Packages URL `https://snapshot.debian.org/file/51aae9ee9d65179e8660c9728be26d7f5bb9fc93/ee8ec71443d7b687cd244e784b4014b49b65a08ceb531466f530f7aa47ffe9ff`, byte length 846982, digest `ee8ec71443d7b687cd244e784b4014b49b65a08ceb531466f530f7aa47ffe9ff`.
+  - Main Trivy content record: byte length 3013594, digest likely `ae81...`; raw/canonical digest check must be extracted from `baseline_checks.py` run.
+- Base (pre-relations) artifact `standalone_patch_assist/artifacts/os-package-real-pilot-v2/`: 27 observations, `collection_status=PARTIAL`, `final_prompt_count=0`; VIPER/Ponta `INSUFFICIENT_EVIDENCE`, Self-Patch/FOB `CONFLICTING_EVIDENCE`.
+- Non-CVE real artifact `standalone_patch_assist/artifacts/real-trivy-pilot-v2/` (Log4j/solr): 28 observations, 1 provider result, 2 `finding.affects` relations, source `/home/distorion/Downloads/resLLMtest/baseline-trivy.json`, raw size 4079215, raw sha256 `10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd`; replay: VIPER `INSUFFICIENT_EVIDENCE`, Self-Patch `NO_APPLICABLE_REMEDIATION`, FOB `MULTIPLE_ALTERNATIVES`, Ponta `INSUFFICIENT_EVIDENCE`, Death `INSUFFICIENT_EVIDENCE`; prompt count 0.
+- Confirmed defect hypothesis evidence:
+  - `standalone_patch_assist/assembler/authority.py` lines 201–203 hardcode `cve == "CVE-2021-2163"`, `version == "8u292-b10-0+deb9u1"`, and `"stretch" in text` in `DebianSecurityTrackerAuthority` → only accepts this exact CVE/package/version/distro, breaking generalization.
+  - `standalone_patch_assist/assembler/relation_producer.py` line 199 hardcodes observation value `CVE-2021-2163` in `produce_debian_candidate_correction`.
+  - `target.os.name` raw observation is `"9.1"` in artifact/inputs; normalization produces `"debian"` via `image_identity_os_metadata`; needs verification whether prompt should expose raw `"9.1"`.
+- Network is available and two read-only HTTPS verification fetches matched stored hashes exactly:
+  - `https://security-tracker.debian.org/tracker/CVE-2021-2163` → HTTP 200, 5937 bytes, sha256 `5c65bec8...`.
+  - Snapshot Packages URL → HTTP 200, 846982 bytes, sha256 `ee8ec714...`.
+- Default `resolve_evidence(bundle)` without authority rejects stored relations (fail-closed); non-CVE `real-trivy-pilot-v2` replay confirms `default_verified_relation_count: 0`; with `TrivyFindingAuthority,` stored relations should verify.
+
+## Work State
+### Completed
+- Read key docs, core source, profiles, artifacts, inputs, and several tests from prior baseline work.
+- Confirmed repo layout, artifact inventory, and initial real artifact identifiers.
+- Created `standalone_patch_assist/artifacts/agent_runs/integration_tester/inspect_artifacts.py`; fixed `ROOT = Path(__file__).resolve().parents[4]` after initial `ModuleNotFoundError: No module named 'standalone_evidence_collector'`; ran it successfully against main, base, and non-CVE bundles.
+- Ran offline collection command successfully:
+  - `./.venv/bin/python -m standalone_patch_assist.cli collect --image research/viper_ra_runs/default-20261217T190554Z/inputs/image_identity.json --trivy-report research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json --finding CVE-2021-2163 --policy research/viper_ra_runs/default-20261217T190554Z/inputs/collection_policy.json --limits research/viper_ra_runs/default-20261217T190554Z/inputs/resource_limits.json --output-dir standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_collection`
+  - Output: `bundle_id: cbc965f6-3a11-4b50-a00c-d19534d7ff13`, file `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_collection/evidence_bundle.json`; exit 0 implicit.
+- Collector test suite passed: `./.venv/bin/python -m unittest discover -s standalone_evidence_collector/tests -t .` → `Ran 168 tests in 2.940s`, `OK (skipped=3)`.
+  - Skip markers found at `standalone_evidence_collector/tests/acquisition/test_local.py:36` (`preserved B03 rootfs is unavailable`), `test_package.py:136` (`sandbox does not permit a local HTTP listener`), `test_acquisition_boundaries.py:272` (`docker executable is unavailable; acquisition is BLOCKED`), plus `integration/test_generic_acquisition_pipeline.py:28` `@unittest.skipUnless` B03 artifacts.
+- Patch-assist suite passed with explicit module list (32 modules): `Ran 238 tests in 11.297s`, `OK` (no skipped printed).
+- Manually invoked pytest-style tests: `test_fresh_bundle_regression.test_unresolved_instances_preserve_subjects_and_do_not_conflict()` → OK; `test_replay_metrics.test_prompt_metrics_reports_reference_and_unavailable()` → OK.
+- Verified HTTP reachability and exact hash match for both Debian authority sources; network fetch is not a vulnerability scan, but baseline report must record these two verification fetches separately from offline collection.
+- Wrote `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py` (not yet executed) with comprehensive checks for validation, offline collection structure, Trivy/Debian authority live replay, resolver acceptance/rejection, evidence-reference mutations, CVE/version/name generalization defects, five-profile replay comparison against `replay.json`, prompt byte identity, readiness, and static defect detection.
+
+### Active
+- Need to run `./.venv/bin/python standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py`, inspect exit code/output, and determine which intentionally asserted defect checks fail.
+- Need to verify whether `baseline_checks.py` hits any bugs in its own assumptions: fresh collection provider count check (`== 4`), `content` digest matching raw vs canonical, candidate/candidate_key mutation fields, and profile expected keys/fields.
+- Need to inspect `baseline_collection/evidence_bundle.json` summary (expected `PARTIAL`, no relations, provider results preserved) and compare against `os-package-real-pilot-v2` where relevant.
+- Need to build final `baseline_report.md` with all command exit codes, test counts/skips, defects with exact `File:Line` and reproduce steps, verified relations/evidence refs, five profile decisions, prompt count, skipped tests, and PASS/FAIL.
+
+### Blocked
+- No hard blocker now; network access works for host authority replay.
+- `standalone_patch_assist/tests` cannot be discovered via `unittest discover` due to missing package `__init__.py`; use explicit module names and manually invoke pytest-style functions.
+
+## Next Move
+1. Run `baseline_checks.py` with `./.venv/bin/python standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py`; capture exit code and output; fix any script-only errors, then record real PASS/FAIL results and defect reproductions.
+2. Write `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_report.md` with stages, exact commands/exit codes, 168/tests-3 skipped collector result, 238 patch-assist tests, 2 manual pytest-style tests, verified relation IDs/refs, five profile decisions, prompt count, defects (`authority.py:201-203`, `relation_producer.py:199`, possible `target.os.name` raw `9.1` normalization issue), blockers, and final PASS/FAIL summary.
+
+## Relevant Files
+- `standalone_patch_assist/artifacts/agent_runs/integration_tester/`: only writable target dir; contains `inspect_artifacts.py`, `baseline_checks.py` (new, unrun), `baseline_collection/evidence_bundle.json`, prior `baseline*.log`, and target `baseline_report.md` (not created yet).
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json`, `REPORT.md`, `replay.json`, `final_prompt_self_patch/final_prompt.txt`: primary real CVE-2021-2163 artifact and stored decisions/prompt.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-v2/evidence_bundle.json`, `replay.json`: base collection artifact (27 obs, PARTIAL).
+- `standalone_patch_assist/artifacts/real-trivy-pilot-v2/{evidence_bundle.json,AUDIT.md,replay.json,source.sha256}`: non-CVE Log4j real artifact.
+- `research/viper_ra_runs/default-20261217T190554Z/inputs/*`: real collection inputs and `trivy_report.json`.
+- `standalone_patch_assist/assembler/authority.py`: `TrivyFindingAuthority`, `PackageAvailabilityAuthority`, `DebianSecurityTrackerAuthority` (hardcoding at ~201–203), `DebianPackageCompatibilityAuthority`.
+- `standalone_patch_assist/assembler/relation_producer.py`: relation production; hardcoded CVE at line 199.
+- `standalone_patch_assist/assembler/resolution.py`, `standalone_patch_assist/profile_pipeline.py`, `standalone_patch_assist/pipeline.py`, `standalone_patch_assist/cli.py`, `standalone_patch_assist/composer.py`.
+- `research_profiles/{viper,self_patch,fixing_outside_the_box,ponta,death_is_not_the_end}/decision.py` and `research_profiles/decision.py`.
+- `standalone_patch_assist/tests/*`, `standalone_evidence_collector/tests/*`: regression/skip accounting.
+- `standalone_patch_assist/tools/build_real_trivy_pilot.py`: provenance of `real-trivy-pilot-v2`.
+- `standalone_evidence_collector/serialization.py` (`canonical_bytes`, `with_bundle_digest`) and `standalone_evidence_collector/validation/`: validation helpers used in scripts.
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.

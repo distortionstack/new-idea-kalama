@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "unsafe_conditional_rejected": false
+  },
+  "counterexample": {
+    "script": "#!/bin/sh\ntest -f target\napply-change\ncheck-change\n",
+    "validator_result": {
+      "valid": true,
+      "errors": [],
+      "schema_errors": [],
+      "policy_errors": []
+    },
+    "reason": "A failed test does not stop the following command in this shell script."
+  },
+  "review": "Self-review; independent acceptance review not performed.",
+  "limitations": [
+    "Additional semantic and evidence-preservation requirements remain unverified.",
+    "Historical continuation entrypoint attribution remains unresolved.",
+    "No remediation executed."
+  ]
+}

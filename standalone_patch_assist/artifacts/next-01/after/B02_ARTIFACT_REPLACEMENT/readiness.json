@@ -1,0 +1,2301 @@
+{
+  "bundle_id": "fb0d457f-39f1-4ef7-b982-5b74139249db",
+  "effective_controls": {
+    "component_origin": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "ARTIFACT"
+    },
+    "fix_selection_policy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "MINIMUM_FIXED"
+    },
+    "fix_source": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "LOCAL_ARTIFACT"
+    },
+    "fix_strategy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "ARTIFACT_REPLACEMENT"
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "replacement artifact location",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "replacement artifact location"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "installed component version",
+      "affected component location"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "ARTIFACT_REPLACEMENT",
+    "unverified": []
+  },
+  "ready": true,
+  "reproducibility": {
+    "input_hashes": {
+      "evidence_bundle_sha256": "dd728c2a7b3a63753cf05f039a4d9aaff79950acc7f4c2568861f3e199336e3c",
+      "patch_prompt_input_sha256": "ba3a1ff5033a3d6839fde7917cabde8359e3089629ed083aa1d9c5bcdf54a26c",
+      "prompt_sha256": "08d332f27a9acc3581a572715e5c4fd5deaaeafee05d70b57e131c4adb0688f3"
+    },
+    "invocation_parameters": {
+      "effective_controls": {
+        "component_origin": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "ARTIFACT"
+        },
+        "fix_selection_policy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "MINIMUM_FIXED"
+        },
+        "fix_source": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "LOCAL_ARTIFACT"
+        },
+        "fix_strategy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "ARTIFACT_REPLACEMENT"
+        }
+      },
+      "format": "JSON",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "strategy": "ARTIFACT_REPLACEMENT"
+    },
+    "provider_execution_results": [
+      {
+        "attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+        "capabilities": [
+          "artifact.inspection"
+        ],
+        "collection_metadata": {
+          "authenticity_status": "NOT_CHECKED",
+          "local_content_hash_status": "PASSED",
+          "provider_execution": {
+            "attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+            "provider_name": "artifact-inspection",
+            "provider_result_id": "4f7e1537-c3eb-414e-bd7a-d3c645a111da",
+            "provider_version": "0.1.0",
+            "status": "PARTIAL",
+            "task_id": "385a2989-8667-4c9c-9844-cd4ea1053430"
+          },
+          "record_count": 1,
+          "records": [
+            {
+              "digest_source": "computed_local_content",
+              "executed": false,
+              "local_content_hash_status": "PASSED",
+              "network_accessed": false,
+              "publisher_authenticity_status": "NOT_CHECKED",
+              "record_index": 0,
+              "signature_supplied": false
+            }
+          ],
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "e65377bd6ad6ab83998afa40266029c7b6ccffc4e81f5a2d3f99999eee85546e"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "artifact": {
+                    "max_manifest_bytes": 2000000,
+                    "max_snapshot_bytes": 40000000,
+                    "max_zip_entries": 10000
+                  },
+                  "artifact_candidates": [
+                    {
+                      "component": {
+                        "ecosystem": "maven",
+                        "name": "log4j-core",
+                        "namespace": "org.apache.logging.log4j",
+                        "version": "2.16.0"
+                      },
+                      "local_path": "log4j-core-2.16.0.jar"
+                    }
+                  ],
+                  "artifact_roots": [
+                    "/home/distorion/Downloads/log4j-discovery/artifacts"
+                  ],
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2021-44228"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 128,
+                "max_candidates": 128,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 0,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 50000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:fe2561b7ac823bf2467fa211935fc9399f9c29874ec7cbe733df35201649ba23",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.6"
+                },
+                "reference": "vulhub/solr:8.11.0",
+                "trivy_artifact_id": "sha256:86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "notes": "local content hash",
+              "observation_id": "6c0268a4-1c99-4348-916c-90289f0ff4c2",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"artifact.digest\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"5d241620b10e3f1475320bc9552cf7bcfa27eeb9b1b6a891449e76db4b4a02a8\"},\"value_type\":\"digest\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "885a77561f0d10c1e8707b5e7db32d7f410bb46fdd75f91733c9afc8b528b83b"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "artifact.digest",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].digest"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "5d241620b10e3f1475320bc9552cf7bcfa27eeb9b1b6a891449e76db4b4a02a8"
+                },
+                "value_type": "digest"
+              }
+            },
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "observation_id": "a7c23f38-5e93-421a-be57-e87cba24e6b5",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"artifact.media_type\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":\"application/java-archive\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8270975e31534c5f55baefd93a4903e8cea488ee297fe21382b62065f14afa56"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "artifact.media_type",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].media_type"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": "application/java-archive",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "notes": "filesystem location; not component origin",
+              "observation_id": "62aa6e51-4382-4da5-90b0-dbf6b3421bb5",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.location\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":\"/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "9be82502a7fc9b51b5a44ea1efa5da027af21623029a109c849ea56310769149"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].location"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "observation_id": "d5feb0b6-4830-4cec-8160-22e07cfe0673",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":\"log4j-core\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2fa3506584094a22295d40ecce90b404c53ea4be24bdde88422f8d1d7af255ae"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].name"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": "log4j-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "observation_id": "017f33cb-f33f-4c05-9299-cde366b98d86",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":\"org.apache.logging.log4j\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "613ceb0a0d559a7ed6e057e65fa0aae7175af13462ff432eb40635bae56a1567"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].namespace"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": "org.apache.logging.log4j",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "observation_id": "d3f2a176-5bc2-4cb9-86d6-5ec90776344f",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":\"2.16.0\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "dba62efa635ebac4970f491413d617b0211e58ee2cbac08773ca313703cb463e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].version"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": "2.16.0",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "eca85281-2ce0-4764-984a-9d00b93a2cbe"
+              ],
+              "observation_id": "f06e2826-9178-4d74-a93c-4d544f021af5",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e\",\"value\":\"maven\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ff059b8a37a38c170049c910ab1737a5dbcd06df826f6439c3c95cb03dfcb40c"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "08b9637d-1068-4f42-84d2-bed259646c60",
+                "content_identity_id": "f8b17a5d-9cd9-4d68-9fe8-3b56958b8af4",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "artifacts[0].ecosystem"
+                },
+                "snapshot_identity_id": "6bf86846-2977-4f47-9d75-678f9dacbb95",
+                "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "location": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "version": "2.16.0"
+                },
+                "discovery_ref": "a3bc8912-687b-40d0-bd3c-cf3b9dcbef6e",
+                "subject_kind": "candidate"
+              },
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "artifact-inspection",
+        "provider_result_id": "4f7e1537-c3eb-414e-bd7a-d3c645a111da",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "6bf86846-2977-4f47-9d75-678f9dacbb95"
+        ],
+        "status": "PARTIAL",
+        "task_id": "385a2989-8667-4c9c-9844-cd4ea1053430",
+        "warning_ids": [
+          "6dfadb86-e398-4a89-a35a-e044a326eb40",
+          "30df2a5a-b605-4fa7-bcbf-5b5c3e42c7cb"
+        ],
+        "warnings": [
+          {
+            "code": "UNKNOWN_VALUE",
+            "message": "artifact evidence is missing artifact.url",
+            "occurred_at": "2026-12-07T17:54:53Z",
+            "task_id": "385a2989-8667-4c9c-9844-cd4ea1053430",
+            "warning_id": "6dfadb86-e398-4a89-a35a-e044a326eb40"
+          },
+          {
+            "code": "UNKNOWN_VALUE",
+            "message": "artifact evidence is missing artifact.signature",
+            "occurred_at": "2026-12-07T17:54:53Z",
+            "task_id": "385a2989-8667-4c9c-9844-cd4ea1053430",
+            "warning_id": "30df2a5a-b605-4fa7-bcbf-5b5c3e42c7cb"
+          }
+        ]
+      },
+      {
+        "attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+            "provider_name": "component-identity",
+            "provider_result_id": "55360ae3-d1d2-4f0e-bb9f-052840587db0",
+            "provider_version": "1.0.0",
+            "status": "COLLECTED",
+            "task_id": "aebec4ac-b1f1-4369-93aa-2f54c7c2343f"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "e65377bd6ad6ab83998afa40266029c7b6ccffc4e81f5a2d3f99999eee85546e"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "artifact": {
+                    "max_manifest_bytes": 2000000,
+                    "max_snapshot_bytes": 40000000,
+                    "max_zip_entries": 10000
+                  },
+                  "artifact_candidates": [
+                    {
+                      "component": {
+                        "ecosystem": "maven",
+                        "name": "log4j-core",
+                        "namespace": "org.apache.logging.log4j",
+                        "version": "2.16.0"
+                      },
+                      "local_path": "log4j-core-2.16.0.jar"
+                    }
+                  ],
+                  "artifact_roots": [
+                    "/home/distorion/Downloads/log4j-discovery/artifacts"
+                  ],
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2021-44228"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 128,
+                "max_candidates": 128,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 0,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 50000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:fe2561b7ac823bf2467fa211935fc9399f9c29874ec7cbe733df35201649ba23",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.6"
+                },
+                "reference": "vulhub/solr:8.11.0",
+                "trivy_artifact_id": "sha256:86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "807bffe9-3724-44d1-b3c0-07e5c64366ff",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "438fa4bd9b05d1e8a12b182129d33f98e93de5c8ef149e609e6299d5b67381d2"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "0a1240f4-6340-4abe-8b2e-88342f8f34dd",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a89e3809ffea0c2d7ef5182b444ee71d21ef2216c65d732bd833ef233c38ba10"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "org.apache.logging.log4j",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "ff92e41e-e005-4bdf-87a2-bd93401babca",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "cd4ada05f40e05efafd8288bfa2a278618297b0c1e854e32c93f20fe1d7dad94"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "log4j-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "6feaeeac-e869-44ee-887a-6c81a95ebb72",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a9ce006b38a0529b27dabf6eecaf863ba5ed3f0978cbad49c1ec8128cea11655"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "2.14.1",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "6b1d0a79-80c3-4171-b4c7-09bf4fbb5d74",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a64ff7af1dd8e5f32ea6c11bb858d34cd18962ad0b5ee688e3bbfcf0ee424f66"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "ea57cf84-05af-4f9f-9461-af9032d26f89",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.location\",\"subject\":\"11865733-cb5d-4ad8-83d1-8e744352e8e9\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "df62d4622ae628d399f6a1df2233b08d19e6eb80ea92adb95b3c2bc217bc7aa9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "11865733-cb5d-4ad8-83d1-8e744352e8e9",
+              "value": {
+                "value": "opt/solr/contrib/prometheus-exporter/lib/log4j-core-2.14.1.jar",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "6be40acc-bf18-4308-bb94-20b89406cc4c",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "438fa4bd9b05d1e8a12b182129d33f98e93de5c8ef149e609e6299d5b67381d2"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "0c8705d9-1d3b-436e-bfaa-b89c8910033d",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a89e3809ffea0c2d7ef5182b444ee71d21ef2216c65d732bd833ef233c38ba10"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "org.apache.logging.log4j",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "b9266318-d318-42e6-812c-296f5c60f4dc",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "cd4ada05f40e05efafd8288bfa2a278618297b0c1e854e32c93f20fe1d7dad94"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "log4j-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "714f5b6c-e11f-4d15-9420-79af5faa0e07",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a9ce006b38a0529b27dabf6eecaf863ba5ed3f0978cbad49c1ec8128cea11655"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "2.14.1",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "b45b712a-d848-4563-99e4-b8acf479c48b",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"1a0926a3-86ce-49a4-b41e-c20a1397da5d\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a64ff7af1dd8e5f32ea6c11bb858d34cd18962ad0b5ee688e3bbfcf0ee424f66"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "1a0926a3-86ce-49a4-b41e-c20a1397da5d",
+              "value": {
+                "value": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "7c715de6-dbc1-4c49-8514-6465f73f5866",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.location\",\"subject\":\"bb43b872-42db-49ef-b863-612d44ced4e3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "765bfa5241a1adc011aeb5e32d686c3aef2e2e1745d6e9c4664b2fb8b68e397c"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+              "predicate": "component.location",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "bb43b872-42db-49ef-b863-612d44ced4e3",
+              "value": {
+                "value": "opt/solr/server/lib/ext/log4j-core-2.14.1.jar",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "component-identity",
+        "provider_result_id": "55360ae3-d1d2-4f0e-bb9f-052840587db0",
+        "provider_version": "1.0.0",
+        "raw_snapshot_ids": [
+          "c7b7047c-5412-40bb-9b97-0aa467882e5c"
+        ],
+        "status": "COLLECTED",
+        "task_id": "aebec4ac-b1f1-4369-93aa-2f54c7c2343f",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+        "capabilities": [
+          "scanner.trivy_json_import"
+        ],
+        "collection_metadata": {
+          "candidate_count": 1,
+          "candidate_expansion_count": 2,
+          "input_bytes": 567058,
+          "provider_execution": {
+            "attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+            "provider_name": "trivy-import",
+            "provider_result_id": "88937f89-cfbf-49e7-b969-a3775ac8cd6b",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "da44cdce-79a8-4d94-bb66-a1159cc96442"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "e65377bd6ad6ab83998afa40266029c7b6ccffc4e81f5a2d3f99999eee85546e"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "artifact": {
+                    "max_manifest_bytes": 2000000,
+                    "max_snapshot_bytes": 40000000,
+                    "max_zip_entries": 10000
+                  },
+                  "artifact_candidates": [
+                    {
+                      "component": {
+                        "ecosystem": "maven",
+                        "name": "log4j-core",
+                        "namespace": "org.apache.logging.log4j",
+                        "version": "2.16.0"
+                      },
+                      "local_path": "log4j-core-2.16.0.jar"
+                    }
+                  ],
+                  "artifact_roots": [
+                    "/home/distorion/Downloads/log4j-discovery/artifacts"
+                  ],
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2021-44228"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 128,
+                "max_candidates": 128,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 0,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 50000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:fe2561b7ac823bf2467fa211935fc9399f9c29874ec7cbe733df35201649ba23",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.6"
+                },
+                "reference": "vulhub/solr:8.11.0",
+                "trivy_artifact_id": "sha256:86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          },
+          "result_count": 2,
+          "schema_version": 2
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "379cae16-06ea-437c-ae3a-a09341bda546",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"f62654c2-07d0-4550-9207-20856fac49fb\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"maven\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "e8cd6929407a09e6335b45df54292eec2a6ae0a1aea57c8683784673cf208e95"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Type"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "f62654c2-07d0-4550-9207-20856fac49fb",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "maven",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "dc613237-2e2c-434a-acc1-c6393ee12fe1",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ccca6a65-536e-4296-9b45-affc25d984c1\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"log4j-core\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "607f927b045fe4db6d53c71d23e09b12fbdb67017c8e33eb91225e19737853d7"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/PkgName"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "ccca6a65-536e-4296-9b45-affc25d984c1",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "log4j-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "dc4df4df-cd6b-4021-8489-e9c1316a68c8",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"9969477d-cd1e-463a-a19a-cb8bcef747d1\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"log4j-core\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "9c229ca4fc89df847eec078fa9d2be19d792c27ebb2a83d6da46a6ac3205a9ed"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/PkgName"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "9969477d-cd1e-463a-a19a-cb8bcef747d1",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "log4j-core",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "171eb948-dd7f-4301-adf8-6f0667e9b5ac",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"cfaac4e8-5029-42f5-9cd0-1e74e5568c1f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.apache.logging.log4j\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "4871ec1c38f12954b325b5cdb9981841c69e4317411b36f23db0f584569b2ca3"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "cfaac4e8-5029-42f5-9cd0-1e74e5568c1f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "org.apache.logging.log4j",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "8d66e343-609b-41f3-be2d-0aa3a12ed3e4",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"cfaac4e8-5029-42f5-9cd0-1e74e5568c1f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.apache.logging.log4j\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "6c492a78dba45e5cc74ba4231ae2f0dc8ebaad53f3462c7935425c5377fecbe9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "cfaac4e8-5029-42f5-9cd0-1e74e5568c1f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "org.apache.logging.log4j",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "dfdf38a7-af45-4f06-96e8-2adeb9ca5750",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"3cc6ea86-6515-4d24-85e7-a1a82e4df3a6\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "3b351c662f4f1927c2484f2c30f467219994ca917309848b941e595c5092f940"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "3cc6ea86-6515-4d24-85e7-a1a82e4df3a6",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "9616174f-79bb-47d0-9741-6ab6c5b2cfa1",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"3cc6ea86-6515-4d24-85e7-a1a82e4df3a6\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "aa00a82a47f1f9949a8bf203330c12aa55f7d7bc43641bf1d801e17999900353"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "3cc6ea86-6515-4d24-85e7-a1a82e4df3a6",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "afeea401-866a-412f-aacd-f0842cc3fbff",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"e4ca32cf-8f6d-4b3b-8d6e-4b61f9e14b26\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "20e4769ecbd9ffb8e186e59f9878019ea82870314c22804c2507756da1e7324d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/InstalledVersion"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "e4ca32cf-8f6d-4b3b-8d6e-4b61f9e14b26",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.14.1",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "0713e7e6-0ae6-4d32-b574-79ca2bb1205b",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"3d5bdb70-f059-4566-af4c-8ae0b3c5edf5\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a60042aaac964c624fd5467bea63bb8a0113e63835a8af86d662d2934bc7c3b9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/InstalledVersion"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "3d5bdb70-f059-4566-af4c-8ae0b3c5edf5",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.14.1",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "0f23ff13-9392-4496-a9f4-4b1edd27cc5f",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"4bd9c459-5b03-4e54-a547-14e1abe1fbfc\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "66c361a1d2290f81363c644f95b7fc4227f6e74179edc3fca03fedf6efb2f1dd"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/InstalledVersion"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "4bd9c459-5b03-4e54-a547-14e1abe1fbfc",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.14.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "cf0c203a-fee6-43c0-9ffc-dee7d859cc9d",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"e4e557dd-e892-4e14-86fd-294a71a5add2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "3ebc427c72bdf59a99f62bde185113c79ca350abd6f4ca673c78f090500debd5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/InstalledVersion"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "e4e557dd-e892-4e14-86fd-294a71a5add2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.14.1",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "a6815ac8-bb2c-4014-b2cf-b793b5fa06bb",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "969145fe69aa445f3b997de093a84c83a301a6bb2efe2d2d2ebb552b2f042305"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/VulnerabilityID"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "ca043f1c-69ef-4074-bf22-02b78e9ee9be",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2021-44228",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "bbf199d5-974c-48ac-af4b-852c9afad7e5",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "1e54daac5f4c2b29d059f1b154a2477f33b14dd49f07d222e6cbc8cfc2e6e8e7"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/VulnerabilityID"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "ca043f1c-69ef-4074-bf22-02b78e9ee9be",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2021-44228",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "8843cf9d-3d16-4770-89ee-1149f5d09b0f",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "e6c64c741d189791aa4b53d5ac996f78a6d70a08b606598f5e6f1dccc235b201"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "target.architecture",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/ImageConfig/architecture"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/solr:8.11.0"
+                },
+                "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "amd64",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "61d3fb41-c7db-4b51-9912-e79e188c1cfb",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"dbe14e50-a6ef-43a1-94f6-ed3106379d20\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435\"},\"value_type\":\"digest\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "c67fba72ac212ea3726ed2bd2b0ce8307c3dcc279dfee1fb4d4d3a44ce441685"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/solr:8.11.0"
+                },
+                "discovery_ref": "dbe14e50-a6ef-43a1-94f6-ed3106379d20",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+                },
+                "value_type": "digest"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "404db395-7837-4a13-9b8f-6ce4cc11fd93",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"03b6e352-77af-44c5-9e69-16bdf8925caf\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"vulhub/solr:8.11.0\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "c08f6cb4a9b17395c97c484b289341923f318cf7ae3859a2751045e90d70d3ba"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/solr:8.11.0"
+                },
+                "discovery_ref": "03b6e352-77af-44c5-9e69-16bdf8925caf",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "vulhub/solr:8.11.0",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "a6c96e81-c2f6-4132-8407-255473e61d86",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"d4c41205-6fda-4984-beb8-267af9a4f1c4\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"8.6\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "16a0c2a5c40529d5a1938effc1e774f673b88c58b56b052cecf75cce8e5d7529"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "target.os.name",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/OS/Name"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/solr:8.11.0"
+                },
+                "discovery_ref": "d4c41205-6fda-4984-beb8-267af9a4f1c4",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "8.6",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "3ee4057e-05ae-45a3-ad05-25e1e6ace111",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"d4c41205-6fda-4984-beb8-267af9a4f1c4\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"8.6\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "d600f495a7fa000309da8e4925ab131b98fc684b40e9f9036776a8aeca6d2c76"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "target.os.version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Target"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "vulhub/solr:8.11.0"
+                },
+                "discovery_ref": "d4c41205-6fda-4984-beb8-267af9a4f1c4",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "8.6",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "29b0240c-3bab-48ac-80e3-29e55b1b951f",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"1947462d-d1af-4d88-9781-9daca3ad92de\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.15.0, 2.3.1, 2.12.2\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "93d8f164002cb5ca77115d30e22a6a1b080940f14e2619efaef5bbf712faab1b"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/FixedVersion"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "1947462d-d1af-4d88-9781-9daca3ad92de",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.15.0, 2.3.1, 2.12.2",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "e2de27dc-e479-4948-be7c-3f67f78b6997",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"1947462d-d1af-4d88-9781-9daca3ad92de\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.15.0, 2.3.1, 2.12.2\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "244873d80c6cdd447f0216b5915032ac08cb8810834fa7646c8354b775febf11"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/FixedVersion"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "1947462d-d1af-4d88-9781-9daca3ad92de",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.15.0, 2.3.1, 2.12.2",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "bb3a3751-806a-4436-942c-15ad514fae05",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "7ad9b02c6d5a79ab8de979b6b0090d16ddcf8419fc1cd6346d46730e15a54d22"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/0/VulnerabilityID"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "ca043f1c-69ef-4074-bf22-02b78e9ee9be",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2021-44228",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "4495be9f-c687-40e9-adf0-7da6c0a95ca6",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/1/Vulnerabilities/1/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"maven\",\"name\":\"log4j-core\",\"namespace\":\"org.apache.logging.log4j\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0595fc36c807f66b1adb8cfe4bd9c2a543ff034c05c4d3aa12ee0e8ac76e067e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/1/Vulnerabilities/1/VulnerabilityID"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "maven",
+                  "name": "log4j-core",
+                  "namespace": "org.apache.logging.log4j",
+                  "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+                  "version": "2.14.1"
+                },
+                "discovery_ref": "ca043f1c-69ef-4074-bf22-02b78e9ee9be",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2021-44228",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-import",
+        "provider_result_id": "88937f89-cfbf-49e7-b969-a3775ac8cd6b",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "c7b7047c-5412-40bb-9b97-0aa467882e5c"
+        ],
+        "status": "COLLECTED",
+        "task_id": "da44cdce-79a8-4d94-bb66-a1159cc96442",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "0100ba36-e424-4acb-a2a9-e974977c8251",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "0100ba36-e424-4acb-a2a9-e974977c8251",
+            "provider_name": "trivy-image-binding",
+            "provider_result_id": "ab58b508-e6a2-4627-a3e2-104a2d6edfb5",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "e93e20bf-a8dd-4ddc-b0a1-36cbba8041d1"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "e65377bd6ad6ab83998afa40266029c7b6ccffc4e81f5a2d3f99999eee85546e"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "artifact": {
+                    "max_manifest_bytes": 2000000,
+                    "max_snapshot_bytes": 40000000,
+                    "max_zip_entries": 10000
+                  },
+                  "artifact_candidates": [
+                    {
+                      "component": {
+                        "ecosystem": "maven",
+                        "name": "log4j-core",
+                        "namespace": "org.apache.logging.log4j",
+                        "version": "2.16.0"
+                      },
+                      "local_path": "log4j-core-2.16.0.jar"
+                    }
+                  ],
+                  "artifact_roots": [
+                    "/home/distorion/Downloads/log4j-discovery/artifacts"
+                  ],
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2021-44228"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 128,
+                "max_candidates": 128,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 0,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 50000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:fe2561b7ac823bf2467fa211935fc9399f9c29874ec7cbe733df35201649ba23",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.6"
+                },
+                "reference": "vulhub/solr:8.11.0",
+                "trivy_artifact_id": "sha256:86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "53914c80-82f7-4762-a960-aaeb01f8a9ff",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":null,\"predicate\":\"target.image.reference\",\"subject\":\"ddd376de-0f2e-49ea-8f47-5d5fabf9a9e9\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "5028a452e83a071a66c1eb56de03c538bdccbe6903b7e8caaa163e639c092522"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "0100ba36-e424-4acb-a2a9-e974977c8251",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "ddd376de-0f2e-49ea-8f47-5d5fabf9a9e9",
+              "value": {
+                "value": "vulhub/solr:8.11.0",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "97ebab33-1a7d-40a1-b9e0-f24225a9a522"
+              ],
+              "observation_id": "eb413832-9710-4395-83df-d374a498c491",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":\"trivy_artifact_id\",\"predicate\":\"target.image.digest\",\"subject\":\"ddd376de-0f2e-49ea-8f47-5d5fabf9a9e9\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "bf75178d67f1ed835f6f8ee0531a3db638f6bbe97afc5ade89b373db55038078"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:53Z",
+              "origin_attempt_id": "0100ba36-e424-4acb-a2a9-e974977c8251",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "afe2dd29-8da2-4844-8776-8de2a1fdbcd5",
+                "content_identity_id": "9a0caab9-7fda-4819-ab67-9717b06828d2",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "c7b7047c-5412-40bb-9b97-0aa467882e5c",
+                "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "ddd376de-0f2e-49ea-8f47-5d5fabf9a9e9",
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+                },
+                "value_type": "digest"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-image-binding",
+        "provider_result_id": "ab58b508-e6a2-4627-a3e2-104a2d6edfb5",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [],
+        "status": "COLLECTED",
+        "task_id": "e93e20bf-a8dd-4ddc-b0a1-36cbba8041d1",
+        "warning_ids": [],
+        "warnings": []
+      }
+    ],
+    "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+  },
+  "schema": "kalama.prompt-readiness/v1",
+  "status": "READY",
+  "strategy": "ARTIFACT_REPLACEMENT"
+}

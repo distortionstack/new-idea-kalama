@@ -1,0 +1,85 @@
+{
+  "commands": [
+    "./.venv/bin/python -m unittest discover -s standalone_patch_assist/tests",
+    "./.venv/bin/python -m unittest discover -s standalone_evidence_collector/tests",
+    "./.venv/bin/python -m compileall -q standalone_patch_assist standalone_evidence_collector"
+  ],
+  "export_validation": {
+    "B01_PACKAGE_CHANGE": {
+      "bundle_valid": true,
+      "final_prompt_nonempty": true,
+      "json_files_checked": [
+        "context_difference.json",
+        "context_projection.json",
+        "effective_controls.json",
+        "evidence_bundle.json",
+        "evidence_coverage.json",
+        "metrics.json",
+        "patch_prompt_input.json",
+        "provider_execution_report.json",
+        "readiness.json",
+        "reproducibility.json",
+        "response_schema.json"
+      ],
+      "json_outputs_parse": true,
+      "prompt_chars": 29370
+    },
+    "B02_ARTIFACT_REPLACEMENT": {
+      "bundle_valid": true,
+      "final_prompt_nonempty": true,
+      "json_files_checked": [
+        "context_difference.json",
+        "context_projection.json",
+        "effective_controls.json",
+        "evidence_bundle.json",
+        "evidence_coverage.json",
+        "metrics.json",
+        "patch_prompt_input.json",
+        "provider_execution_report.json",
+        "readiness.json",
+        "reproducibility.json",
+        "response_schema.json"
+      ],
+      "json_outputs_parse": true,
+      "prompt_chars": 22006
+    },
+    "B03_DEPENDENCY_CHANGE": {
+      "bundle_valid": true,
+      "final_prompt_nonempty": true,
+      "json_files_checked": [
+        "context_difference.json",
+        "context_projection.json",
+        "effective_controls.json",
+        "evidence_bundle.json",
+        "evidence_coverage.json",
+        "metrics.json",
+        "patch_prompt_input.json",
+        "provider_execution_report.json",
+        "readiness.json",
+        "reproducibility.json",
+        "response_schema.json"
+      ],
+      "json_outputs_parse": true,
+      "prompt_chars": 29644
+    }
+  },
+  "results": {
+    "compileall": {
+      "status": "PASS"
+    },
+    "standalone_evidence_collector": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "status": "PASS",
+      "tests": 158
+    },
+    "standalone_patch_assist": {
+      "errors": 0,
+      "failures": 0,
+      "status": "PASS",
+      "tests": 79
+    }
+  },
+  "schema": "kalama.next-01/regression-results/v1"
+}

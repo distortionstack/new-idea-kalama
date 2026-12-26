@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "B01_PACKAGE_CHANGE": {
+      "trusted_context": {
+        "components": [
+          "apache2",
+          "apache2-bin",
+          "apache2-data",
+          "apache2-utils",
+          "apache2.2-common"
+        ],
+        "cve": "CVE-2018-17199",
+        "target": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632"
+      },
+      "schema_consistent": true,
+      "schema_occurrences": 1,
+      "prompt_chars": 36787
+    },
+    "B02_ARTIFACT_REPLACEMENT": {
+      "trusted_context": {
+        "components": [
+          "log4j-core"
+        ],
+        "cve": "CVE-2021-44228",
+        "target": "vulhub/solr:8.11.0"
+      },
+      "schema_consistent": true,
+      "schema_occurrences": 1,
+      "prompt_chars": 31769
+    },
+    "B03_DEPENDENCY_CHANGE": {
+      "trusted_context": {
+        "components": [
+          "org.apache.struts:struts2-core",
+          "struts2-core"
+        ],
+        "cve": "CVE-2017-5638",
+        "target": "vulhub/struts2:2.3.30"
+      },
+      "schema_consistent": true,
+      "schema_occurrences": 1,
+      "prompt_chars": 39381
+    }
+  },
+  "scope": "Bounded command and identity consistency only; not an execution safety guarantee."
+}

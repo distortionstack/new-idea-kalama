@@ -1,0 +1,112 @@
+## Objective
+- Act as Agent B, Independent Integration Tester, POST-FIX verification, read-only in `/home/distorion/kalama-labs-area/new-idea-kalama`.
+- Produce the complete final report in the response only: PASS/FAIL, D1-D5 status, reproduce steps with `File:Line`, source evidence references, verified relation predicates, five profile decisions, final prompt count, unittest commands/exit codes/skips, and blockers.
+
+## Important Details
+- Strictly read-only: no edits, writes, patches, scripts/files, LLM, exploit, vulnerability scan, or arbitrary code.
+- Only allowlisted shell commands: `cat`, `grep`, `sed -n`, `git diff/log/status/show`, `ls`, `find`, `rg`, `head`, `tail`, `wc`, `stat`, and `./.venv/bin/python -m unittest*`; pipelines using disallowed commands such as `printf`/functions are rejected.
+- Do not treat fixtures or Legacy Bundles as real evidence; do not claim fixed without current source/test evidence.
+- Historical artifacts were not regenerated; they still reflect baseline/pre-fix output where applicable.
+- Agent A report claims D1-D3 fixed and leaves D4/D5 unfixed; current source inspection supports that split.
+- Test commands completed with `OK`; record exit code as `0`. Skips observed: 3, all with reason `preserved B03 artifacts are unavailable`.
+
+## Work State
+### Completed
+- Read baseline log: `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stdout.log`.
+- Read Agent A report: `standalone_patch_assist/artifacts/agent_runs/bug_fixer/report.md`.
+- Inspected current implementation:
+  - `standalone_patch_assist/assembler/authority.py`: no hardcoded `CVE-2021-2163`, `openjdk-8`, or `8u292` remains; only `"9": "stretch"` release mapping at line 165. Generic candidate-derived package/version logic at lines 151-159; Debian advisory/content validation at lines 278-421; compatibility authority at lines 423-522.
+  - `standalone_patch_assist/assembler/relation_producer.py:143-171`: validates unique candidate/finding, parses finding `canonical_form`, derives `vulnerability_id` at line 170 instead of hardcoding.
+  - `standalone_evidence_collector/providers/adapters/component_identity/adapter.py:36-42`: `_ECOSYSTEM_ALIASES` maps `deb`/`dpkg`→`debian`, `apk`→`alpine`, `rpm`→`redhat`, `jar`→`maven`; normalization/conflict handling at lines 155-172, 187-190.
+  - `standalone_evidence_collector/service/acquisition_runtime.py:207-208`: keeps component ecosystem/PURL spelling but canonicalizes registered subject identity; Agent A cites lines 207-208 and 244.
+- D1 verdict: FIXED by source + regression tests; generic advisory and mismatch rejection covered.
+- D2 verdict: FIXED by source + regression tests; missing-identity rejection occurs before network fetch at `relation_producer.py:162-171`.
+- D3 verdict: FIXED in source/tests; normalization tests at `standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py:72` and `standalone_evidence_collector/tests/service/test_acquisition_runtime.py:27`.
+- D3 runtime artifact caveat: historical CVE bundle still contains old `PROVIDER_FAILED` message `component purl conflicts for field: ecosystem` at `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json:240-244`, and old canonical forms with `ecosystem:"deb"` vs registered subject `ecosystem:"debian"` at lines 916-1008. This is pre-fix artifact state, not a post-fix regression.
+- D4 verdict: UNFIXED/latent. `standalone_patch_assist/assembler/authority.py:587` still rejects when non-null component `name` != Trivy `PkgName`; lines 590-593 also require `Packages[0].Name == item["PkgName"]`. Real non-CVE artifact has component `name:"log4j-core"` and PURL namespace `org.apache.logging.log4j`; namespaced Trivy Maven `PkgName` can mismatch, but missing runtime report prevents direct current reproduction.
+- D5 verdict: UNFIXED. `research_profiles/viper/decision.py:21` `_OS_MANAGERS` excludes `dpkg`; line 181 maps `PACKAGE_CHANGE` only for managers in `_OS_MANAGERS`. `self_patch/decision.py:14` and `fixing_outside_the_box/decision.py:14` include `dpkg`. Real CVE artifact uses package manager `dpkg`, so VIPER does not expose the package-change route.
+- Verified real CVE artifact relations in `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json` and `replay.json`:
+  - `finding.affects`: relation `4c7dd301-d048-49f4-a6a4-e30685c3b733`, finding `14975907-f1fc-4c49-9ce5-fb6374829f32` → component `c696fee0-0a7e-4c81-b700-79ebfd918b3e`, evidence ref `da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe`, `VERIFIED`, method `trivy-json-pointer-v1`.
+  - `candidate.corrects`: relation `27210cad-d1a7-48ef-aa48-77b96f8c337c`, candidate `605be4b9-1ccf-4999-850f-5ab7f764bce2` → finding `14975907-f1fc-4c49-9ce5-fb6374829f32`, evidence ref `54554e8e-6220-4d9b-b873-ddb2fc1591e2`, `VERIFIED`, method `debian-security-tracker-v1`.
+  - `candidate.compatible`: relation `ca81eba2-839f-48a5-b866-8d66fbb1a103`, candidate `605be4b9-1ccf-4999-850f-5ab7f764bce2` → component `c696fee0-0a7e-4c81-b700-79ebfd918b3e`, evidence ref `afc2c044-3341-4283-aad6-3f63743e551d`, `VERIFIED`, method `debian-package-metadata-v1`.
+- CVE artifact evidence references inspected at bundle lines 250-305: dpkg status file ref `01bd9760-0a7c-40d3-95a7-ae617424b3b5`; Trivy report ref `1c2964e4-471d-4da0-97d0-bff3f8c64bbd`; Debian snapshot URI ref `afc2c044-3341-4283-aad6-3f63743e551d`; advisory/finding refs `54554e8e-6220-4d9b-b873-ddb2fc1591e2`, `da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe`.
+- Verified real non-CVE artifact relations in `standalone_patch_assist/artifacts/real-trivy-pilot-v2/evidence_bundle.json:609-675`:
+  - `finding.affects`: relation `3323b518-4c13-4541-835a-a27a8b3bf58e`, finding `66583213-50de-4aee-adba-d076d06392ef` → component_instance `cbcbff79-c234-4ec7-bd46-32193f5b4785`, evidence ref `669497e4-389b-47e8-ac3c-daf5cff7255f`, `VERIFIED`, method `trivy-json-pointer-v1`.
+  - `finding.affects`: relation `1b94cae7-8479-455c-8a1f-e86dd7dd9696`, finding `c16fbf88-c10a-4758-93cc-05676bcc1d18` → component_instance `60acf31c-081b-40ec-a56a-39cfae8c8992`, evidence ref `428143a6-c852-4d86-a6f9-ae54043f483d`, `VERIFIED`, method `trivy-json-pointer-v1`.
+  - `replay.json`: `source_sha256` = `10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd`; `default_verified_relation_count`: 0.
+  - Non-CVE `replay.json` observed profile states: `viper` `INSUFFICIENT_EVIDENCE`, `prompt_generated:false`; `self_patch` `NO_APPLICABLE_REMEDIATION`; `AUDIT.md` states FOB unresolved alternatives, Ponta lacks verified correction/compatibility, Death lacks verified correction/lineage, and no prompt generated.
+- CVE artifact `decision_result.json` / `decision_manifest.json`: selected profile `self_patch`, status `SELECTED`, rule `SELF-OS-01`, mechanism `PACKAGE_CHANGE`, strategy `TARGETED_OS_PACKAGE`, missing requirements `[]`; evidence refs `01bd9760-0a7c-40d3-95a7-ae617424b3b5`, `1c2964e4-471d-4da0-97d0-bff3f8c64bbd`, `54554e8e-6220-4d9b-b873-ddb2fc1591e2`, `afc2c044-3341-4283-aad6-3f63743e551d`, `da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe`.
+- CVE readiness at `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json`: generation ready `true`, status `READY`, missing `[]`, conflicts `[]`, optional missing `runtime.version`, execution readiness `HUMAN_APPROVAL_REQUIRED`, required fields: fixed vulnerability version, component identity, component ecosystem, installed component version, target operating system.
+- Final prompt count verified by glob: exactly 1 file, `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt`.
+- Hash note: `decision_manifest.json` `final_prompt_file_sha256` = `7545cd7ddaed66dc03d8a64f2b27cdf31bf99879d60ee95f0ed129ff50710ad1`; `readiness.json` `prompt_sha256` = `8277ce8ad6f7e45e8d44de6a0bef940bb9aa9175c3ea0d97166f7046413b306a` (different field/hash; do not conflate).
+- Negative/mismatch tests inspected:
+  - `standalone_patch_assist/tests/test_authority_integration.py:36` rejects digest mismatch.
+  - `standalone_patch_assist/tests/test_debian_authority.py:132` rejects content mismatches; line 151 rejects broken contract/identity/provenance/digest; line 264 rejects missing identity before network fetch.
+  - `standalone_patch_assist/tests/test_evidence_resolution.py:59` covers missing provenance/conflict.
+- Full unittest commands run:
+  - `./.venv/bin/python -m unittest discover -s standalone_patch_assist/tests -v` — completed `OK`, exit code `0`.
+  - `./.venv/bin/python -m unittest discover -s standalone_evidence_collector/tests -v` — completed `OK`, exit code `0`.
+  - Skips: 3, reason `preserved B03 artifacts are unavailable`.
+
+### Active
+- Need assemble final Agent B POST-FIX report.
+- Overall result should reflect: D1-D3 PASS/fixed; D4-D5 FAIL/unfixed; therefore overall verdict likely `FAIL` due remaining defects, despite D1-D3 fixes and successful regression suites.
+- Need finish extracting/confirming all five CVE artifact profile decisions from `os-package-real-pilot-relations-v2/replay.json` (only `self_patch` decision was read directly so far).
+
+### Blocked
+- Exact post-fix CVE artifact regeneration is not possible under read-only constraints; historical bundle still contains D3-era failure text and requires source/test evidence to explain divergence.
+- D4 cannot be demonstrated against a current Trivy report inside the artifact directory; `real-trivy-pilot-v2/AUDIT.md` references external reports such as `/home/distorion/Downloads/solr-baseline-trivy.json`, `solr-jar-only-trivy.json`, `solr-full-upgrade-trivy.json`, which were not inspected.
+- Full CVE artifact profile statuses for VIPER/FOB/Ponta/Death remain to be extracted from replay/output files before final response.
+
+## Next Move
+1. Inspect remainder of `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/replay.json` or related profile output files to record all five profile decisions and prompt readiness exactly.
+2. Produce the full final report only in the response, clearly marking D1-D3 fixed with `File:Line` and test evidence, D4-D5 unfixed with exact source lines/reproduce conditions, overall PASS/FAIL, relationship predicates/IDs, prompt count `1`, unittest commands/exit codes `0`/3 skips, and blockers.
+
+## Relevant Files
+- `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stdout.log`: baseline audit and D1-D5 definitions.
+- `standalone_patch_assist/artifacts/agent_runs/bug_fixer/report.md`: Agent A fix claims and test additions.
+- `standalone_patch_assist/assembler/authority.py`: D1/D4 authority implementation; inspect lines 151-165, 278-421, 423-522, 587-593.
+- `standalone_patch_assist/assembler/relation_producer.py`: D2 producer implementation at lines 143-171 and 248-273.
+- `standalone_evidence_collector/providers/adapters/component_identity/adapter.py`: D3 ecosystem alias normalization at lines 36-42, 155-172, 187-190.
+- `standalone_evidence_collector/service/acquisition_runtime.py`: D3 subject normalization/component retention around lines 207-208, 244.
+- `standalone_patch_assist/tests/test_debian_authority.py`: D1/D2 regression and negative mismatch tests.
+- `standalone_patch_assist/tests/test_authority_integration.py`: digest mismatch negative test.
+- `standalone_patch_assist/tests/test_evidence_resolution.py`: provenance/conflict negative tests.
+- `standalone_patch_assist/tests/test_trivy_authority.py`: D4 authority coverage gap.
+- `standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py`: D3 test at line 72.
+- `standalone_evidence_collector/tests/service/test_acquisition_runtime.py`: D3 test at line 27.
+- `research_profiles/viper/decision.py`: D5 `_OS_MANAGERS` at line 21 and route logic at line 181.
+- `research_profiles/self_patch/decision.py`: includes `dpkg` at line 14.
+- `research_profiles/fixing_outside_the_box/decision.py`: includes `dpkg` at line 14.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json`: real CVE artifact, relations at 780-905, evidence refs at 250-305, historical D3 failure at 240-244 and 916-1008.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/replay.json`: verified relation and profile decision replay.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_result.json`: selected Self-Patch decision.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json`: manifest hashes and readiness.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json`: READY status and required fields.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt`: sole final prompt, count 1.
+- `standalone_patch_assist/artifacts/real-trivy-pilot-v2/evidence_bundle.json`: real non-CVE artifact with two verified `finding.affects` relations at lines 609-675.
+- `standalone_patch_assist/artifacts/real-trivy-pilot-v2/replay.json`: authoritative verified relation replay and profile outcomes.
+- `standalone_patch_assist/artifacts/real-trivy-pilot-v2/AUDIT.md`: explains real pilot identity/history and profile limitations.
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+**ผลรวม: FAIL** — D1-D3 แก้แล้วและผ่าน regression tests; D4-D5 ยังไม่แก้
+
+**D1-D5**
+- **D1 PASS/FIXED** — `standalone_patch_assist/assembler/authority.py:151` derive package/version จาก candidate แทน hardcode; content/digest validation อยู่ที่ `:287`; generic advisory matching อยู่ที่ `:399`; ไม่พบ `CVE-2021-2163`/`openjdk-8`/`8u292` ใน source authority แล้ว. Tests: `test_debian_authority.py:113,132,151`, `test_authority_integration.py:36`.
+- **D2 PASS/FIXED** — `standalone_patch_assist/assembler/relation_producer.py:143` ตรวจ candidate/finding uniqueness และ derive `vulnerability_id` จาก finding canonical form ที่ `:170`; missing identity ถูก reject ก่อน fetch ที่ `:264` test. Tests: `test_debian_authority.py:113,264`.
+- **D3 PASS/FIXED** — `component_identity/adapter.py:37-38` map `deb`/`dpkg`→`debian`, normalize/conflict check ที่ `:157-190`; `acquisition_runtime.py:207-208,244` canonicalize subject แต่ retain raw component ecosystem. Tests: `test_component_identity.py:72`, `test_acquisition_runtime.py:27`.
+- **D4 FAIL/UNFIXED** — `authority.py:587` ยังบังคับ `component.get("name") == item.get("PkgName")` และ `:590-593` บังคับ `Packages[0].Name == item["PkgName"]`. Real report `/home/distorion/Downloads/resLLMtest/baseline-trivy.json:70216-70220` มี `PkgName="org.apache.logging.log4j:log4j-core"` แต่ artifact component name เป็น `log4j-core` (`real-trivy-pilot-v2/evidence_bundle.json:722,750`). Therefore re-verification ด้วย current source จะ fail แม้ artifact relation เดิมแสดง `VERIFIED`. `test_trivy_authority.py` ไม่มี namespaced mismatch case (component ไม่มี `name` และ `PkgName` ตรงกับ package name).
+- **D5 FAIL/UNFIXED** — `research_profiles/viper/decision.py:21` `_OS_MANAGERS` ไม่มี `dpkg`; `:181` จึงให้ `execution_mechanism_id=None` และ replay เป็น `UNSUPPORTED_MECHANISM` แม้ artifact มี `package.manager=dpkg` (`os-package-real-pilot-relations-v2/evidence_bundle.json:1155`). `self_patch/decision.py:14` และ `fixing_outside_the_box/decision.py:14` มี `dpkg`.
+
+**Verified relations / profile decisions**
+- CVE artifact `os-package-real-pilot-relations-v2`: `finding.affects` `4c7dd301-d048-49f4-a6a4-e30685c3b733` VERIFIED; `candidate.corrects` `27210cad-d1a7-48ef-aa48-77b96f8c337c` VERIFIED; `candidate.compatible` `ca81eba2-839f-48a5-b866-8d66fbb1a103` VERIFIED.
+- Real non-CVE artifact `real-trivy-pilot-v2`: `finding.affects` 2 relations VERIFIED — `3323b518-4c13-4541-835a-a27a8b3bf58e` และ `1b94cae7-8479-455c-8a1f-e86dd7dd9696` (`evidence_bundle.json:609-675`).
+- CVE profile decisions (`replay.json`): VIPER `UNSUPPORTED_MECHANISM` / `VIPER-PACKAGE-01`; Self-Patch `SELECTED` / `PACKAGE_CHANGE` / `SELF-OS-01`; FOB `MULTIPLE_ALTERNATIVES` (`FOB-01,03,31,21`); Ponta `UNSUPPORTED_MECHANISM` / `PONTA-CANDIDATE-01`; Death `INSUFFICIENT_EVIDENCE` / `DINE-MODE-01`. Only Self-Patch has `prompt_generated=true`.
+- Final prompt count: **1** — `os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt`; generation `READY`, execution `HUMAN_APPROVAL_REQUIRED`.
+
+**Tests**
+- `./.venv/bin/python -m unittest discover -s standalone_patch_assist/tests -q` → **193 tests, OK**, exit code 0.
+- `./.venv/bin/python -m unittest discover -s standalone_evidence_collector/tests -q` → **169 tests, OK (skipped=3)**, exit code 0; skip reason `preserved B03 artifacts are unavailable` (`test_generic_acquisition_pipeline.py:28`).
+
+**Blocked/Artifact caveat**
+- Historical CVE `evidence_bundle.json:240-244,2088-2090` ยังมี pre-fix `PROVIDER_FAILED: component purl conflicts for field: ecosystem` และ `:916-1008` ยังมี `ecosystem:"deb"` ปะทะ `"debian"`; ไม่ได้ regenerate artifact เพราะข้อจำกัด read-only. Source/tests ปัจจุบันยืนยัน D3 fixed แค่ระดับ implementation/regression.
+- ไม่มีการแก้ไฟล์หรือรัน scan/LLM/exploit ระหว่างการทดสอบนี้.

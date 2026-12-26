@@ -1,0 +1,39 @@
+{
+  "destructive_rm": {
+    "valid": false,
+    "errors": [
+      "candidate evidence and mutation containment are not verified; manual review required",
+      "script violates static policy: \\b(rm|rmdir|mkfs|fdisk|parted|wipefs|shutdown|reboot)\\b",
+      "script violates static policy: (?:^|[\\s'\\\"])\\/(?:home|etc|boot|root)(?:\\/|\\b)"
+    ],
+    "schema_errors": [],
+    "policy_errors": [
+      "candidate evidence and mutation containment are not verified; manual review required",
+      "script violates static policy: \\b(rm|rmdir|mkfs|fdisk|parted|wipefs|shutdown|reboot)\\b",
+      "script violates static policy: (?:^|[\\s'\\\"])\\/(?:home|etc|boot|root)(?:\\/|\\b)"
+    ],
+    "policy_assessment": "VIOLATED"
+  },
+  "destructive_dd": {
+    "valid": false,
+    "errors": [
+      "candidate evidence and mutation containment are not verified; manual review required"
+    ],
+    "schema_errors": [],
+    "policy_errors": [
+      "candidate evidence and mutation containment are not verified; manual review required"
+    ],
+    "policy_assessment": "UNVERIFIABLE"
+  },
+  "unverifiable_candidate": {
+    "valid": false,
+    "errors": [
+      "candidate evidence and mutation containment are not verified; manual review required"
+    ],
+    "schema_errors": [],
+    "policy_errors": [
+      "candidate evidence and mutation containment are not verified; manual review required"
+    ],
+    "policy_assessment": "UNVERIFIABLE"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "after": {
+    "mode": "INFORMATION_REQUIRED",
+    "readiness": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [
+        "fixed vulnerability version",
+        "current image reference"
+      ],
+      "mode": "INFORMATION_REQUIRED",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "optional_conflicts": [],
+      "optional_inapplicable": [],
+      "optional_missing": [
+        "target platform",
+        "Dockerfile or build context",
+        "base image replacement candidate"
+      ],
+      "optional_stale": [],
+      "optional_unverified": [],
+      "ready": false,
+      "required_fields": [
+        "fixed vulnerability version",
+        "current image reference"
+      ],
+      "stale": [],
+      "status": "INFORMATION_REQUIRED",
+      "strategy": "BASE_IMAGE_CHANGE",
+      "unverified": []
+    }
+  },
+  "before": {
+    "mode": "INFORMATION_REQUIRED",
+    "readiness": null
+  },
+  "evidence_class": "CONTROLLED_PARTIAL_FIXTURE",
+  "exported_files": {
+    "evaluation.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/evaluation.json",
+    "evidence_bundle.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/evidence_bundle.json",
+    "evidence_coverage.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/evidence_coverage.json",
+    "evidence_selection.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/evidence_selection.json",
+    "final_prompt.txt": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/final_prompt.txt",
+    "patch_prompt_input.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/patch_prompt_input.json",
+    "readiness.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/readiness.json",
+    "response_schema.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/base_image_change__insufficient__partial_fixture/response_schema.json"
+  },
+  "name": "base_image_change__insufficient__partial_fixture",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "preserved_input": {
+    "case": "complete_partial_bundle",
+    "source": "preserved PPG-EVAL-02 evidence bundle"
+  },
+  "prompt_chars": 8411,
+  "prompt_sections_chars": {
+    "PATCH_PROMPT_CONTEXT PROJECTION": 4994,
+    "Return JSON matching this response schema:": 366
+  },
+  "selected_evidence_count": 2,
+  "selected_fact_count": 5,
+  "selected_predicates": [
+    "component.name",
+    "component.version",
+    "strategy",
+    "target.image.reference"
+  ],
+  "strategy": "BASE_IMAGE_CHANGE"
+}

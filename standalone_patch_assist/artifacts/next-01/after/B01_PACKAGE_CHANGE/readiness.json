@@ -1,0 +1,3490 @@
+{
+  "bundle_id": "20865f84-2173-4068-b215-0d9baa7c2f89",
+  "effective_controls": {
+    "component_origin": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "OS_PACKAGE"
+    },
+    "fix_selection_policy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "MINIMUM_FIXED"
+    },
+    "fix_source": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "PACKAGE_REPOSITORY"
+    },
+    "fix_strategy": {
+      "authority": "USER",
+      "status": "SET",
+      "value": "PACKAGE_CHANGE"
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package manager",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package repository",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "available package version",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "package manager",
+      "package repository",
+      "available package version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "component ecosystem",
+      "installed component version",
+      "target operating system"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "PACKAGE_CHANGE",
+    "unverified": []
+  },
+  "ready": true,
+  "reproducibility": {
+    "input_hashes": {
+      "evidence_bundle_sha256": "4691db6cf70bb3320a905f9661d8cb163f0d9f343cf0623bb31981a4acecfbd4",
+      "patch_prompt_input_sha256": "8c5d45235d45c145cf749720c091bfdedb5da10eccac6608da1de34fd68abc80",
+      "prompt_sha256": "04636489b25efdea3f62dc659850cb631917a139140d823dd0f5ee1f41c6edf1"
+    },
+    "invocation_parameters": {
+      "effective_controls": {
+        "component_origin": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "OS_PACKAGE"
+        },
+        "fix_selection_policy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "MINIMUM_FIXED"
+        },
+        "fix_source": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "PACKAGE_REPOSITORY"
+        },
+        "fix_strategy": {
+          "authority": "USER",
+          "status": "SET",
+          "value": "PACKAGE_CHANGE"
+        }
+      },
+      "format": "JSON",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "strategy": "PACKAGE_CHANGE"
+    },
+    "provider_execution_results": [
+      {
+        "attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+            "provider_name": "component-identity",
+            "provider_result_id": "4aa9da58-1dc1-4e1a-976b-92eedc5b8a9f",
+            "provider_version": "1.0.0",
+            "status": "COLLECTED",
+            "task_id": "189bb3eb-94e2-4032-aea3-538939f160ed"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "77d2ff49cbcec62c83b5e4d3728558bf7438f063912fc8228b9a84fc8d6d9bdf"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "docker": {
+                    "enabled": true
+                  },
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2018-17199"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 256,
+                "max_candidates": 256,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 2,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 20000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.5"
+                },
+                "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "trivy_artifact_id": "sha256:339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "dd21a5cf-ed72-45f0-a0b7-bc3ded336bf9",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"edf19591-3029-4510-8724-4e2ecfda7181\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "6ec0863a2d362b6be70cf4c1ae327d3c568b7c25ac554e4d403501d15e55b3b1"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "edf19591-3029-4510-8724-4e2ecfda7181",
+              "value": {
+                "value": "deb",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "d806e07c-8faa-4ff3-b7fd-0b534e90d97e",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"edf19591-3029-4510-8724-4e2ecfda7181\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2e861d71ba4c80c0f73c55b01c616c7ac33feb232c0a0838d8073176987cbfc9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "edf19591-3029-4510-8724-4e2ecfda7181",
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "59a0b1ad-d844-4cec-acb0-53785e1448da",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"edf19591-3029-4510-8724-4e2ecfda7181\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b4d90f75454ab436e38991d6d6d13b679feefaa1cecd4f0bfe25dac9b7efab00"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "edf19591-3029-4510-8724-4e2ecfda7181",
+              "value": {
+                "value": "apache2",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "471a2e61-d8f3-46e4-9a1d-7d8029977776",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"edf19591-3029-4510-8724-4e2ecfda7181\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a96cd08a9ba0bb5ef640c053c8babe76111f6ea68af7015199e41cbc7b1a595e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "edf19591-3029-4510-8724-4e2ecfda7181",
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "ba0bb13f-c92c-4d29-b846-59c35faada1a",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"edf19591-3029-4510-8724-4e2ecfda7181\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "6b9d3bf94906bb46e7c27c3aa022449059f9eb2993f5c02572806b642f9916fd"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "edf19591-3029-4510-8724-4e2ecfda7181",
+              "value": {
+                "value": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "a9b6bf0c-bb2f-42e8-972a-59649bd8f84c",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"aee6d222-b016-4a7b-adde-125fa9d30585\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "9630e827b3316c77d24bd8bb16da2840bb1150d91e63a9f448feed5837fe71bc"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "aee6d222-b016-4a7b-adde-125fa9d30585",
+              "value": {
+                "value": "deb",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "1d022ae5-7f5f-4265-97e2-79a0d7ae7dd4",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"aee6d222-b016-4a7b-adde-125fa9d30585\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "15e9f66860615d30b7a19774742035b13324d9e57271c5a7badfc350427aa684"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "aee6d222-b016-4a7b-adde-125fa9d30585",
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "0f1ff0d2-7243-4958-a98b-b83fa21e3100",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"aee6d222-b016-4a7b-adde-125fa9d30585\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a6416392f0b21308c1d5d54100fa3595d26051efc9bea24cf44e976767b0b34a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "aee6d222-b016-4a7b-adde-125fa9d30585",
+              "value": {
+                "value": "apache2-bin",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "609eb1dc-def0-4b68-9c95-003c9cc9d795",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"aee6d222-b016-4a7b-adde-125fa9d30585\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8a1d5a6d1204874f9cbfd89d99a9050e4724afcb6291b928c7cc1b39ae9c30cc"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "aee6d222-b016-4a7b-adde-125fa9d30585",
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "8ee09c8e-fd13-4748-b247-64723351d9a7",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"aee6d222-b016-4a7b-adde-125fa9d30585\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "9671a7203e9c85d385e20d90c8f66d0bab038c65eac54e9a2e7967c89637d6d8"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "aee6d222-b016-4a7b-adde-125fa9d30585",
+              "value": {
+                "value": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "8bb81331-9ffe-4435-86a8-fb0e6961b880",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"7ff030b8-0fb0-4f27-89ae-709eae190a1b\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "1cd3b0675b0be3cae261b04ff3be948dd57457fadb9b26543782169355bf1db5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7ff030b8-0fb0-4f27-89ae-709eae190a1b",
+              "value": {
+                "value": "deb",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "f1a63382-3099-4d42-aee4-82117fd654e3",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"7ff030b8-0fb0-4f27-89ae-709eae190a1b\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "d685dfcd32fe49fd56fc9ed8fe6a6d8f0c3ef6dbe0a6e1eecf4f00666f8f7921"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7ff030b8-0fb0-4f27-89ae-709eae190a1b",
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "c3a70ae2-dcc2-4f00-834e-5ddde345500c",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"7ff030b8-0fb0-4f27-89ae-709eae190a1b\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "c179ba6ed390e43780ac9889287e7f69ad1fbe2509ae3f96af4ab24dd18bc937"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7ff030b8-0fb0-4f27-89ae-709eae190a1b",
+              "value": {
+                "value": "apache2-data",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "9917153c-8015-4d49-a5bb-d25c3bb15c13",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"7ff030b8-0fb0-4f27-89ae-709eae190a1b\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0d7ec2a67c7ecc2e28c7fc0549c46eafea466f87170c0ada78e0732ab3a70a28"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7ff030b8-0fb0-4f27-89ae-709eae190a1b",
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "ee6d7ab0-1a94-47fc-8b2e-841861d43cda",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"7ff030b8-0fb0-4f27-89ae-709eae190a1b\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b76e5c9a5cea22e537e5be310504b17fa21e5bb0b7214caecaae18f6c4d47571"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "7ff030b8-0fb0-4f27-89ae-709eae190a1b",
+              "value": {
+                "value": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "48130041-6f66-4d67-a7ab-1dc6b4528e32",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"c7fff45a-fe30-46e1-a29e-cae92c4e2dd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0e28c18aefe411122b134795c8e6572e26009ebe3136dcf2f1f70c65a0400cbc"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c7fff45a-fe30-46e1-a29e-cae92c4e2dd3",
+              "value": {
+                "value": "deb",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "3aeb2b72-b22a-4420-b0d0-cd9b36f2091f",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"c7fff45a-fe30-46e1-a29e-cae92c4e2dd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2ccc8a3c9d78349e303c938836e4507dbd94ccc99e1fa13c215d2bca69d0a9a3"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c7fff45a-fe30-46e1-a29e-cae92c4e2dd3",
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "6700c95b-85cd-415d-a0b9-fd7fe78ecc5f",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"c7fff45a-fe30-46e1-a29e-cae92c4e2dd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "f2f2dd264fd028aabf4659539e3f2662ebefe5a303c075debca90430b41abc8d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c7fff45a-fe30-46e1-a29e-cae92c4e2dd3",
+              "value": {
+                "value": "apache2-utils",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "f70edf6f-b0f7-4840-9066-8800ce3d5a8c",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"c7fff45a-fe30-46e1-a29e-cae92c4e2dd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ac6fb2cb6fe8db85e656eae74f82ed9ff2d106a6d5da19ed1f0d73d0a53b1e5f"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c7fff45a-fe30-46e1-a29e-cae92c4e2dd3",
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "8cddbf19-6233-49cc-85c6-44c793a0ea56",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"c7fff45a-fe30-46e1-a29e-cae92c4e2dd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "bea28cacefe98755202ba5e3d9a8bdfbf08efea0b93a9809d3615bded1d0eb1a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "c7fff45a-fe30-46e1-a29e-cae92c4e2dd3",
+              "value": {
+                "value": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "6ac54a37-4013-477e-a307-201c0ff97671",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.ecosystem\",\"subject\":\"18227f38-41dd-443f-985c-3c9ad0a1b546\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "01b5dd98099d877e141fcd166eba876c52cfcf2b0a0dff6cd1f7538abef3cae1"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "18227f38-41dd-443f-985c-3c9ad0a1b546",
+              "value": {
+                "value": "deb",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "a46ea1c1-f16c-484a-83ab-86b0c3b0f188",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.namespace\",\"subject\":\"18227f38-41dd-443f-985c-3c9ad0a1b546\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0c339466ce86e89544639a51973ab6289eebcf972a7a11192b843ae5d12dbda2"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "18227f38-41dd-443f-985c-3c9ad0a1b546",
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "caaef78d-c0c5-4532-a978-19949a8a3deb",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.name\",\"subject\":\"18227f38-41dd-443f-985c-3c9ad0a1b546\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0022082e33d5fb8a52e91f07d372bf66f78021a9647ad536735a96536c214e74"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "18227f38-41dd-443f-985c-3c9ad0a1b546",
+              "value": {
+                "value": "apache2.2-common",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "3db9ace6-0495-4e72-807d-75ee032e675b",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.version\",\"subject\":\"18227f38-41dd-443f-985c-3c9ad0a1b546\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "39dece8fcc458cb372b66455cf6d885a468eb9e9d6fede8098e58e3189f305de"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "18227f38-41dd-443f-985c-3c9ad0a1b546",
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "013c6237-4e42-4c08-903e-615158ce8b4e",
+              "observation_key": {
+                "canonical_form": "{\"predicate\":\"component.purl\",\"subject\":\"18227f38-41dd-443f-985c-3c9ad0a1b546\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "e9c27223064b997c6d4d420a01739a6a7f356316dbf416f2e84d08856adac52d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "provider_record",
+                  "value": "caller-supplied:trivy-report"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "18227f38-41dd-443f-985c-3c9ad0a1b546",
+              "value": {
+                "value": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "component-identity",
+        "provider_result_id": "4aa9da58-1dc1-4e1a-976b-92eedc5b8a9f",
+        "provider_version": "1.0.0",
+        "raw_snapshot_ids": [
+          "446dd22c-8896-4703-b554-e23fc4578227"
+        ],
+        "status": "COLLECTED",
+        "task_id": "189bb3eb-94e2-4032-aea3-538939f160ed",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+        "capabilities": [
+          "scanner.trivy_json_import"
+        ],
+        "collection_metadata": {
+          "candidate_count": 5,
+          "candidate_expansion_count": 1,
+          "input_bytes": 582871,
+          "provider_execution": {
+            "attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+            "provider_name": "trivy-import",
+            "provider_result_id": "5fd4d7a9-14f4-4cd4-b557-87ed6006d775",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "351759b6-83d8-4c73-9b43-a45a39f12464"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "77d2ff49cbcec62c83b5e4d3728558bf7438f063912fc8228b9a84fc8d6d9bdf"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "docker": {
+                    "enabled": true
+                  },
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2018-17199"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 256,
+                "max_candidates": 256,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 2,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 20000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.5"
+                },
+                "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "trivy_artifact_id": "sha256:339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          },
+          "result_count": 1,
+          "schema_version": 2
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "f402baaf-828e-49be-87d9-0801b0de45ce",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "99edcd6049896746f6d8476b9ef5a73cd647918f7129bd6c26c748194c4010db"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Type"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "c22a9204-eafc-4b7c-8e4a-ac55ee541d1c",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "24510a1b16e31d13cdd4f16424c19335eac12a23b6d8ba68af2995ea96af82eb"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Type"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "a24d3796-798d-435a-9620-2ab9eabb8d0a",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "886a2efa2474e64de39a88ea5d34180fd66608d27f8defe67fbaee5da3578d46"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Type"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "9aa88b97-34eb-4ec3-b5b1-0f2614eca3cc",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b8a9219bafbde43e72058cc1976e94b9d91535899b7f9ea85f59a1b6600b0cf9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Type"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "eeb89364-3947-457f-a1d0-4b2eb3a11575",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Type\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "4527daa7819c7629635f780614bde03b559b534a598a313935e6215bb75cdd7d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.ecosystem",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Type"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "859101f2-8b90-4536-8ae8-d071be427456",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9780be19-e9a8-4d80-acbb-4c779552c615\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"apache2\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "6a2abbd63488e9e9b59d1e8fe8d8363f307d96bbb435a04e44f30c793dbb8867"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/PkgName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9780be19-e9a8-4d80-acbb-4c779552c615",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "apache2",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "b4d5733e-4b26-4b4f-a640-ef65a65372c5",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"da78e84d-2fc4-4997-8d4e-e0361a5ac039\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"apache2-bin\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8c45bbfe0c51b611f0035c445a83644f9a66ed40fc59112558feeda74c2a5fee"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/PkgName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "da78e84d-2fc4-4997-8d4e-e0361a5ac039",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "apache2-bin",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "9fe5f5d5-4e71-4ab1-9318-106d7b33fe0e",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"8050577d-44fa-410f-9247-6cebd94cd5b1\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"apache2-data\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "c237ef3cce088a13d0879abf360acc5c6219436476ca03cc78f2a5b1695b0c3d"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/PkgName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "8050577d-44fa-410f-9247-6cebd94cd5b1",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "apache2-data",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "f786c566-b291-4a4d-881d-7d2f63b4f822",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"a56f728e-c07e-4563-8a27-48d7f317cb1d\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"apache2-utils\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "16d8a6ba55764a9562799cc5034003d2b208d0f78cd53eae88d884484ea9e3cc"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/PkgName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "a56f728e-c07e-4563-8a27-48d7f317cb1d",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "apache2-utils",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "e452d1d0-d7d7-431a-9cdf-0ccd39fc9394",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgName\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9be18aa8-a09e-453b-8581-0e56b388442a\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"apache2.2-common\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "e8a569cd8e1ca9d41afc1a88ced209e56a32f19b06bb28a407cf0fa3a1a40fff"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/PkgName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9be18aa8-a09e-453b-8581-0e56b388442a",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "apache2.2-common",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "58cfe267-eeb9-4d61-9755-18475096e70a",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "358c6dfbf5d65e4132805b7884237c23a99480ed5b7cd7d6533081d61b3aaeb7"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "d29439af-0ffc-435f-88da-1fdf6a09f5c5",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2aea7f52ee58b1af76e2e982b07a19c9e8159f3c32a774a86c1c83831728bbf4"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "ec9c9e0e-669a-414d-95aa-4f66244cec5c",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "72763fe90ca848156aee023674663c8092f06642c91c7e0716136f49a033e353"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "1eaea615-4433-4805-911b-d30daa92aa6d",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2512c922d25b3a2118ee22cf0c88f7484544006122eda0c4f7cac20b54cc2818"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "bc1c22a8-c04f-4087-9500-fbeda4a3d723",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgIdentifier/PURL\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae3cb4c9-8927-48b0-aac4-e564fdf69df2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"debian\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "178accdfe532269ca077e12e4682e94313a75b0649a0b67e21a93b0ee3aec6b4"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.namespace",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae3cb4c9-8927-48b0-aac4-e564fdf69df2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "debian",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "da8ce8db-4656-4997-885e-4c06bc85c6d5",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"8f9ce4ac-1cab-4265-bc77-2b057674d715\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "768c6cda3d139e1c2325b0a55cbc6ebeff66baa8458166f0e487f2ce944c3ae6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "8f9ce4ac-1cab-4265-bc77-2b057674d715",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "6cc804fb-6315-4c2f-95e6-1e9445b21336",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"32084e4d-9f3d-43cd-8bdb-224f27a96e2a\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "695c7d3876565d435b1dfa29ae732f67c32a64924afa39529bd0a1c8b7aece41"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "32084e4d-9f3d-43cd-8bdb-224f27a96e2a",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "532c839f-8874-468e-9c5d-26566610a482",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"f15f76ee-eba3-4db2-9bff-f254cb494ce2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "55f288dd5b439fc79d49415088fd8b9197e0090f10f3d9c8f9c4e0fd2f95e8fd"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "f15f76ee-eba3-4db2-9bff-f254cb494ce2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "9bbfeb27-6617-48fa-9774-256a095cfb29",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"c0da328c-a02c-44ac-8801-ee1b50bf40db\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "2ec2bbacdf1a164f8b80af98adbd87a84d09a1ec3229c3d6df62f6426f53d751"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "c0da328c-a02c-44ac-8801-ee1b50bf40db",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "22c65ebc-48c7-4de8-8fbc-9691ab947698",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/PkgIdentifier/PURL\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"204d4893-63ad-44b7-a1d5-cbc7bfbd36e0\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "652b84d242d8967114877ad02d97af716c69c516728bfd45603d7697d5df6ff9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.purl",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/PkgIdentifier/PURL"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "204d4893-63ad-44b7-a1d5-cbc7bfbd36e0",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "3f4530a1-9ace-4eb2-ba93-02e052941f5f",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"a7dd0123-9183-4090-9977-c94a5aa4569c\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "f6c8657e47838d15cf2ea68d3dfcf5238693cb99dc9667ed296bedd1e4b958b5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "a7dd0123-9183-4090-9977-c94a5aa4569c",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "1ed75cb5-94de-4380-8b17-7f0e62817efb",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"29bf960c-0fbc-4e4c-afcc-71de11ec9092\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "f493a90eddbc5b2a18bd4a34f901ca9f00a10c04d3ad425cb935383d51b624e4"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "29bf960c-0fbc-4e4c-afcc-71de11ec9092",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "d18b9f36-da62-4c9b-998f-9e2f689789e9",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"bb152b99-cc11-4ad7-917b-ad73502f29ad\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "88d5ca96c9e32a6b02e18e9120f94ba2a6c3a9c31dfb6aac30bd84a6b8144620"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "bb152b99-cc11-4ad7-917b-ad73502f29ad",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "ef926809-9899-479a-a3b3-da460724e929",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"e218fed5-d947-42c8-9472-95d59a617c15\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "d50c70f98e8c26c8529c10e64de0eb309ad424a9d1d36c029bd8e8bf03082c3e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "e218fed5-d947-42c8-9472-95d59a617c15",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "408aa37b-88fb-428a-b064-3d0fc68cda3e",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/InstalledVersion\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ae77bbb8-d094-4359-87f1-7e45eb3f7f69\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"version\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "a50bb9c16968df2a7bc69e562a22581998111d1e25d99d779e91ecae3bc81b37"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "component.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ae77bbb8-d094-4359-87f1-7e45eb3f7f69",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "version"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "5833b3e5-4c04-48c6-809d-6ef8dcfd1805",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"ec03e157-aea7-4a57-a241-48560d939b73\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "69f455d4519769396f890335828c06b4fb1e63fb4843449b7c88e65631560214"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "ec03e157-aea7-4a57-a241-48560d939b73",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "11d4e280-57c9-4622-8213-f9dc012da39f",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"35bf7e9f-15e5-449c-a297-e3699f72928e\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "622d2a54191c29073c7375955018514c29644beb4fd17917bb8ce36037518d00"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "35bf7e9f-15e5-449c-a297-e3699f72928e",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "950ab9c5-de2c-40f4-a87b-a3bef443d460",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"cf4d3c89-3098-4512-b7bc-02aacffa890e\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "309fef8eb718d70c2dddb959160787f5e27e4218169d2a32d449fc206bf69173"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "cf4d3c89-3098-4512-b7bc-02aacffa890e",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "cbb561d0-665c-4bc5-a26c-3ae2523ac3d1",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"6c980ce9-386f-45c2-ad88-27647c32820c\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "4f13ba338e5dbced73d507ab1e912e9d52f274abe0c61a6533e18898c154b38a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "6c980ce9-386f-45c2-ad88-27647c32820c",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "e1479ae4-85ec-424d-88f0-32457ec27893",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/InstalledVersion\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9c07f1bf-ef52-40ad-ac14-79cbf026c941\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "dfe3e4f64301ad425459b5edfc7450193d8aa013ef297ec910c1b54afd47b937"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "package.installed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/InstalledVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9c07f1bf-ef52-40ad-ac14-79cbf026c941",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "eda93dda-adb0-4327-a66e-926bffbf6bdd",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "63513050a5696de6ae99754c01364c6091dfe057d525b25cbe7873985e15da47"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "8f721f95-3241-4f6a-8b06-5b52447e63b8",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "bd5bd8c83d63b29f951a2676d043d8b5f7c2152003d646c9f0f24783629ac5ed"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "0970aeb9-1b8b-4b18-9ade-0e509ed7666b",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "8c79b26803fc5d9b2b2e9921a77bc7d9637435aae462c103ab4bcaaac83cba94"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "a2337b37-1dd1-46e4-a886-aa75f360debf",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b2f44ad03337a9ab0af0d6f54e14b3b2d3ce5f44d471acfbb0607085d1b1b93e"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "283f41a4-b628-411f-9491-0d64a62c5b62",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/VulnerabilityID\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "34757bb5ef6fe1f7603d0fd65652fef9a168d097e6961d31391f02f64f73f881"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "scanner.finding",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "8cae3015-7140-4f24-8141-c01f2389bdaa",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/ImageConfig/architecture\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "dc308afdce4e33caec928a20510f6b44cbaf4ad777f2568a2c3d684f640024ed"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "target.architecture",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/ImageConfig/architecture"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632"
+                },
+                "discovery_ref": "5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "amd64",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "02b1835c-f8c5-4604-b356-ba7fc1f3da2b",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactID\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632\"},\"discovery_ref\":\"1137a2ee-6e0c-452b-b275-812215eb912e\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26\"},\"value_type\":\"digest\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "16173a1cc454b5961236da3ca9443b29ba1908da5e50c16ad4961048cea84667"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632"
+                },
+                "discovery_ref": "1137a2ee-6e0c-452b-b275-812215eb912e",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26"
+                },
+                "value_type": "digest"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "13961a53-3aa3-48f7-9d43-ecb05b15946b",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/ArtifactName\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632\"},\"discovery_ref\":\"04d60329-8ad0-4da3-bc49-f1e619f27d0a\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "75c28a93afb7018461698029ae2fa0f4e21c981b2c16050d057e27f8a3ffddab"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632"
+                },
+                "discovery_ref": "04d60329-8ad0-4da3-bc49-f1e619f27d0a",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "c333ff39-a6e6-40e1-a9aa-3f44e4cd2357",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Metadata/OS/Name\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632\"},\"discovery_ref\":\"44bf6c98-4b1f-4abe-887f-02da326d119e\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "3fd95184c62f1247076b8eca35f48c027722ce5a0bae82a16ebcaed61018b097"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "target.os.name",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Metadata/OS/Name"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632"
+                },
+                "discovery_ref": "44bf6c98-4b1f-4abe-887f-02da326d119e",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "be909ea1-671a-40bd-b70e-9a3cc7feab42",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Target\"},\"predicate\":\"target.os.version\",\"subject\":{\"attributes\":{\"reference\":\"cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632\"},\"discovery_ref\":\"44bf6c98-4b1f-4abe-887f-02da326d119e\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"8.5\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "ec359061846f5f34e53074a75cef4da4fc37fb04d363861d440ea6e5244840aa"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "target.os.version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Target"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632"
+                },
+                "discovery_ref": "44bf6c98-4b1f-4abe-887f-02da326d119e",
+                "subject_kind": "target"
+              },
+              "value": {
+                "value": "8.5",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "0f039a91-57d6-4270-9351-033fc1bbb167",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9ceeb06c-d3c5-4960-a887-a393716d9cc2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u13\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "94dc73677e6d64dd79d3d0ca1321cfc65c37edba0a94c78ead22227fb3f7f8fb"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/FixedVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9ceeb06c-d3c5-4960-a887-a393716d9cc2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u13",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "d5d986eb-c1c0-43cc-8a89-7faa40ca0d23",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9ceeb06c-d3c5-4960-a887-a393716d9cc2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u13\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "24c13167cee20e8b08be62383c73d78fcfd0c01afb87b2607f7d7c7899dd7e72"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/FixedVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9ceeb06c-d3c5-4960-a887-a393716d9cc2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u13",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "c6d1eed1-2848-4ead-8545-8df7d656f2ea",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9ceeb06c-d3c5-4960-a887-a393716d9cc2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u13\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "0c4a9fef31283ea3b57e79a5e27fb78e0f7ec1597e4d2937a0b67d0e379bf409"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/FixedVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9ceeb06c-d3c5-4960-a887-a393716d9cc2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u13",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "3c3e366b-f5b8-4354-a047-1469f7714533",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9ceeb06c-d3c5-4960-a887-a393716d9cc2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u13\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "02cb4ff65d3c435592e5f776a0430010b6997fb8a76621b723db3a0639b860e6"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/FixedVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9ceeb06c-d3c5-4960-a887-a393716d9cc2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u13",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "c354aa80-b887-48f9-9a04-5b25860246ab",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/FixedVersion\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"9ceeb06c-d3c5-4960-a887-a393716d9cc2\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.4.10-10+deb8u13\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "58700b2e57abe6be123d09afb9e3ddd041df2e34883626a763f392f6128adae3"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.fixed_version",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/FixedVersion"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "9ceeb06c-d3c5-4960-a887-a393716d9cc2",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "2.4.10-10+deb8u13",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "337b5097-d944-4b0e-aada-649ae35b79dd",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/0/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b8e6f337894937b7403b8610f692146f2f664062d4e8072f3a18db6cb0455cc5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/0/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "eec5fbe4-8733-48f1-87e9-eeefc025b463",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/1/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-bin\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "62dfd64f536034787d28d7d546f41ab61f9b9c5ac4c4c68fe371d3c7c05f5ba5"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/1/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-bin",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-bin@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "d008dab1-247f-41b3-ad73-4ee737118fb1",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/2/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-data\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "83909cc3a51128fe18c851d5c746a6a065721aae558e87b2a2dd84102c143a28"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/2/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-data",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-data@2.4.10-10%2Bdeb8u5?arch=all&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "4d071f6a-7b86-4c43-8e85-2820e89e9d30",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/3/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2-utils\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "4ec7bc49e3b1ddb7816b22cc9ba6291987556391c6638d0d0e72afdcb6347b9a"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/3/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2-utils",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2-utils@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "673d2c62-717a-45e4-ad00-70f715790780",
+              "observation_key": {
+                "canonical_form": "{\"locator\":{\"kind\":\"json_pointer\",\"value\":\"/Results/0/Vulnerabilities/4/VulnerabilityID\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"ecosystem\":\"debian\",\"name\":\"apache2.2-common\",\"namespace\":\"debian\",\"purl\":\"pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5\",\"version\":\"2.4.10-10+deb8u5\"},\"discovery_ref\":\"5b40b144-8328-4c06-9223-cf64b0aa082f\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2018-17199\",\"value_type\":\"string\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "fa6f362d65491a8b369618444ded54c2373f9332dca1cdb55d4374a3b752e6b0"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+              "predicate": "vulnerability.id",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/Results/0/Vulnerabilities/4/VulnerabilityID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_proposal": {
+                "attributes": {
+                  "ecosystem": "debian",
+                  "name": "apache2.2-common",
+                  "namespace": "debian",
+                  "purl": "pkg:deb/debian/apache2.2-common@2.4.10-10%2Bdeb8u5?arch=amd64&distro=debian-8.5",
+                  "version": "2.4.10-10+deb8u5"
+                },
+                "discovery_ref": "5b40b144-8328-4c06-9223-cf64b0aa082f",
+                "subject_kind": "component"
+              },
+              "value": {
+                "value": "CVE-2018-17199",
+                "value_type": "string"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-import",
+        "provider_result_id": "5fd4d7a9-14f4-4cd4-b557-87ed6006d775",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [
+          "446dd22c-8896-4703-b554-e23fc4578227"
+        ],
+        "status": "COLLECTED",
+        "task_id": "351759b6-83d8-4c73-9b43-a45a39f12464",
+        "warning_ids": [],
+        "warnings": []
+      },
+      {
+        "attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+        "collection_metadata": {
+          "provider_execution": {
+            "attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+            "provider_name": "trivy-image-binding",
+            "provider_result_id": "d87d33a5-4cc1-4d24-824c-5ceb2be149bf",
+            "provider_version": "0.1.0",
+            "status": "COLLECTED",
+            "task_id": "1417544f-49b2-4786-bcdd-2b5b43c9d97d"
+          },
+          "reproducibility": {
+            "input_hashes": {
+              "invocation_parameters": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "77d2ff49cbcec62c83b5e4d3728558bf7438f063912fc8228b9a84fc8d6d9bdf"
+              },
+              "trivy_report": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f"
+              }
+            },
+            "invocation_parameters": {
+              "collection_policy": {
+                "acquisition": {
+                  "docker": {
+                    "enabled": true
+                  },
+                  "enabled": true
+                },
+                "automatic_acquisition": true,
+                "read_only": true,
+                "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+              },
+              "finding_selection": [
+                "CVE-2018-17199"
+              ],
+              "resource_limits": {
+                "max_candidate_expansions": 256,
+                "max_candidates": 256,
+                "max_collection_duration_seconds": 30,
+                "max_download_bytes": 0,
+                "max_network_requests": 2,
+                "max_parallelism": 2,
+                "max_provider_timeout_seconds": 5,
+                "max_retries_per_task": 0,
+                "max_snapshot_bytes": 20000000
+              },
+              "target_image": {
+                "architecture": "amd64",
+                "identity_kind": "image",
+                "image_id": "sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "os": {
+                  "EOSL": true,
+                  "Family": "debian",
+                  "Name": "8.5"
+                },
+                "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "trivy_artifact_id": "sha256:339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26"
+              }
+            },
+            "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+          }
+        },
+        "elapsed_seconds": 0.0,
+        "error_ids": [],
+        "errors": [],
+        "output": {
+          "observations": [
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "7cc30db2-b42f-414a-a837-8678d5a60caa",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":null,\"predicate\":\"target.image.reference\",\"subject\":\"6f60355d-e44f-4af5-8824-d1ae4e277bd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "99dafdf300dd176802d9219a8a4c196c4a2aacd25030a79622294d9270aab52c"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+              "predicate": "target.image.reference",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactName"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "6f60355d-e44f-4af5-8824-d1ae4e277bd3",
+              "value": {
+                "value": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+                "value_type": "string"
+              }
+            },
+            {
+              "evidence_references": [
+                "caeade26-20ed-4257-91f4-fba47991f509"
+              ],
+              "observation_id": "64e8b74a-2de7-4a2a-ae18-c2a52ee1ad31",
+              "observation_key": {
+                "canonical_form": "{\"identity_kind\":\"trivy_artifact_id\",\"predicate\":\"target.image.digest\",\"subject\":\"6f60355d-e44f-4af5-8824-d1ae4e277bd3\"}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "16d680316c636f553efdd4ecd6bb54d6f983fcf4cb8862d8168c123366ff31d9"
+                },
+                "key_type": "observation"
+              },
+              "observed_at": "2026-12-07T17:54:52Z",
+              "origin_attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+              "predicate": "target.image.digest",
+              "provenance": {
+                "acquisition_event_id": "5bb650e5-4640-44d5-8d57-f5a39809813e",
+                "content_identity_id": "dd62cf46-68e2-46fe-8205-3521c4b07ac3",
+                "locator": {
+                  "kind": "json_pointer",
+                  "value": "/ArtifactID"
+                },
+                "snapshot_identity_id": "446dd22c-8896-4703-b554-e23fc4578227",
+                "source_identity_id": "db8e99fc-a106-4492-81ae-c38834c5adb5"
+              },
+              "status": "OBSERVED",
+              "subject_ref": "6f60355d-e44f-4af5-8824-d1ae4e277bd3",
+              "value": {
+                "value": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26"
+                },
+                "value_type": "digest"
+              }
+            }
+          ],
+          "output_type": "observation_batch"
+        },
+        "provider_name": "trivy-image-binding",
+        "provider_result_id": "d87d33a5-4cc1-4d24-824c-5ceb2be149bf",
+        "provider_version": "0.1.0",
+        "raw_snapshot_ids": [],
+        "status": "COLLECTED",
+        "task_id": "1417544f-49b2-4786-bcdd-2b5b43c9d97d",
+        "warning_ids": [],
+        "warnings": []
+      }
+    ],
+    "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+  },
+  "schema": "kalama.prompt-readiness/v1",
+  "status": "READY",
+  "strategy": "PACKAGE_CHANGE"
+}

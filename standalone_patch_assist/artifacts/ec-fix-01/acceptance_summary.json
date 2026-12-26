@@ -1,0 +1,258 @@
+{
+  "cases": [
+    {
+      "acceptance": {
+        "checks": {
+          "distinct_apache_package_identities_no_false_conflicts": true,
+          "effective_controls_authoritative": true,
+          "effective_controls_match_supplied": true
+        },
+        "details": {
+          "component_conflicts": [],
+          "mode": "PATCH_GENERATION",
+          "ready": true
+        },
+        "passed": true
+      },
+      "case": "B01_PACKAGE_CHANGE",
+      "collection_status": "COLLECTED",
+      "elapsed_ms": 805.508,
+      "prompt_chars": 28432,
+      "prompt_mode": "PATCH_GENERATION",
+      "providers": [
+        {
+          "attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+          "provider_name": "component-identity",
+          "provider_version": "1.0.0",
+          "status": "COLLECTED",
+          "task_id": "189bb3eb-94e2-4032-aea3-538939f160ed"
+        },
+        {
+          "attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+          "provider_name": "trivy-import",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "351759b6-83d8-4c73-9b43-a45a39f12464"
+        },
+        {
+          "attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+          "provider_name": "trivy-image-binding",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "1417544f-49b2-4786-bcdd-2b5b43c9d97d"
+        }
+      ],
+      "ready": true
+    },
+    {
+      "acceptance": {
+        "checks": {
+          "artifact_has_independent_provenance": true,
+          "effective_controls_authoritative": true,
+          "effective_controls_match_supplied": true,
+          "installed_and_candidate_identities_separate": true
+        },
+        "details": {
+          "candidate_identity_count": 1,
+          "candidate_observation_count": 7,
+          "independent_artifact_sources": [
+            {
+              "authority": "artifact-acquisition",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar"
+              },
+              "provider_name": "artifact-acquisition",
+              "provider_version": "0.1.0",
+              "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d",
+              "source_key": {
+                "canonical_form": "{\"authority\":\"artifact-acquisition\",\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "5e121d9ae6478b45d3e875a1f098b763302086b2ab528b4309ff92c7e774b846"
+                },
+                "key_type": "source"
+              },
+              "source_type": "local_file",
+              "trust": "unknown"
+            }
+          ],
+          "installed_component_values": [
+            "maven",
+            "maven",
+            "maven",
+            "opt/solr/server/lib/ext/log4j-core-2.14.1.jar",
+            "opt/solr/contrib/prometheus-exporter/lib/log4j-core-2.14.1.jar",
+            "log4j-core",
+            "log4j-core",
+            "log4j-core",
+            "log4j-core",
+            "org.apache.logging.log4j",
+            "org.apache.logging.log4j",
+            "org.apache.logging.log4j",
+            "org.apache.logging.log4j",
+            "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+            "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+            "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+            "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+            "2.14.1",
+            "2.14.1",
+            "2.14.1",
+            "2.14.1"
+          ],
+          "mode": "PATCH_GENERATION",
+          "ready": true,
+          "scanner_sources": [
+            {
+              "authority": "trivy-import",
+              "locator": {
+                "kind": "provider_record",
+                "value": "caller-supplied:trivy-report"
+              },
+              "provider_name": "trivy-import",
+              "provider_version": "0.1.0",
+              "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8",
+              "source_key": {
+                "canonical_form": "{\"authority\":\"trivy-import\",\"locator\":{\"kind\":\"provider_record\",\"value\":\"caller-supplied:trivy-report\"}}",
+                "digest": {
+                  "algorithm": "sha256",
+                  "encoding": "hex",
+                  "value": "b589fdd687ebf8b3fe97fad2348682f6e59ee2a9e25d634a9090b726e72f2e2b"
+                },
+                "key_type": "source"
+              },
+              "source_type": "scanner",
+              "trust": "unknown"
+            }
+          ]
+        },
+        "passed": true
+      },
+      "case": "B02_ARTIFACT_REPLACEMENT",
+      "collection_status": "PARTIAL",
+      "elapsed_ms": 784.041,
+      "prompt_chars": 20804,
+      "prompt_mode": "PATCH_GENERATION",
+      "providers": [
+        {
+          "attempt_id": "da877d20-810b-47cf-9362-8c79e763f20f",
+          "provider_name": "artifact-inspection",
+          "provider_version": "0.1.0",
+          "status": "PARTIAL",
+          "task_id": "385a2989-8667-4c9c-9844-cd4ea1053430"
+        },
+        {
+          "attempt_id": "7f5c3ca5-5367-4b42-9727-12eb986df9ff",
+          "provider_name": "component-identity",
+          "provider_version": "1.0.0",
+          "status": "COLLECTED",
+          "task_id": "aebec4ac-b1f1-4369-93aa-2f54c7c2343f"
+        },
+        {
+          "attempt_id": "a1d20273-c334-4b91-908c-aad81bd2f574",
+          "provider_name": "trivy-import",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "da44cdce-79a8-4d94-bb66-a1159cc96442"
+        },
+        {
+          "attempt_id": "0100ba36-e424-4acb-a2a9-e974977c8251",
+          "provider_name": "trivy-image-binding",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "e93e20bf-a8dd-4ddc-b0a1-36cbba8041d1"
+        }
+      ],
+      "ready": true
+    },
+    {
+      "acceptance": {
+        "checks": {
+          "application_manifest_reaches_source_path": true,
+          "build_context_provider_scheduled": true,
+          "cache_pom_kept_distinct": true,
+          "effective_controls_authoritative": true,
+          "effective_controls_match_supplied": true
+        },
+        "details": {
+          "mode": "PATCH_GENERATION",
+          "provider_names": [
+            "artifact-inspection",
+            "build-context",
+            "component-identity",
+            "dependency-graph",
+            "maven-registry-metadata",
+            "trivy-image-binding",
+            "trivy-import"
+          ],
+          "ready": true,
+          "source_path_values": [
+            "pom.xml",
+            "pom.xml"
+          ]
+        },
+        "passed": true
+      },
+      "case": "B03_DEPENDENCY_CHANGE",
+      "collection_status": "PARTIAL",
+      "elapsed_ms": 814.323,
+      "prompt_chars": 28774,
+      "prompt_mode": "PATCH_GENERATION",
+      "providers": [
+        {
+          "attempt_id": "70383306-9709-431d-b410-a07d66fabbc6",
+          "provider_name": "component-identity",
+          "provider_version": "1.0.0",
+          "status": "COLLECTED",
+          "task_id": "b55177fa-fcd8-446f-97c1-c434fb400522"
+        },
+        {
+          "attempt_id": "d6909243-a947-4b74-8ab2-e73e0fe4c266",
+          "provider_name": "trivy-image-binding",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "971a325b-773c-4c67-b9d4-c521e9c05c21"
+        },
+        {
+          "attempt_id": "5c0da4ec-43ea-461a-a963-a33f6ad2f84b",
+          "provider_name": "maven-registry-metadata",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "ea8ff490-5e48-4b09-bbe9-d295462414c1"
+        },
+        {
+          "attempt_id": "f56abef7-ad7f-4ec7-9f6b-8fb77faf2eea",
+          "provider_name": "build-context",
+          "provider_version": "0.1.0",
+          "status": "PARTIAL",
+          "task_id": "015cf061-581e-4059-a83f-a504cc3d0ef7"
+        },
+        {
+          "attempt_id": "5ec68b9d-93da-43bb-857a-9ea9ab733820",
+          "provider_name": "trivy-import",
+          "provider_version": "0.1.0",
+          "status": "COLLECTED",
+          "task_id": "18973e8b-a6a3-4766-a42a-8cec5127a407"
+        },
+        {
+          "attempt_id": "4751ed47-9595-4712-a6ca-91833d4bbc70",
+          "provider_name": "artifact-inspection",
+          "provider_version": "0.1.0",
+          "status": "PARTIAL",
+          "task_id": "58aa1402-3993-4e12-ae44-fcb287b57b52"
+        },
+        {
+          "attempt_id": "4d99a442-9f8f-45eb-8b88-6a73a9b9bb1b",
+          "provider_name": "dependency-graph",
+          "provider_version": "0.1.0",
+          "status": "PARTIAL",
+          "task_id": "d93d354c-90be-48f7-9e91-6f51bf53c760"
+        }
+      ],
+      "ready": true
+    }
+  ],
+  "schema": "kalama.ec-fix-01/summary/v1",
+  "source_revision": "12e5a969aade8f82a5a297017fcdc3f3e1d51f3a+DIRTY"
+}

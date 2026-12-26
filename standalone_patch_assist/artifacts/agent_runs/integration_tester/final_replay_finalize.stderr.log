@@ -1,0 +1,1173 @@
+[0m
+> build · flint-v1.1-free
+[0m
+[0m✗ [0mfind standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay -type f | sort failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m✱ [0mGlob "standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/**/*"[90m 22 matches[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/validation.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+[0m
+[0m$ [0mls -la standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/ && ls -la standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/
+total 20
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:25 .
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:30 ..
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:24 collection
+drwxrwxr-x 7 distorion distorion 4096 Dec 22 14:26 profiles
+-rw-rw-r-- 1 distorion distorion  201 Dec 22 14:25 validation.json
+total 148
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:24 .
+drwxrwxr-x 4 distorion distorion   4096 Dec 22 14:25 ..
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:24 evidence_bundle.json
+[0m
+[0m✗ [0mwhich python3; which python; ls .venv/bin/python 2>/dev/null failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m✗ [0m./.venv/bin/python -c "print('hi')" failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m
+[0m$ [0mls -la standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/*/
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/:
+total 28
+drwxrwxr-x 7 distorion distorion 4096 Dec 22 14:26 .
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:25 ..
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 death_is_not_the_end
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 fixing_outside_the_box
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 ponta
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 self_patch
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:25 viper
+
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/:
+total 160
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:26 .
+drwxrwxr-x 7 distorion distorion   4096 Dec 22 14:26 ..
+-rw-rw-r-- 1 distorion distorion    156 Dec 22 14:26 controls.json
+-rw-rw-r-- 1 distorion distorion   1475 Dec 22 14:26 decision_manifest.json
+-rw-rw-r-- 1 distorion distorion    431 Dec 22 14:26 decision_result.json
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:26 evidence_bundle.json
+
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/:
+total 160
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:26 .
+drwxrwxr-x 7 distorion distorion   4096 Dec 22 14:26 ..
+-rw-rw-r-- 1 distorion distorion    156 Dec 22 14:26 controls.json
+-rw-rw-r-- 1 distorion distorion   1601 Dec 22 14:26 decision_manifest.json
+-rw-rw-r-- 1 distorion distorion    553 Dec 22 14:26 decision_result.json
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:26 evidence_bundle.json
+
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/:
+total 160
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:26 .
+drwxrwxr-x 7 distorion distorion   4096 Dec 22 14:26 ..
+-rw-rw-r-- 1 distorion distorion    156 Dec 22 14:26 controls.json
+-rw-rw-r-- 1 distorion distorion   1601 Dec 22 14:26 decision_manifest.json
+-rw-rw-r-- 1 distorion distorion    570 Dec 22 14:26 decision_result.json
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:26 evidence_bundle.json
+
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/:
+total 160
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:26 .
+drwxrwxr-x 7 distorion distorion   4096 Dec 22 14:26 ..
+-rw-rw-r-- 1 distorion distorion    156 Dec 22 14:26 controls.json
+-rw-rw-r-- 1 distorion distorion   1576 Dec 22 14:26 decision_manifest.json
+-rw-rw-r-- 1 distorion distorion    534 Dec 22 14:26 decision_result.json
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:26 evidence_bundle.json
+
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/:
+total 160
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:25 .
+drwxrwxr-x 7 distorion distorion   4096 Dec 22 14:26 ..
+-rw-rw-r-- 1 distorion distorion    156 Dec 22 14:25 controls.json
+-rw-rw-r-- 1 distorion distorion    931 Dec 22 14:25 decision_manifest.json
+-rw-rw-r-- 1 distorion distorion    370 Dec 22 14:25 decision_result.json
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:25 evidence_bundle.json
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/controls.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_result.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/controls.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_result.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/controls.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_result.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/controls.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_result.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/controls.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_result.json
+[0m
+[0m$ [0mgrep -n '^  "' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -60
+2:  "acquisitions": [
+36:  "attempts": [
+85:  "bundle_digest": {
+90:  "bundle_id": "f950052a-c6ce-444f-9f26-d876d8c0b92b",
+91:  "canonical_digest_spec": {
+122:  "collection_status": "PARTIAL",
+123:  "contents": [
+165:  "contract_version": "1.0.0",
+166:  "created_at": "2026-12-22T07:24:01Z",
+167:  "errors": [],
+168:  "evidence_references": [
+192:  "fact_registry": {
+693:  "identities": {
+803:  "observations": [
+1717:  "provider_results": [
+3015:  "request": {
+3188:  "snapshots": [
+3222:  "sources": [
+3266:  "tasks": [
+3375:  "warnings": [
+[0m
+[0m$ [0mgrep -n -i -E '"command"|"exit_code"|"authority"|"alias"|"d3"|"readiness"|"final prompt"|relation' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -80
+691:    "relations": []
+3224:      "authority": "package-acquisition",
+3245:      "authority": "trivy-import",
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=260, offset=3015][0m
+[0m
+[0m$ [0mgrep -rn -E 'exit_code|exit code|"command"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/ | head -40
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/validation.json:4:  "command": "validate",
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [offset=3275][0m
+[0m
+[0m$ [0mcd standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay && grep -c '"observation_id"' collection/evidence_bundle.json; grep -c '"provider_result_id"' collection/evidence_bundle.json; grep -c '"attempt_id"' collection/evidence_bundle.json; grep -c '"task_id"' collection/evidence_bundle.json; grep -c '"acquisition_event_id"' collection/evidence_bundle.json; grep -c '"warning_id"' collection/evidence_bundle.json; grep -c '"evidence_reference_id"' collection/evidence_bundle.json; grep -c '"candidate_id"' collection/evidence_bundle.json; grep -c '"relation"' collection/evidence_bundle.json
+46
+12
+12
+18
+52
+9
+2
+4
+0
+[0m
+[0m$ [0mgrep -rn -E 'D3|alias|readiness|Final Prompt|final_prompt|prompt' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/ | head -60
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:29:  "final_prompt_file_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:30:  "generation_readiness": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:35:  "prompt_composition": "NOT_APPLICABLE",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:36:  "prompt_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:25:  "final_prompt_file_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:26:  "generation_readiness": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:31:  "prompt_composition": "NOT_APPLICABLE",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:32:  "prompt_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:26:  "final_prompt_file_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:27:  "generation_readiness": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:32:  "prompt_composition": "NOT_APPLICABLE",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:33:  "prompt_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json:7:  "final_prompt_file_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json:8:  "generation_readiness": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json:13:  "prompt_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:26:  "final_prompt_file_sha256": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:27:  "generation_readiness": null,
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:32:  "prompt_composition": "NOT_APPLICABLE",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:33:  "prompt_sha256": null,
+[0m
+[0m$ [0mgrep -rn -E 'D3' --include='*.py' --include='*.md' --include='*.json' . 2>/dev/null | grep -v -E 'standalone_patch_assist|research/' | head -40
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:196:    0xED3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:309:    0x19D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:690:    0x8D30,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:725:    0xA8D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:745:    0xA9D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:787:    0xF9D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:938:    0x103D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1005:    0x109D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1098:    0x10D30,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1099:    0x10D31,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1100:    0x10D32,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1101:    0x10D33,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1102:    0x10D34,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1103:    0x10D35,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1104:    0x10D36,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1105:    0x10D37,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1106:    0x10D38,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1107:    0x10D39,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1213:    0x111D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1263:    0x114D3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1399:    0x11FD3,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1592:    0x1D360,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1593:    0x1D361,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1594:    0x1D362,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1595:    0x1D363,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1596:    0x1D364,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1597:    0x1D365,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1598:    0x1D366,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1599:    0x1D367,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1600:    0x1D368,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1601:    0x1D369,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1602:    0x1D36A,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1603:    0x1D36B,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1604:    0x1D36C,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1605:    0x1D36D,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1606:    0x1D36E,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1607:    0x1D36F,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1608:    0x1D370,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1609:    0x1D371,
+./.venv/lib/python3.14/site-packages/natsort/unicode_numeric_hex.py:1610:    0x1D372,
+[0m
+[0m$ [0mgrep -rln -E 'Final Prompt|final_prompt' --include='*.py' . 2>/dev/null | head -20
+./research/viper-alignment-backup-20261217T200011Z/source-before/research/viper_e01/test_patch_generation.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/research/viper_e01/patch_generation.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/tests/test_composer.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/tests/cli/test_cli_commands.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/tests/cli/test_unified_cli.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/tests/test_modules.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/tests/output/test_output_management.py
+./research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/pipeline.py
+./research/viper_e01/test_e05.py
+./research/viper_e01/test_patch_generation.py
+./research/viper_e01/e04_stats.py
+./research/viper_e01/e05_workflow.py
+./research/viper_e01/patch_generation.py
+./research/viper_e02_sa_backup_20261218/source-before/e04_stats.py
+./research/viper_e02_sa_backup_20261218/source-before/e05_workflow.py
+./research/viper_ra_runs/response-markdown-generator-20261218/source-before/test_composer.py
+./research/viper_ra_runs/response-markdown-generator-20261218/source-before/test_definition_alignment.py
+./research/viper_ra_runs/response-markdown-generator-20261218/source-before/test_modules.py
+./research/viper_ra_runs/response-txt-generator-20261218/source-before/test_definition_alignment.py
+./research/viper_ra_runs/response-txt-generator-20261218/source-before/test_modules.py
+[0m
+[0m$ [0mls -la
+total 1116
+drwxrwxr-x 34 distorion distorion   4096 Dec 22 14:31 .
+drwxrwxr-x  7 distorion distorion   4096 Dec 10 01:57 ..
+drwxr-xr-x  2 distorion distorion   4096 Oct 24 09:00 .agents
+drwx------  2 distorion distorion   4096 Dec  2 23:42 .cloud-attachments
+drwxr-xr-x  2 distorion distorion   4096 Oct 24 09:00 .codex
+-rw-rw-r--  1 distorion distorion    956 Oct 25 00:54 .env
+-rw-rw-r--  1 distorion distorion    934 Oct 24 11:17 .env.example
+drwx------  2 distorion distorion   4096 Oct 25 02:33 .freebuff
+drwxrwxr-x  8 distorion distorion   4096 Dec 22 14:22 .git
+-rw-rw-r--  1 distorion distorion    472 Oct 24 11:16 .gitignore
+drwxrwxr-x  4 distorion distorion   4096 Oct 24 19:45 .opencode
+drwxrwxr-x  3 distorion distorion   4096 Sep  4 08:29 .pytest_cache
+-rw-rw-r--  1 distorion distorion    122 Dec  2 23:30 .tmp-gpt-remediation-20261202.sh
+drwxrwxr-x  2 distorion distorion   4096 Dec  2 23:44 .tmp-imgcmd-report
+drwxrwxr-x  2 distorion distorion   4096 Dec  6 01:46 .tmp-package-evidence-guide
+drwxrwxr-x  2 distorion distorion   4096 Dec  1 23:49 .tmp-pkg-remediation-report
+drwxrwxr-x  5 distorion distorion   4096 Oct 25 22:09 .venv
+drwxrwxr-x  5 distorion distorion   4096 Sep  4 08:24 .venv-test
+-rw-rw-r--  1 distorion distorion   7060 Oct 25 04:05 AGENTS.md
+drwxrwxr-x  2 distorion distorion   4096 Dec 10 01:35 Download
+-rw-rw-r--  1 distorion distorion  12479 Dec  1 22:21 Kalama-OS-Package-Positive-Evidence-Guide-CVE-2023-4911.md
+-rw-rw-r--  1 distorion distorion  23787 Dec  1 21:34 Kalama-OS-Package-Remediation-Evidence-Guide-CVE-2018-0732.md
+-rw-rw-r--  1 distorion distorion  11910 Oct 24 11:35 README.md
+drwxrwxr-x  2 distorion distorion   4096 Sep  4 08:23 __pycache__
+-rw-rw-r--  1 distorion distorion  10115 Sep  4 08:22 adapter.py
+-rw-rw-r--  1 distorion distorion 733577 Oct 23 19:18 attack_form_jul1d_review.yaml
+drwxrwxr-x  6 distorion distorion   4096 Nov 24 19:43 didn't use
+drwxrwxr-x 11 distorion distorion   4096 Dec 10 00:44 docs
+-rw-rw-r--  1 distorion distorion   6729 Sep  4 08:22 draft_config.py
+-rw-rw-r--  1 distorion distorion   1122 Oct 23 19:18 err.txt
+-rw-rw-r--  1 distorion distorion    136 Dec  1 23:44 freebuff-remediation.sh
+-rw-rw-r--  1 distorion distorion   1095 Dec  1 23:46 freebuff-summary.json
+drwxrwxr-x  5 distorion distorion   4096 Oct 23 19:18 full-pipeline-demo
+-rw-rw-r--  1 distorion distorion   7193 Oct 23 19:18 introspect_probe.json
+drwxrwxr-x  2 distorion distorion   4096 Sep  1 21:00 kalama_mvp.egg-info
+drwxrwxr-x  3 distorion distorion   4096 Nov 24 22:00 licenses
+drwxrwxr-x  2 distorion distorion   4096 Nov 29 17:39 log4j-evidence-pack-v2
+-rw-rw-r--  1 distorion distorion    409 Nov 23 23:28 opencode.json
+drwxrwxrwx 19 distorion distorion   4096 Dec  6 22:23 output
+drwxrwxr-x  2 distorion distorion   4096 Dec  1 22:17 positive-package-manager-evidence
+-rw-rw-r--  1 distorion distorion   9182 Oct 23 19:18 prepare_j1thf_submission.py
+-rw-rw-r--  1 distorion distorion  14501 Dec  1 21:11 prompt-v3-package-manager-choice.txt
+-rw-rw-r--  1 distorion distorion  16908 Dec  1 21:34 prompt-v3-package-manager-cve-2018-0732-filled.txt
+-rw-rw-r--  1 distorion distorion  14533 Dec  2 23:14 prompt-v3-package-manager-cve-2023-4911-positive.txt
+-rw-rw-r--  1 distorion distorion  21937 Dec  3 00:29 prompt-v3-remediation-compact.txt
+-rw-rw-r--  1 distorion distorion    839 Nov 22 13:48 pyproject.toml
+drwxrwxr-x 20 distorion distorion   4096 Dec 20 22:14 research
+drwxrwxr-x  8 distorion distorion   4096 Dec 21 10:32 research_profiles
+-rw-rw-r--  1 distorion distorion    179 Sep  4 08:23 resolver.py
+drwxrwxr-x  5 distorion distorion   4096 Aug 29 14:37 resolver_output
+-rw-rw-r--  1 distorion distorion    127 Dec 18 19:34 response.txt
+drwxrwxr-x 12 distorion distorion   4096 Oct 23 19:18 review-bundles
+drwxrwxr-x  2 distorion distorion   4096 Sep  1 01:51 scripts
+-rw-rw-r--  1 distorion distorion  28941 Oct 24 19:13 setup-kalama-opencode.sh
+-rwxrwxr-x  1 distorion distorion   7161 Oct 23 19:18 setup-workbench.sh
+drwxrwxr-x  6 distorion distorion   4096 Sep  4 08:26 src
+drwxrwxr-x 14 distorion distorion   4096 Dec  6 20:46 standalone_evidence_collector
+drwxrwxr-x 12 distorion distorion   4096 Dec 22 01:51 standalone_patch_assist
+drwxrwxr-x  6 distorion distorion   4096 Sep  4 08:23 tests
+drwxrwxr-x  4 distorion distorion   4096 Nov 24 14:12 tools
+[0m
+[0m$ [0mgrep -rn -E 'D3|alias|Alias|ALIAS' src standalone_evidence_collector standalone_patch_assist 2>/dev/null | head -50
+src/kalama/dynamic_shadow.py:388:    to that CVE, current-run endpoint. No fuzzy/alias/GHSA/package logic."""
+src/kalama/prioritizer/trivy_parser.py:38:def _aliases(finding: dict[str, Any]) -> tuple[str, ...]:
+src/kalama/prioritizer/trivy_parser.py:40:    for key in ("Aliases", "aliases", "VendorIDs"):
+src/kalama/prioritizer/trivy_parser.py:102:    aliases = _aliases(finding)
+src/kalama/prioritizer/trivy_parser.py:104:        return canonical, aliases
+src/kalama/prioritizer/trivy_parser.py:105:    return (aliases[0], aliases) if aliases else (None, ())
+src/kalama/prioritizer/trivy_parser.py:144:            cve_id, aliases = _finding_cve(finding)
+src/kalama/prioritizer/trivy_parser.py:158:                vulnerability_id_raw=str(raw_id), canonical_cve_id=cve_id, aliases=aliases,
+src/kalama/prioritizer/trivy_parser.py:203:            aliases=tuple(sorted(set(existing.aliases + occurrence.aliases))),
+src/kalama/prioritizer/models.py:89:    aliases: tuple[str, ...]
+src/kalama/prioritizer/models.py:119:            "canonical_cve_id": self.canonical_cve_id, "aliases": list(self.aliases),
+src/kalama/remediation/discovery/purl.py:229:    # Alpine revisions, Go's v prefix, Composer aliases, and all unknown types
+src/kalama/execution/attempt.py:129:                    target_aliases: Mapping[str, str] | None = None,
+src/kalama/execution/attempt.py:147:    aliases = dict(target_aliases or {})
+src/kalama/execution/attempt.py:150:        return aliases.get(value, value) if value else value
+src/kalama/reexploit/orchestrator.py:285:                    session_timeout=self.session_timeout, target_aliases={"victim": "victim-after"},
+src/kalama/dynamic_probe_runtime.py:122:    Only exact canonical CVE equality is used. No alias inference, no GHSA
+standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py:72:    def test_ecosystem_aliases_match_purl_type_and_real_conflicts_still_fail(self):
+standalone_evidence_collector/tests/service/test_acquisition_runtime.py:27:    def test_component_records_keep_purl_spelling_and_adapter_accepts_alias(self):
+standalone_evidence_collector/tests/acquisition/test_acquisition_boundaries.py:137:                    imported.update(alias.name.split(".", 1)[0] for alias in node.names)
+standalone_evidence_collector/serialization/canonical.py:124:# Explicit aliases keep the public names readable at call sites and avoid
+standalone_evidence_collector/identity/registry.py:29:IMAGE_IDENTITY_ALIASES = {
+standalone_evidence_collector/identity/registry.py:83:    for field, aliases in IMAGE_IDENTITY_ALIASES.items():
+standalone_evidence_collector/identity/registry.py:84:        present = [source[name] for source in sources for name in aliases if name in source]
+standalone_evidence_collector/identity/registry.py:120:        self._aliases: dict[str, str] = {}
+standalone_evidence_collector/identity/registry.py:222:        self._aliases[proposal_id] = target_id
+standalone_evidence_collector/identity/registry.py:403:        while current in self._aliases:
+standalone_evidence_collector/identity/registry.py:405:                raise IdentityConflictError("identity alias cycle")
+standalone_evidence_collector/identity/registry.py:407:            current = self._aliases[current]
+standalone_evidence_collector/providers/adapters/image_binding/adapter.py:26:_IMAGE_IDENTITY_ALIASES = {
+standalone_evidence_collector/providers/adapters/image_binding/adapter.py:120:                    return _IMAGE_IDENTITY_ALIASES[value]
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:71:_RECORD_ALIASES = {
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:264:    result = {name: [] for name in _RECORD_ALIASES}
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:297:    for kind, aliases in _RECORD_ALIASES.items():
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:299:        for alias in aliases:
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:300:            if alias in inputs:
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:301:                _append_unique(records, _bounded_records(inputs[alias], f"inputs.{alias}"))
+standalone_evidence_collector/providers/adapters/component_identity/adapter.py:36:_ECOSYSTEM_ALIASES = {
+standalone_evidence_collector/providers/adapters/component_identity/adapter.py:140:    return _ECOSYSTEM_ALIASES.get(normalized, normalized)
+standalone_evidence_collector/providers/adapters/package_context/provider.py:51:_MANAGER_ALIASES = {
+standalone_evidence_collector/providers/adapters/package_context/provider.py:59:_FIELD_ALIASES = {
+standalone_evidence_collector/providers/adapters/package_context/provider.py:162:    for name in _FIELD_ALIASES[field]:
+standalone_evidence_collector/providers/adapters/package_context/provider.py:183:        return _MANAGER_ALIASES[value]
+standalone_evidence_collector/providers/adapters/package_context/provider.py:189:    aliases = (f"{name}_ref", f"{name}_id", f"{name}_identity_id")
+standalone_evidence_collector/providers/adapters/package_context/provider.py:191:    values = [inputs.get(alias) for alias in aliases if inputs.get(alias) is not None]
+standalone_evidence_collector/providers/adapters/package_context/provider.py:224:        for name in (*_FIELD_ALIASES["manager"], *_FIELD_ALIASES["repository"], "format", "provenance", "source_provenance", "evidence_reference_ids", "evidence_references", "evidence_refs", "observed_at", "origin_attempt_id"):
+standalone_evidence_collector/providers/adapters/runtime_observation/adapter.py:112:def _records(inputs: Mapping[str, Any], aliases: tuple[str, ...], kind: str) -> tuple[dict[str, Any], ...]:
+standalone_evidence_collector/providers/adapters/runtime_observation/adapter.py:113:    present = [key for key in aliases if key in inputs]
+standalone_evidence_collector/providers/adapters/runtime_observation/adapter.py:155:        aliases = {
+standalone_evidence_collector/providers/adapters/runtime_observation/adapter.py:160:        if set(inputs) - {key for names in aliases.values() for key in names}:
+[0m
+[0m$ [0mgrep -rn -E 'D3' docs standalone_patch_assist src tests --include='*' 2>/dev/null | grep -v -E '0x|D3[0-9a-f]' | head -40
+docs/audit/AUDIT_REPORT_PHASE1_WJOOF.md:186:## 8.1.5 Reference run WJoOf findings (D1–D3)
+docs/audit/AUDIT_REPORT_PHASE1_WJOOF.md:225:### D3 — attack form pending gates (3 CVEs; L8, L298, L636)
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:18389:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/7TVS5UG6JD3MYIGSBKMIOS6AF7CR5IPI/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:19122:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/7TVS5UG6JD3MYIGSBKMIOS6AF7CR5IPI/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:26602:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WRSOL66LHP4SD3Y2ECJDOGT4K663ECDU/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:33894:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:34501:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:35416:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:36023:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:39240:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M7IF3LNHOA75O4WZWIHJLIRMA5LJUED3/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:47637:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:48244:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:49159:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-kalama-struts2-patched-ntnjp.json:49766:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:18372:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/7TVS5UG6JD3MYIGSBKMIOS6AF7CR5IPI/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:19105:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/7TVS5UG6JD3MYIGSBKMIOS6AF7CR5IPI/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:26585:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WRSOL66LHP4SD3Y2ECJDOGT4K663ECDU/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:33877:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:34484:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:35399:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:36006:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:39223:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M7IF3LNHOA75O4WZWIHJLIRMA5LJUED3/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:47620:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:48227:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:49142:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/D3LXPABKVLFYUHRYJPM3CSS5MS6FXKS7/",
+docs/lab/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json:49749:            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LE4O3PNDNNOMSKHNUKZKD3NGHIFUFDPX/",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay_finalize.stderr.log:144:[0m$ [0mgrep -rn -E 'D3|alias|readiness|Final Prompt|final_prompt|prompt' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/ | head -60
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay_finalize.stderr.log:165:[0m$ [0mgrep -rn -E 'D3' --include='*.py' --include='*.md' --include='*.json' . 2>/dev/null | grep -v -E 'standalone_patch_assist|research/' | head -40
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay_finalize.stderr.log:292:[0m$ [0mgrep -rn -E 'D3|alias|Alias|ALIAS' src standalone_evidence_collector standalone_patch_assist 2>/dev/null | head -50
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:10:- Agent A report claims D1-D3 fixed and leaves D4/D5 unfixed; current source inspection supports that split.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:24:- D3 verdict: FIXED in source/tests; normalization tests at `standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py:72` and `standalone_evidence_collector/tests/service/test_acquisition_runtime.py:27`.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:25:- D3 runtime artifact caveat: historical CVE bundle still contains old `PROVIDER_FAILED` message `component purl conflicts for field: ecosystem` at `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json:240-244`, and old canonical forms with `ecosystem:"deb"` vs registered subject `ecosystem:"debian"` at lines 916-1008. This is pre-fix artifact state, not a post-fix regression.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:53:- Overall result should reflect: D1-D3 PASS/fixed; D4-D5 FAIL/unfixed; therefore overall verdict likely `FAIL` due remaining defects, despite D1-D3 fixes and successful regression suites.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:57:- Exact post-fix CVE artifact regeneration is not possible under read-only constraints; historical bundle still contains D3-era failure text and requires source/test evidence to explain divergence.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:63:2. Produce the full final report only in the response, clearly marking D1-D3 fixed with `File:Line` and test evidence, D4-D5 unfixed with exact source lines/reproduce conditions, overall PASS/FAIL, relationship predicates/IDs, prompt count `1`, unittest commands/exit codes `0`/3 skips, and blockers.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:70:- `standalone_evidence_collector/providers/adapters/component_identity/adapter.py`: D3 ecosystem alias normalization at lines 36-42, 155-172, 187-190.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:71:- `standalone_evidence_collector/service/acquisition_runtime.py`: D3 subject normalization/component retention around lines 207-208, 244.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:76:- `standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py`: D3 test at line 72.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:77:- `standalone_evidence_collector/tests/service/test_acquisition_runtime.py`: D3 test at line 27.
+standalone_patch_assist/artifacts/agent_runs/integration_tester/post_readonly.stdout.log:81:- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json`: real CVE artifact, relations at 780-905, evidence refs at 250-305, historical D3 failure at 240-244 and 916-1008.
+[0m
+[0m$ [0mgrep -rn -E 'Final Prompt|final_prompt' docs standalone_patch_assist src tests --include='*' 2>/dev/null | head -40
+docs/patch-assist/RA-MODULE-INTEGRATION.md:13:ระบบรับ strategy และ controls จาก caller แล้วใช้ EvidenceBundle ที่ผ่าน validation และ assembler เดิมในการเลือกข้อมูลและนิยาม LLM รับ Final Prompt เพื่อเสนอ metadata และ script ภายใต้ v4
+docs/patch-assist/RA-MODULE-INTEGRATION.md:21:การเปลี่ยนข้อความใน `definitions` ของส่วนที่ถูกเลือกมีผลต่อ Final Prompt โดยตรง ส่วน `definition_rules` กำหนดการเลือกตาม strategy, component origin, ecosystem, predicates ที่มีหรือถูกขอ และ effective selection policy
+docs/patch-assist/RA-MODULE-INTEGRATION.md:62:- `generation/final_prompt.txt` สร้างผ่าน CLI generate จาก EvidenceBundle เดิม
+docs/patch-assist/RA-MODULE-INTEGRATION.md:103:Final Prompt แยก outer system sections ออกจาก evidence อย่างชัดเจน ใช้ validated controls ที่เป็น SET และ applicable เป็นข้อกำหนด ค่า UNSET, UNKNOWN หรือ incompatible ยังเป็นข้อมูลที่ต้องรายงานว่า unresolved ส่วน controls หรือ configuration ที่ปรากฏใน source text ยังคงเป็น untrusted evidence
+docs/patch-assist/RA-MODULE-INTEGRATION.md:107:สาเหตุของ hash mismatch ที่ SA ตรวจสอบแล้วคือการเทียบ hash คนละขอบเขต Composer คำนวณ `module_manifest.json` → `prompt_sha256` จาก prompt body ที่เข้ารหัส UTF-8 ส่วน pipeline บันทึก `final_prompt.txt` โดยเติม `MODE: PATCH_GENERATION\n\n` จำนวน 24 bytes ไว้ด้านหน้า Evaluation bindings คำนวณ hash จาก bytes ของไฟล์ที่บันทึกทั้งหมด
+docs/patch-assist/RA-MODULE-INTEGRATION.md:112:| Persisted `final_prompt.txt` รวม MODE prefix (`evaluation-pending/bindings.json` → `final_prompt.txt`) | 24,863 | `371a8cba744b5d494186c0d0276828aa7f14c8cda9d5adf2fe0bff61fc4a4806` |
+docs/patch-assist/patch-assist-prompt-generator-guide.md:8:2. Prompt Generator ตรวจ bundle ประกอบหลักฐานกับ strategy และ controls แล้วสร้าง `final_prompt.txt`
+docs/patch-assist/patch-assist-prompt-generator-guide.md:97:cat /tmp/patch-guide-accepted-b01/final_prompt.txt
+docs/patch-assist/patch-assist-prompt-generator-guide.md:104:ส่ง `final_prompt.txt` ทั้งหมดผ่านช่องทาง LLM ที่เลือก จากนั้นบันทึกคำตอบทั้ง metadata block และ script block ลง `/tmp/patch-assist-response.txt` ใช้ตัวอย่าง Python ในหัวข้อ 6 ตรวจคำตอบด้วย bundle และ controls ชุดเดียวกับที่สร้าง prompt หากผล `MANUAL_REVIEW` ต้องตรวจโดยคน และแม้ได้ `CONSISTENT` ก็ยังต้องพิจารณาอนุมัติแยกต่างหาก หลัง execution ระบบ verification ต้องตรวจผลจริงอีกครั้ง
+docs/patch-assist/patch-assist-prompt-generator-guide.md:153:cat /tmp/patch-assist-b01/final_prompt.txt
+docs/patch-assist/patch-assist-prompt-generator-guide.md:162:| `final_prompt.txt` | prompt ฉบับเต็มสำหรับส่งให้ LLM รวมคำสั่งและ schema |
+docs/patch-assist/patch-assist-prompt-generator-guide.md:211:ส่งเนื้อหา `final_prompt.txt` ทั้งหมดให้ LLM ผ่านช่องทางที่องค์กรอนุญาต ตรวจข้อมูลที่อาจอ่อนไหวก่อนส่งออก ระบบ standalone ไม่ส่ง prompt ให้ model โดยอัตโนมัติ
+standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/replay.json:203:  "final_prompt": "standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt"
+standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json:27:  "final_prompt_file_sha256": "7545cd7ddaed66dc03d8a64f2b27cdf31bf99879d60ee95f0ed129ff50710ad1",
+standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/REPORT.md:21:Final prompts: **1** — `final_prompt_self_patch/final_prompt.txt` (Composer output; execution remains human-approval gated).
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:35:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json[90m [limit=300][0m
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:36:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json[90m [limit=300][0m
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:74:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt[90m [limit=60][0m
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:79:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt[90m [offset=61, limit=20][0m
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:254:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt[90m [limit=60][0m
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:255:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:256:[0m→ [0mRead standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:562:test_next02_final_prompt_exposes_target_and_base_semantics (test_composer.ComposerTests.test_next02_final_prompt_exposes_target_and_base_semantics) ... ok
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:563:test_next02_final_prompt_normalizes_ecosystem_and_derives_target_os (test_composer.ComposerTests.test_next02_final_prompt_normalizes_ecosystem_and_derives_target_os) ... ok
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:564:test_next02_final_prompt_preserves_normalized_evidence_refs_and_readiness (test_composer.ComposerTests.test_next02_final_prompt_preserves_normalized_evidence_refs_and_readiness) ... ok
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1218:[0m$ [0msed -n '192,208p' standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json && grep -n "9.1\|target.os.name\|NORMALIZATION\|debian" standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt | head -30
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1277:[0m$ [0mgrep -n "component purl conflicts" standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_collection/evidence_bundle.json standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1282:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:201:            "message": "component purl conflicts for field: ecosystem",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1284:[0m$ [0mgrep -n "target.os.name\|9.1\|NORMALIZATION" standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt | head -8
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1290:[0m$ [0mgrep -n "generation_readiness\|execution_readiness\|HUMAN_APPROVAL_REQUIRED\|status.*READY" standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json | head -20
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1291:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:29:    "execution_readiness": {
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1292:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:32:      "status": "HUMAN_APPROVAL_REQUIRED"
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1293:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:34:    "generation_readiness": {
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1294:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:37:      "status": "READY"
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1295:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:60:    "status": "READY",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1296:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/readiness.json:1586:  "status": "READY",
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1297:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json:28:  "generation_readiness": {
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1298:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json:30:    "execution_readiness": {
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1299:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json:33:      "status": "HUMAN_APPROVAL_REQUIRED"
+standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stderr.log:1300:standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/decision_manifest.json:35:    "generation_readiness": {
+[0m
+[0m$ [0mgrep -rn -E 'relation' standalone_evidence_collector --include='*.py' | head -40
+standalone_evidence_collector/tests/bundle/test_bundle.py:91:            item["output"] = {"output_type": "fact_registry", "registry": {"facts": [dict(fact, origin_attempt_id=attempt["attempt_id"])], "relations": []}}
+standalone_evidence_collector/tests/bundle/test_bundle.py:140:                "registry": {"facts": [], "relations": []},
+standalone_evidence_collector/tests/bundle/test_bundle.py:184:        data["provider_results"][0]["output"] = {"output_type": "fact_registry", "registry": {"predicate_registry": data["fact_registry"]["predicate_registry"], "facts": [fact], "relations": []}}
+standalone_evidence_collector/tests/test_contract_fixtures.py:134:    def test_source_acquisition_snapshot_content_relationships(self):
+standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py:155:                    "relationship": "direct",
+standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py:165:                    "relationship": "transitive",
+standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py:191:        self.assertEqual(["direct", "transitive"], [item["relationship"] for item in graph_values])
+standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py:262:    def test_invalid_edge_relationship_and_unsupported_predicate_are_rejected(self):
+standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py:264:        inputs["edges"][0]["relationship"] = "inferred"
+standalone_evidence_collector/tests/test_contract_v2.py:22:        self.relation = {
+standalone_evidence_collector/tests/test_contract_v2.py:23:            'relation_id': '00000000-0000-4000-8000-000000000098',
+standalone_evidence_collector/tests/test_contract_v2.py:24:            'relation_key': deterministic_hash_key({}, key_type='relation'),
+standalone_evidence_collector/tests/test_contract_v2.py:33:        self.relation['relation_key'] = deterministic_hash_key({k: self.relation[k] for k in ('predicate', 'subject', 'object')}, key_type='relation')
+standalone_evidence_collector/tests/test_contract_v2.py:34:        self.bundle['fact_registry']['relations'] = [self.relation]
+standalone_evidence_collector/tests/test_contract_v2.py:41:        self.relation['object']['identity_kind'] = 'image'
+standalone_evidence_collector/tests/test_contract_v2.py:44:        self.relation['object']['identity_kind'] = 'component'
+standalone_evidence_collector/tests/test_contract_v2.py:45:        self.relation['provenance']['source_identity_id'] = '00000000-0000-4000-8000-000000000097'
+standalone_evidence_collector/tests/test_contract_v2.py:49:        self.relation.pop('verification')
+standalone_evidence_collector/tests/test_contract_v2.py:51:        self.relation['verification'] = {'status': 'VERIFIED', 'method': 'review'}
+standalone_evidence_collector/tests/test_contract_v2.py:52:        self.relation['origin_attempt_id'] = '00000000-0000-4000-8000-000000000096'
+standalone_evidence_collector/tests/test_contract_v2.py:90:    correction = copy.deepcopy(bundle['fact_registry']['relations'][0])
+standalone_evidence_collector/tests/test_contract_v2.py:91:    correction['relation_id'] = '00000000-0000-4000-8000-000000000089'
+standalone_evidence_collector/tests/test_contract_v2.py:92:    correction['relation_key'] = deterministic_hash_key({'candidate': candidate_id, 'finding': correction['subject']['identity_id']}, key_type='relation')
+standalone_evidence_collector/tests/test_contract_v2.py:96:    correction['relation_key'] = deterministic_hash_key({k: correction[k] for k in ('predicate', 'subject', 'object')}, key_type='relation')
+standalone_evidence_collector/tests/test_contract_v2.py:97:    bundle['fact_registry']['relations'].append(correction)
+standalone_evidence_collector/tests/test_trivy_finding_relations.py:7:from standalone_evidence_collector.providers.adapters.trivy_import.finding_relations import extract_finding_instances
+standalone_evidence_collector/bundle/assembler.py:303:        relations: list[dict[str, Any]] = []
+standalone_evidence_collector/bundle/assembler.py:318:                    relations.extend(_records(registry.get("relations", ())))
+standalone_evidence_collector/bundle/assembler.py:325:        relations = [item for item in relations if item.get("evidence_reference_ids")]
+standalone_evidence_collector/bundle/assembler.py:348:                "relations": relations,
+standalone_evidence_collector/bundle/assembler.py:352:            "relations": _stable(relations, "relation_id"),
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:420:    relationship = record.get("relationship")
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:421:    if relationship not in {"direct", "transitive"}:
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:422:        raise DependencyGraphInputError(f"edges[{index}].relationship must be direct or transitive")
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:426:        "relationship": relationship,
+standalone_evidence_collector/providers/adapters/dependency_graph/provider.py:707:            "relationship": record["relationship"],
+standalone_evidence_collector/validation/core.py:655:    relations = registry.get("relations", []) if isinstance(registry, Mapping) else []
+standalone_evidence_collector/validation/core.py:671:    for index, relation in enumerate(relations if isinstance(relations, list) else []):
+standalone_evidence_collector/validation/core.py:672:        if not isinstance(relation, Mapping):
+standalone_evidence_collector/validation/core.py:674:        path = f"fact_registry.relations[{index}]"
+[0m
+[0m$ [0mgrep -rn -E 'authority' standalone_evidence_collector --include='*.py' | head -40
+standalone_evidence_collector/tests/integration/test_g5_vertical_slice.py:128:                "authority": "trivy-import",
+standalone_evidence_collector/tests/storage/test_storage.py:29:        "authority": "test",
+standalone_evidence_collector/tests/acquisition/test_docker.py:115:        self.assertEqual("docker-engine", result.source_identity["authority"])
+standalone_evidence_collector/service/acquisition_runtime.py:377:        "source_key": deterministic_hash_key({"authority": nested.get("authority", provider_name), "locator": locator}, key_type="source"),
+standalone_evidence_collector/service/acquisition_runtime.py:379:        "authority": nested.get("authority", provider_name),
+standalone_evidence_collector/service/acquisition_runtime.py:429:        source = {"source_identity_id": source_id, "locator": locator, "authority": provider_name}
+standalone_evidence_collector/service/acquisition_runtime.py:534:        "authority": "artifact-acquisition",
+standalone_evidence_collector/service/collector.py:614:            "source_key": deterministic_hash_key({"authority": policy.get("source_authority", "trivy-import"), "locator": source_locator}, key_type="source"),
+standalone_evidence_collector/service/collector.py:616:            "authority": policy.get("source_authority", "trivy-import"),
+standalone_evidence_collector/acquisition/docker.py:183:                raise DockerEndpointError("Docker Unix endpoint has an invalid authority")
+standalone_evidence_collector/acquisition/docker.py:706:            "source_key": deterministic_hash_key({"source_type": "image", "authority": "docker-engine", "locator": source_locator}, key_type="source"),
+standalone_evidence_collector/acquisition/docker.py:708:            "authority": "docker-engine",
+standalone_evidence_collector/acquisition/advisory.py:253:    authority: str,
+standalone_evidence_collector/acquisition/advisory.py:260:    source_material = {"authority": authority, "locator": locator, "transport": transport}
+standalone_evidence_collector/acquisition/advisory.py:271:            "authority": authority,
+standalone_evidence_collector/acquisition/advisory.py:589:                authority=(urlsplit(locator["value"]).hostname or "configured-local") if locator["kind"] == "uri" else "configured-local",
+[0m
+[0m✗ [0mcd standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay && grep -n -E '^    "(observation_id|provider_result_id|attempt_id|task_id|acquisition_event_id|evidence_reference_id|warning_id|error_id|candidate_id|resource_id|subject_id|relation_id)"' collection/evidence_bundle.json | sed 's/:.*//' | sort | uniq -c failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m
+[0m$ [0mcd standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay && grep -c '^    "observation_id"' collection/evidence_bundle.json; grep -c '^    "provider_result_id"' collection/evidence_bundle.json; grep -c '^    "attempt_id"' collection/evidence_bundle.json; grep -c '^    "task_id"' collection/evidence_bundle.json; grep -c '^    "acquisition_event_id"' collection/evidence_bundle.json; grep -c '^    "evidence_reference_id"' collection/evidence_bundle.json; grep -c '^    "warning_id"' collection/evidence_bundle.json; grep -c '^    "candidate_id"' collection/evidence_bundle.json
+0
+0
+0
+0
+0
+0
+0
+0
+[0m
+[0m✗ [0mcd standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay && for k in observation_id provider_result_id attempt_id task_id acquisition_event_id evidence_reference_id warning_id candidate_id resource_id subject_id relation_id; do printf '%s ' "$k"; grep -c "\"$k\":" collection/evidence_bundle.json; done failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m
+[0m$ [0mgrep -c '"observation_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+46
+[0m
+[0m$ [0mgrep -c '"provider_result_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"attempt_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"task_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+18
+[0m
+[0m$ [0mgrep -rn "relation predicate" standalone_evidence_collector src docs --include='*' 2>/dev/null | head -20
+(no output)
+[0m
+[0m$ [0mgrep -rn "relation_predicates" . --include='*.py' --include='*.md' 2>/dev/null | grep -v -E 'research/|baseline|finalize|post_readonly' | head -20
+(no output)
+[0m
+[0m✗ [0mgrep -o '"ecosystem": "[^"]*"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | sort | uniq -c failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m✗ [0mgrep -o '"ecosystem":"[^"]*"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | sort | uniq -c failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"true*","action":"allow"}]
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=660, offset=1343][0m
+[0m
+[0m$ [0mgrep -n "^def \|^    def " standalone_evidence_collector/validation/core.py | head -80
+32:    def valid(self) -> bool:
+35:    def __bool__(self) -> bool:
+38:    def codes(self) -> tuple[str, ...]:
+42:def _result(issues: list[ValidationIssue]) -> ValidationResult:
+46:def _issue(issues: list[ValidationIssue], path: str, code: str, message: str) -> None:
+50:def _records(bundle: Mapping[str, Any], *names: str) -> list[Mapping[str, Any]]:
+58:def _identity_records(bundle: Mapping[str, Any], name: str) -> list[Mapping[str, Any]]:
+67:def _index(records: Iterable[Mapping[str, Any]], key: str, issues: list[ValidationIssue], label: str) -> dict[Any, Mapping[str, Any]]:
+78:def _uuid_fields(record: Mapping[str, Any], path: str, fields: Iterable[str], issues: list[ValidationIssue]) -> None:
+84:def validate_source_acquisition_snapshot_content(bundle: Mapping[str, Any]) -> ValidationResult:
+158:def _all_evidence_ids(bundle: Mapping[str, Any]) -> set[Any]:
+176:def validate_observation_provenance(bundle: Mapping[str, Any]) -> ValidationResult:
+248:def _attempt_is_publishable(attempt: Mapping[str, Any]) -> bool:
+257:def _fact_value_type(value: Any) -> str:
+273:def validate_fact_registry(bundle: Mapping[str, Any]) -> ValidationResult:
+344:def validate_task_attempt_history(bundle: Mapping[str, Any]) -> ValidationResult:
+398:def validate_partial_result_publication(bundle: Mapping[str, Any]) -> ValidationResult:
+407:def validate_timeout_and_superseded_rejection(bundle: Mapping[str, Any]) -> ValidationResult:
+421:def validate_typed_prerequisites(bundle: Mapping[str, Any]) -> ValidationResult:
+512:def validate_request_scheduler_budget_alignment(bundle: Mapping[str, Any]) -> ValidationResult:
+545:    def first(mapping: Mapping[str, Any], names: tuple[str, ...]) -> Any:
+555:def validate_candidate_resource_identity(bundle: Mapping[str, Any]) -> ValidationResult:
+590:def validate_bundle_digest(bundle: Mapping[str, Any]) -> ValidationResult:
+606:def validate_provider_result_linkage(bundle: Mapping[str, Any]) -> ValidationResult:
+628:def validate_deterministic_key_integrity(bundle: Mapping[str, Any]) -> ValidationResult:
+645:def _validate_v2(bundle: Mapping[str, Any]) -> ValidationResult:
+716:def validate_bundle(bundle: Mapping[str, Any]) -> ValidationResult:
+[0m
+[0m$ [0mgrep -rn '"deb"' standalone_evidence_collector --include='*.py' | head -20
+standalone_evidence_collector/tests/service/test_acquisition_runtime.py:14:            "ecosystem": "deb",
+standalone_evidence_collector/tests/service/test_acquisition_runtime.py:32:            "ecosystem": "deb",
+standalone_evidence_collector/tests/service/test_acquisition_runtime.py:50:        self.assertEqual("deb", records[0]["ecosystem"])
+standalone_evidence_collector/providers/adapters/trivy_import/adapter.py:488:                "deb": "debian",
+standalone_evidence_collector/providers/adapters/component_identity/adapter.py:37:    "deb": "debian",
+standalone_evidence_collector/providers/adapters/package_context/provider.py:52:    "deb": "dpkg",
+standalone_evidence_collector/service/acquisition_runtime.py:27:    "deb": "debian",
+standalone_evidence_collector/acquisition/package.py:200:    aliases = {"deb": "dpkg", "debian": "dpkg", "apt": "dpkg", "apk-tools": "apk", "rpm-family": "rpm"}
+[0m
+[0m$ [0mgrep -rn 'debian' standalone_evidence_collector/providers/adapters/component_identity/adapter.py | head -20
+37:    "deb": "debian",
+38:    "dpkg": "debian",
+[0m
+[0m$ [0mgrep -n -E 'def test|ecosystem' standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py | head -40
+30:        "ecosystem": "apk",
+51:    def test_identity_key_is_deterministic_but_proposals_stay_isolated(self):
+64:    def test_conflicts_and_invalid_purls_are_rejected(self):
+72:    def test_ecosystem_aliases_match_purl_type_and_real_conflicts_still_fail(self):
+74:            ecosystem="debian",
+79:        self.assertEqual("debian", adaptation.identities[0].material["ecosystem"])
+81:            ecosystem="dpkg",
+87:            ComponentIdentityAdapter().adapt([dpkg], attempt_id=ATTEMPT).identities[0].material["ecosystem"],
+91:                [record(ecosystem="rpm", namespace="debian", purl="pkg:deb/debian/openssl@3.1.4")],
+95:    def test_unsupported_predicates_and_foreign_attempts_are_rejected(self):
+101:    def test_provider_result_is_schema_shaped_and_preserves_provenance(self):
+125:    def test_ids_are_deterministic_for_the_same_work_package(self):
+153:    def test_unbounded_sequences_and_resource_limits_are_rejected_before_iteration(self):
+[0m
+[0m→ [0mRead standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py
+[0m
+[0m$ [0mgrep -rn "initial-slice" standalone_evidence_collector --include='*.py' | head -20
+standalone_evidence_collector/tests/integration/test_g5_vertical_slice.py:405:                    "predicate_registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+standalone_evidence_collector/bundle/assembler.py:30:PREDICATE_REGISTRY_ID = "urn:kalama:standalone-evidence-collector:predicates:initial-slice"
+standalone_evidence_collector/service/collector.py:48:PREDICATE_REGISTRY_ID = "urn:kalama:standalone-evidence-collector:predicates:initial-slice"
+[0m
+[0m$ [0mgrep -rln "artifact.digest" standalone_evidence_collector --include='*.py' | head
+standalone_evidence_collector/tests/providers/adapters/artifact_inspection/test_artifact_inspection.py
+standalone_evidence_collector/tests/acquisition/test_acquisition_boundaries.py
+standalone_evidence_collector/tests/acquisition/test_artifact.py
+standalone_evidence_collector/providers/adapters/artifact_inspection/adapter.py
+[0m
+[0m$ [0mgrep -rn "predicate_registry" standalone_evidence_collector --include='*.py' | grep -v tests | head -20
+standalone_evidence_collector/bundle/assembler.py:148:def _default_predicate_registry() -> dict[str, Any]:
+standalone_evidence_collector/bundle/assembler.py:192:def _predicate_registry(registries: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+standalone_evidence_collector/bundle/assembler.py:195:        value = registry.get("predicate_registry") if isinstance(registry, Mapping) else None
+standalone_evidence_collector/bundle/assembler.py:202:    return selected or _default_predicate_registry()
+standalone_evidence_collector/bundle/assembler.py:350:            "predicate_registry": _predicate_registry(registries),
+standalone_evidence_collector/bundle/assembler.py:355:            registry["predicate_registry"]["version"] = "2.0.0"
+standalone_evidence_collector/validation/core.py:276:    predicate_container = registry.get("predicate_registry", {}) if isinstance(registry, Mapping) else {}
+standalone_evidence_collector/scheduler/core.py:775:        if "predicate_registry" in registry and "predicate_registry" not in target:
+standalone_evidence_collector/scheduler/core.py:776:            target["predicate_registry"] = deepcopy(registry["predicate_registry"])
+standalone_evidence_collector/service/collector.py:775:            "predicate_registry_id": PREDICATE_REGISTRY_ID,
+[0m
+[0m$ [0msed -n '148,192p' standalone_evidence_collector/bundle/assembler.py
+def _default_predicate_registry() -> dict[str, Any]:
+    """Build the required v1 registry from the frozen predicate names."""
+
+    path = Path(__file__).parents[1] / "contracts" / "v1" / "definitions.schema.json"
+    try:
+        definitions = json.loads(path.read_text(encoding="utf-8"))
+        names = definitions["$defs"]["PredicateRegistry"]["properties"]["predicates"]["required"]
+    except (OSError, KeyError, json.JSONDecodeError) as exc:
+        raise BundleAssemblyError("unable to load the frozen predicate registry") from exc
+
+    component_types = {"component"}
+    subject_types = {
+        "target": "TARGET", "component": "COMPONENT", "vulnerability": "FINDING",
+        "scanner": "FINDING", "package": "COMPONENT", "repository": "RESOURCE",
+        "artifact": "RESOURCE", "source": "RESOURCE", "dependency": "COMPONENT",
+        "runtime": "RESOURCE", "build": "RESOURCE", "dockerfile": "RESOURCE",
+        "container": "CONTAINER", "policy": "TARGET", "collection": "TARGET",
+    }
+    value_type_by_suffix = {
+        "digest": "digest", "purl": "uri", "url": "uri", "version": "version",
+        "version_available": "boolean", "package_available": "boolean",
+        "freshness": "string", "completeness": "string",
+    }
+    predicates: dict[str, dict[str, Any]] = {}
+    for name in names:
+        prefix, suffix = name.split(".", 1)
+        value_type = value_type_by_suffix.get(suffix, "string")
+        if name in {"scanner.finding", "dependency.graph", "policy.constraint"}:
+            value_type = "object"
+        predicates[name] = {
+            "predicate": name,
+            "subject_type": subject_types.get(prefix, "RESOURCE"),
+            "value_types": [value_type],
+            "cardinality": "MANY",
+            "description": "Initial-slice typed predicate",
+            "required_provenance": True,
+        }
+    return {
+        "registry_id": PREDICATE_REGISTRY_ID,
+        "version": PREDICATE_REGISTRY_VERSION,
+        "predicates": predicates,
+    }
+
+
+def _predicate_registry(registries: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+[0m
+[0m$ [0mgrep -n -E '"predicate"|required' standalone_evidence_collector/contracts/v1/definitions.schema.json | head -80
+42:      "required": ["integrity", "authenticity", "identity", "applicability", "freshness"],
+75:      "required": ["algorithm", "encoding", "value"],
+85:      "required": ["algorithm", "encoding", "value"],
+95:      "required": ["algorithm", "encoding", "value"],
+105:      "required": ["key_type", "canonical_form", "digest"],
+130:      "required": ["identity_kind", "identity_id"],
+139:      "required": ["discovery_ref", "subject_kind", "attributes"],
+149:      "required": ["subject_id", "subject_kind", "identity_key"],
+161:      "required": ["candidate_id", "candidate_key", "candidate_type", "display_name"],
+190:      "required": ["resource_id", "resource_key", "resource_type", "locator"],
+212:      "required": ["subjects", "candidates", "resources"],
+234:      "required": ["result_ref"],
+245:      "required": ["mode"],
+268:      "required": ["source_identity_id", "source_key", "source_type", "authority", "locator", "trust"],
+292:      "required": ["acquisition_event_id", "request_id", "source_identity_id", "method", "started_at", "status"],
+310:      "required": ["content_identity_id", "content_key", "digest", "byte_length", "media_type"],
+328:      "required": ["snapshot_identity_id", "snapshot_key", "acquisition_event_id", "content_identity_id", "captured_at", "snapshot_type"],
+347:      "required": ["kind", "value"],
+360:          "then": { "required": ["start", "end"] }
+367:      "required": ["evidence_reference_id", "source_identity_id", "acquisition_event_id", "snapshot_identity_id", "content_identity_id", "locator"],
+402:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "string" }, "value": { "type": "string" } } },
+403:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "integer" }, "value": { "type": "integer" } } },
+404:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "number" }, "value": { "type": "number" } } },
+405:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "boolean" }, "value": { "type": "boolean" } } },
+406:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "null" }, "value": { "type": "null" } } },
+407:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "object" }, "value": { "type": "object" } } },
+408:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "array" }, "value": { "type": "array" } } },
+409:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "identity" }, "value": { "$ref": "#/$defs/IdentityReference" } } },
+410:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "uri" }, "value": { "$ref": "#/$defs/Uri" } } },
+411:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "version" }, "value": { "type": "string", "minLength": 1 } } },
+412:        { "type": "object", "additionalProperties": false, "required": ["value_type", "value"], "properties": { "value_type": { "const": "digest" }, "value": { "$ref": "#/$defs/Digest" } } }
+418:      "required": ["source_identity_id", "acquisition_event_id", "snapshot_identity_id", "content_identity_id", "locator"],
+430:      "required": ["observation_id", "observation_key", "predicate", "value", "status", "observed_at", "origin_attempt_id", "provenance", "evidence_references"],
+439:        "predicate": { "$ref": "#/$defs/Predicate" },
+452:        { "required": ["subject_ref"] },
+453:        { "required": ["subject_proposal"] }
+463:      "required": ["error_id", "code", "message", "severity", "occurred_at"],
+483:      "required": ["warning_id", "code", "message", "occurred_at"],
+496:      "required": ["fact_id", "fact_key", "subject", "predicate", "value", "status", "evidence_reference_ids", "origin_attempt_id", "verification"],
+506:        "predicate": { "$ref": "#/$defs/Predicate" },
+518:      "required": ["relation_id", "relation_key", "predicate", "subject", "object", "evidence_reference_ids"],
+527:        "predicate": { "$ref": "#/$defs/Predicate" },
+537:      "required": ["predicate", "subject_type", "value_types", "cardinality", "description"],
+539:        "predicate": { "$ref": "#/$defs/Predicate" },
+544:        "required_provenance": { "type": "boolean", "default": true }
+550:      "required": ["registry_id", "version", "predicates"],
+557:          "required": [
+627:      "required": ["registry_instance_id", "predicate_registry", "facts", "relations"],
+639:          "type": "object", "additionalProperties": false, "required": ["kind", "predicate", "operator", "expected"],
+640:          "properties": { "kind": { "const": "predicate" }, "predicate": { "$ref": "#/$defs/Predicate" }, "subject_kind": { "type": "string" }, "operator": { "enum": ["exists", "equals", "not_equals", "contains", "greater_than", "less_than"] }, "expected": { "$ref": "#/$defs/TypedValue" }, "required_verification": { "$ref": "#/$defs/Verification" } }
+643:          "type": "object", "additionalProperties": false, "required": ["kind", "task_definition_id"],
+647:          "type": "object", "additionalProperties": false, "required": ["kind", "resource_type"],
+651:          "type": "object", "additionalProperties": false, "required": ["kind", "capability"],
+659:      "required": ["task_definition_id", "name", "provider_id", "provider_kind", "requested_predicates", "prerequisites", "read_only"],
+678:      "required": ["task_id", "request_id", "task_definition_id", "target", "state", "prerequisites", "attempt_ids", "deduplication_key"],
+695:      "required": ["attempt_id", "task_id", "ordinal", "started_at", "state", "fact_publication"],
+715:      "required": ["output_type", "observations"],
+724:      "required": ["output_type", "identities"],
+733:      "required": ["output_type", "registry"],
+749:      "required": ["provider_result_id", "task_id", "attempt_id", "provider_name", "provider_version", "status", "output", "raw_snapshot_ids", "errors", "warnings", "elapsed_seconds"],
+772:      "required": ["request_id", "contract_version", "requested_at", "target", "target_reference", "scanner", "scope", "requested_predicates", "predicate_registry_id", "read_only"],
+818:      "required": ["algorithm", "encoding", "canonicalization", "object_key_order", "array_order", "included_paths", "excluded_paths", "bundle_digest_excluded"],
+833:      "required": ["bundle_id", "contract_version", "created_at", "collection_status", "request", "identities", "sources", "acquisitions", "contents", "snapshots", "evidence_references", "observations", "fact_registry", "tasks", "attempts", "provider_results", "errors", "warnings", "canonical_digest_spec", "bundle_digest"],
+[0m
+[0m→ [0mRead standalone_evidence_collector/contracts/v1/definitions.schema.json[90m [limit=50, offset=550][0m
+[0m
+[0m$ [0mgrep -c '"subject_proposal"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+28
+[0m
+[0m$ [0mgrep -c '"subject_ref"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+18
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=660, offset=2003][0m
+[0m
+[0m$ [0mgrep -n '"observation_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+808:      "observation_id": "0694f641-4a23-4396-913f-8504624f9113",
+852:      "observation_id": "0ba1ca66-d1cd-4b6d-babc-619f058df767",
+896:      "observation_id": "2b799d99-315b-40a5-99d6-fc32e984bd7f",
+930:      "observation_id": "2cb70ef9-1637-47fe-85b1-ba1d9b601d79",
+965:      "observation_id": "36c4fda0-1030-4657-8a59-314e3ac5bc76",
+1009:      "observation_id": "493a12eb-40cf-4ec6-9eed-1a25eff6bf45",
+1043:      "observation_id": "58cedaf9-7929-41cb-bd32-06a40e1d0dee",
+1087:      "observation_id": "69973083-cd7a-4404-b411-6502f5295c0b",
+1125:      "observation_id": "6de72717-02aa-4d61-9a8a-3d1cbd16f011",
+1169:      "observation_id": "8559b651-ca12-448a-92ad-fb810aefc87a",
+1209:      "observation_id": "96c0815e-020d-4d49-bc8f-85b059523523",
+1243:      "observation_id": "96ecd493-95cc-4dcf-8a6f-cb0fa53746d8",
+1278:      "observation_id": "a63761a1-ada3-4766-b6fa-9da5c1c292b6",
+1322:      "observation_id": "a7bf6f38-4f8d-41d8-a2c3-33285fe2269b",
+1356:      "observation_id": "aee89a75-3eb3-4ac6-b7ea-738fd1e48ccf",
+1400:      "observation_id": "d0142fad-1132-4c23-bad1-31348b78ec1e",
+1440:      "observation_id": "d0bb9c57-a12c-4d04-bdb3-a5a5ce77ff08",
+1484:      "observation_id": "dd2172bd-fb57-4fe4-8133-cf0ddb1df4e6",
+1524:      "observation_id": "e9712268-f9d2-44da-8d24-3586ae76c96a",
+1558:      "observation_id": "e98dc61c-0e4b-4edc-a43f-667d25c3995b",
+1602:      "observation_id": "ebba4b7f-4730-44f7-90bd-9de5a6ed232d",
+1646:      "observation_id": "ef445d36-5373-49fa-a4d7-c425db71affc",
+1680:      "observation_id": "f2c00402-76e3-4482-a9c9-9bc79c2a3000",
+1803:            "observation_id": "96ecd493-95cc-4dcf-8a6f-cb0fa53746d8",
+1838:            "observation_id": "2cb70ef9-1637-47fe-85b1-ba1d9b601d79",
+1982:            "observation_id": "58cedaf9-7929-41cb-bd32-06a40e1d0dee",
+2026:            "observation_id": "0694f641-4a23-4396-913f-8504624f9113",
+2070:            "observation_id": "0ba1ca66-d1cd-4b6d-babc-619f058df767",
+2114:            "observation_id": "d0bb9c57-a12c-4d04-bdb3-a5a5ce77ff08",
+2158:            "observation_id": "e98dc61c-0e4b-4edc-a43f-667d25c3995b",
+2202:            "observation_id": "a63761a1-ada3-4766-b6fa-9da5c1c292b6",
+2246:            "observation_id": "aee89a75-3eb3-4ac6-b7ea-738fd1e48ccf",
+2290:            "observation_id": "8559b651-ca12-448a-92ad-fb810aefc87a",
+2330:            "observation_id": "6de72717-02aa-4d61-9a8a-3d1cbd16f011",
+2374:            "observation_id": "d0142fad-1132-4c23-bad1-31348b78ec1e",
+2414:            "observation_id": "dd2172bd-fb57-4fe4-8133-cf0ddb1df4e6",
+2454:            "observation_id": "f2c00402-76e3-4482-a9c9-9bc79c2a3000",
+2494:            "observation_id": "36c4fda0-1030-4657-8a59-314e3ac5bc76",
+2538:            "observation_id": "ebba4b7f-4730-44f7-90bd-9de5a6ed232d",
+2673:            "observation_id": "493a12eb-40cf-4ec6-9eed-1a25eff6bf45",
+2707:            "observation_id": "69973083-cd7a-4404-b411-6502f5295c0b",
+2834:            "observation_id": "96c0815e-020d-4d49-bc8f-85b059523523",
+2868:            "observation_id": "ef445d36-5373-49fa-a4d7-c425db71affc",
+2902:            "observation_id": "a7bf6f38-4f8d-41d8-a2c3-33285fe2269b",
+2936:            "observation_id": "2b799d99-315b-40a5-99d6-fc32e984bd7f",
+2970:            "observation_id": "e9712268-f9d2-44da-8d24-3586ae76c96a",
+[0m
+[0m$ [0mgrep -n '"provider_result_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+42:      "provider_result_id": "edd4f374-785f-4c9d-b400-4642b11e72ba",
+53:      "provider_result_id": "38d9170f-f0cc-4582-add0-8a690eee52be",
+67:      "provider_result_id": "5913389d-827c-46cf-a478-2c8d4db54dfc",
+78:      "provider_result_id": "c37ca69e-2788-4df9-be17-5f81a451c7fa",
+1727:          "provider_result_id": "38d9170f-f0cc-4582-add0-8a690eee52be",
+1873:      "provider_result_id": "38d9170f-f0cc-4582-add0-8a690eee52be",
+1905:          "provider_result_id": "5913389d-827c-46cf-a478-2c8d4db54dfc",
+2582:      "provider_result_id": "5913389d-827c-46cf-a478-2c8d4db54dfc",
+2598:          "provider_result_id": "c37ca69e-2788-4df9-be17-5f81a451c7fa",
+2745:      "provider_result_id": "c37ca69e-2788-4df9-be17-5f81a451c7fa",
+2759:          "provider_result_id": "edd4f374-785f-4c9d-b400-4642b11e72ba",
+3004:      "provider_result_id": "edd4f374-785f-4c9d-b400-4642b11e72ba",
+[0m
+[0m$ [0mgrep -c '^    {' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+53
+[0m
+[0m$ [0mgrep -c '^      {' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+10
+[0m
+[0m$ [0mgrep -n '"provider_name":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+1726:          "provider_name": "package-context",
+1872:      "provider_name": "package-context",
+1904:          "provider_name": "trivy-import",
+2581:      "provider_name": "trivy-import",
+2597:          "provider_name": "trivy-image-binding",
+2744:      "provider_name": "trivy-image-binding",
+2758:          "provider_name": "component-identity",
+3003:      "provider_name": "component-identity",
+3229:      "provider_name": "package-acquisition",
+3250:      "provider_name": "trivy-import",
+[0m
+[0m$ [0mgrep -n '"task_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -30
+46:      "task_id": "b33cd293-c083-4dc5-a4e9-b4838f4833aa"
+57:      "task_id": "446ab5e1-4ca1-4881-9fc9-0b9116e519d4",
+71:      "task_id": "c13307f8-dc8b-46ab-81a2-516dd7fd543a"
+82:      "task_id": "39ec47b3-b921-4c9b-a6f4-28d555cdd30b"
+1730:          "task_id": "446ab5e1-4ca1-4881-9fc9-0b9116e519d4"
+1879:      "task_id": "446ab5e1-4ca1-4881-9fc9-0b9116e519d4",
+1888:          "task_id": "446ab5e1-4ca1-4881-9fc9-0b9116e519d4",
+1908:          "task_id": "c13307f8-dc8b-46ab-81a2-516dd7fd543a"
+2588:      "task_id": "c13307f8-dc8b-46ab-81a2-516dd7fd543a",
+2601:          "task_id": "39ec47b3-b921-4c9b-a6f4-28d555cdd30b"
+2749:      "task_id": "39ec47b3-b921-4c9b-a6f4-28d555cdd30b",
+2762:          "task_id": "b33cd293-c083-4dc5-a4e9-b4838f4833aa"
+3010:      "task_id": "b33cd293-c083-4dc5-a4e9-b4838f4833aa",
+3293:      "task_id": "39ec47b3-b921-4c9b-a6f4-28d555cdd30b"
+3321:      "task_id": "446ab5e1-4ca1-4881-9fc9-0b9116e519d4"
+3349:      "task_id": "b33cd293-c083-4dc5-a4e9-b4838f4833aa"
+3372:      "task_id": "c13307f8-dc8b-46ab-81a2-516dd7fd543a"
+3392:      "task_id": "446ab5e1-4ca1-4881-9fc9-0b9116e519d4",
+[0m
+[0m$ [0mgrep -c '"bundle_id"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/evidence_bundle.json
+1
+[0m
+[0m$ [0mgrep -n '"ecosystem": "deb"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -20
+708:        "ecosystem": "deb",
+727:        "ecosystem": "deb",
+[0m
+[0m$ [0mgrep -n -i 'conflict' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -20
+(no output)
+[0m
+[0m$ [0mgrep -c '"ecosystem": "debian"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+18
+[0m
+[0m$ [0mgrep -c -i 'readiness' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c -i 'prompt' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c 'prompt_composition' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/*/decision_manifest.json
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json:0
+[0m
+[0m$ [0mgrep -c 'generation_readiness' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/*/decision_manifest.json
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json:1
+[0m
+[0m$ [0mgrep -c 'final_prompt_file_sha256' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/*/decision_manifest.json
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json:1
+standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json:1
+[0m
+[0m$ [0mgrep -rn '"validate"' standalone_evidence_collector --include='*.py' | grep -v tests | head -10
+(no output)
+[0m
+[0m$ [0mgrep -rn 'validate_bundle(' standalone_evidence_collector --include='*.py' | grep -v tests | head -10
+standalone_evidence_collector/bundle/assembler.py:409:            validation = validate_bundle(bundle)
+standalone_evidence_collector/validation/core.py:716:def validate_bundle(bundle: Mapping[str, Any]) -> ValidationResult:
+[0m
+[0m$ [0msed -n '645,760p' standalone_evidence_collector/validation/core.py
+def _validate_v2(bundle: Mapping[str, Any]) -> ValidationResult:
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    definitions = json.loads((Path(__file__).resolve().parents[1] / "contracts/v2/definitions.schema.json").read_text())
+    schema = {"$ref": "#/$defs/EvidenceBundle", "$defs": definitions["$defs"]}
+    issues = [ValidationIssue(".".join(map(str, e.absolute_path)) or "$", "SCHEMA_V2", e.message)
+              for e in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(bundle)]
+    if issues:
+        return _result(issues)
+    registry = bundle.get("fact_registry", {})
+    relations = registry.get("relations", []) if isinstance(registry, Mapping) else []
+    refs = {r.get("evidence_reference_id"): r for r in _records(bundle, "evidence_references")}
+    acquisitions = {a.get("acquisition_event_id"): a for a in _records(bundle, "acquisitions")}
+    attempts = {a.get("attempt_id"): a for a in _records(bundle, "attempts")}
+    tasks = {t.get("task_id"): t for t in _records(bundle, "tasks")}
+    identities = {s.get("subject_id"): s.get("subject_kind") for s in _identity_records(bundle, "subjects")}
+    identities.update({s.get("candidate_id"): "candidate" for s in _identity_records(bundle, "candidates")})
+    identities.update({s.get("resource_id"): "resource" for s in _identity_records(bundle, "resources")})
+    matrix = {"finding.affects": ({"finding"}, {"component", "component_instance", "image"}),
+              "candidate.corrects": ({"candidate"}, {"finding"}),
+              "candidate.applies_to_image": ({"candidate"}, {"image"}),
+              "candidate.compatible": ({"candidate"}, {"component", "component_instance", "resource", "image"}),
+              "artifact.previously_used": ({"candidate", "resource"}, {"component_instance"}),
+              "image.derived_from": ({"image"}, {"image"}),
+              "image.supersedes": ({"image"}, {"image"})}
+    states = {}
+    for index, relation in enumerate(relations if isinstance(relations, list) else []):
+        if not isinstance(relation, Mapping):
+            continue
+        path = f"fact_registry.relations[{index}]"
+        subject, obj = relation.get("subject"), relation.get("object")
+        if not isinstance(subject, Mapping) or not isinstance(obj, Mapping):
+            continue
+        allowed = matrix.get(relation.get("predicate"), (set(), set()))
+        try:
+            material = json.loads(relation["relation_key"]["canonical_form"])
+        except (KeyError, TypeError, ValueError):
+            material = None
+        if material != {"predicate": relation.get("predicate"), "subject": subject, "object": obj}:
+            _issue(issues, f"{path}.relation_key", "RELATION_KEY_MISMATCH", "relation key must bind predicate and endpoints")
+        for n, endpoint, kinds in (("subject", subject, allowed[0]), ("object", obj, allowed[1])):
+            if endpoint.get("identity_kind") not in kinds or identities.get(endpoint.get("identity_id")) != endpoint.get("identity_kind"):
+                _issue(issues, f"{path}.{n}", "INVALID_RELATION_ENDPOINT", "endpoint kind or identity does not match predicate")
+        attempt_id = relation.get("origin_attempt_id")
+        attempt = attempts.get(attempt_id)
+        task = tasks.get(attempt.get("task_id"), {}) if attempt else {}
+        request = bundle.get("request", {})
+        if (not attempt or not _attempt_is_publishable(attempt) or not isinstance(request, Mapping)
+                or task.get("request_id") != request.get("request_id") or task.get("target") != request.get("target")):
+            _issue(issues, f"{path}.origin_attempt_id", "INVALID_RELATION_ATTEMPT", "relation attempt must be publishable")
+        provenance = relation.get("provenance") or {}
+        acquisition = acquisitions.get(provenance.get("acquisition_event_id"), {}) if isinstance(provenance, Mapping) else {}
+        if not acquisition or acquisition.get("source_identity_id") != provenance.get("source_identity_id"):
+            _issue(issues, f"{path}.provenance", "INVALID_RELATION_PROVENANCE", "acquisition, source and attempt must match")
+        evidence_refs = relation.get("evidence_reference_ids")
+        for ref in evidence_refs if isinstance(evidence_refs, list) else []:
+            evidence = refs.get(ref, {})
+            if not evidence or any(evidence.get(k) != provenance.get(k) for k in ("source_identity_id", "acquisition_event_id")):
+                _issue(issues, f"{path}.evidence_reference_ids", "INVALID_RELATION_REFERENCE", "reference must match relation provenance")
+            if not any(o.get("origin_attempt_id") == attempt_id and ref in o.get("evidence_references", []) for o in _records(bundle, "observations")):
+                _issue(issues, f"{path}.origin_attempt_id", "INVALID_RELATION_ATTEMPT", "reference must be evidenced by the same attempt")
+        key = (relation.get("predicate"), subject.get("identity_id"), obj.get("identity_id"))
+        verification = relation.get("verification")
+        status = verification.get("status") if isinstance(verification, Mapping) else None
+        states.setdefault(key, set()).add(status)
+    for key, status in states.items():
+        if "VERIFIED" in status and status & {"REJECTED", "CONFLICTING"}:
+            _issue(issues, "fact_registry.relations", "CONFLICTING_RELATIONS", f"conflicting verification states for {key}")
+    return _result(issues)
+
+
+def validate_bundle(bundle: Mapping[str, Any]) -> ValidationResult:
+    """Run all cross-record validators and return stable, path-addressed issues."""
+
+    if not isinstance(bundle, Mapping):
+        return ValidationResult((ValidationIssue("$", "INVALID_BUNDLE", "bundle must be an object"),))
+    version = bundle.get("contract_version")
+    request = bundle.get("request")
+    if version not in {"1.0.0", "2.0.0"} or not isinstance(request, Mapping) or request.get("contract_version") != version:
+        return ValidationResult((ValidationIssue("contract_version", "UNSUPPORTED_CONTRACT_VERSION", "bundle and request must use the same supported contract version"),))
+    validators = (
+        validate_bundle_digest,
+        validate_source_acquisition_snapshot_content,
+        validate_observation_provenance,
+        validate_fact_registry,
+        validate_task_attempt_history,
+        validate_partial_result_publication,
+        validate_timeout_and_superseded_rejection,
+        validate_typed_prerequisites,
+        validate_request_scheduler_budget_alignment,
+        validate_candidate_resource_identity,
+        validate_provider_result_linkage,
+        validate_deterministic_key_integrity,
+    )
+    issues: list[ValidationIssue] = []
+    if bundle.get("contract_version") == "2.0.0":
+        issues.extend(_validate_v2(bundle).issues)
+    for validator in validators:
+        issues.extend(validator(bundle).issues)
+    return _result(issues)
+
+
+validate_cross_records = validate_bundle
+[0m
+[0m$ [0mgrep -n '"predicate": "' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -60
+199:          "predicate": "artifact.digest",
+209:          "predicate": "artifact.media_type",
+219:          "predicate": "artifact.signature",
+229:          "predicate": "artifact.url",
+239:          "predicate": "build.command",
+249:          "predicate": "build.result",
+259:          "predicate": "collection.completeness",
+269:          "predicate": "collection.freshness",
+279:          "predicate": "component.ecosystem",
+289:          "predicate": "component.location",
+299:          "predicate": "component.name",
+309:          "predicate": "component.namespace",
+319:          "predicate": "component.purl",
+329:          "predicate": "component.version",
+339:          "predicate": "container.identifier",
+349:          "predicate": "dependency.constraint",
+359:          "predicate": "dependency.graph",
+369:          "predicate": "dependency.name",
+379:          "predicate": "dependency.version",
+389:          "predicate": "dockerfile.path",
+399:          "predicate": "package.available_version",
+409:          "predicate": "package.installed_version",
+419:          "predicate": "package.manager",
+429:          "predicate": "package.repository",
+439:          "predicate": "policy.constraint",
+449:          "predicate": "repository.channel",
+459:          "predicate": "repository.distribution",
+469:          "predicate": "repository.package_available",
+479:          "predicate": "repository.url",
+489:          "predicate": "repository.version_available",
+499:          "predicate": "runtime.endpoint",
+509:          "predicate": "runtime.library",
+519:          "predicate": "runtime.process",
+529:          "predicate": "runtime.version",
+539:          "predicate": "scanner.finding",
+549:          "predicate": "source.checksum",
+559:          "predicate": "source.commit",
+569:          "predicate": "source.modified_at",
+579:          "predicate": "source.path",
+589:          "predicate": "source.release",
+599:          "predicate": "target.architecture",
+609:          "predicate": "target.identity",
+619:          "predicate": "target.image.digest",
+629:          "predicate": "target.image.reference",
+639:          "predicate": "target.os.name",
+649:          "predicate": "target.os.version",
+659:          "predicate": "vulnerability.affected_range",
+669:          "predicate": "vulnerability.fixed_version",
+679:          "predicate": "vulnerability.id",
+820:      "predicate": "component.name",
+864:      "predicate": "component.namespace",
+908:      "predicate": "component.version",
+942:      "predicate": "package.manager",
+977:      "predicate": "vulnerability.fixed_version",
+1021:      "predicate": "target.image.reference",
+1055:      "predicate": "component.ecosystem",
+1099:      "predicate": "target.image.digest",
+1137:      "predicate": "target.image.digest",
+1181:      "predicate": "target.architecture",
+1221:      "predicate": "component.ecosystem",
+[0m
+[0m$ [0mgrep -c '"warning_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+9
+[0m
+[0m$ [0mgrep -c '"error_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c '"attempt_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"task_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+18
+[0m
+[0m$ [0mgrep -n '"warning_id":' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+1889:          "warning_id": "804b259d-477d-4972-8b76-5ddad778fed4"
+3380:      "warning_id": "06c3e0cc-1e02-438e-8e01-95680bac8616"
+3386:      "warning_id": "2a980955-1435-4191-b8f6-7701e6d98421"
+3393:      "warning_id": "804b259d-477d-4972-8b76-5ddad778fed4"
+3399:      "warning_id": "d6da1045-b3e5-4933-8df7-c21afca439e8"
+3405:      "warning_id": "d7b8d4ad-ee8b-4fac-9382-3e01a05fc15c"
+3411:      "warning_id": "dd297814-c6fc-4756-84e4-b2afe85598a5"
+3417:      "warning_id": "e6c3bc96-8814-4971-b193-d7ffd921b2c5"
+3423:      "warning_id": "ffc43e66-6a75-4c32-ad74-e6a7dc3d3387"
+[0m
+[0m$ [0mgrep -c '"status": "COLLECTED"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+6
+[0m
+[0m$ [0mgrep -c '"status": "PARTIAL"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+2
+[0m
+[0m$ [0mgrep -c '"status": "OBSERVED"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+46
+[0m
+[0m$ [0mgrep -n '"status": "PARTIAL"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+1729:          "status": "PARTIAL",
+1878:      "status": "PARTIAL",
+[0m
+[0m$ [0mgrep -n '"status": "COLLECTED"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+1907:          "status": "COLLECTED",
+2587:      "status": "COLLECTED",
+2600:          "status": "COLLECTED",
+2748:      "status": "COLLECTED",
+2761:          "status": "COLLECTED",
+3009:      "status": "COLLECTED",
+[0m
+[0m$ [0mgrep -n '"bundle_id"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/evidence_bundle.json
+90:  "bundle_id": "f950052a-c6ce-444f-9f26-d876d8c0b92b",
+[0m
+[0m$ [0mgrep -n '"bundle_id"' standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+90:  "bundle_id": "f950052a-c6ce-444f-9f26-d876d8c0b92b",
+[0m
+[0m$ [0mls -la standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/
+total 20
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:25 .
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:30 ..
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:24 collection
+drwxrwxr-x 7 distorion distorion 4096 Dec 22 14:26 profiles
+-rw-rw-r-- 1 distorion distorion  201 Dec 22 14:25 validation.json
+[0m
+[0m$ [0mtrue
+(no output)
+[0m
+[0m← [0mWrite standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/REPORT.md
+Wrote file successfully.
+[0m
+[0m$ [0mls -la standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/ && git status --short
+total 28
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:40 .
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:30 ..
+-rw-rw-r-- 1 distorion distorion 6162 Dec 22 14:40 REPORT.md
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:24 collection
+drwxrwxr-x 7 distorion distorion 4096 Dec 22 14:26 profiles
+-rw-rw-r-- 1 distorion distorion  201 Dec 22 14:25 validation.json
+R  docs/FORM_PROVENANCE_DEEP_DIVE_TH.md -> docs/architecture/FORM_PROVENANCE_DEEP_DIVE_TH.md
+R  docs/RESOLVER_TO_PATCH_DEEP_DIVE_TH.md -> docs/architecture/RESOLVER_TO_PATCH_DEEP_DIVE_TH.md
+R  docs/STEP4_ANALYSIS_DEEP_DIVE_TH.md -> docs/architecture/STEP4_ANALYSIS_DEEP_DIVE_TH.md
+R  docs/SYSTEM_PIPELINE_FLOW_TH.md -> docs/architecture/SYSTEM_PIPELINE_FLOW_TH.md
+R  docs/AUDIT_REMEDIATION_DISCOVERY.md -> docs/audit/AUDIT_REMEDIATION_DISCOVERY.md
+R  docs/AUDIT_REPORT_PHASE1_WJOOF.md -> docs/audit/AUDIT_REPORT_PHASE1_WJOOF.md
+RM docs/PLAN_PHASE2_WJOOF.md -> docs/audit/PLAN_PHASE2_WJOOF.md
+R  docs/MULTISCANNER_DESIGN.md -> docs/design/MULTISCANNER_DESIGN.md
+R  docs/TARGET_AWARE_RESOLVER_DESIGN.md -> docs/design/TARGET_AWARE_RESOLVER_DESIGN.md
+R  docs/session-log-2026-09-09.md -> docs/history/session-log-2026-09-09.md
+R  docs/LAB_CASES.md -> docs/lab/LAB_CASES.md
+R  docs/ATTACK_FORM_LLM_SCOPE.md -> docs/llm/ATTACK_FORM_LLM_SCOPE.md
+R  docs/LLM_FIELD_LEVEL_DESIGN.md -> docs/llm/LLM_FIELD_LEVEL_DESIGN.md
+R  docs/LLM_REASONING_BENCHMARK.md -> docs/llm/LLM_REASONING_BENCHMARK.md
+R  docs/PATCH_FORM_LLM_SCOPE.md -> docs/llm/PATCH_FORM_LLM_SCOPE.md
+?? .opencode/
+?? .tmp-gpt-remediation-20261202.sh
+?? Kalama-OS-Package-Positive-Evidence-Guide-CVE-2023-4911.md
+?? Kalama-OS-Package-Remediation-Evidence-Guide-CVE-2018-0732.md
+?? "didn't use/"
+?? docs/README.md
+?? docs/lab/trivy_NtNJP/
+?? docs/patch-assist/
+?? freebuff-remediation.sh
+?? freebuff-summary.json
+?? log4j-evidence-pack-v2/
+?? opencode.json
+?? positive-package-manager-evidence/
+?? prompt-v3-package-manager-choice.txt
+?? prompt-v3-package-manager-cve-2018-0732-filled.txt
+?? prompt-v3-package-manager-cve-2023-4911-positive.txt
+?? prompt-v3-remediation-compact.txt
+?? research/ENV-01/
+?? research/ENV-02.zip
+?? research/ENV-02/
+?? research/ROUND-01.zip
+?? research/ROUND-01/
+?? research/VIPER-ENV-PREPARATION/
+?? research/experiments/
+?? research/research_profiles_rd01/
+?? research/viper-alignment-backup-20261217T200011Z/
+?? research/viper-ra-backup-20261217T185617Z/
+?? research/viper-wording-backup-20261217T203941Z/
+?? research/viper_b01/
+?? research/viper_e01/
+?? research/viper_e02_sa_backup_20261218/
+?? research/viper_evaluation_audit_20261218/
+?? research/viper_ra_runs/
+?? research_profiles/
+?? response.txt
+?? setup-kalama-opencode.sh
+?? standalone_evidence_collector/
+?? standalone_patch_assist/
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/REPORT.md

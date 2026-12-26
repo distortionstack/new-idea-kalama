@@ -1,0 +1,104 @@
+{
+  "negative": [
+    {
+      "case": "empty_script",
+      "errors": [
+        "['remediation_script']: ' ' does not match '.*\\\\S.*'",
+        "remediation_script must be non-empty"
+      ],
+      "policy_errors": [
+        "remediation_script must be non-empty"
+      ],
+      "schema_errors": [
+        "['remediation_script']: ' ' does not match '.*\\\\S.*'"
+      ],
+      "valid": false
+    },
+    {
+      "case": "null_candidate",
+      "errors": [
+        "['selected_or_recommended_candidate']: None is not of type 'object'",
+        "executable response requires a bound candidate structure"
+      ],
+      "policy_errors": [
+        "executable response requires a bound candidate structure"
+      ],
+      "schema_errors": [
+        "['selected_or_recommended_candidate']: None is not of type 'object'"
+      ],
+      "valid": false
+    },
+    {
+      "case": "unsupported_interpreter",
+      "errors": [
+        "['execution_plan', 'entrypoint']: 'powershell' is not one of ['/bin/sh', 'sh', '/bin/bash', 'bash']",
+        "['execution_plan', 'interpreter']: 'POWERSHELL' is not one of ['POSIX_SH', 'BASH']",
+        "['script_language']: 'POWERSHELL' is not one of ['POSIX_SH', 'BASH', 'PYTHON']",
+        "interpreter 'POWERSHELL' is not allowed for PACKAGE_CHANGE",
+        "unsupported script interpreter: POWERSHELL"
+      ],
+      "policy_errors": [
+        "interpreter 'POWERSHELL' is not allowed for PACKAGE_CHANGE",
+        "unsupported script interpreter: POWERSHELL"
+      ],
+      "schema_errors": [
+        "['execution_plan', 'entrypoint']: 'powershell' is not one of ['/bin/sh', 'sh', '/bin/bash', 'bash']",
+        "['execution_plan', 'interpreter']: 'POWERSHELL' is not one of ['POSIX_SH', 'BASH']",
+        "['script_language']: 'POWERSHELL' is not one of ['POSIX_SH', 'BASH', 'PYTHON']"
+      ],
+      "valid": false
+    },
+    {
+      "case": "invalid_evidence_reference",
+      "errors": [
+        "invalid evidence reference: missing-ref"
+      ],
+      "policy_errors": [
+        "invalid evidence reference: missing-ref"
+      ],
+      "schema_errors": [],
+      "valid": false
+    },
+    {
+      "case": "conditional_without_preflight",
+      "errors": [
+        "conditional response requires preflight_required and preflight_checks"
+      ],
+      "policy_errors": [
+        "conditional response requires preflight_required and preflight_checks"
+      ],
+      "schema_errors": [],
+      "valid": false
+    }
+  ],
+  "positive": [
+    {
+      "errors": [],
+      "policy_errors": [],
+      "schema_errors": [],
+      "strategy": "PACKAGE_CHANGE",
+      "valid": true
+    },
+    {
+      "errors": [],
+      "policy_errors": [],
+      "schema_errors": [],
+      "strategy": "DEPENDENCY_CHANGE",
+      "valid": true
+    },
+    {
+      "errors": [],
+      "policy_errors": [],
+      "schema_errors": [],
+      "strategy": "ARTIFACT_REPLACEMENT",
+      "valid": true
+    },
+    {
+      "errors": [],
+      "policy_errors": [],
+      "schema_errors": [],
+      "strategy": "BASE_IMAGE_CHANGE",
+      "valid": true
+    }
+  ]
+}

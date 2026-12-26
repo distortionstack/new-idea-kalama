@@ -1,0 +1,123 @@
+{
+  "recorded_at_utc": "2026-12-09T18:24:16.187046+00:00",
+  "working_directory": "/home/distorion/kalama-labs-area/new-idea-kalama",
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "images",
+        "--no-trunc",
+        "--format",
+        "{{.Repository}}:{{.Tag}} {{.ID}} {{.Size}}"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n"
+    },
+    {
+      "command": [
+        "docker",
+        "version",
+        "--format",
+        "{{.Server.Version}}"
+      ],
+      "exit_code": 1,
+      "stdout": "\n",
+      "stderr": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n"
+    },
+    {
+      "command": [
+        "docker",
+        "context",
+        "ls"
+      ],
+      "exit_code": 0,
+      "stdout": "NAME        DESCRIPTION                               DOCKER ENDPOINT               ERROR\ndefault *   Current DOCKER_HOST based configuration   unix:///var/run/docker.sock   \n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "id"
+      ],
+      "exit_code": 0,
+      "stdout": "uid=1000(distorion) gid=1000(distorion) groups=1000(distorion),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ls",
+        "-l",
+        "/var/run/docker.sock"
+      ],
+      "exit_code": 0,
+      "stdout": "srw-rw---- 1 nobody nogroup 0 Dec  9 01:50 /var/run/docker.sock\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sh",
+        "-c",
+        "command -v trivy"
+      ],
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "trivy",
+        "--version"
+      ],
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'trivy'"
+    },
+    {
+      "recorded_at_utc": "2026-12-09T18:38:25.586619+00:00",
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n"
+    },
+    {
+      "recorded_at_utc": "2026-12-09T18:38:25.597837+00:00",
+      "command": [
+        "docker",
+        "context",
+        "inspect"
+      ],
+      "exit_code": 0,
+      "stdout": "[\n    {\n        \"Name\": \"default\",\n        \"Metadata\": {},\n        \"Endpoints\": {\n            \"docker\": {\n                \"Host\": \"unix:///var/run/docker.sock\",\n                \"SkipTLSVerify\": false\n            }\n        },\n        \"TLSMaterial\": {},\n        \"Storage\": {\n            \"MetadataPath\": \"\\u003cIN MEMORY\\u003e\",\n            \"TLSPath\": \"\\u003cIN MEMORY\\u003e\"\n        }\n    }\n]\n",
+      "stderr": ""
+    },
+    {
+      "recorded_at_utc": "2026-12-09T18:39:38.110933+00:00",
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n"
+    },
+    {
+      "recorded_at_utc": "2026-12-09T18:39:38.110957+00:00",
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc"
+      ],
+      "execution_mode": "require_escalated",
+      "exit_code": null,
+      "stderr": "Tool rejected the request before command execution: sandbox_approval is false."
+    }
+  ]
+}

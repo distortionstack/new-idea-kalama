@@ -1,0 +1,620 @@
+{
+  "ecosystem": "maven",
+  "ecosystem_profile": {
+    "allowed_contexts": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ]
+  },
+  "effective_controls": {
+    "executable_response_allowed": true,
+    "incompatible": [],
+    "missing": [],
+    "required": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "component_origin": {
+        "status": "SET",
+        "value": "SOURCE_MANIFEST"
+      },
+      "fix_selection_policy": {
+        "status": "SET",
+        "value": "MINIMUM_FIXED"
+      },
+      "fix_source": {
+        "status": "SET",
+        "value": "MAVEN_REGISTRY"
+      },
+      "fix_strategy": {
+        "status": "SET",
+        "value": "DEPENDENCY_CHANGE"
+      }
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "response_schema": {
+    "$id": "standalone.patch-response/v2",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "candidate_selection_rationale": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "compatibility_risks": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "evidence_and_assessment": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_references": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "target_context": {
+            "minProperties": 1,
+            "type": "object"
+          },
+          "uncertainties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "vulnerability_context": {
+            "minProperties": 1,
+            "type": "object"
+          }
+        },
+        "required": [
+          "evidence_references",
+          "target_context",
+          "vulnerability_context",
+          "assessment",
+          "uncertainties"
+        ],
+        "type": "object"
+      },
+      "evidence_references": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "execution_plan": {
+        "additionalProperties": false,
+        "properties": {
+          "entrypoint": {
+            "enum": [
+              "/bin/sh",
+              "sh",
+              "/bin/bash",
+              "bash",
+              "/usr/bin/python3",
+              "python3"
+            ],
+            "type": "string"
+          },
+          "execution_context": {
+            "enum": [
+              "MAVEN_PROJECT",
+              "TARGET_IMAGE_BUILD",
+              "BUILD_CONTEXT"
+            ],
+            "type": "string"
+          },
+          "interpreter": {
+            "enum": [
+              "POSIX_SH",
+              "BASH",
+              "PYTHON"
+            ],
+            "type": "string"
+          },
+          "mutation_allowed_after": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "preflight_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "preflight_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "interpreter",
+          "entrypoint",
+          "execution_context",
+          "preflight_required",
+          "preflight_checks",
+          "mutation_allowed_after"
+        ],
+        "type": "object"
+      },
+      "expected_changes": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "ordered_patch_commands": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "execution_context": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_changes": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "order": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "phase": {
+              "enum": [
+                "PREFLIGHT",
+                "MUTATION",
+                "VALIDATION",
+                "ROLLBACK"
+              ],
+              "type": "string"
+            },
+            "purpose": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "order",
+            "phase",
+            "command",
+            "purpose",
+            "execution_context",
+            "expected_changes"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "preconditions": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "remediation_plan": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "additionalProperties": false,
+            "properties": {
+              "candidate_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "candidate_type": {
+                "enum": [
+                  "PACKAGE",
+                  "DEPENDENCY",
+                  "ARTIFACT",
+                  "BASE_IMAGE"
+                ],
+                "type": "string"
+              },
+              "compatibility": {
+                "type": "object"
+              },
+              "digest": {
+                "pattern": "^[A-Fa-f0-9]{64}$",
+                "type": "string"
+              },
+              "identity": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "location": {
+                "type": [
+                  "string",
+                  "array"
+                ]
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "reference": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reference"
+                ],
+                "type": "object"
+              },
+              "verification_status": {
+                "enum": [
+                  "VERIFIED",
+                  "PARTIAL",
+                  "UNKNOWN",
+                  "CONFLICTING"
+                ],
+                "type": "string"
+              },
+              "version": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "candidate_type",
+              "identity",
+              "version",
+              "source",
+              "verification_status"
+            ],
+            "type": "object"
+          },
+          "changes": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "strategy": {
+            "const": "DEPENDENCY_CHANGE"
+          },
+          "target_scope": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "strategy",
+          "target_scope",
+          "candidate",
+          "changes",
+          "rationale"
+        ],
+        "type": "object"
+      },
+      "remediation_script": {
+        "minLength": 1,
+        "pattern": ".*\\S.*",
+        "type": "string"
+      },
+      "remediation_summary": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "response_state": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION"
+        ],
+        "type": "string"
+      },
+      "response_structure": {
+        "additionalProperties": false,
+        "properties": {
+          "executable": {
+            "const": true
+          },
+          "human_review_required": {
+            "const": true
+          },
+          "objective": {
+            "const": "PATCH_COMMAND_GENERATION"
+          },
+          "response_state": {
+            "enum": [
+              "PATCH_GENERATION",
+              "CONDITIONAL_PATCH_GENERATION"
+            ],
+            "type": "string"
+          },
+          "strategy": {
+            "const": "DEPENDENCY_CHANGE"
+          }
+        },
+        "required": [
+          "response_state",
+          "objective",
+          "strategy",
+          "human_review_required",
+          "executable"
+        ],
+        "type": "object"
+      },
+      "rollback_or_recovery": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "script_language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ],
+        "type": "string"
+      },
+      "selected_or_recommended_candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "candidate_type": {
+            "enum": [
+              "PACKAGE",
+              "DEPENDENCY",
+              "ARTIFACT",
+              "BASE_IMAGE"
+            ],
+            "type": "string"
+          },
+          "compatibility": {
+            "type": "object"
+          },
+          "digest": {
+            "pattern": "^[A-Fa-f0-9]{64}$",
+            "type": "string"
+          },
+          "identity": {
+            "minProperties": 1,
+            "type": "object"
+          },
+          "location": {
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "source": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "reference": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "reference"
+            ],
+            "type": "object"
+          },
+          "verification_status": {
+            "enum": [
+              "VERIFIED",
+              "PARTIAL",
+              "UNKNOWN",
+              "CONFLICTING"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "candidate_type",
+          "identity",
+          "version",
+          "source",
+          "verification_status"
+        ],
+        "type": "object"
+      },
+      "unresolved_limitations": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "validation_commands": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "verification_plan": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_changes": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "post_change_checks": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "pre_change_checks": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "rollback_or_recovery": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "pre_change_checks",
+          "post_change_checks",
+          "expected_changes",
+          "rollback_or_recovery"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "remediation_summary",
+      "selected_or_recommended_candidate",
+      "candidate_selection_rationale",
+      "evidence_references",
+      "preconditions",
+      "remediation_script",
+      "script_language",
+      "ordered_patch_commands",
+      "expected_changes",
+      "compatibility_risks",
+      "validation_commands",
+      "rollback_or_recovery",
+      "unresolved_limitations",
+      "response_state",
+      "response_structure",
+      "remediation_plan",
+      "execution_plan",
+      "evidence_and_assessment",
+      "verification_plan"
+    ],
+    "title": "Standalone Patch Response v2",
+    "type": "object",
+    "x-contract": {
+      "allowed_execution_contexts": [
+        "MAVEN_PROJECT",
+        "TARGET_IMAGE_BUILD",
+        "BUILD_CONTEXT"
+      ],
+      "allowed_interpreters": [
+        "POSIX_SH",
+        "BASH",
+        "PYTHON"
+      ],
+      "ecosystem": "maven",
+      "effective_controls": {
+        "executable_response_allowed": true,
+        "incompatible": [],
+        "missing": [],
+        "required": [
+          "fix_strategy",
+          "component_origin",
+          "fix_source",
+          "fix_selection_policy"
+        ],
+        "rule": "all four user-authoritative controls must be SET for an executable response",
+        "values": {
+          "component_origin": {
+            "status": "SET",
+            "value": "SOURCE_MANIFEST"
+          },
+          "fix_selection_policy": {
+            "status": "SET",
+            "value": "MINIMUM_FIXED"
+          },
+          "fix_source": {
+            "status": "SET",
+            "value": "MAVEN_REGISTRY"
+          },
+          "fix_strategy": {
+            "status": "SET",
+            "value": "DEPENDENCY_CHANGE"
+          }
+        }
+      },
+      "mode": "PATCH_GENERATION",
+      "strategy": "DEPENDENCY_CHANGE",
+      "version": "standalone.patch-response/v2"
+    }
+  },
+  "strategy": "DEPENDENCY_CHANGE",
+  "strategy_profile": {
+    "allowed_component_origins": [
+      "SOURCE_MANIFEST",
+      "DEPENDENCY"
+    ],
+    "allowed_contexts": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH",
+      "PYTHON"
+    ],
+    "allowed_sources": [
+      "MAVEN_REGISTRY",
+      "PACKAGE_REPOSITORY",
+      "VENDOR_REPOSITORY"
+    ],
+    "mutation_requirements": [
+      "manifest or lockfile change",
+      "dependency resolution"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "component",
+      "manifest",
+      "dependency constraints"
+    ]
+  },
+  "version": "standalone.patch-response/v2"
+}

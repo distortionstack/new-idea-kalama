@@ -1,0 +1,143 @@
+{
+  "$id": "standalone.patch-response/v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "evidence_and_assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "evidence_references": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_references",
+        "assessment",
+        "uncertainties"
+      ],
+      "type": "object"
+    },
+    "missing_information": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "enum": [
+              "CRITICAL",
+              "DISCOVERABLE_PREFLIGHT",
+              "SUPPORTING"
+            ],
+            "type": "string"
+          },
+          "field": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "suggested_source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "classification",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "response_state": {
+      "const": "INFORMATION_REQUIRED"
+    },
+    "unresolved_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "verification_plan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "NOT_EXECUTABLE"
+        },
+        "validation_steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "validation_steps"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "response_state",
+    "missing_information",
+    "evidence_and_assessment",
+    "verification_plan",
+    "unresolved_limitations"
+  ],
+  "title": "Standalone Patch Information Required Response v2",
+  "type": "object",
+  "x-contract": {
+    "ecosystem": "maven",
+    "effective_controls": {
+      "executable_response_allowed": true,
+      "incompatible": [],
+      "missing": [],
+      "required": [
+        "fix_strategy",
+        "component_origin",
+        "fix_source",
+        "fix_selection_policy"
+      ],
+      "rule": "all four user-authoritative controls must be SET for an executable response",
+      "values": {
+        "component_origin": {
+          "status": "SET",
+          "value": "ARTIFACT"
+        },
+        "fix_selection_policy": {
+          "status": "SET",
+          "value": "MINIMUM_FIXED"
+        },
+        "fix_source": {
+          "status": "SET",
+          "value": "LOCAL_ARTIFACT"
+        },
+        "fix_strategy": {
+          "status": "SET",
+          "value": "ARTIFACT_REPLACEMENT"
+        }
+      }
+    },
+    "mode": "INFORMATION_REQUIRED",
+    "strategy": "ARTIFACT_REPLACEMENT"
+  }
+}

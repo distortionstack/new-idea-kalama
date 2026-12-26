@@ -1,0 +1,65 @@
+{
+  "audit": "NEXT-02-INDEPENDENT-READ_ONLY-AUDIT",
+  "checks": [
+    {
+      "case": "B01",
+      "schema_valid": true,
+      "schema_id": "standalone.patch-response/v2",
+      "schema_matches_patch_input": true,
+      "prompt_sections": {
+        "RESPONSE_STRUCTURE": true,
+        "REMEDIATION_PLAN": true,
+        "EXECUTION_PLAN": true,
+        "EVIDENCE_AND_ASSESSMENT": true,
+        "VERIFICATION_PLAN": true
+      },
+      "prompt_chars": 26586,
+      "within_budget": true,
+      "readiness_agrees": true
+    },
+    {
+      "case": "B02",
+      "schema_valid": true,
+      "schema_id": "standalone.patch-response/v2",
+      "schema_matches_patch_input": true,
+      "prompt_sections": {
+        "RESPONSE_STRUCTURE": true,
+        "REMEDIATION_PLAN": true,
+        "EXECUTION_PLAN": true,
+        "EVIDENCE_AND_ASSESSMENT": true,
+        "VERIFICATION_PLAN": true
+      },
+      "prompt_chars": 14464,
+      "within_budget": true,
+      "readiness_agrees": true
+    },
+    {
+      "case": "B03",
+      "schema_valid": true,
+      "schema_id": "standalone.patch-response/v2",
+      "schema_matches_patch_input": true,
+      "prompt_sections": {
+        "RESPONSE_STRUCTURE": true,
+        "REMEDIATION_PLAN": true,
+        "EXECUTION_PLAN": true,
+        "EVIDENCE_AND_ASSESSMENT": true,
+        "VERIFICATION_PLAN": true
+      },
+      "prompt_chars": 21236,
+      "within_budget": true,
+      "readiness_agrees": true
+    }
+  ],
+  "all_prompt_sections": true,
+  "all_schemas_valid": true,
+  "all_schema_exports_match": true,
+  "all_within_budget": true,
+  "all_readiness_agrees": true,
+  "positive_valid": true,
+  "negative_rejected": true,
+  "verdict": "PASS_WITH_B02_INFORMATION_REQUIRED",
+  "limitations": [
+    "B02 remains INFORMATION_REQUIRED because preserved evidence lacks affected component location",
+    "No VCS source diff can be produced because standalone_patch_assist is untracked"
+  ]
+}

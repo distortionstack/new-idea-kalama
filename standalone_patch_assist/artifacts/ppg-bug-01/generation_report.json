@@ -1,0 +1,67 @@
+{
+  "command": "generate",
+  "files": {
+    "evidence_bundle.json": "standalone_patch_assist/artifacts/ppg-bug-01/final-output/evidence_bundle.json",
+    "evidence_coverage.json": "standalone_patch_assist/artifacts/ppg-bug-01/final-output/evidence_coverage.json",
+    "final_prompt.txt": "standalone_patch_assist/artifacts/ppg-bug-01/final-output/final_prompt.txt",
+    "patch_prompt_input.json": "standalone_patch_assist/artifacts/ppg-bug-01/final-output/patch_prompt_input.json",
+    "readiness.json": "standalone_patch_assist/artifacts/ppg-bug-01/final-output/readiness.json",
+    "response_schema.json": "standalone_patch_assist/artifacts/ppg-bug-01/final-output/response_schema.json"
+  },
+  "mode": "PATCH_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package manager",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package repository",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "available package version",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "package manager",
+      "package repository",
+      "available package version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "component ecosystem",
+      "installed component version",
+      "target operating system"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "PACKAGE_CHANGE",
+    "unverified": []
+  }
+}

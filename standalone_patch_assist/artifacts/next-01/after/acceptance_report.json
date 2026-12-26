@@ -1,0 +1,89 @@
+{
+  "cases": {
+    "B01_PACKAGE_CHANGE": {
+      "candidate_evidence_subject_refs": [],
+      "candidate_identity_count": 0,
+      "case": "B01_PACKAGE_CHANGE",
+      "checks": {
+        "all_four_controls_set_and_authoritative": true,
+        "b01_all_apache_package_identities": true,
+        "b01_no_component_identity_conflict": true,
+        "historical_bundle_semantics_unchanged": true,
+        "no_required_fact_removed_by_output_bound": true,
+        "normalization_preserves_original_and_derivation": true
+      },
+      "execution_mode": "REAL_ARTIFACT_REPLAY",
+      "historical_artifacts_untouched": true,
+      "limitations": [
+        "replayed preserved artifacts; no live Docker acquisition was performed",
+        "network acquisition was not invoked by this offline replay"
+      ],
+      "passed": true,
+      "prompt_mode": "PATCH_GENERATION",
+      "readiness_status": "READY",
+      "required_output_bound_omissions": [],
+      "source_evidence_bundle": "standalone_patch_assist/artifacts/ec-fix-01/B01_PACKAGE_CHANGE/evidence_bundle.json",
+      "source_evidence_bundle_sha256": "4691db6cf70bb3320a905f9661d8cb163f0d9f343cf0623bb31981a4acecfbd4"
+    },
+    "B02_ARTIFACT_REPLACEMENT": {
+      "candidate_evidence_subject_refs": [
+        "ee1b0766-6094-4297-a5a1-9501d7790c22"
+      ],
+      "candidate_identity_count": 1,
+      "case": "B02_ARTIFACT_REPLACEMENT",
+      "checks": {
+        "all_four_controls_set_and_authoritative": true,
+        "b02_candidate_evidence_bound": true,
+        "b02_one_candidate_identity": true,
+        "historical_bundle_semantics_unchanged": true,
+        "no_required_fact_removed_by_output_bound": true,
+        "normalization_preserves_original_and_derivation": true
+      },
+      "execution_mode": "REAL_ARTIFACT_REPLAY",
+      "historical_artifacts_untouched": true,
+      "limitations": [
+        "replayed preserved artifacts; no live Docker acquisition was performed",
+        "network acquisition was not invoked by this offline replay"
+      ],
+      "passed": true,
+      "prompt_mode": "PATCH_GENERATION",
+      "readiness_status": "READY",
+      "required_output_bound_omissions": [],
+      "source_evidence_bundle": "standalone_patch_assist/artifacts/ec-fix-01/B02_ARTIFACT_REPLACEMENT/evidence_bundle.json",
+      "source_evidence_bundle_sha256": "dd728c2a7b3a63753cf05f039a4d9aaff79950acc7f4c2568861f3e199336e3c"
+    },
+    "B03_DEPENDENCY_CHANGE": {
+      "candidate_evidence_subject_refs": [],
+      "candidate_identity_count": 0,
+      "case": "B03_DEPENDENCY_CHANGE",
+      "checks": {
+        "all_four_controls_set_and_authoritative": true,
+        "b03_base_image_separate_from_target": true,
+        "b03_manifest_constraint_preserved": true,
+        "historical_bundle_semantics_unchanged": true,
+        "no_required_fact_removed_by_output_bound": true,
+        "normalization_preserves_original_and_derivation": true
+      },
+      "execution_mode": "REAL_ARTIFACT_REPLAY",
+      "historical_artifacts_untouched": true,
+      "limitations": [
+        "replayed preserved artifacts; no live Docker acquisition was performed",
+        "network acquisition was not invoked by this offline replay"
+      ],
+      "passed": true,
+      "prompt_mode": "PATCH_GENERATION",
+      "readiness_status": "READY",
+      "required_output_bound_omissions": [],
+      "source_evidence_bundle": "standalone_patch_assist/artifacts/ec-fix-01/B03_DEPENDENCY_CHANGE/evidence_bundle.json",
+      "source_evidence_bundle_sha256": "065645b8ee2ceb62ad14769ef34debe857c295110b9f1a07998e3503bf746b35"
+    }
+  },
+  "execution_mode": "REAL_ARTIFACT_REPLAY",
+  "historical_artifacts_untouched": true,
+  "limitations": [
+    "live Docker inspection remains unavailable from the preserved EC-E2E environment; no permissions changed",
+    "network-dependent acquisition was not part of this offline replay"
+  ],
+  "passed": true,
+  "schema": "kalama.next-01/acceptance-report/v1"
+}

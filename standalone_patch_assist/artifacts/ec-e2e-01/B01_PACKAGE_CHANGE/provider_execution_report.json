@@ -1,0 +1,176 @@
+{
+  "acquisition_paths": {
+    "artifact_local": "NOT_CONFIGURED",
+    "docker": "ATTEMPTED_UNAVAILABLE",
+    "local_context": "NOT_CONFIGURED",
+    "maven_local": "NOT_CONFIGURED",
+    "network": "DISABLED"
+  },
+  "attempt_states": [
+    {
+      "attempt_id": "1423221a-5d52-4a25-a2ca-a5476383f837",
+      "fact_publication": "ACCEPTED",
+      "published": true,
+      "state": "COLLECTED",
+      "task_id": "2db8b399-998a-4c1f-b152-691cce6740c6"
+    },
+    {
+      "attempt_id": "907b7f9a-7ba9-4aee-ad1e-b5e7faaa827e",
+      "fact_publication": "ACCEPTED",
+      "published": true,
+      "state": "COLLECTED",
+      "task_id": "ff0d9e14-984f-42ed-9bd6-1207a3651ee6"
+    },
+    {
+      "attempt_id": "eb287cae-b6cf-47a6-8a2f-f0a214175586",
+      "fact_publication": "ACCEPTED",
+      "published": true,
+      "state": "COLLECTED",
+      "task_id": "06220581-6b13-4fd4-b399-7c8ef7d580ec"
+    }
+  ],
+  "bundle_errors": [
+    {
+      "code": "SOURCE_UNAVAILABLE",
+      "details": {
+        "socket": "/var/run/docker.sock"
+      },
+      "error_id": "53a649d5-b67e-4ef4-b470-1288d99109ed",
+      "message": "Docker Unix socket permission denied",
+      "occurred_at": "2026-12-07T12:44:54Z",
+      "provider_name": "docker-acquisition",
+      "severity": "error"
+    }
+  ],
+  "bundle_id": "01ca9f2b-e9e8-4b16-9ccb-ffa35f5ab245",
+  "bundle_warnings": [
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "package-context: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-07T12:44:54Z",
+      "warning_id": "30feb32a-ddb1-49ae-b629-6ae19ec930e7"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "advisory-lookup: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-07T12:44:54Z",
+      "warning_id": "d6da1045-b3e5-4933-8df7-c21afca439e8"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "candidate-availability: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-07T12:44:54Z",
+      "warning_id": "dd297814-c6fc-4756-84e4-b2afe85598a5"
+    }
+  ],
+  "case": "B01_PACKAGE_CHANGE",
+  "collection_elapsed_seconds": 0.5913391850044718,
+  "collection_status": "COLLECTED",
+  "executed": [
+    {
+      "attempt_id": "1423221a-5d52-4a25-a2ca-a5476383f837",
+      "elapsed_seconds": 0.0,
+      "errors": [],
+      "observation_count": 25,
+      "provider": "component-identity",
+      "provider_result_id": "547349d1-1a8b-46de-b05c-f7b1050f0927",
+      "raw_snapshot_ids": [
+        "6d57c4a2-5290-4900-96dc-001250dc03cb"
+      ],
+      "status": "COLLECTED",
+      "task_id": "2db8b399-998a-4c1f-b152-691cce6740c6",
+      "warnings": []
+    },
+    {
+      "attempt_id": "eb287cae-b6cf-47a6-8a2f-f0a214175586",
+      "elapsed_seconds": 0.0,
+      "errors": [],
+      "observation_count": 2,
+      "provider": "trivy-image-binding",
+      "provider_result_id": "03d6096a-0a11-4141-81f9-a63801223d27",
+      "raw_snapshot_ids": [],
+      "status": "COLLECTED",
+      "task_id": "06220581-6b13-4fd4-b399-7c8ef7d580ec",
+      "warnings": []
+    },
+    {
+      "attempt_id": "907b7f9a-7ba9-4aee-ad1e-b5e7faaa827e",
+      "elapsed_seconds": 0.0,
+      "errors": [],
+      "observation_count": 50,
+      "provider": "trivy-import",
+      "provider_result_id": "02e5cdb0-c9ad-4544-97d4-7cdcb0488e4f",
+      "raw_snapshot_ids": [
+        "6d57c4a2-5290-4900-96dc-001250dc03cb"
+      ],
+      "status": "COLLECTED",
+      "task_id": "ff0d9e14-984f-42ed-9bd6-1207a3651ee6",
+      "warnings": []
+    }
+  ],
+  "scheduled_provider_ids": [
+    "component-identity",
+    "trivy-image-binding",
+    "trivy-import"
+  ],
+  "schema": "kalama.ec-e2e-01/provider-execution-report/v1",
+  "skipped_unavailable_or_failed": [
+    {
+      "provider": "package-context",
+      "reason": "package-context: evidence: no provider-compatible acquisition records are available",
+      "status": "UNAVAILABLE_OR_NOT_SCHEDULED"
+    },
+    {
+      "provider": "candidate-availability",
+      "reason": "candidate-availability: evidence: no provider-compatible acquisition records are available",
+      "status": "UNAVAILABLE_OR_NOT_SCHEDULED"
+    },
+    {
+      "provider": "maven-registry-metadata",
+      "reason": "not selected by automatic planner for this input",
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "provider": "dependency-graph",
+      "reason": "not selected by automatic planner for this input",
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "provider": "artifact-inspection",
+      "reason": "not selected by automatic planner for this input",
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "provider": "build-context",
+      "reason": "not selected by automatic planner for this input",
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "provider": "runtime-observation",
+      "reason": "not selected by automatic planner for this input",
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "provider": "advisory-lookup",
+      "reason": "advisory-lookup: evidence: no provider-compatible acquisition records are available",
+      "status": "UNAVAILABLE_OR_NOT_SCHEDULED"
+    }
+  ],
+  "task_states": [
+    {
+      "state": "COLLECTED",
+      "task_definition_id": "b83be6d1-9d9c-4018-b085-58fde9091923",
+      "task_id": "06220581-6b13-4fd4-b399-7c8ef7d580ec"
+    },
+    {
+      "state": "COLLECTED",
+      "task_definition_id": "7e420226-3822-4426-98c8-b14ebd51e5ca",
+      "task_id": "2db8b399-998a-4c1f-b152-691cce6740c6"
+    },
+    {
+      "state": "COLLECTED",
+      "task_definition_id": "7ada74d0-7a90-4a90-abd2-f50005afae0d",
+      "task_id": "ff0d9e14-984f-42ed-9bd6-1207a3651ee6"
+    }
+  ]
+}

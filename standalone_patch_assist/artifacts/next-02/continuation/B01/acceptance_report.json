@@ -1,0 +1,165 @@
+{
+  "case": "B01",
+  "strategy": "PACKAGE_CHANGE",
+  "mode": "PATCH_GENERATION",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [],
+      "ready": true,
+      "status": "READY"
+    },
+    "inapplicable": [],
+    "missing": [],
+    "missing_evidence": [
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package manager",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "package repository",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "available package version",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "package manager",
+      "package repository",
+      "available package version"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": true,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "component ecosystem",
+      "installed component version",
+      "target operating system"
+    ],
+    "stale": [],
+    "status": "READY",
+    "strategy": "PACKAGE_CHANGE",
+    "unverified": []
+  },
+  "prompt_chars": 26562,
+  "prompt_with_mode_file_chars": 26586,
+  "prompt_sha256": "725ad86d1cf6a48fc0aca27592ef2489d72bff32b03ba0ea71d3a6ee50349cbb",
+  "required_contract_sections_present": {
+    "RESPONSE_STRUCTURE": true,
+    "REMEDIATION_PLAN": true,
+    "EXECUTION_PLAN": true,
+    "EVIDENCE_AND_ASSESSMENT": true,
+    "VERIFICATION_PLAN": true
+  },
+  "response_contract_version": "standalone.patch-response/v2",
+  "response_schema_required": [
+    "remediation_summary",
+    "selected_or_recommended_candidate",
+    "candidate_selection_rationale",
+    "evidence_references",
+    "preconditions",
+    "remediation_script",
+    "script_language",
+    "ordered_patch_commands",
+    "expected_changes",
+    "compatibility_risks",
+    "validation_commands",
+    "rollback_or_recovery",
+    "unresolved_limitations",
+    "response_state",
+    "response_structure",
+    "remediation_plan",
+    "execution_plan",
+    "evidence_and_assessment",
+    "verification_plan"
+  ],
+  "script_execution": "NOT_EXECUTED",
+  "benchmark_input": {
+    "case": "B01",
+    "report": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/before/scan_2026-10-24_Tz4d6.json",
+    "report_sha256": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f",
+    "observations": 50,
+    "component": "apache2",
+    "cve": "CVE-2018-17199",
+    "collection_status": "COLLECTED",
+    "strategy": "PACKAGE_CHANGE",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "mode": "PATCH_GENERATION",
+    "readiness": {
+      "strategy": "PACKAGE_CHANGE",
+      "ready": true,
+      "status": "READY",
+      "required_fields": [
+        "fixed vulnerability version",
+        "component identity",
+        "component ecosystem",
+        "installed component version",
+        "target operating system"
+      ],
+      "missing": [],
+      "conflicts": [],
+      "stale": [],
+      "inapplicable": [],
+      "unverified": [],
+      "optional_missing": [
+        "package manager",
+        "package repository",
+        "available package version"
+      ],
+      "optional_conflicts": [],
+      "optional_stale": [],
+      "optional_inapplicable": [],
+      "optional_unverified": [],
+      "generation_readiness": {
+        "ready": true,
+        "status": "READY",
+        "blocking": []
+      },
+      "execution_readiness": {
+        "ready": false,
+        "status": "HUMAN_APPROVAL_REQUIRED",
+        "reason": "Prompt generation never executes or approves remediation scripts."
+      },
+      "missing_evidence": [
+        {
+          "item": "package manager",
+          "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+          "required_for": "OPTIONAL_CONTEXT"
+        },
+        {
+          "item": "package repository",
+          "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+          "required_for": "OPTIONAL_CONTEXT"
+        },
+        {
+          "item": "available package version",
+          "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+          "required_for": "OPTIONAL_CONTEXT"
+        }
+      ],
+      "objective": "PATCH_COMMAND_GENERATION",
+      "mode": "PATCH_GENERATION"
+    },
+    "prompt_chars": 26562,
+    "projected_fact_count": 28,
+    "projected_evidence_count": 1,
+    "omitted_count": 61,
+    "evidence_reference_coverage": 1
+  }
+}

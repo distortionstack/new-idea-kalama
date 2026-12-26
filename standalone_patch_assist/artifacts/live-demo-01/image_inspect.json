@@ -1,0 +1,67 @@
+[
+    {
+        "Id": "sha256:c9a290c451c0756e26e0ddbec342b51ddac5341e42a28dd3bd0451e431bf8a2e",
+        "RepoTags": [
+            "cve-2021-40438-apache:latest"
+        ],
+        "RepoDigests": [
+            "cve-2021-40438-apache@sha256:c9a290c451c0756e26e0ddbec342b51ddac5341e42a28dd3bd0451e431bf8a2e"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-25T01:52:32.249509081+07:00",
+        "Config": {
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "HTTPD_PREFIX=/usr/local/apache2",
+                "HTTPD_VERSION=2.4.43",
+                "HTTPD_SHA256=a497652ab3fc81318cdc2a203090a999150d86461acff97c1065dc910fe10f43",
+                "HTTPD_PATCHES="
+            ],
+            "Cmd": [
+                "httpd-foreground"
+            ],
+            "WorkingDir": "/usr/local/apache2",
+            "Labels": {
+                "com.docker.compose.project": "cve-2021-40438",
+                "com.docker.compose.service": "apache",
+                "com.docker.compose.version": "5.3.1",
+                "maintainer": "phithon <root@leavesongs.com>"
+            },
+            "StopSignal": "SIGWINCH",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 61952155,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d0f104dc0a1f9c744b65b23b3fd4d4d3236b4656e67f776fe13f8ad8423b955c",
+                "sha256:c865989f86f7664a3ea0574f65b5a53822673d8dc246830b5a4017ed4f5c0022",
+                "sha256:3ba8a4f66ba2e80ddd029ed0d36ff3609968cc78ab6fc801742b96fba019d916",
+                "sha256:eff9f97069f2be3cafa888fedd5d93eac474e616dec03c335de4259ca7988ecb",
+                "sha256:ca8f8d43f2ca3d71bf96a62b051172958443d3ace266f0a1151cff39fc479914",
+                "sha256:041dd090dbb7115503a7a44c260bcfd208c9437aca1da22affdd89fd9e3bcdd7"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-24T18:52:32.430524678Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:c9a290c451c0756e26e0ddbec342b51ddac5341e42a28dd3bd0451e431bf8a2e",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "bpugmmlmoi1uw43bctogdch01",
+                    "CreatedAt": "2026-10-25T01:52:32.466250771+07:00"
+                }
+            ]
+        }
+    }
+]

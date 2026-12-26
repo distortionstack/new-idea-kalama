@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_selection_rationale": {
+      "type": "string"
+    },
+    "compatibility_risks": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "evidence_references": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "expected_changes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ordered_patch_commands": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "execution_context": {
+            "type": "string"
+          },
+          "expected_changes": {
+            "type": "string"
+          },
+          "order": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order",
+          "command",
+          "purpose",
+          "execution_context",
+          "expected_changes"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "preconditions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "remediation_script": {
+      "type": "string"
+    },
+    "remediation_summary": {
+      "type": "string"
+    },
+    "rollback_or_recovery": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "script_language": {
+      "type": "string"
+    },
+    "selected_or_recommended_candidate": {},
+    "unresolved_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "validation_commands": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "remediation_summary",
+    "selected_or_recommended_candidate",
+    "candidate_selection_rationale",
+    "evidence_references",
+    "preconditions",
+    "remediation_script",
+    "script_language",
+    "ordered_patch_commands",
+    "expected_changes",
+    "compatibility_risks",
+    "validation_commands",
+    "rollback_or_recovery",
+    "unresolved_limitations"
+  ],
+  "type": "object"
+}

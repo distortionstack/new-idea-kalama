@@ -1,0 +1,532 @@
+{
+  "case_kind": "INSUFFICIENT",
+  "checks": {
+    "candidate_recommendation_permitted": true,
+    "contradictory_generation_prohibition": true,
+    "critical_uncertainty_visible": true,
+    "essential_context_preserved": false,
+    "essential_target_context_preserved": false,
+    "essential_vulnerability_context_preserved": false,
+    "executable_script_required_when_sufficient": true,
+    "optional_missing_context_non_blocking_instruction": true
+  },
+  "effective_user_controls": {
+    "constraints": [],
+    "output_requirements": {
+      "include_commands": false,
+      "include_script": false,
+      "missing_information_behavior": "REPORT_GAPS",
+      "mode": "INFORMATION_REQUIRED"
+    },
+    "remediation_controls": {
+      "component_origin": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "APPLICATION_ARTIFACT"
+      },
+      "fix_selection_policy": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "MINIMUM_FIXED"
+      },
+      "fix_source": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "MAVEN_REGISTRY"
+      },
+      "fix_strategy": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "ARTIFACT_REPLACEMENT"
+      }
+    }
+  },
+  "embedded_patch_input_response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "evidence_class": "REAL_COLLECTED_PRESERVED_TRIVY_REPORT",
+  "expected_target_reference": "vulhub/solr:8.11.0",
+  "expected_vulnerability_id": "CVE-2021-44228",
+  "exported_files": {
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/artifact_replacement__insufficient__B02_real/evidence_bundle.json",
+    "evidence_coverage.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/artifact_replacement__insufficient__B02_real/evidence_coverage.json",
+    "final_prompt.txt": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/artifact_replacement__insufficient__B02_real/final_prompt.txt",
+    "patch_prompt_input.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/artifact_replacement__insufficient__B02_real/patch_prompt_input.json",
+    "readiness.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/artifact_replacement__insufficient__B02_real/readiness.json"
+  },
+  "final_prompt_response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "metadata": {
+    "case": "B02",
+    "collection_status": "COLLECTED",
+    "component": "log4j-core",
+    "cve": "CVE-2021-44228",
+    "evidence_reference_coverage": 1,
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "observations": 13,
+    "omitted_count": 23,
+    "projected_evidence_count": 1,
+    "projected_fact_count": 3,
+    "prompt_chars": 12201,
+    "readiness": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [
+        "affected component location"
+      ],
+      "mode": "INFORMATION_REQUIRED",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "optional_conflicts": [],
+      "optional_inapplicable": [],
+      "optional_missing": [
+        "replacement artifact location",
+        "replacement artifact integrity",
+        "replacement artifact type"
+      ],
+      "optional_stale": [],
+      "optional_unverified": [],
+      "ready": false,
+      "required_fields": [
+        "fixed vulnerability version",
+        "component identity",
+        "installed component version",
+        "affected component location"
+      ],
+      "stale": [],
+      "status": "INFORMATION_REQUIRED",
+      "strategy": "ARTIFACT_REPLACEMENT",
+      "unverified": []
+    },
+    "report": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json",
+    "report_sha256": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd",
+    "strategy": "ARTIFACT_REPLACEMENT"
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "name": "artifact_replacement__insufficient__B02_real",
+  "omitted_evidence": [
+    {
+      "fact_ids": [
+        "1c9515b3-5686-430d-969d-a34f18faba34"
+      ],
+      "field": "scanner.finding",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "3c6dd7be-e784-4867-98ee-fe8f96c0119f"
+      ],
+      "field": "target.architecture",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "738ec7f0-4eb6-40c0-a330-cd8aa19da279"
+      ],
+      "field": "target.image.digest",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "270d14cb-39d7-43c4-b300-e04ab3b620d4"
+      ],
+      "field": "target.image.reference",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "157e02fc-6403-4e73-b39a-5bce9d9a2e08"
+      ],
+      "field": "target.os.name",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "240c1421-cf2c-4881-b1f2-bbb9c89db3f2"
+      ],
+      "field": "vulnerability.id",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "6833430f-032d-416d-bfb7-78eec2fe1416"
+      ],
+      "field": "component.ecosystem",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "88c3e99e-9cb8-483d-a2ba-20852ae57691"
+      ],
+      "field": "component.namespace",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "7ebdec7a-4d96-404b-8eba-49ef45a47845"
+      ],
+      "field": "component.purl",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "bda39745-2b8f-4307-8488-c4f7ec9ab8f7"
+      ],
+      "field": "package.installed_version",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.ecosystem",
+      "kind": "observation",
+      "observation_id": "6833430f-032d-416d-bfb7-78eec2fe1416",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.name",
+      "kind": "observation",
+      "observation_id": "42faac55-4829-4751-9b76-fedbb2e7e60f",
+      "reason": "represented_by_context_fact"
+    },
+    {
+      "field": "component.namespace",
+      "kind": "observation",
+      "observation_id": "88c3e99e-9cb8-483d-a2ba-20852ae57691",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.purl",
+      "kind": "observation",
+      "observation_id": "7ebdec7a-4d96-404b-8eba-49ef45a47845",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.version",
+      "kind": "observation",
+      "observation_id": "713607c5-0a64-4b6c-a57b-fb9242019d33",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "package.installed_version",
+      "kind": "observation",
+      "observation_id": "bda39745-2b8f-4307-8488-c4f7ec9ab8f7",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "scanner.finding",
+      "kind": "observation",
+      "observation_id": "1c9515b3-5686-430d-969d-a34f18faba34",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "target.architecture",
+      "kind": "observation",
+      "observation_id": "3c6dd7be-e784-4867-98ee-fe8f96c0119f",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "738ec7f0-4eb6-40c0-a330-cd8aa19da279",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "270d14cb-39d7-43c4-b300-e04ab3b620d4",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "157e02fc-6403-4e73-b39a-5bce9d9a2e08",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "7afa111e-22ad-4df9-8f1b-0c6023390a24",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "240c1421-cf2c-4881-b1f2-bbb9c89db3f2",
+      "reason": "count_bound"
+    }
+  ],
+  "prompt_character_counts": {
+    "context_projection_block": 8230,
+    "instruction_block": 3605,
+    "response_schema_block": 366,
+    "total_prompt": 12201
+  },
+  "readiness": {
+    "conflicts": [],
+    "inapplicable": [],
+    "missing": [
+      "affected component location"
+    ],
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "replacement artifact location",
+      "replacement artifact integrity",
+      "replacement artifact type"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "installed component version",
+      "affected component location"
+    ],
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "ARTIFACT_REPLACEMENT",
+    "unverified": []
+  },
+  "response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "response_schema_consistent": true,
+  "selected_evidence": {
+    "evidence": [
+      {
+        "locator": {
+          "kind": "uri",
+          "value": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "locators": [
+          {
+            "kind": "uri",
+            "value": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+          }
+        ],
+        "original_ref": "d7297f32-47c8-4d39-b4cf-e63b517f23ea",
+        "ref": "E01",
+        "text": "3.1.4"
+      }
+    ],
+    "evidence_map": {
+      "E01": {
+        "fact_refs": [
+          "F02",
+          "F03"
+        ],
+        "locator": {
+          "kind": "uri",
+          "value": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "locators": [
+          {
+            "kind": "uri",
+            "value": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+          }
+        ],
+        "original_ref": "d7297f32-47c8-4d39-b4cf-e63b517f23ea",
+        "original_refs": [
+          "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+        ],
+        "snapshot_ids": []
+      }
+    },
+    "facts": [
+      {
+        "essential": true,
+        "evidence_refs": [],
+        "fact_ref": "F01",
+        "field": "strategy",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "value": "ARTIFACT_REPLACEMENT"
+      },
+      {
+        "essential": false,
+        "evidence_refs": [
+          "E01"
+        ],
+        "fact_ids": [
+          "7afa111e-22ad-4df9-8f1b-0c6023390a24"
+        ],
+        "fact_ref": "F02",
+        "field": "vulnerability.fixed_version",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "subject": "00000000-0000-4000-8000-000000000002",
+        "value": "2.15.0, 2.3.1, 2.12.2"
+      },
+      {
+        "essential": false,
+        "evidence_refs": [
+          "E01"
+        ],
+        "fact_ids": [
+          "42faac55-4829-4751-9b76-fedbb2e7e60f"
+        ],
+        "fact_ref": "F03",
+        "field": "component.name",
+        "observation_ids": [
+          "42faac55-4829-4751-9b76-fedbb2e7e60f"
+        ],
+        "origin": "COLLECTED",
+        "origins": [
+          "COLLECTED",
+          "OBSERVATION"
+        ],
+        "state": "OBSERVED",
+        "subject": "00000000-0000-4000-8000-000000000003",
+        "value": "org.apache.logging.log4j:log4j-core"
+      }
+    ],
+    "normalization": {
+      "component": [
+        {
+          "derivation": {
+            "kind": "NORMALIZED",
+            "rule": "typed_value",
+            "source_predicate": "component.name",
+            "source_record_id": "42faac55-4829-4751-9b76-fedbb2e7e60f"
+          },
+          "original": {
+            "value": "org.apache.logging.log4j:log4j-core",
+            "value_type": "string"
+          },
+          "predicate": "component.name",
+          "provenance_refs": [
+            "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+          ],
+          "record_id": "42faac55-4829-4751-9b76-fedbb2e7e60f",
+          "value": "org.apache.logging.log4j:log4j-core",
+          "value_type": "package_name"
+        }
+      ],
+      "vulnerability": [
+        {
+          "derivation": {
+            "kind": "DERIVED",
+            "rule": "fixed_version_collection",
+            "source_predicate": "vulnerability.fixed_version",
+            "source_record_id": "7afa111e-22ad-4df9-8f1b-0c6023390a24"
+          },
+          "original": {
+            "value": "2.15.0, 2.3.1, 2.12.2",
+            "value_type": "string"
+          },
+          "predicate": "vulnerability.fixed_version",
+          "provenance_refs": [
+            "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+          ],
+          "record_id": "7afa111e-22ad-4df9-8f1b-0c6023390a24",
+          "value": [
+            {
+              "value": "2.15.0",
+              "value_type": "version"
+            },
+            {
+              "value": "2.3.1",
+              "value_type": "version"
+            },
+            {
+              "value": "2.12.2",
+              "value_type": "version"
+            }
+          ],
+          "value_type": "version_collection"
+        }
+      ]
+    }
+  },
+  "source": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json",
+  "strategy": "ARTIFACT_REPLACEMENT"
+}

@@ -1,0 +1,155 @@
+{
+  "bundle": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2/evidence_bundle.json",
+  "source_sha256": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd",
+  "authority_verified_relations": [
+    {
+      "predicate": "finding.affects",
+      "relation_id": "3323b518-4c13-4541-835a-a27a8b3bf58e",
+      "evidence_reference_ids": [
+        "669497e4-389b-47e8-ac3c-daf5cff7255f"
+      ]
+    },
+    {
+      "predicate": "finding.affects",
+      "relation_id": "1b94cae7-8479-455c-8a1f-e86dd7dd9696",
+      "evidence_reference_ids": [
+        "428143a6-c852-4d86-a6f9-ae54043f483d"
+      ]
+    }
+  ],
+  "default_verified_relation_count": 0,
+  "profiles": {
+    "viper": {
+      "decision": {
+        "profile_id": "viper",
+        "profile_version": "1.0.0",
+        "research_strategy_id": null,
+        "execution_mechanism_id": null,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+        "evidence_references": [],
+        "missing_requirements": [
+          "package ownership or dependency manifest or artifact context or base build context"
+        ],
+        "applied_rule_ids": [],
+        "alternatives": []
+      },
+      "prompt_generated": false,
+      "contract_or_collector_gaps": []
+    },
+    "self_patch": {
+      "decision": {
+        "profile_id": "self_patch",
+        "profile_version": "1.0.0",
+        "research_strategy_id": null,
+        "execution_mechanism_id": null,
+        "status": "NO_APPLICABLE_REMEDIATION",
+        "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+        "evidence_references": [
+          "428143a6-c852-4d86-a6f9-ae54043f483d",
+          "669497e4-389b-47e8-ac3c-daf5cff7255f"
+        ],
+        "missing_requirements": [],
+        "applied_rule_ids": [
+          "SELF-WHOLE-01",
+          "SELF-OS-01",
+          "SELF-PIP-01",
+          "SELF-SOURCE-01"
+        ],
+        "alternatives": []
+      },
+      "prompt_generated": false,
+      "contract_or_collector_gaps": []
+    },
+    "fixing_outside_the_box": {
+      "decision": {
+        "profile_id": "fixing_outside_the_box",
+        "profile_version": "1.0.0",
+        "research_strategy_id": null,
+        "execution_mechanism_id": null,
+        "status": "MULTIPLE_ALTERNATIVES",
+        "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+        "evidence_references": [
+          "428143a6-c852-4d86-a6f9-ae54043f483d",
+          "669497e4-389b-47e8-ac3c-daf5cff7255f"
+        ],
+        "missing_requirements": [],
+        "applied_rule_ids": [
+          "FOB-21",
+          "FOB-31"
+        ],
+        "alternatives": [
+          {
+            "research_strategy_id": "FOB-21",
+            "execution_mechanism_id": null,
+            "reason": "FOB-21 artifact removal may be applicable but ownership/impact validation is RD-06.",
+            "evidence_references": [
+              "428143a6-c852-4d86-a6f9-ae54043f483d",
+              "669497e4-389b-47e8-ac3c-daf5cff7255f"
+            ],
+            "applied_rule_id": "FOB-21"
+          },
+          {
+            "research_strategy_id": "FOB-31",
+            "execution_mechanism_id": null,
+            "reason": "FOB-31 file installation is evidenced but artifact-install contract/ownership verification is RD-06.",
+            "evidence_references": [
+              "428143a6-c852-4d86-a6f9-ae54043f483d",
+              "669497e4-389b-47e8-ac3c-daf5cff7255f"
+            ],
+            "applied_rule_id": "FOB-31"
+          }
+        ]
+      },
+      "prompt_generated": false,
+      "contract_or_collector_gaps": []
+    },
+    "ponta": {
+      "decision": {
+        "profile_id": "ponta",
+        "profile_version": "1.0.0",
+        "research_strategy_id": "UPDATE_SUITABILITY",
+        "execution_mechanism_id": null,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "Candidate correction and compatibility are not established for the affected dependency context.",
+        "evidence_references": [
+          "428143a6-c852-4d86-a6f9-ae54043f483d",
+          "669497e4-389b-47e8-ac3c-daf5cff7255f"
+        ],
+        "missing_requirements": [
+          "verified candidate correction and compatibility"
+        ],
+        "applied_rule_ids": [
+          "PONTA-CANDIDATE-01"
+        ],
+        "alternatives": []
+      },
+      "prompt_generated": false,
+      "contract_or_collector_gaps": []
+    },
+    "death_is_not_the_end": {
+      "decision": {
+        "profile_id": "death_is_not_the_end",
+        "profile_version": "1.0.0",
+        "research_strategy_id": null,
+        "execution_mechanism_id": null,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "Death mode applicability is not established by current evidence.",
+        "evidence_references": [
+          "428143a6-c852-4d86-a6f9-ae54043f483d",
+          "669497e4-389b-47e8-ac3c-daf5cff7255f"
+        ],
+        "missing_requirements": [
+          "verified candidate correction for the affected finding",
+          "verified fix/corrected candidate evidence for OVERWRITE"
+        ],
+        "applied_rule_ids": [
+          "DINE-MODE-01"
+        ],
+        "alternatives": []
+      },
+      "prompt_generated": false,
+      "contract_or_collector_gaps": []
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "after": {
+    "mode": "PATCH_GENERATION",
+    "readiness": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [],
+      "mode": "PATCH_GENERATION",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "optional_conflicts": [],
+      "optional_inapplicable": [],
+      "optional_missing": [
+        "package manager",
+        "package repository",
+        "available package version"
+      ],
+      "optional_stale": [],
+      "optional_unverified": [],
+      "ready": true,
+      "required_fields": [
+        "fixed vulnerability version",
+        "component identity",
+        "component ecosystem",
+        "installed component version",
+        "target operating system"
+      ],
+      "stale": [],
+      "status": "READY",
+      "strategy": "PACKAGE_CHANGE",
+      "unverified": []
+    }
+  },
+  "before": {
+    "mode": "INFORMATION_REQUIRED",
+    "readiness": {
+      "conflicts": [
+        "component identity"
+      ],
+      "inapplicable": [],
+      "missing": [],
+      "mode": "INFORMATION_REQUIRED",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "optional_conflicts": [],
+      "optional_inapplicable": [],
+      "optional_missing": [
+        "package manager",
+        "package repository",
+        "available package version"
+      ],
+      "optional_stale": [],
+      "optional_unverified": [],
+      "ready": false,
+      "required_fields": [
+        "fixed vulnerability version",
+        "component identity",
+        "component ecosystem",
+        "installed component version",
+        "target operating system"
+      ],
+      "stale": [],
+      "status": "INFORMATION_REQUIRED",
+      "strategy": "PACKAGE_CHANGE",
+      "unverified": []
+    }
+  },
+  "evidence_class": "REAL_COLLECTED_PRESERVED_TRIVY_REPORT",
+  "exported_files": {
+    "evaluation.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/evaluation.json",
+    "evidence_bundle.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/evidence_bundle.json",
+    "evidence_coverage.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/evidence_coverage.json",
+    "evidence_selection.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/evidence_selection.json",
+    "final_prompt.txt": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/final_prompt.txt",
+    "patch_prompt_input.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/patch_prompt_input.json",
+    "readiness.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/readiness.json",
+    "response_schema.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/package_change__insufficient__B01_real/response_schema.json"
+  },
+  "name": "package_change__insufficient__B01_real",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "preserved_input": {
+    "case": "B01",
+    "report": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/before/scan_2026-10-24_Tz4d6.json",
+    "report_sha256": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f",
+    "source": "preserved raw Trivy report"
+  },
+  "prompt_chars": 22947,
+  "prompt_sections_chars": {
+    "PATCH_PROMPT_CONTEXT PROJECTION": 17864,
+    "Return JSON matching this response schema:": 1437
+  },
+  "selected_evidence_count": 1,
+  "selected_fact_count": 23,
+  "selected_predicates": [
+    "component.name",
+    "component.purl",
+    "component.version",
+    "strategy",
+    "target.architecture",
+    "target.image.digest",
+    "target.image.reference",
+    "target.os.name",
+    "target.os.version",
+    "vulnerability.fixed_version",
+    "vulnerability.id"
+  ],
+  "strategy": "PACKAGE_CHANGE"
+}

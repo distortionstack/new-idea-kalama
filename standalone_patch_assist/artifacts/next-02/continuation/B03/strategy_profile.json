@@ -1,0 +1,31 @@
+{
+  "allowed_component_origins": [
+    "SOURCE_MANIFEST",
+    "DEPENDENCY"
+  ],
+  "allowed_contexts": [
+    "MAVEN_PROJECT",
+    "TARGET_IMAGE_BUILD",
+    "BUILD_CONTEXT"
+  ],
+  "allowed_interpreters": [
+    "POSIX_SH",
+    "BASH",
+    "PYTHON"
+  ],
+  "allowed_sources": [
+    "MAVEN_REGISTRY",
+    "PACKAGE_REPOSITORY",
+    "VENDOR_REPOSITORY"
+  ],
+  "mutation_requirements": [
+    "manifest or lockfile change",
+    "dependency resolution"
+  ],
+  "required_evidence": [
+    "vulnerability",
+    "component",
+    "manifest",
+    "dependency constraints"
+  ]
+}

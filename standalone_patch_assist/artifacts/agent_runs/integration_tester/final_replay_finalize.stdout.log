@@ -1,0 +1,10 @@
+I've gathered the fresh replay artifacts. Now I'll write the report to the only permitted file.
+เรียบร้อย — เขียน `standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/REPORT.md` เท่านั้น (ไม่แก้ไขไฟล์อื่น)
+
+สรุปผล fresh replay:
+- **Validation**: `valid: true`, issue_count 0, command `validate` (exit code ไม่ record ใน artifacts)
+- **Collection**: genuine แต่ PARTIAL — 2 acquisitions, 4 attempts (3 COLLECTED/1 PARTIAL), 4 tasks (3 COLLECTED/1 PARTIAL), 2 contents, 2 candidates, 2 resources, 2 subjects, 23 top-level observations (46 total), 4 provider results, 8 warnings, 0 relations, 0 facts
+- **D3 alias**: NOT APPLIED — candidate ยัง `ecosystem: "deb"` ทั้ง 2 แต่ subject/observation ของ component เดียวกัน ใช้ `"debian"`
+- **Profile 5 รายการ**: viper/death_is_not_the_end/self_patch = CONTROL_CONFLICT; fixing_outside_the_box/ponta = INSUFFICIENT_EVIDENCE
+- **Readiness/Final Prompt**: generation_readiness null ทุก profile, Final Prompt count 0
+- **Completion criteria: FAIL** (blocking: PARTIAL, package context ขาด repository, ไม่มี relations/facts, D3 ไม่ถูก normalize, ทุก profile ไม่มี readiness/final prompt)

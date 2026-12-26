@@ -1,0 +1,2303 @@
+[0m
+> build · flint-v1.1-free
+[0m
+[0m$ [0mls -la && cat AGENTS.md 2>/dev/null
+total 1116
+drwxrwxr-x 34 distorion distorion   4096 Dec 22 14:19 .
+drwxrwxr-x  7 distorion distorion   4096 Dec 10 01:57 ..
+drwxr-xr-x  2 distorion distorion   4096 Oct 24 09:00 .agents
+drwx------  2 distorion distorion   4096 Dec  2 23:42 .cloud-attachments
+drwxr-xr-x  2 distorion distorion   4096 Oct 24 09:00 .codex
+-rw-rw-r--  1 distorion distorion    956 Oct 25 00:54 .env
+-rw-rw-r--  1 distorion distorion    934 Oct 24 11:17 .env.example
+drwx------  2 distorion distorion   4096 Oct 25 02:33 .freebuff
+drwxrwxr-x  8 distorion distorion   4096 Dec 22 14:18 .git
+-rw-rw-r--  1 distorion distorion    472 Oct 24 11:16 .gitignore
+drwxrwxr-x  4 distorion distorion   4096 Oct 24 19:45 .opencode
+drwxrwxr-x  3 distorion distorion   4096 Sep  4 08:29 .pytest_cache
+-rw-rw-r--  1 distorion distorion    122 Dec  2 23:30 .tmp-gpt-remediation-20261202.sh
+drwxrwxr-x  2 distorion distorion   4096 Dec  2 23:44 .tmp-imgcmd-report
+drwxrwxr-x  2 distorion distorion   4096 Dec  6 01:46 .tmp-package-evidence-guide
+drwxrwxr-x  2 distorion distorion   4096 Dec  1 23:49 .tmp-pkg-remediation-report
+drwxrwxr-x  5 distorion distorion   4096 Oct 25 22:09 .venv
+drwxrwxr-x  5 distorion distorion   4096 Sep  4 08:24 .venv-test
+-rw-rw-r--  1 distorion distorion   7060 Oct 25 04:05 AGENTS.md
+drwxrwxr-x  2 distorion distorion   4096 Dec 10 01:35 Download
+-rw-rw-r--  1 distorion distorion  12479 Dec  1 22:21 Kalama-OS-Package-Positive-Evidence-Guide-CVE-2023-4911.md
+-rw-rw-r--  1 distorion distorion  23787 Dec  1 21:34 Kalama-OS-Package-Remediation-Evidence-Guide-CVE-2018-0732.md
+-rw-rw-r--  1 distorion distorion  11910 Oct 24 11:35 README.md
+drwxrwxr-x  2 distorion distorion   4096 Sep  4 08:23 __pycache__
+-rw-rw-r--  1 distorion distorion  10115 Sep  4 08:22 adapter.py
+-rw-rw-r--  1 distorion distorion 733577 Oct 23 19:18 attack_form_jul1d_review.yaml
+drwxrwxr-x  6 distorion distorion   4096 Nov 24 19:43 didn't use
+drwxrwxr-x 11 distorion distorion   4096 Dec 10 00:44 docs
+-rw-rw-r--  1 distorion distorion   6729 Sep  4 08:22 draft_config.py
+-rw-rw-r--  1 distorion distorion   1122 Oct 23 19:18 err.txt
+-rw-rw-r--  1 distorion distorion    136 Dec  1 23:44 freebuff-remediation.sh
+-rw-rw-r--  1 distorion distorion   1095 Dec  1 23:46 freebuff-summary.json
+drwxrwxr-x  5 distorion distorion   4096 Oct 23 19:18 full-pipeline-demo
+-rw-rw-r--  1 distorion distorion   7193 Oct 23 19:18 introspect_probe.json
+drwxrwxr-x  2 distorion distorion   4096 Sep  1 21:00 kalama_mvp.egg-info
+drwxrwxr-x  3 distorion distorion   4096 Nov 24 22:00 licenses
+drwxrwxr-x  2 distorion distorion   4096 Nov 29 17:39 log4j-evidence-pack-v2
+-rw-rw-r--  1 distorion distorion    409 Nov 23 23:28 opencode.json
+drwxrwxrwx 19 distorion distorion   4096 Dec  6 22:23 output
+drwxrwxr-x  2 distorion distorion   4096 Dec  1 22:17 positive-package-manager-evidence
+-rw-rw-r--  1 distorion distorion   9182 Oct 23 19:18 prepare_j1thf_submission.py
+-rw-rw-r--  1 distorion distorion  14501 Dec  1 21:11 prompt-v3-package-manager-choice.txt
+-rw-rw-r--  1 distorion distorion  16908 Dec  1 21:34 prompt-v3-package-manager-cve-2018-0732-filled.txt
+-rw-rw-r--  1 distorion distorion  14533 Dec  2 23:14 prompt-v3-package-manager-cve-2023-4911-positive.txt
+-rw-rw-r--  1 distorion distorion  21937 Dec  3 00:29 prompt-v3-remediation-compact.txt
+-rw-rw-r--  1 distorion distorion    839 Nov 22 13:48 pyproject.toml
+drwxrwxr-x 20 distorion distorion   4096 Dec 20 22:14 research
+drwxrwxr-x  8 distorion distorion   4096 Dec 21 10:32 research_profiles
+-rw-rw-r--  1 distorion distorion    179 Sep  4 08:23 resolver.py
+drwxrwxr-x  5 distorion distorion   4096 Aug 29 14:37 resolver_output
+-rw-rw-r--  1 distorion distorion    127 Dec 18 19:34 response.txt
+drwxrwxr-x 12 distorion distorion   4096 Oct 23 19:18 review-bundles
+drwxrwxr-x  2 distorion distorion   4096 Sep  1 01:51 scripts
+-rw-rw-r--  1 distorion distorion  28941 Oct 24 19:13 setup-kalama-opencode.sh
+-rwxrwxr-x  1 distorion distorion   7161 Oct 23 19:18 setup-workbench.sh
+drwxrwxr-x  6 distorion distorion   4096 Sep  4 08:26 src
+drwxrwxr-x 14 distorion distorion   4096 Dec  6 20:46 standalone_evidence_collector
+drwxrwxr-x 12 distorion distorion   4096 Dec 22 01:51 standalone_patch_assist
+drwxrwxr-x  6 distorion distorion   4096 Sep  4 08:23 tests
+drwxrwxr-x  4 distorion distorion   4096 Nov 24 14:12 tools
+# VIPER — Agent Instructions
+
+## Role
+
+Work on `kalama-labs-area/new-idea-kalama`.
+
+Communicate with the user in Thai. Keep code, paths, identifiers, commands, and artifact values exactly as they appear.
+
+Prefer the smallest change that solves the requested problem.
+
+## Workflow & Autonomy
+
+Default behavior: **Inspect → Implement → Verify → Report.**
+
+- A direct user request to implement, modify, or fix something is authorization to proceed.
+- Do not request `APPROVED`, confirmation phrases, or additional planning permission.
+- Inspect relevant code before editing. Keep investigation proportional to the task.
+- Make reasonable implementation decisions autonomously.
+- If requirements change during the task, adapt and continue. Do not restart the approval process.
+- Plan internally for complex work; do not require a separate planning conversation.
+- Execute all necessary implementation steps and relevant tests before reporting.
+- Do not pause after each step or repeatedly ask whether to continue.
+- Fix issues introduced by your changes without asking for another approval.
+- Avoid unrelated refactoring and unnecessary dependencies.
+- Ask questions only when essential information is missing and no safe assumption is possible.
+- Report concisely: changes made, tests passed/failed, and genuine blockers.
+
+### Actions Requiring Explicit Approval
+
+Ask before:
+
+- Running exploits or intrusive security scans.
+- Starting or modifying live vulnerability test environments.
+- Destructive operations affecting user data or existing artifacts.
+- Exposing secrets or credentials (never permitted).
+- Deploying to production or publishing externally.
+- Changing fundamental security invariants or bypassing validation.
+
+Normal code edits, tests, refactoring within the requested scope, and non-destructive local verification **do not require additional approval**.
+
+### Security Invariants
+
+- LLM output remains a suggestion, not a confirmation.
+- Preserve deterministic validation and human confirmation for exploit submissions.
+- Never weaken security checks to make tests pass.
+- Never invent evidence or claim success without verification.
+
+### Communication
+
+- Respond in Thai, naturally and concisely.
+- Do the work instead of repeatedly describing what you intend to do.
+- Do not produce ceremonial audit reports or lengthy plans unless explicitly requested.
+- If a task is completed, report the result rather than requesting permission for the next obvious step.
+
+## Core Invariants
+
+- LLM output is a **suggestion**, never confirmation.
+- Human confirmation is required before exploit submission.
+- LLM-proposable attack fields are exactly:
+  `target`, `targeturi`, `rport`, `payload`.
+- `src/kalama/guidance/validator.py` is the authority for accepting/rejecting proposals.
+- Never relax evidence gates or validation merely to make a proposal pass.
+- Never expose `api_key`, authorization headers, tokens, or secrets.
+- Never report inference success unless provider output was parsed and the validator produced a decision.
+- Keep these states separate:
+  - `provider`: request/response/model/parse status
+  - `gate`: whether usable evidence reached the provider
+  - `validator`: whether the proposal was accepted
+- Mark unresolved facts as `UNKNOWN`; do not guess.
+- Reuse existing artifacts for replay unless the user explicitly requests a new scan/run.
+- Do not overwrite confirmed/resolved form fields with LLM output.
+
+## Safety Boundaries
+
+Without explicit user approval, do not:
+
+- run Metasploit exploits;
+- launch/restart vulnerability containers;
+- re-run vulnerability scans;
+- modify Attack Forms or existing run artifacts;
+- change provider/model/base URL;
+- widen the LLM field whitelist;
+- relax validator/evidence rules;
+- add unrelated dependencies;
+- commit, push, or perform unrelated refactors.
+
+Read-only inspection and targeted tests are allowed during audit when relevant.
+
+## Ground Truth
+
+Prefer evidence in this order:
+
+1. Current source code
+2. Current runtime/configuration
+3. Existing run artifacts
+4. Validated Kalama knowledge/lab notes
+5. External documentation
+
+When documentation conflicts with current code/runtime, report the discrepancy.
+
+For LLM guidance, inspect relevant files under:
+
+- `src/kalama/guidance/`
+- `src/kalama/resolution/`
+- `src/kalama/evidence/`
+- `src/kalama/resolver/`
+- `src/kalama/config.py`
+- `src/kalama/runtime.py`
+
+Do not read every file mechanically. Read only what is needed for the current question.
+
+## Evidence Rules
+
+For factual claims about repository behavior, cite the relevant `file:line` when practical.
+
+Do not infer behavior from filenames or comments when executable code/artifacts can answer it.
+
+Do not confuse:
+
+- provider failure with missing evidence;
+- missing evidence with validator rejection;
+- HTTP success with successful structured inference;
+- MSF completion text with empirical exploit success.
+
+## Coding Rules
+
+- Keep changes local and minimal.
+- Preserve existing architecture unless the task requires changing it.
+- Do not catch broad `TypeError` to probe callable signatures; inspect the signature explicitly.
+- Do not silently swallow errors.
+- Do not create fallback behavior that weakens validation.
+- Do not modify unrelated files while fixing a scoped issue.
+
+After a code change, run the smallest relevant tests first.
+
+For guidance/resolution changes, use:
+
+```bash
+./.venv/bin/python -m unittest \
+  tests.unit.test_openai_compatible \
+  tests.unit.test_guidance \
+  tests.unit.test_resolver_llm_field_scheduling \
+  tests.unit.test_resolver_llm_candidate_binding
+```
+
+If tests fail because of the change, fix or revert before proceeding.
+
+## Response Style
+
+Be concise and evidence-first.
+
+Do not restate the prompt, repository history, or unchanged facts.
+
+For normal work, report only:
+
+- **Finding** — what is actually happening
+- **Change** — what changed or should change
+- **Verification** — evidence/test result
+- **Blocked/Unknown** — only when applicable
+
+Include raw logs only when they are necessary to diagnose or prove the result.
+
+Do not generate large audit tables, repeated checklists, or full command transcripts unless the user asks.
+
+## Task-Specific Context
+
+Do **not** store transient experiment state in this file.
+
+Run IDs, current CVEs, temporary model choices, provider incidents, hypotheses, and one-off experiment results belong in the task prompt or a dedicated task note, not `AGENTS.md`.
+
+## Subagents
+
+Use subagents only when the user explicitly requests them or when parallel read-only inspection clearly reduces work.
+
+Subagents:
+
+- inherit these rules;
+- remain within their assigned files;
+- do not expose secrets;
+- do not perform exploit/scan/container actions;
+- do not spawn additional subagents;
+- return findings to the primary agent.
+
+The primary agent owns the final conclusion and edits.
+
+## Priority
+
+When rules conflict:
+
+1. User's current explicit request
+2. Safety and invariants in this file
+3. Current source/runtime evidence
+4. Historical notes and previous task context
+[0m
+[0m$ [0mfind /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist -maxdepth 3 | head -100
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/replay.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/REPORT.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-fix-01
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-fix-01/b03-dependency_change
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-fix-01/b01-package_change
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-fix-01/b02-artifact_replacement
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/orchestrator
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/bug_fixer
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-v2-final-q4b0b0y9
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-v2-final-q4b0b0y9/legacy
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-v2-final-q4b0b0y9/v2
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-v2-final-q4b0b0y9/summary.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-v2-final-q4b0b0y9/REPORT.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-v2-final-q4b0b0y9/v2_input.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/prompt_sizes.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/independent_review.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/regression_results.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/B01_PACKAGE_CHANGE
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/B02_ARTIFACT_REPLACEMENT
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/B03_DEPENDENCY_CHANGE
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/__pycache__
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/input_manifest.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-01
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-01/before
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-01/after
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/test_log.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/rootfs
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/execution_log.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/prior-execution-log.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/first-attempt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/source_changes.patch
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/prior-report.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/bundle_validation.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/controls.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/verify.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/selection.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/live_scan_log.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/container_inspect.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/COMMANDS.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/local_images.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/workflow_log.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/verification.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/live_scan.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/bundle_sha256.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/REPORT.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/image_identity.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/trivy_report.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/trivy_version.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection_policy.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collect_generate.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/selected_finding.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/image_inspect.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/B03-dependency-change.prompt.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2/replay.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2/AUDIT.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2/source.sha256
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/real-trivy-pilot-v2/REPORT.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4/self_patch
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4/death_is_not_the_end
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4/ponta
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4/summary.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4/viper
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-followup-kp2zt8i4/fixing_outside_the_box
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/rootfs
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/bundle_validation.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/controls.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/container_inspect.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/collection
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/container_id.txt
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/generation
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/image_identity.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/trivy_report.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/collection_policy.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/manual-demo-20261210-112745-196450/selected_finding.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/self_patch
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/death_is_not_the_end
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/ponta
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/summary.json
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/viper
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/REPORT.md
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evidence-binding-replay-ookr6qfg/fixing_outside_the_box
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/final-acceptance
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/
+total 3968
+drwxrwxr-x 3 distorion distorion    4096 Dec 18 02:06 .
+drwxrwxr-x 8 distorion distorion    4096 Dec 18 02:08 ..
+-rw-rw-r-- 1 distorion distorion    2534 Dec 18 02:06 alternative-config.json
+-rw-rw-r-- 1 distorion distorion    2278 Dec 18 02:06 alternative-context.json
+-rw-rw-r-- 1 distorion distorion    2151 Dec 18 02:06 alternative-fix.json
+-rw-rw-r-- 1 distorion distorion     415 Dec 18 02:05 collection_policy.json
+-rw-rw-r-- 1 distorion distorion     156 Dec 18 02:02 controls.json
+-rw-rw-r-- 1 distorion distorion     359 Dec 18 02:02 image_identity.json
+-rw-rw-r-- 1 distorion distorion    2443 Dec 18 02:05 modules.json
+-rw-rw-r-- 1 distorion distorion     193 Dec 18 02:02 resource_limits.json
+drwxrwxr-x 3 distorion distorion    4096 Dec 18 02:05 rootfs
+-rw-rw-r-- 1 distorion distorion    4277 Dec 18 02:02 selected_finding.json
+-rw-rw-r-- 1 distorion distorion     658 Dec 18 02:02 source_manifest.json
+-rw-rw-r-- 1 distorion distorion 4002547 Dec 18 02:02 trivy_report.json
+[0m
+[0m$ [0mls /home/distorion/kalama-labs-area/new-idea-kalama/tools /home/distorion/kalama-labs-area/new-idea-kalama/scripts /home/distorion/kalama-labs-area/new-idea-kalama/src
+/home/distorion/kalama-labs-area/new-idea-kalama/scripts:
+setup-dev.sh
+
+/home/distorion/kalama-labs-area/new-idea-kalama/src:
+__pycache__
+app
+kalama
+kalama_mvp.egg-info
+resolver.py
+resolver_config.py
+resolver_config_models.py
+resolver_core.py
+resolver_models.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/tools:
+__pycache__
+registry_resolver
+viper_evidence_viewer.py
+[0m
+[0m$ [0mcat /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/image_identity.json /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/collection_policy.json /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/resource_limits.json /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/controls.json
+{
+  "identity_kind": "image",
+  "reference": "vulhub/tomcat:8.5.19",
+  "image_id": "sha256:dc424beb9f2ebc24cade77046b1ee8409f23b26faebf5fe3d1ce8b3ce1211b91",
+  "trivy_artifact_id": "sha256:f28a57ba03e67a713bbbbf04b0a93fad3e8b5ea13967f4d6121ca5c55a4ce765",
+  "architecture": "amd64",
+  "os": {
+    "Family": "debian",
+    "Name": "9.1",
+    "EOSL": true
+  }
+}
+{
+  "automatic_acquisition": true,
+  "read_only": true,
+  "acquisition": {
+    "enabled": true,
+    "package_rootfs": "/home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/rootfs",
+    "package": {
+      "allow_network": false
+    }
+  },
+  "enabled_providers": [
+    "trivy-import",
+    "component-identity",
+    "trivy-image-binding",
+    "package-context"
+  ]
+}
+{
+  "max_network_requests": 0,
+  "max_download_bytes": 0,
+  "max_candidates": 1000,
+  "max_candidate_expansions": 1000,
+  "max_snapshot_bytes": 10000000,
+  "max_provider_timeout_seconds": 10
+}
+{
+  "fix_strategy": "PACKAGE_CHANGE",
+  "component_origin": "OS_PACKAGE",
+  "fix_source": "PACKAGE_REPOSITORY",
+  "fix_selection_policy": "MINIMUM_FIXED"
+}
+[0m
+[0m$ [0mgrep -rln "image_identity.json" --include=*.py /home/distorion/kalama-labs-area/new-idea-kalama --exclude-dir=.venv --exclude-dir=.venv-test | head -50
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collect_generate.py
+[0m
+[0m$ [0mls /home/distorion/kalama-labs-area/new-idea-kalama/src/app /home/distorion/kalama-labs-area/new-idea-kalama/src/kalama /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist
+/home/distorion/kalama-labs-area/new-idea-kalama/src/app:
+__pycache__
+kalama
+
+/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama:
+__init__.py
+__main__.py
+__pycache__
+cli.py
+config.py
+desktop
+dispatcher.py
+doctor.py
+dynamic_probe.py
+dynamic_probe_runtime.py
+dynamic_research.py
+dynamic_shadow.py
+evaluation
+evidence
+execution
+guidance
+infrastructure.py
+knowledge
+metasploit_fixtures.py
+orchestrator.py
+prioritizer
+reexploit
+remediation
+resolution
+resolver
+runtime.py
+scan
+state
+target
+verification
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist:
+__init__.py
+__pycache__
+artifacts
+assembler
+benchmarks.py
+classification_projection.py
+classification_prompt.py
+cli.py
+composer.py
+config
+contracts
+formatting
+modules.py
+pipeline.py
+profile_pipeline.py
+prompt_composition.py
+prompt_configs
+prompt_configs.zip
+research_taxonomy.py
+response_contracts.py
+templates
+tests
+tools
+[0m
+[0m✗ [0mcd /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist && ./../../.venv/bin/python -c "import sys; print(sys.version)"; ls; cat cli.py | head -120 failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/
+total 312
+drwxrwxr-x 12 distorion distorion  4096 Dec 22 01:51 .
+drwxrwxr-x 34 distorion distorion  4096 Dec 22 14:19 ..
+-rw-rw-r--  1 distorion distorion   256 Dec  6 18:11 __init__.py
+drwxrwxr-x  2 distorion distorion  4096 Dec 21 15:02 __pycache__
+drwxrwxr-x 26 distorion distorion  4096 Dec 22 13:05 artifacts
+drwxrwxr-x  3 distorion distorion  4096 Dec 22 12:14 assembler
+-rw-rw-r--  1 distorion distorion 17707 Dec 18 02:02 benchmarks.py
+-rw-rw-r--  1 distorion distorion  7971 Dec 11 03:00 classification_projection.py
+-rw-rw-r--  1 distorion distorion  7978 Dec 13 05:14 classification_prompt.py
+-rw-rw-r--  1 distorion distorion 12762 Dec 20 16:39 cli.py
+-rw-rw-r--  1 distorion distorion 67366 Dec 18 19:48 composer.py
+drwxrwxr-x  3 distorion distorion  4096 Dec  6 18:09 config
+drwxrwxr-x  4 distorion distorion  4096 Dec  6 18:22 contracts
+drwxrwxr-x  3 distorion distorion  4096 Dec  6 18:09 formatting
+-rw-rw-r--  1 distorion distorion 19288 Dec 18 03:06 modules.py
+-rw-rw-r--  1 distorion distorion 14738 Dec 18 02:00 pipeline.py
+-rw-rw-r--  1 distorion distorion 10176 Dec 21 15:02 profile_pipeline.py
+-rw-rw-r--  1 distorion distorion 15172 Dec 13 05:15 prompt_composition.py
+drwxrwxr-x  3 distorion distorion  4096 Dec 18 01:58 prompt_configs
+-rw-rw-r--  1 distorion distorion 17634 Dec 17 02:19 prompt_configs.zip
+-rw-rw-r--  1 distorion distorion  5396 Dec 11 02:38 research_taxonomy.py
+-rw-rw-r--  1 distorion distorion 47347 Dec  9 23:37 response_contracts.py
+drwxrwxr-x  3 distorion distorion  4096 Dec  6 18:09 templates
+drwxrwxr-x 10 distorion distorion  4096 Dec 22 13:47 tests
+drwxrwxr-x  3 distorion distorion  4096 Dec 22 01:51 tools
+[0m
+[0m→ [0mRead standalone_patch_assist/cli.py
+[0m✗ [0mcd /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs && python3 -c "
+import json
+d=json.load(open('selected_finding.json'))
+print(json.dumps(d, indent=1)[:3000])
+" failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mcd /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist && ls -R artifacts tools tests | head -80
+artifacts:
+B03-dependency-change.prompt.txt
+README.md
+agent_runs
+compact-response-v3
+contract-audit-replay-82wxg1pn
+direct-remediation-v4
+ec-e2e-01
+ec-fix-01
+evaluation-ppg-eval-02
+evaluation-ppg-fix-01
+evaluation-ppg-fix-03
+evidence-binding-followup-kp2zt8i4
+evidence-binding-replay-ookr6qfg
+evidence-v2-final-q4b0b0y9
+evidence-v2-replay-f_nmnbi4
+live-demo-01
+live-demo-02
+manual-demo-01
+manual-demo-20261210-112745-196450
+next-01
+next-02
+os-package-real-pilot-relations-v1
+os-package-real-pilot-relations-v2
+os-package-real-pilot-v2
+ppg-bug-01
+real-trivy-pilot-v2
+
+artifacts/agent_runs:
+bug_fixer
+integration_tester
+orchestrator
+
+artifacts/agent_runs/bug_fixer:
+exit_code
+report.md
+run.stderr.log
+run.stdout.log
+
+artifacts/agent_runs/integration_tester:
+baseline.exit_code
+baseline.stderr.log
+baseline.stdout.log
+baseline_checks.py
+baseline_collection
+baseline_readonly.exit_code
+baseline_readonly.stderr.log
+baseline_readonly.stdout.log
+baseline_safe.stderr.log
+baseline_safe.stdout.log
+debug_noncve_authority.py
+final_replay
+final_replay_agent.stderr.log
+final_replay_agent.stdout.log
+final_replay_agent2.stderr.log
+final_replay_agent2.stdout.log
+inspect_artifacts.py
+post_readonly.exit_code
+post_readonly.stderr.log
+post_readonly.stdout.log
+
+artifacts/agent_runs/integration_tester/baseline_collection:
+evidence_bundle.json
+
+artifacts/agent_runs/integration_tester/final_replay:
+
+artifacts/agent_runs/orchestrator:
+report.md
+
+artifacts/compact-response-v3:
+B01_PACKAGE_CHANGE
+B02_ARTIFACT_REPLACEMENT
+B03_DEPENDENCY_CHANGE
+__pycache__
+input_manifest.json
+prompt_sizes.json
+regression_results.txt
+replay.py
+
+artifacts/compact-response-v3/B01_PACKAGE_CHANGE:
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/
+total 8
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:17 .
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:20 ..
+[0m
+[0m✗ [0mpython3 -c "import json;d=json.load(open('/home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/selected_finding.json'));print(json.dumps(d,indent=1)[:2500])" failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m→ [0mRead research/viper_ra_runs/default-20261217T190554Z/inputs/selected_finding.json
+[0m
+[0m$ [0mgrep -rn "relation" -i /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist --include=*.py -l | head -30
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/debug_noncve_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/inspect_artifacts.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_trivy_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_viper_relations.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_pipeline.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_authority_integration.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_fob.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_death.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_evidence_resolution.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_self_patch.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_ponta.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_component_instance_grouping.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_debian_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tools/build_real_trivy_pilot.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/relation_producer.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/resolution.py
+[0m
+[0m$ [0mgrep -rn "relation" -il /home/distorion/kalama-labs-area/new-idea-kalama/src --include=*.py -l | head -40
+/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/dynamic_shadow.py
+/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/resolver/config.py
+/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/dynamic_probe_runtime.py
+[0m
+[0m→ [0mRead standalone_patch_assist/pipeline.py
+[0m
+[0m$ [0mfind /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector -type f -name "*.py" | head -50
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/integration/test_extended_provider_registry.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/integration/test_g5_vertical_slice.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/integration/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/integration/test_generic_acquisition_pipeline.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_contract_freeze.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/bundle/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/bundle/test_bundle.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_contract_fixtures.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/identity/test_registry.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/identity/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/advisory_lookup/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/advisory_lookup/test_advisory_lookup_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/artifact_inspection/test_artifact_inspection.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/build_context/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/build_context/test_build_context.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/image_binding/test_image_binding_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/candidate_availability/test_candidate_availability_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/candidate_availability/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/trivy_import/test_adapter.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/dependency_graph/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/component_identity/test_component_identity.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/component_identity/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/maven_registry_metadata/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/maven_registry_metadata/test_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/package_context/test_package_context_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/runtime_observation/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/runtime_observation/test_runtime_observation.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/test_context_accounting.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/test_infrastructure.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_contract_v2.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/scheduler/test_scheduler.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/scheduler/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_trivy_finding_relations.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/service/test_acquisition_runtime.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/service/test_acquisition_planner.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/service/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/service/test_collector.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/storage/test_storage.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/storage/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_package.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_maven.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_acquisition_boundaries.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_advisory.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_docker.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_local.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/acquisition/test_artifact.py
+[0m
+[0m$ [0mfind /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist -type f -name "*.py" | grep -v __pycache__ | head -80
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/debug_noncve_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/inspect_artifacts.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/direct-remediation-v4/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/verify.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/live_scan.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collect_generate.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/final-acceptance/behavioral_tests.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/final-acceptance/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/final-acceptance-followup/behavioral_tests.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/final-acceptance-followup/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/final-correction/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/mvp-final/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/next-02/mvp-consistency/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/compact-response-v3/replay.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/benchmarks.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/prompt_composition.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/cli.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_composer.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_trivy_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_compact_response.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_viper_relations.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_direct_response.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_pipeline.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_fresh_bundle_regression.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_authority_integration.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_definition_alignment.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/cli/test_cli_commands.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/cli/test_unified_cli.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/cli/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_fob.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_modules.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/output/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/output/test_output_management.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/formatting/test_formatter.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_benchmarks.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_replay_metrics.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_cli.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/assembler/test_core.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/assembler/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/contracts/test_prompt_composition.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/contracts/test_patch_prompt_input_schema.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/contracts/test_research_taxonomy.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/contracts/test_classification_projection.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/contracts/test_viper_baseline_config.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/contracts/test_classification_prompt.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_death.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_response_contracts.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_evidence_resolution.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_self_patch.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_ponta.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_component_instance_grouping.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_profile_dispatch.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/templates/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/templates/test_strategy_templates.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/config/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/config/test_prompt_config.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_debian_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/classification_projection.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/modules.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/profile_pipeline.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/response_contracts.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tools/build_real_trivy_pilot.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/formatting/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/formatting/formatter.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/classification_prompt.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/research_taxonomy.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/pipeline.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/relation_producer.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/core.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/resolution.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/contracts/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/composer.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/templates/dependency_change.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/templates/__init__.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/templates/package_change.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/templates/library.py
+[0m
+[0m✗ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/ | head -40; echo ---; ls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/ failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/assembler/
+total 148
+drwxrwxr-x  3 distorion distorion  4096 Dec 22 12:14 .
+drwxrwxr-x 12 distorion distorion  4096 Dec 22 01:51 ..
+-rw-rw-r--  1 distorion distorion   301 Dec  6 18:06 __init__.py
+drwxrwxr-x  2 distorion distorion  4096 Dec 22 13:49 __pycache__
+-rw-rw-r--  1 distorion distorion 30454 Dec 22 13:48 authority.py
+-rw-rw-r--  1 distorion distorion 62774 Dec  8 23:18 core.py
+-rw-rw-r--  1 distorion distorion 20247 Dec 22 13:49 relation_producer.py
+-rw-rw-r--  1 distorion distorion 13575 Dec 22 11:27 resolution.py
+[0m
+[0m$ [0mgrep -rn "assembler.relation_producer\|assembler.authority\|assembler.resolution\|relation_producer\|RelationProducer" --include=*.py /home/distorion/kalama-labs-area/new-idea-kalama --exclude-dir=.venv --exclude-dir=__pycache__ | grep -v "standalone_patch_assist/tests" | head -60
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/debug_noncve_authority.py:10:from standalone_patch_assist.assembler.authority import TrivyFindingAuthority
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/debug_noncve_authority.py:70:from standalone_patch_assist.assembler.resolution import resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py:11:from standalone_patch_assist.assembler.authority import (
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py:17:from standalone_patch_assist.assembler.resolution import resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py:242:    authority_text = (ROOT / "standalone_patch_assist/assembler/authority.py").read_text(encoding="utf-8")
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py:243:    producer_text = (ROOT / "standalone_patch_assist/assembler/relation_producer.py").read_text(encoding="utf-8")
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py:249:            print(f"relation_producer.py:{lineno}: {line.strip()}")
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py:258:        "relation_producer.py:199",
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tools/build_real_trivy_pilot.py:16:from standalone_patch_assist.assembler.authority import TrivyFindingAuthority
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tools/build_real_trivy_pilot.py:17:from standalone_patch_assist.assembler.resolution import resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/self_patch/decision.py:11:from standalone_patch_assist.assembler.resolution import collapse_component_evidence, component_identity_groups, resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/death_is_not_the_end/decision.py:11:from standalone_patch_assist.assembler.resolution import resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/ponta/decision.py:11:from standalone_patch_assist.assembler.resolution import component_identity_groups, resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper/decision.py:11:from standalone_patch_assist.assembler.resolution import collapse_component_evidence, component_identity_groups, resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/fixing_outside_the_box/decision.py:11:from standalone_patch_assist.assembler.resolution import collapse_component_evidence, component_identity_groups, resolve_evidence
+[0m
+[0m$ [0mls /home/distorion/kalama-labs-area/new-idea-kalama/.venv/bin | head -30; ls /home/distorion/kalama-labs-area/new-idea-kalama/.venv/lib/python*/site-packages | head -40
+Activate.ps1
+__pycache__
+activate
+activate.csh
+activate.fish
+bottle
+bottle.py
+django-admin
+dotenv
+kalama
+natsort
+pip
+pip3
+pip3.14
+purlcli
+python
+python3
+python3.14
+rehttpfs
+sqlformat
+viper
+viper-desktop
+𝜋thon
+__editable__.kalama_mvp-0.1.0.pth
+__pycache__
+asgiref
+asgiref-3.13.0.dist-info
+beautifulsoup4-4.15.0.dist-info
+bottle-0.13.4.dist-info
+bottle.py
+bs4
+click
+click-8.5.1.dist-info
+commoncode
+commoncode-33.0.0.dist-info
+django
+django-6.1.3.dist-info
+django_environ-0.14.0.dist-info
+django_filter-26.2.dist-info
+django_filters
+djangorestframework-3.18.3.dist-info
+dotenv
+environ
+fetchcode
+fetchcode-0.8.5.dist-info
+fuse.py
+fusepy-3.0.1.dist-info
+html5lib
+html5lib-1.1.dist-info
+htmllistparse
+htmllistparse-0.6.1.dist-info
+kalama_mvp-0.1.0.dist-info
+natsort
+natsort-8.4.0.dist-info
+packagedb
+packagedb-2.0.0.dist-info
+packagedbio
+packageurl
+packageurl_python-0.17.6.dist-info
+pip
+pip-26.2.2.dist-info
+proxy_tools
+proxy_tools-0.1.0.dist-info
+[0m
+[0m✗ [0m.venv/bin/python -c "import standalone_evidence_collector, standalone_patch_assist; print('ok')" failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m✗ [0m.venv/bin/python -m json.tool /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/image_identity.json failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m✗ [0m.venv/bin/python -m standalone_patch_assist.cli --help failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m✗ [0m.venv/bin/python -m standalone_patch_assist.cli --help failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mls
+AGENTS.md
+Download
+Kalama-OS-Package-Positive-Evidence-Guide-CVE-2023-4911.md
+Kalama-OS-Package-Remediation-Evidence-Guide-CVE-2018-0732.md
+README.md
+__pycache__
+adapter.py
+attack_form_jul1d_review.yaml
+didn't use
+docs
+draft_config.py
+err.txt
+freebuff-remediation.sh
+freebuff-summary.json
+full-pipeline-demo
+introspect_probe.json
+kalama_mvp.egg-info
+licenses
+log4j-evidence-pack-v2
+opencode.json
+output
+positive-package-manager-evidence
+prepare_j1thf_submission.py
+prompt-v3-package-manager-choice.txt
+prompt-v3-package-manager-cve-2018-0732-filled.txt
+prompt-v3-package-manager-cve-2023-4911-positive.txt
+prompt-v3-remediation-compact.txt
+pyproject.toml
+research
+research_profiles
+resolver.py
+resolver_output
+response.txt
+review-bundles
+scripts
+setup-kalama-opencode.sh
+setup-workbench.sh
+src
+standalone_evidence_collector
+standalone_patch_assist
+tests
+tools
+[0m
+[0m$ [0mgit status --porcelain
+R  docs/FORM_PROVENANCE_DEEP_DIVE_TH.md -> docs/architecture/FORM_PROVENANCE_DEEP_DIVE_TH.md
+R  docs/RESOLVER_TO_PATCH_DEEP_DIVE_TH.md -> docs/architecture/RESOLVER_TO_PATCH_DEEP_DIVE_TH.md
+R  docs/STEP4_ANALYSIS_DEEP_DIVE_TH.md -> docs/architecture/STEP4_ANALYSIS_DEEP_DIVE_TH.md
+R  docs/SYSTEM_PIPELINE_FLOW_TH.md -> docs/architecture/SYSTEM_PIPELINE_FLOW_TH.md
+R  docs/AUDIT_REMEDIATION_DISCOVERY.md -> docs/audit/AUDIT_REMEDIATION_DISCOVERY.md
+R  docs/AUDIT_REPORT_PHASE1_WJOOF.md -> docs/audit/AUDIT_REPORT_PHASE1_WJOOF.md
+RM docs/PLAN_PHASE2_WJOOF.md -> docs/audit/PLAN_PHASE2_WJOOF.md
+R  docs/MULTISCANNER_DESIGN.md -> docs/design/MULTISCANNER_DESIGN.md
+R  docs/TARGET_AWARE_RESOLVER_DESIGN.md -> docs/design/TARGET_AWARE_RESOLVER_DESIGN.md
+R  docs/session-log-2026-09-09.md -> docs/history/session-log-2026-09-09.md
+R  docs/LAB_CASES.md -> docs/lab/LAB_CASES.md
+R  docs/ATTACK_FORM_LLM_SCOPE.md -> docs/llm/ATTACK_FORM_LLM_SCOPE.md
+R  docs/LLM_FIELD_LEVEL_DESIGN.md -> docs/llm/LLM_FIELD_LEVEL_DESIGN.md
+R  docs/LLM_REASONING_BENCHMARK.md -> docs/llm/LLM_REASONING_BENCHMARK.md
+R  docs/PATCH_FORM_LLM_SCOPE.md -> docs/llm/PATCH_FORM_LLM_SCOPE.md
+?? .opencode/
+?? .tmp-gpt-remediation-20261202.sh
+?? Kalama-OS-Package-Positive-Evidence-Guide-CVE-2023-4911.md
+?? Kalama-OS-Package-Remediation-Evidence-Guide-CVE-2018-0732.md
+?? "didn't use/"
+?? docs/README.md
+?? docs/lab/trivy_NtNJP/
+?? docs/patch-assist/
+?? freebuff-remediation.sh
+?? freebuff-summary.json
+?? log4j-evidence-pack-v2/
+?? opencode.json
+?? positive-package-manager-evidence/
+?? prompt-v3-package-manager-choice.txt
+?? prompt-v3-package-manager-cve-2018-0732-filled.txt
+?? prompt-v3-package-manager-cve-2023-4911-positive.txt
+?? prompt-v3-remediation-compact.txt
+?? research/ENV-01/
+?? research/ENV-02.zip
+?? research/ENV-02/
+?? research/ROUND-01.zip
+?? research/ROUND-01/
+?? research/VIPER-ENV-PREPARATION/
+?? research/experiments/
+?? research/research_profiles_rd01/
+?? research/viper-alignment-backup-20261217T200011Z/
+?? research/viper-ra-backup-20261217T185617Z/
+?? research/viper-wording-backup-20261217T203941Z/
+?? research/viper_b01/
+?? research/viper_e01/
+?? research/viper_e02_sa_backup_20261218/
+?? research/viper_evaluation_audit_20261218/
+?? research/viper_ra_runs/
+?? research_profiles/
+?? response.txt
+?? setup-kalama-opencode.sh
+?? standalone_evidence_collector/
+?? standalone_patch_assist/
+[0m
+[0m✗ [0m.venv/bin/python -m standalone_patch_assist.cli failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m✗ [0mpython3 -m standalone_patch_assist.cli --help failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m→ [0mRead opencode.json
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/.opencode /home/distorion/kalama-labs-area/new-idea-kalama/.codex 2>/dev/null
+/home/distorion/kalama-labs-area/new-idea-kalama/.codex:
+total 8
+drwxr-xr-x  2 distorion distorion 4096 Oct 24 09:00 .
+drwxrwxr-x 34 distorion distorion 4096 Dec 22 14:21 ..
+
+/home/distorion/kalama-labs-area/new-idea-kalama/.opencode:
+total 40
+drwxrwxr-x  4 distorion distorion  4096 Oct 24 19:45 .
+drwxrwxr-x 34 distorion distorion  4096 Dec 22 14:21 ..
+-rw-rw-r--  1 distorion distorion    63 Oct 24 19:44 .gitignore
+drwxrwxr-x  2 distorion distorion  4096 Oct 24 19:18 agent
+drwxrwxr-x 29 distorion distorion  4096 Oct 24 19:45 node_modules
+-rw-rw-r--  1 distorion distorion 14634 Oct 24 19:45 package-lock.json
+-rw-rw-r--  1 distorion distorion    65 Oct 24 19:45 package.json
+[0m
+[0m✗ [0m.venv/bin/python -m unittest --help failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mls -la
+total 1116
+drwxrwxr-x 34 distorion distorion   4096 Dec 22 14:21 .
+drwxrwxr-x  7 distorion distorion   4096 Dec 10 01:57 ..
+drwxr-xr-x  2 distorion distorion   4096 Oct 24 09:00 .agents
+drwx------  2 distorion distorion   4096 Dec  2 23:42 .cloud-attachments
+drwxr-xr-x  2 distorion distorion   4096 Oct 24 09:00 .codex
+-rw-rw-r--  1 distorion distorion    956 Oct 25 00:54 .env
+-rw-rw-r--  1 distorion distorion    934 Oct 24 11:17 .env.example
+drwx------  2 distorion distorion   4096 Oct 25 02:33 .freebuff
+drwxrwxr-x  8 distorion distorion   4096 Dec 22 14:22 .git
+-rw-rw-r--  1 distorion distorion    472 Oct 24 11:16 .gitignore
+drwxrwxr-x  4 distorion distorion   4096 Oct 24 19:45 .opencode
+drwxrwxr-x  3 distorion distorion   4096 Sep  4 08:29 .pytest_cache
+-rw-rw-r--  1 distorion distorion    122 Dec  2 23:30 .tmp-gpt-remediation-20261202.sh
+drwxrwxr-x  2 distorion distorion   4096 Dec  2 23:44 .tmp-imgcmd-report
+drwxrwxr-x  2 distorion distorion   4096 Dec  6 01:46 .tmp-package-evidence-guide
+drwxrwxr-x  2 distorion distorion   4096 Dec  1 23:49 .tmp-pkg-remediation-report
+drwxrwxr-x  5 distorion distorion   4096 Oct 25 22:09 .venv
+drwxrwxr-x  5 distorion distorion   4096 Sep  4 08:24 .venv-test
+-rw-rw-r--  1 distorion distorion   7060 Oct 25 04:05 AGENTS.md
+drwxrwxr-x  2 distorion distorion   4096 Dec 10 01:35 Download
+-rw-rw-r--  1 distorion distorion  12479 Dec  1 22:21 Kalama-OS-Package-Positive-Evidence-Guide-CVE-2023-4911.md
+-rw-rw-r--  1 distorion distorion  23787 Dec  1 21:34 Kalama-OS-Package-Remediation-Evidence-Guide-CVE-2018-0732.md
+-rw-rw-r--  1 distorion distorion  11910 Oct 24 11:35 README.md
+drwxrwxr-x  2 distorion distorion   4096 Sep  4 08:23 __pycache__
+-rw-rw-r--  1 distorion distorion  10115 Sep  4 08:22 adapter.py
+-rw-rw-r--  1 distorion distorion 733577 Oct 23 19:18 attack_form_jul1d_review.yaml
+drwxrwxr-x  6 distorion distorion   4096 Nov 24 19:43 didn't use
+drwxrwxr-x 11 distorion distorion   4096 Dec 10 00:44 docs
+-rw-rw-r--  1 distorion distorion   6729 Sep  4 08:22 draft_config.py
+-rw-rw-r--  1 distorion distorion   1122 Oct 23 19:18 err.txt
+-rw-rw-r--  1 distorion distorion    136 Dec  1 23:44 freebuff-remediation.sh
+-rw-rw-r--  1 distorion distorion   1095 Dec  1 23:46 freebuff-summary.json
+drwxrwxr-x  5 distorion distorion   4096 Oct 23 19:18 full-pipeline-demo
+-rw-rw-r--  1 distorion distorion   7193 Oct 23 19:18 introspect_probe.json
+drwxrwxr-x  2 distorion distorion   4096 Sep  1 21:00 kalama_mvp.egg-info
+drwxrwxr-x  3 distorion distorion   4096 Nov 24 22:00 licenses
+drwxrwxr-x  2 distorion distorion   4096 Nov 29 17:39 log4j-evidence-pack-v2
+-rw-rw-r--  1 distorion distorion    409 Nov 23 23:28 opencode.json
+drwxrwxrwx 19 distorion distorion   4096 Dec  6 22:23 output
+drwxrwxr-x  2 distorion distorion   4096 Dec  1 22:17 positive-package-manager-evidence
+-rw-rw-r--  1 distorion distorion   9182 Oct 23 19:18 prepare_j1thf_submission.py
+-rw-rw-r--  1 distorion distorion  14501 Dec  1 21:11 prompt-v3-package-manager-choice.txt
+-rw-rw-r--  1 distorion distorion  16908 Dec  1 21:34 prompt-v3-package-manager-cve-2018-0732-filled.txt
+-rw-rw-r--  1 distorion distorion  14533 Dec  2 23:14 prompt-v3-package-manager-cve-2023-4911-positive.txt
+-rw-rw-r--  1 distorion distorion  21937 Dec  3 00:29 prompt-v3-remediation-compact.txt
+-rw-rw-r--  1 distorion distorion    839 Nov 22 13:48 pyproject.toml
+drwxrwxr-x 20 distorion distorion   4096 Dec 20 22:14 research
+drwxrwxr-x  8 distorion distorion   4096 Dec 21 10:32 research_profiles
+-rw-rw-r--  1 distorion distorion    179 Sep  4 08:23 resolver.py
+drwxrwxr-x  5 distorion distorion   4096 Aug 29 14:37 resolver_output
+-rw-rw-r--  1 distorion distorion    127 Dec 18 19:34 response.txt
+drwxrwxr-x 12 distorion distorion   4096 Oct 23 19:18 review-bundles
+drwxrwxr-x  2 distorion distorion   4096 Sep  1 01:51 scripts
+-rw-rw-r--  1 distorion distorion  28941 Oct 24 19:13 setup-kalama-opencode.sh
+-rwxrwxr-x  1 distorion distorion   7161 Oct 23 19:18 setup-workbench.sh
+drwxrwxr-x  6 distorion distorion   4096 Sep  4 08:26 src
+drwxrwxr-x 14 distorion distorion   4096 Dec  6 20:46 standalone_evidence_collector
+drwxrwxr-x 12 distorion distorion   4096 Dec 22 01:51 standalone_patch_assist
+drwxrwxr-x  6 distorion distorion   4096 Sep  4 08:23 tests
+drwxrwxr-x  4 distorion distorion   4096 Nov 24 14:12 tools
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli --help
+usage: python -m standalone_patch_assist.cli [-h] COMMAND ...
+
+Standalone Evidence Collector to patch-prompt pipeline (offline-safe).
+
+positional arguments:
+  COMMAND
+    collect           Collect and validate an EvidenceBundle through the WP01
+                      service
+    generate          Validate a bundle and generate PATCH_PROMPT_INPUT plus
+                      final prompt
+    profile-generate  Select a VIPER research route from an offline
+                      EvidenceBundle
+    run               Run generic collection followed by prompt generation
+    validate          Validate an existing EvidenceBundle without generating a
+                      prompt
+
+options:
+  -h, --help          show this help message and exit
+[0m
+[0m✗ [0mfind /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector -type f -name "*.py" -not -path "*__pycache__*" | sort failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m✗ [0mfind /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector -type f -name "*.py" | sort | head -80 failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mls -R /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector | head -120
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector:
+acquisition
+bundle
+contract-freeze.json
+contracts
+fixtures
+identity
+providers
+scheduler
+serialization
+service
+storage
+tests
+validation
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/acquisition:
+__pycache__
+advisory.py
+artifact.py
+docker.py
+local.py
+maven.py
+package.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/acquisition/__pycache__:
+advisory.cpython-314.pyc
+artifact.cpython-314.pyc
+docker.cpython-314.pyc
+local.cpython-314.pyc
+maven.cpython-314.pyc
+package.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/bundle:
+__init__.py
+__pycache__
+assembler.py
+runtime.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/bundle/__pycache__:
+__init__.cpython-314.pyc
+assembler.cpython-314.pyc
+runtime.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/contracts:
+v1
+v2
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/contracts/v1:
+acquisition-event.schema.json
+candidate-identity.schema.json
+collection-error.schema.json
+collection-request.schema.json
+collection-task.schema.json
+collection-warning.schema.json
+content-identity.schema.json
+definitions.schema.json
+evidence-bundle.schema.json
+evidence-reference.schema.json
+fact-registry.schema.json
+fact.schema.json
+identity-records.schema.json
+observation.schema.json
+predicate-registry.schema.json
+provider-result.schema.json
+relation.schema.json
+resource-identity.schema.json
+schema-index.json
+snapshot-identity.schema.json
+source-identity.schema.json
+task-attempt.schema.json
+task-definition.schema.json
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/contracts/v2:
+README.md
+acquisition-event.schema.json
+candidate-identity.schema.json
+collection-error.schema.json
+collection-request.schema.json
+collection-task.schema.json
+collection-warning.schema.json
+content-identity.schema.json
+definitions.schema.json
+evidence-bundle.schema.json
+evidence-reference.schema.json
+fact-registry.schema.json
+fact.schema.json
+identity-records.schema.json
+observation.schema.json
+predicate-registry.schema.json
+provider-result.schema.json
+relation.schema.json
+resource-identity.schema.json
+schema-index.json
+snapshot-identity.schema.json
+source-identity.schema.json
+task-attempt.schema.json
+task-definition.schema.json
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/fixtures:
+README.md
+acceptance_cases.json
+negative
+valid
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/fixtures/negative:
+invalid_attempt_publication.json
+invalid_budget_status.json
+invalid_bundle_digest.json
+invalid_candidate_resource_identity.json
+invalid_cross_subject_dependency.json
+invalid_observation_locator.json
+invalid_superseded_publication.json
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/fixtures/valid:
+acceptance_valid_fragments.json
+complete_partial_bundle.json
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/identity:
+__init__.py
+__pycache__
+[0m
+[0m$ [0mls -R /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/service /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers:
+__init__.py
+__pycache__
+adapters
+context.py
+models.py
+normalization.py
+registry.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/__pycache__:
+__init__.cpython-314.pyc
+context.cpython-314.pyc
+models.cpython-314.pyc
+normalization.cpython-314.pyc
+registry.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters:
+advisory_lookup
+artifact_inspection
+build_context
+candidate_availability
+component_identity
+dependency_graph
+image_binding
+maven_registry_metadata
+package_context
+runtime_observation
+trivy_import
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/advisory_lookup:
+__init__.py
+__pycache__
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/advisory_lookup/__pycache__:
+__init__.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/artifact_inspection:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/artifact_inspection/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/build_context:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/build_context/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/candidate_availability:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/candidate_availability/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/component_identity:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/component_identity/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/dependency_graph:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/dependency_graph/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/image_binding:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/image_binding/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/maven_registry_metadata:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/maven_registry_metadata/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/package_context:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/package_context/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/runtime_observation:
+__init__.py
+__pycache__
+adapter.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/runtime_observation/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/trivy_import:
+__init__.py
+__pycache__
+adapter.py
+finding_relations.py
+provider.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/trivy_import/__pycache__:
+__init__.cpython-314.pyc
+adapter.cpython-314.pyc
+finding_relations.cpython-314.pyc
+provider.cpython-314.pyc
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/service:
+__init__.py
+__pycache__
+acquisition_planner.py
+acquisition_runtime.py
+collector.py
+
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/service/__pycache__:
+__init__.cpython-314.pyc
+acquisition_planner.cpython-314.pyc
+acquisition_runtime.cpython-314.pyc
+collector.cpython-314.pyc
+core.cpython-314.pyc
+planner.cpython-314.pyc
+[0m
+[0m# [0mTodos
+[•] Inspect inputs, CLI collect options, and pipeline relation integration
+[ ] Run CLI collect with real inputs into final_replay/collection
+[ ] Validate newly written bundle into final_replay/validation.json
+[ ] Determine relation production/authority/resolver integration; record gap if absent
+[ ] Run profile-generate for five profiles with controls from inputs/controls.json
+[ ] Write final report REPORT.md and summarize
+[0m
+[0m→ [0mRead standalone_evidence_collector/providers/adapters/trivy_import/finding_relations.py
+[0m✗ [0mgrep -rln "relation" -i /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector --include="*.py" | grep -v tests | sort failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mgrep -rln "relation" -i /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector --include="*.py"
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/bundle/test_bundle.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_contract_fixtures.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/providers/adapters/dependency_graph/test_dependency_graph_provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_contract_v2.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/test_trivy_finding_relations.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/bundle/assembler.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/providers/adapters/dependency_graph/provider.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/validation/core.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/scheduler/core.py
+[0m
+[0m→ [0mRead standalone_evidence_collector/service/collector.py
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli collect --help
+usage: python -m standalone_patch_assist.cli collect [-h] --image IMAGE
+                                                     --trivy-report TRIVY_REPORT
+                                                     [--finding FINDING]
+                                                     [--supporting-evidence SUPPORTING_EVIDENCE]
+                                                     [--policy POLICY]
+                                                     [--limits LIMITS]
+                                                     [--output-dir OUTPUT_DIR]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE         Target image identity JSON file or immutable image
+                        reference
+  --trivy-report TRIVY_REPORT
+                        Trivy report JSON path
+  --finding FINDING     Finding/CVE selector; repeat for multiple findings
+  --supporting-evidence SUPPORTING_EVIDENCE
+                        Supporting evidence JSON path; repeatable
+  --policy, --collection-policy POLICY
+                        Collection policy JSON path or inline JSON
+  --limits, --resource-limits LIMITS
+                        Resource limits JSON path or inline JSON
+  --output-dir OUTPUT_DIR
+                        Directory for collection output
+[0m
+[0m$ [0mgrep -o '"ArtifactName"[^,]*' /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json | head -5
+"ArtifactName": "vulhub/tomcat:8.5.19"
+[0m
+[0m$ [0mgrep -c "CVE-2021-2163" /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json
+5
+[0m
+[0m$ [0mgrep -rln "enabled_providers" /home/distorion/kalama-labs-area/new-idea-kalama --include="*.py" --include="*.json" | grep -v "viper_ra_runs" | head -20
+/home/distorion/kalama-labs-area/new-idea-kalama/research/viper-alignment-backup-20261217T200011Z/source-before/standalone_evidence_collector/tests/service/test_acquisition_planner.py
+/home/distorion/kalama-labs-area/new-idea-kalama/research/viper-alignment-backup-20261217T200011Z/source-before/standalone_evidence_collector/service/acquisition_planner.py
+/home/distorion/kalama-labs-area/new-idea-kalama/research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/tests/test_modules.py
+/home/distorion/kalama-labs-area/new-idea-kalama/research/viper-alignment-backup-20261217T200011Z/source-before/standalone_patch_assist/modules.py
+/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-01/self_patch/evidence_coverage.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-01/self_patch/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/ROUND-01/pilot-10/ENV-01/self_patch/readiness.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P00/generation/evidence_coverage.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P00/generation/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P00/generation/readiness.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P03/generation/evidence_coverage.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P03/generation/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P03/generation/readiness.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P02/generation/evidence_coverage.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P02/generation/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P02/generation/readiness.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P01/generation/evidence_coverage.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P01/generation/evidence_bundle.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/profiles/P01/generation/readiness.json
+/home/distorion/kalama-labs-area/new-idea-kalama/research/experiments/EXP-01-20261218/continuation-20261219/profiles/P03/generation/evidence_coverage.json
+[0m
+[0m$ [0mgrep -rln "enabled_providers" /home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist --include="*.py"
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/tests/service/test_acquisition_planner.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/service/acquisition_planner.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_modules.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/modules.py
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli collect --image /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/image_identity.json --trivy-report /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/trivy_report.json --finding CVE-2021-2163 --policy /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/collection_policy.json --limits /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/resource_limits.json --output-dir /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection
+{
+  "bundle_id": "f950052a-c6ce-444f-9f26-d876d8c0b92b",
+  "command": "collect",
+  "files": {
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json"
+  }
+}
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection
+total 148
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:24 .
+drwxrwxr-x 3 distorion distorion   4096 Dec 22 14:24 ..
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:24 evidence_bundle.json
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=200][0m
+[0m→ [0mRead standalone_patch_assist/profile_pipeline.py
+[0m
+[0m$ [0mgrep -c "relation" /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+1
+[0m
+[0m$ [0mgrep -n "relation" /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+691:    "relations": []
+[0m
+[0m$ [0mgrep -rn "assembler" /home/distorion/kalama-labs-area/new-idea-kalama/research_profiles --include="*.py" | head -40
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/self_patch/decision.py:10:from standalone_patch_assist.assembler.core import _resolve_proposal_subject
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/self_patch/decision.py:11:from standalone_patch_assist.assembler.resolution import collapse_component_evidence, component_identity_groups, resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/death_is_not_the_end/decision.py:11:from standalone_patch_assist.assembler.resolution import resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/death_is_not_the_end/decision.py:12:from standalone_patch_assist.assembler.core import _resolve_proposal_subject
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/ponta/decision.py:10:from standalone_patch_assist.assembler.core import _resolve_proposal_subject
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/ponta/decision.py:11:from standalone_patch_assist.assembler.resolution import component_identity_groups, resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper/decision.py:1:"""Deterministic VIPER mechanism applicability; prompt readiness belongs to the assembler."""
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper/decision.py:10:from standalone_patch_assist.assembler.core import _resolve_proposal_subject
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper/decision.py:11:from standalone_patch_assist.assembler.resolution import collapse_component_evidence, component_identity_groups, resolve_evidence
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper/decision.py:133:    The system must run the existing assembler readiness assessment after this decision.
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/fixing_outside_the_box/decision.py:10:from standalone_patch_assist.assembler.core import _resolve_proposal_subject
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/fixing_outside_the_box/decision.py:11:from standalone_patch_assist.assembler.resolution import collapse_component_evidence, component_identity_groups, resolve_evidence
+[0m
+[0m✗ [0mgrep -rln "relation_producer" /home/distorion/kalama-labs-area/new-idea-kalama --include="*.py" | grep -v "research/" | grep -v "standalone_patch_assist/artifacts" | grep -v tests | sort failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mgrep -rln "relation_producer" /home/distorion/kalama-labs-area/new-idea-kalama --include="*.py"
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_debian_authority.py
+[0m
+[0m$ [0mgrep -rln "assembler.authority" /home/distorion/kalama-labs-area/new-idea-kalama --include="*.py"
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/debug_noncve_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_checks.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_trivy_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_authority_integration.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_debian_authority.py
+/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tools/build_real_trivy_pilot.py
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=260, offset=200][0m
+[0m
+[0m$ [0mgrep -n '^  "' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | head -60
+2:  "acquisitions": [
+36:  "attempts": [
+85:  "bundle_digest": {
+90:  "bundle_id": "f950052a-c6ce-444f-9f26-d876d8c0b92b",
+91:  "canonical_digest_spec": {
+122:  "collection_status": "PARTIAL",
+123:  "contents": [
+165:  "contract_version": "1.0.0",
+166:  "created_at": "2026-12-22T07:24:01Z",
+167:  "errors": [],
+168:  "evidence_references": [
+192:  "fact_registry": {
+693:  "identities": {
+803:  "observations": [
+1717:  "provider_results": [
+3015:  "request": {
+3188:  "snapshots": [
+3222:  "sources": [
+3266:  "tasks": [
+3375:  "warnings": [
+[0m
+[0m$ [0mgrep -n '^    "' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json | sed -n '1,120p'
+86:    "algorithm": "sha256",
+87:    "encoding": "hex",
+88:    "value": "9917e8a557d479bbe151ef1a1aef9b29597c552398ab8b11fe0e9b6d20252743"
+92:    "algorithm": "sha256",
+93:    "array_order": "SCHEMA_DECLARED_ORDER;_SET_FIELDS_SORTED_BY_TYPED_KEY",
+94:    "bundle_digest_excluded": true,
+95:    "canonicalization": "KALAMA-CANONICAL-JSON-V1",
+96:    "encoding": "hex",
+97:    "excluded_paths": [
+100:    "included_paths": [
+120:    "object_key_order": "LEXICOGRAPHIC_UNICODE_CODEPOINT"
+193:    "facts": [],
+194:    "predicate_registry": {
+690:    "registry_instance_id": "f180cda1-2a83-4e82-bb7e-b1b365e0bda3",
+691:    "relations": []
+694:    "candidates": [
+734:    "resources": [
+772:    "subjects": [
+3016:    "constraints": [],
+3017:    "contract_version": "1.0.0",
+3018:    "limits": {
+3036:    "policy_version": "1.0.0",
+3037:    "predicate_registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+3038:    "read_only": true,
+3039:    "request_id": "02418d8c-f27a-4464-99f4-404f04a8e2ab",
+3040:    "requested_at": "2026-12-22T07:24:01Z",
+3041:    "requested_predicates": [
+3061:    "scanner": {
+3067:    "scope": {
+3075:    "target": {
+3079:    "target_reference": {
+3083:    "task_definitions": [
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=115, offset=693][0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=190, offset=808][0m
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli validate --bundle /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json --output /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/validation.json
+(no output)
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/validation.json
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/research_profiles
+total 44
+drwxrwxr-x  8 distorion distorion 4096 Dec 21 10:32 .
+drwxrwxr-x 34 distorion distorion 4096 Dec 22 14:25 ..
+-rw-rw-r--  1 distorion distorion 1437 Dec 21 10:32 VIPER_SUBJECT_BINDING_FOLLOWUP.md
+-rw-rw-r--  1 distorion distorion  189 Dec 20 14:58 __init__.py
+drwxrwxr-x  2 distorion distorion 4096 Dec 20 18:27 __pycache__
+drwxrwxr-x  3 distorion distorion 4096 Dec 20 16:38 death_is_not_the_end
+-rw-rw-r--  1 distorion distorion 1302 Dec 20 18:17 decision.py
+drwxrwxr-x  3 distorion distorion 4096 Dec 20 16:37 fixing_outside_the_box
+drwxrwxr-x  3 distorion distorion 4096 Dec 20 16:37 ponta
+drwxrwxr-x  3 distorion distorion 4096 Dec 20 16:37 self_patch
+drwxrwxr-x  3 distorion distorion 4096 Dec 20 15:00 viper
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper /home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/self_patch
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/self_patch:
+total 40
+drwxrwxr-x 3 distorion distorion  4096 Dec 20 16:37 .
+drwxrwxr-x 8 distorion distorion  4096 Dec 21 10:32 ..
+drwxrwxr-x 2 distorion distorion  4096 Dec 22 02:12 __pycache__
+-rw-rw-r-- 1 distorion distorion 16030 Dec 22 02:04 decision.py
+-rw-rw-r-- 1 distorion distorion  3413 Dec 20 17:57 definitions.json
+-rw-rw-r-- 1 distorion distorion  1505 Dec 20 17:56 mapping.json
+-rw-rw-r-- 1 distorion distorion  2037 Dec 20 18:06 references.md
+
+/home/distorion/kalama-labs-area/new-idea-kalama/research_profiles/viper:
+total 48
+drwxrwxr-x 3 distorion distorion  4096 Dec 20 15:00 .
+drwxrwxr-x 8 distorion distorion  4096 Dec 21 10:32 ..
+-rw-rw-r-- 1 distorion distorion    91 Dec 20 14:58 __init__.py
+drwxrwxr-x 2 distorion distorion  4096 Dec 22 12:36 __pycache__
+-rw-rw-r-- 1 distorion distorion 17203 Dec 22 12:36 decision.py
+-rw-rw-r-- 1 distorion distorion   674 Dec 20 15:28 definitions.json
+-rw-rw-r-- 1 distorion distorion   380 Dec 20 15:00 mapping.json
+-rw-rw-r-- 1 distorion distorion   663 Dec 20 15:00 references.md
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli profile-generate --bundle /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json --profile viper --controls /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/controls.json --output-dir /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper
+{
+  "command": "profile-generate",
+  "decision_status": "CONTROL_CONFLICT",
+  "files": {
+    "controls.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/controls.json",
+    "decision_manifest.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_manifest.json",
+    "decision_result.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_result.json",
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/evidence_bundle.json"
+  },
+  "readiness": null,
+  "strategy": null
+}
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper
+total 160
+drwxrwxr-x 2 distorion distorion   4096 Dec 22 14:25 .
+drwxrwxr-x 3 distorion distorion   4096 Dec 22 14:25 ..
+-rw-rw-r-- 1 distorion distorion    156 Dec 22 14:25 controls.json
+-rw-rw-r-- 1 distorion distorion    931 Dec 22 14:25 decision_manifest.json
+-rw-rw-r-- 1 distorion distorion    370 Dec 22 14:25 decision_result.json
+-rw-rw-r-- 1 distorion distorion 141826 Dec 22 14:25 evidence_bundle.json
+[0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/viper/decision_result.json
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli profile-generate --bundle /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json --profile self_patch --controls /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/controls.json --output-dir /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch
+{
+  "command": "profile-generate",
+  "decision_status": "CONTROL_CONFLICT",
+  "files": {
+    "controls.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/controls.json",
+    "decision_manifest.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_manifest.json",
+    "decision_result.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/decision_result.json",
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/self_patch/evidence_bundle.json"
+  },
+  "readiness": null,
+  "strategy": null
+}
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli profile-generate --bundle /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json --profile fixing_outside_the_box --controls /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/controls.json --output-dir /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box
+{
+  "command": "profile-generate",
+  "decision_status": "INSUFFICIENT_EVIDENCE",
+  "files": {
+    "controls.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/controls.json",
+    "decision_manifest.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_manifest.json",
+    "decision_result.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/decision_result.json",
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/fixing_outside_the_box/evidence_bundle.json"
+  },
+  "readiness": null,
+  "strategy": null
+}
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli profile-generate --bundle /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json --profile ponta --controls /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/controls.json --output-dir /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta
+{
+  "command": "profile-generate",
+  "decision_status": "INSUFFICIENT_EVIDENCE",
+  "files": {
+    "controls.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/controls.json",
+    "decision_manifest.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_manifest.json",
+    "decision_result.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/decision_result.json",
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/ponta/evidence_bundle.json"
+  },
+  "readiness": null,
+  "strategy": null
+}
+[0m
+[0m$ [0m./.venv/bin/python -m standalone_patch_assist.cli profile-generate --bundle /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json --profile death_is_not_the_end --controls /home/distorion/kalama-labs-area/new-idea-kalama/research/viper_ra_runs/default-20261217T190554Z/inputs/controls.json --output-dir /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end
+{
+  "command": "profile-generate",
+  "decision_status": "CONTROL_CONFLICT",
+  "files": {
+    "controls.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/controls.json",
+    "decision_manifest.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_manifest.json",
+    "decision_result.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/decision_result.json",
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles/death_is_not_the_end/evidence_bundle.json"
+  },
+  "readiness": null,
+  "strategy": null
+}
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/tools
+total 40
+drwxrwxr-x  4 distorion distorion  4096 Nov 24 14:12 .
+drwxrwxr-x 34 distorion distorion  4096 Dec 22 14:26 ..
+drwxrwxr-x  2 distorion distorion  4096 Oct 24 09:25 __pycache__
+drwxrwxr-x  2 distorion distorion  4096 Nov 24 14:12 registry_resolver
+-rw-rw-r--  1 distorion distorion 20680 Oct 24 09:25 viper_evidence_viewer.py
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tools
+total 28
+drwxrwxr-x  3 distorion distorion  4096 Dec 22 01:51 .
+drwxrwxr-x 12 distorion distorion  4096 Dec 22 01:51 ..
+drwxrwxr-x  2 distorion distorion  4096 Dec 22 02:12 __pycache__
+-rw-rw-r--  1 distorion distorion 13685 Dec 22 02:09 build_real_trivy_pilot.py
+[0m
+[0m$ [0m./.venv/bin/python -m unittest
+.........F.F.....FF.F..F.FF..EEEEEEEEEEEEEE...............FFFFFF.FFsssssssssssssss...............................................................ss.....................................................................................................................................s............................................................................................................usage: viper [-h] [--output-root OUTPUT_ROOT]
+             {run,continue,status,submit-attack-form,submit-patch-form,retry,doctor} ...
+viper: error: unrecognized arguments: --nuclei-flags -duc
+.usage: viper [-h] [--output-root OUTPUT_ROOT]
+             {run,continue,status,submit-attack-form,submit-patch-form,retry,doctor} ...
+viper: error: unrecognized arguments: --template-dir /tmp/evil
+.usage: viper [-h] [--output-root OUTPUT_ROOT]
+             {run,continue,status,submit-attack-form,submit-patch-form,retry,doctor} ...
+viper: error: unrecognized arguments: --target-url http://evil.example/
+.........................................................................................................................................................................../usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 503: 'unavailable'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+...........................................EPSS request attempt 1/4 failed after 0.000s: EPSSHTTPError: FIRST EPSS returned HTTP 422
+EPSS request will not retry deterministic HTTP 422
+...EPSS request attempt 1/2 failed after 0.000s: OSError: down
+EPSS request attempt 2/2 failed after 0.000s: OSError: down
+EPSS request attempt 1/2 failed after 0.000s: OSError: down
+EPSS request attempt 2/2 failed after 0.000s: OSError: down
+..EPSS request attempt 1/2 failed after 4.000s: TimeoutError: simulated
+EPSS request attempt 2/2 failed after 0.000s: TimeoutError: simulated
+EPSS request attempt 1/2 failed after 0.000s: TimeoutError: simulated
+EPSS request attempt 2/2 failed after 0.000s: TimeoutError: simulated
+.....................................................................................................................................................................................
+======================================================================
+ERROR: test_backend_unavailable_publishes_exclusions_then_fails (tests.integration.test_before_exploit.BeforeExploitTests.test_backend_unavailable_publishes_exclusions_then_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 405, in test_backend_unavailable_publishes_exclusions_then_fails
+    result = self.execute_pipeline(FakeMsf(available=False))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_binding_mismatch_never_calls_msf (tests.integration.test_before_exploit.BeforeExploitTests.test_binding_mismatch_never_calls_msf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 346, in test_binding_mismatch_never_calls_msf
+    result = self.execute_pipeline(msf)
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_check_positive_without_attributable_session_is_inconclusive (tests.integration.test_before_exploit.BeforeExploitTests.test_check_positive_without_attributable_session_is_inconclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 268, in test_check_positive_without_attributable_session_is_inconclusive
+    state = self.execute_pipeline(FakeMsf(sessions=(("7",), ("7",)),
+                                          check=CheckVerdict.VULNERABLE))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_clean_no_new_session_is_valid_negative (tests.integration.test_before_exploit.BeforeExploitTests.test_clean_no_new_session_is_valid_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 259, in test_clean_no_new_session_is_valid_negative
+    state = self.execute_pipeline(FakeMsf(sessions=(("7",), ("7",))))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_exact_state_config_and_atomic_failure (tests.integration.test_before_exploit.BeforeExploitTests.test_exact_state_config_and_atomic_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 398, in test_exact_state_config_and_atomic_failure
+    result = self.execute_pipeline(FakeMsf(sessions=(("1",), ("1",))))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_failed_required_precondition_is_inconclusive_not_exploit_negative (tests.integration.test_before_exploit.BeforeExploitTests.test_failed_required_precondition_is_inconclusive_not_exploit_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 380, in test_failed_required_precondition_is_inconclusive_not_exploit_negative
+    result = self.execute_pipeline(msf, commands=commands)
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_historical_session_reuse_is_valid_negative_when_check_not_positive (tests.integration.test_before_exploit.BeforeExploitTests.test_historical_session_reuse_is_valid_negative_when_check_not_positive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 316, in test_historical_session_reuse_is_valid_negative_when_check_not_positive
+    state = self.execute_pipeline(FakeMsf(sessions=(("3",), ("3",)),
+                                          session_details=details))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_inconclusive_before_exploit_blocks_next_stage (tests.integration.test_before_exploit.BeforeExploitTests.test_inconclusive_before_exploit_blocks_next_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 281, in test_inconclusive_before_exploit_blocks_next_stage
+    state = self.execute_pipeline(FakeMsf(sessions=(("7",), ("7",)),
+                                          check=CheckVerdict.VULNERABLE))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_new_attributable_session_delta_is_success_and_existing_session_is_not (tests.integration.test_before_exploit.BeforeExploitTests.test_new_attributable_session_delta_is_success_and_existing_session_is_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 244, in test_new_attributable_session_delta_is_success_and_existing_session_is_not
+    state = self.execute_pipeline(FakeMsf(sessions=(("1", "2"), ("1", "2", "3")),
+                                          session_details=details))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_new_session_peer_mismatch_is_inconclusive (tests.integration.test_before_exploit.BeforeExploitTests.test_new_session_peer_mismatch_is_inconclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 302, in test_new_session_peer_mismatch_is_inconclusive
+    state = self.execute_pipeline(FakeMsf(sessions=((), ("9",)),
+                                          session_details=details))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_short_lived_session_with_incomplete_collection_is_inconclusive (tests.integration.test_before_exploit.BeforeExploitTests.test_short_lived_session_with_incomplete_collection_is_inconclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 325, in test_short_lived_session_with_incomplete_collection_is_inconclusive
+    state = self.execute_pipeline(FakeMsf(sessions=((), None),
+                                          check=CheckVerdict.VULNERABLE))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_stdout_only_session_opened_is_not_success (tests.integration.test_before_exploit.BeforeExploitTests.test_stdout_only_session_opened_is_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 290, in test_stdout_only_session_opened_is_not_success
+    state = self.execute_pipeline(FakeMsf(sessions=((), ()),
+                                          check=CheckVerdict.VULNERABLE,
+                                          exploit_stdout=stdout))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_unknown_session_is_inconclusive_not_negative (tests.integration.test_before_exploit.BeforeExploitTests.test_unknown_session_is_inconclusive_not_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 333, in test_unknown_session_is_inconclusive_not_negative
+    state = self.execute_pipeline(FakeMsf(sessions=(("1",), None)))
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 234, in execute_pipeline
+    self.store, env, msf, commands or FakeCommands(), clock=lambda: NOW).run("aB3x9")
+                                                                         ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+ERROR: test_user_skipped_cve_is_recorded_without_msf_execution (tests.integration.test_before_exploit.BeforeExploitTests.test_user_skipped_cve_is_recorded_without_msf_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_before_exploit.py", line 435, in test_user_skipped_cve_is_recorded_without_msf_execution
+    clock=lambda: NOW).run("aB3x9")
+                       ~~~^^^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 133, in run
+    self._eligible(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/src/kalama/execution/orchestrator.py", line 89, in _eligible
+    raise BeforeExploitError("INVALID_RUN_STATE", "run is not at the before-exploit boundary")
+kalama.execution.orchestrator.BeforeExploitError: run is not at the before-exploit boundary
+
+======================================================================
+FAIL: test_all_resolved_config_is_only_future_executor_input (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_all_resolved_config_is_only_future_executor_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 381, in test_all_resolved_config_is_only_future_executor_input
+    self.assertEqual(final.status, RunStatus.PAUSED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <RunStatus.WAITING_FOR_USER_INPUT: 'WAITING_FOR_USER_INPUT'> != <RunStatus.PAUSED: 'PAUSED'>
+
+======================================================================
+FAIL: test_first_revision_skip_is_preserved_after_later_partial_submission (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_first_revision_skip_is_preserved_after_later_partial_submission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 207, in test_first_revision_skip_is_preserved_after_later_partial_submission
+    self.assertEqual([x.resolver_status for x in state.cves],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["READY_TO_EXECUTE", "USER_SKIPPED", "WAITING_FOR_USER_INPUT"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['WAITING_FOR_USER_INPUT', 'USER_SKIPPED', 'WAITING_FOR_USER_INPUT'] != ['READY_TO_EXECUTE', 'USER_SKIPPED', 'WAITING_FOR_USER_INPUT']
+
+First differing element 0:
+'WAITING_FOR_USER_INPUT'
+'READY_TO_EXECUTE'
+
+- ['WAITING_FOR_USER_INPUT', 'USER_SKIPPED', 'WAITING_FOR_USER_INPUT']
+?   ^ ^ ^^^ ------ ^^^^^
+
++ ['READY_TO_EXECUTE', 'USER_SKIPPED', 'WAITING_FOR_USER_INPUT']
+?   ^^ ^^^ ^  ^^^  +
+
+
+======================================================================
+FAIL: test_mixed_ready_and_user_skipped_finishes_resolver (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_mixed_ready_and_user_skipped_finishes_resolver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 182, in test_mixed_ready_and_user_skipped_finishes_resolver
+    self.assertEqual(final.status, RunStatus.PAUSED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <RunStatus.WAITING_FOR_USER_INPUT: 'WAITING_FOR_USER_INPUT'> != <RunStatus.PAUSED: 'PAUSED'>
+
+======================================================================
+FAIL: test_partial_cve_then_second_revision_preserves_lineage_and_is_idempotent (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_partial_cve_then_second_revision_preserves_lineage_and_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 117, in test_partial_cve_then_second_revision_preserves_lineage_and_is_idempotent
+    self.assertEqual([x.resolver_status for x in state.cves],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["READY_TO_EXECUTE", "WAITING_FOR_USER_INPUT"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['WAITING_FOR_USER_INPUT', 'WAITING_FOR_USER_INPUT'] != ['READY_TO_EXECUTE', 'WAITING_FOR_USER_INPUT']
+
+First differing element 0:
+'WAITING_FOR_USER_INPUT'
+'READY_TO_EXECUTE'
+
+- ['WAITING_FOR_USER_INPUT', 'WAITING_FOR_USER_INPUT']
++ ['READY_TO_EXECUTE', 'WAITING_FOR_USER_INPUT']
+
+======================================================================
+FAIL: test_payload_introspection_failure_restores_waiting_state (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_payload_introspection_failure_restores_waiting_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 359, in test_payload_introspection_failure_restores_waiting_state
+    self.assertEqual(failed.status, RunStatus.WAITING_FOR_USER_INPUT)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <RunStatus.PAUSED: 'PAUSED'> != <RunStatus.WAITING_FOR_USER_INPUT: 'WAITING_FOR_USER_INPUT'>
+
+======================================================================
+FAIL: test_precondition_required_flag_commands_and_check_only_protocol_are_preserved (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_precondition_required_flag_commands_and_check_only_protocol_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 475, in test_precondition_required_flag_commands_and_check_only_protocol_are_preserved
+    self.assertFalse(plan.run_exploit)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_second_revision_skip_finishes_without_third_form (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_second_revision_skip_finishes_without_third_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 162, in test_second_revision_skip_finishes_without_third_form
+    self.assertEqual(final.status, RunStatus.PAUSED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <RunStatus.WAITING_FOR_USER_INPUT: 'WAITING_FOR_USER_INPUT'> != <RunStatus.PAUSED: 'PAUSED'>
+
+======================================================================
+FAIL: test_selected_payload_materializes_required_option_schema (tests.integration.test_attack_form_submission.AttackFormSubmissionTests.test_selected_payload_materializes_required_option_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_attack_form_submission.py", line 329, in test_selected_payload_materializes_required_option_schema
+    self.assertEqual(self.payload_calls,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+                     [("exploit/a", "cmd/unix/reverse_bash")])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [('exploit/a', 'cmd/unix/reverse_bash')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('exploit/a', 'cmd/unix/reverse_bash')
+
+- []
++ [('exploit/a', 'cmd/unix/reverse_bash')]
+
+======================================================================
+FAIL: test_full_pipeline_reaches_completed_evaluation (tests.integration.test_core_e2e_pipeline.CoreEndToEndTests.test_full_pipeline_reaches_completed_evaluation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 428, in test_full_pipeline_reaches_completed_evaluation
+    state = self.pipeline.drive_full()
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 401, in drive_full
+    self.submit_attack_confirmation()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_stages_progress_only_through_canonical_dispatch (tests.integration.test_core_e2e_pipeline.CoreEndToEndTests.test_stages_progress_only_through_canonical_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 538, in test_stages_progress_only_through_canonical_dispatch
+    self.pipeline.submit_attack_confirmation()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_inconclusive_before_exploit_never_counts_as_confirmed (tests.integration.test_core_pipeline_failure_paths.CoreFailurePathTests.test_inconclusive_before_exploit_never_counts_as_confirmed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 103, in test_inconclusive_before_exploit_never_counts_as_confirmed
+    self._drive_to_before_exploit_boundary()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 75, in _drive_to_before_exploit_boundary
+    return self.pipeline.submit_attack_confirmation()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_interrupted_run_resumes_from_persisted_state (tests.integration.test_core_pipeline_failure_paths.CoreFailurePathTests.test_interrupted_run_resumes_from_persisted_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 260, in test_interrupted_run_resumes_from_persisted_state
+    self.pipeline.submit_attack_confirmation()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_patch_failure_never_proceeds_to_after_validation (tests.integration.test_core_pipeline_failure_paths.CoreFailurePathTests.test_patch_failure_never_proceeds_to_after_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 149, in test_patch_failure_never_proceeds_to_after_validation
+    self._drive_to_before_exploit_boundary()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 75, in _drive_to_before_exploit_boundary
+    return self.pipeline.submit_attack_confirmation()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_reexploit_rejects_wrong_run_lineage (tests.integration.test_core_pipeline_failure_paths.CoreFailurePathTests.test_reexploit_rejects_wrong_run_lineage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 243, in test_reexploit_rejects_wrong_run_lineage
+    self.pipeline.drive_full()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 401, in drive_full
+    self.submit_attack_confirmation()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_stale_after_target_is_rejected (tests.integration.test_core_pipeline_failure_paths.CoreFailurePathTests.test_stale_after_target_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 205, in test_stale_after_target_is_rejected
+    self._drive_to_before_exploit_boundary()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 75, in _drive_to_before_exploit_boundary
+    return self.pipeline.submit_attack_confirmation()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_unavailable_patched_service_is_environment_error_not_mitigation (tests.integration.test_core_pipeline_failure_paths.CoreFailurePathTests.test_unavailable_patched_service_is_environment_error_not_mitigation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 175, in test_unavailable_patched_service_is_environment_error_not_mitigation
+    self._drive_to_before_exploit_boundary()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_pipeline_failure_paths.py", line 75, in _drive_to_before_exploit_boundary
+    return self.pipeline.submit_attack_confirmation()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/distorion/kalama-labs-area/new-idea-kalama/tests/integration/test_core_e2e_pipeline.py", line 315, in submit_attack_confirmation
+    assert confirmed.status == RunStatus.PAUSED
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 791 tests in 9.199s
+
+FAILED (failures=16, errors=14, skipped=18)
+[0m
+[0m$ [0mgrep -c '"observation_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+46
+[0m
+[0m$ [0mgrep -c '"provider_result_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"attempt_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"task_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+18
+[0m
+[0m$ [0mgrep -c '"warning_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+9
+[0m
+[0m$ [0mgrep -c '"error_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m→ [0mRead tools/viper_evidence_viewer.py[90m [limit=120][0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=175, offset=3252][0m
+[0m
+[0m$ [0mgrep -c '^    "attempt_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c '^    "observation_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c '^    "provider_result_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c '^    "task_id"' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+0
+[0m
+[0m$ [0mgrep -c '"attempt_id":' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"observation_id":' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+46
+[0m
+[0m$ [0mgrep -c '"provider_result_id":' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+12
+[0m
+[0m$ [0mgrep -c '"task_id":' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+18
+[0m
+[0m✗ [0m./.venv/bin/python -c "print(1)" failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=130, offset=1717][0m
+[0m→ [0mRead standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json[90m [limit=20, offset=680][0m
+[0m
+[0m$ [0m./.venv/bin/python -m unittest standalone_patch_assist.tests.test_cli
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.127s
+
+OK
+[0m
+[0m$ [0mgrep -c '^    {$' /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/collection/evidence_bundle.json
+53
+[0m
+[0m$ [0m./.venv/bin/python -m unittest /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/tests/test_cli.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.127s
+
+OK
+[0m
+[0m$ [0mmkdir -p /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay
+(no output)
+[0m
+[0m✗ [0mtrue failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]
+[0m
+[0m$ [0mls /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/
+collection
+profiles
+validation.json
+[0m
+[0m$ [0mls -la /home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/agent_runs/integration_tester/final_replay/profiles
+total 28
+drwxrwxr-x 7 distorion distorion 4096 Dec 22 14:26 .
+drwxrwxr-x 4 distorion distorion 4096 Dec 22 14:25 ..
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 death_is_not_the_end
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 fixing_outside_the_box
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 ponta
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:26 self_patch
+drwxrwxr-x 2 distorion distorion 4096 Dec 22 14:25 viper
+[0m
+[0m✗ [0mtrue failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat *","action":"allow"},{"permission":"bash","pattern":"cat","action":"allow"},{"permission":"bash","pattern":"grep *","action":"allow"},{"permission":"bash","pattern":"grep","action":"allow"},{"permission":"bash","pattern":"sed -n *","action":"allow"},{"permission":"bash","pattern":"git diff*","action":"allow"},{"permission":"bash","pattern":"git log*","action":"allow"},{"permission":"bash","pattern":"git status*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m unittest*","action":"allow"},{"permission":"bash","pattern":"ls*","action":"allow"},{"permission":"bash","pattern":"find*","action":"allow"},{"permission":"bash","pattern":"rg*","action":"allow"},{"permission":"bash","pattern":"grep*","action":"allow"},{"permission":"bash","pattern":"sed*","action":"allow"},{"permission":"bash","pattern":"cat*","action":"allow"},{"permission":"bash","pattern":"head*","action":"allow"},{"permission":"bash","pattern":"tail*","action":"allow"},{"permission":"bash","pattern":"wc*","action":"allow"},{"permission":"bash","pattern":"stat*","action":"allow"},{"permission":"bash","pattern":"mkdir*","action":"allow"},{"permission":"bash","pattern":"./.venv/bin/python -m standalone_patch_assist.cli*","action":"allow"}]

@@ -1,0 +1,37 @@
+{
+  "acceptance": {
+    "checks": {
+      "application_manifest_reaches_source_path": true,
+      "build_context_provider_scheduled": true,
+      "cache_pom_kept_distinct": true,
+      "effective_controls_authoritative": true,
+      "effective_controls_match_supplied": true
+    },
+    "details": {
+      "mode": "PATCH_GENERATION",
+      "provider_names": [
+        "artifact-inspection",
+        "build-context",
+        "component-identity",
+        "dependency-graph",
+        "maven-registry-metadata",
+        "trivy-image-binding",
+        "trivy-import"
+      ],
+      "ready": true,
+      "source_path_values": [
+        "pom.xml",
+        "pom.xml"
+      ]
+    },
+    "passed": true
+  },
+  "case": "B03_DEPENDENCY_CHANGE",
+  "execution_mode": "REAL_ARTIFACT_REPLAY",
+  "historical_artifacts_untouched": true,
+  "remaining_limitations": [
+    "live Docker inspection unavailable; no socket permissions changed",
+    "network acquisition disabled by preserved request policy where applicable"
+  ],
+  "schema": "kalama.ec-fix-01/acceptance-report/v1"
+}

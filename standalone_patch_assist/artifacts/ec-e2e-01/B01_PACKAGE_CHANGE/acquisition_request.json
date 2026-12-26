@@ -1,0 +1,48 @@
+{
+  "case": "B01_PACKAGE_CHANGE",
+  "collection_policy": {
+    "acquisition": {
+      "docker": {
+        "enabled": true
+      },
+      "enabled": true
+    },
+    "automatic_acquisition": true,
+    "read_only": true
+  },
+  "finding_selection": [
+    "CVE-2018-17199"
+  ],
+  "patch_or_exploit_execution": false,
+  "read_only": true,
+  "resource_limits": {
+    "max_candidate_expansions": 256,
+    "max_candidates": 256,
+    "max_collection_duration_seconds": 30,
+    "max_download_bytes": 0,
+    "max_network_requests": 2,
+    "max_parallelism": 2,
+    "max_provider_timeout_seconds": 5,
+    "max_retries_per_task": 0,
+    "max_snapshot_bytes": 20000000
+  },
+  "schema": "kalama.ec-e2e-01/acquisition-request/v1",
+  "supporting_evidence": {},
+  "target_image": {
+    "architecture": "amd64",
+    "identity_kind": "image",
+    "image_id": "sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+    "os": {
+      "EOSL": true,
+      "Family": "debian",
+      "Name": "8.5"
+    },
+    "reference": "cve-2017-15715-apache@sha256:8c5d67f2f7a002840492212dae707789dcd390423339fff709bfc7d7205e1632",
+    "trivy_artifact_id": "sha256:339d09df2efd0850abd21de052623a2ce1a927c5c67587216bc98ff10912fd26"
+  },
+  "trivy_report": {
+    "mode": "PRESERVED_ARTIFACT_REPLAY",
+    "path": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/before/scan_2026-10-24_Tz4d6.json",
+    "sha256": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "bundle": "standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json",
+  "verified_relations": {
+    "finding.affects": [
+      {
+        "relation_id": "4c7dd301-d048-49f4-a6a4-e30685c3b733",
+        "subject": {
+          "identity_kind": "finding",
+          "identity_id": "14975907-f1fc-4c49-9ce5-fb6374829f32"
+        },
+        "object": {
+          "identity_kind": "component",
+          "identity_id": "c696fee0-0a7e-4c81-b700-79ebfd918b3e"
+        },
+        "evidence_reference_ids": [
+          "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+        ],
+        "verification": {
+          "status": "VERIFIED",
+          "method": "trivy-json-pointer-v1"
+        }
+      }
+    ],
+    "candidate.corrects": [
+      {
+        "relation_id": "27210cad-d1a7-48ef-aa48-77b96f8c337c",
+        "subject": {
+          "identity_kind": "candidate",
+          "identity_id": "605be4b9-1ccf-4999-850f-5ab7f764bce2"
+        },
+        "object": {
+          "identity_kind": "finding",
+          "identity_id": "14975907-f1fc-4c49-9ce5-fb6374829f32"
+        },
+        "evidence_reference_ids": [
+          "54554e8e-6220-4d9b-b873-ddb2fc1591e2"
+        ],
+        "verification": {
+          "status": "VERIFIED",
+          "method": "debian-security-tracker-v1"
+        }
+      }
+    ],
+    "candidate.compatible": [
+      {
+        "relation_id": "ca81eba2-839f-48a5-b866-8d66fbb1a103",
+        "subject": {
+          "identity_kind": "candidate",
+          "identity_id": "605be4b9-1ccf-4999-850f-5ab7f764bce2"
+        },
+        "object": {
+          "identity_kind": "component",
+          "identity_id": "c696fee0-0a7e-4c81-b700-79ebfd918b3e"
+        },
+        "evidence_reference_ids": [
+          "afc2c044-3341-4283-aad6-3f63743e551d"
+        ],
+        "verification": {
+          "status": "VERIFIED",
+          "method": "debian-package-metadata-v1"
+        }
+      }
+    ]
+  },
+  "availability": {
+    "469670cd-637d-4b7b-9c6a-5c64663aa49c": [],
+    "605be4b9-1ccf-4999-850f-5ab7f764bce2": [
+      "afc2c044-3341-4283-aad6-3f63743e551d"
+    ]
+  },
+  "profiles": {
+    "viper": {
+      "status": "UNSUPPORTED_MECHANISM",
+      "reason": "Applicable research strategy lacks a validated VIPER execution mechanism.",
+      "execution_mechanism_id": null,
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+        "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+        "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+      ],
+      "missing_requirements": [],
+      "applied_rule_ids": [
+        "VIPER-PACKAGE-01"
+      ],
+      "prompt_generated": false,
+      "prompt_readiness": null
+    },
+    "self_patch": {
+      "status": "SELECTED",
+      "reason": "Affected component is OS-package-owned with a verified fixed candidate; targeted package remediation is applicable.",
+      "execution_mechanism_id": "PACKAGE_CHANGE",
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+        "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+        "afc2c044-3341-4283-aad6-3f63743e551d",
+        "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+      ],
+      "missing_requirements": [],
+      "applied_rule_ids": [
+        "SELF-OS-01"
+      ],
+      "prompt_generated": true,
+      "prompt_readiness": {
+        "strategy": "PACKAGE_CHANGE",
+        "ready": true,
+        "status": "READY",
+        "required_fields": [
+          "fixed vulnerability version",
+          "component identity",
+          "component ecosystem",
+          "installed component version",
+          "target operating system"
+        ],
+        "missing": [],
+        "conflicts": [],
+        "stale": [],
+        "inapplicable": [],
+        "unverified": [],
+        "optional_missing": [
+          "runtime.version"
+        ],
+        "optional_conflicts": [],
+        "optional_stale": [],
+        "optional_inapplicable": [],
+        "optional_unverified": [],
+        "generation_readiness": {
+          "ready": true,
+          "status": "READY",
+          "blocking": []
+        },
+        "execution_readiness": {
+          "ready": false,
+          "status": "HUMAN_APPROVAL_REQUIRED",
+          "reason": "Prompt generation never executes or approves remediation scripts."
+        },
+        "missing_evidence": [],
+        "objective": "PATCH_COMMAND_GENERATION",
+        "mode": "PATCH_GENERATION"
+      }
+    },
+    "fixing_outside_the_box": {
+      "status": "MULTIPLE_ALTERNATIVES",
+      "reason": "Multiple FOB tactics are conditionally applicable; no approved deterministic selector exists.",
+      "execution_mechanism_id": null,
+      "evidence_references": [
+        "01bd9760-0a7c-40d3-95a7-ae617424b3b5",
+        "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+        "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+      ],
+      "missing_requirements": [],
+      "applied_rule_ids": [
+        "FOB-01",
+        "FOB-03",
+        "FOB-31",
+        "FOB-21"
+      ],
+      "prompt_generated": false,
+      "prompt_readiness": null
+    },
+    "ponta": {
+      "status": "UNSUPPORTED_MECHANISM",
+      "reason": "Candidate 605be4b9-1ccf-4999-850f-5ab7f764bce2 is uniquely correction/compatibility-evidenced, but dependency-control evidence is insufficient for DEPENDENCY_CHANGE.",
+      "execution_mechanism_id": null,
+      "evidence_references": [
+        "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+        "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+        "afc2c044-3341-4283-aad6-3f63743e551d",
+        "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+      ],
+      "missing_requirements": [
+        "dependency manifest/source control evidence"
+      ],
+      "applied_rule_ids": [
+        "PONTA-CANDIDATE-01"
+      ],
+      "prompt_generated": false,
+      "prompt_readiness": null
+    },
+    "death_is_not_the_end": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Death mode applicability is not established by current evidence.",
+      "execution_mechanism_id": null,
+      "evidence_references": [
+        "1c2964e4-471d-4da0-97d0-bff3f8c64bbd",
+        "54554e8e-6220-4d9b-b873-ddb2fc1591e2",
+        "da1bfd7a-2226-4ee3-b7f1-a7f0b21dd9fe"
+      ],
+      "missing_requirements": [
+        "Dockerfile/build-context evidence for EXPLICIT_UPDATE",
+        "verified image lineage showing patched base image for same tag",
+        "verified patched and compatible base image lineage for EXPLICIT_UPDATE"
+      ],
+      "applied_rule_ids": [
+        "DINE-MODE-01"
+      ],
+      "prompt_generated": false,
+      "prompt_readiness": null
+    }
+  },
+  "prompt_count": 1,
+  "final_prompt": "standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/final_prompt_self_patch/final_prompt.txt"
+}

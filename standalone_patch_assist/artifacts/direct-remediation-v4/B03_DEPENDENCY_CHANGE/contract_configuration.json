@@ -1,0 +1,233 @@
+{
+  "ecosystem": "maven",
+  "ecosystem_profile": {
+    "allowed_contexts": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ]
+  },
+  "effective_controls": {
+    "executable_response_allowed": true,
+    "incompatible": [],
+    "missing": [],
+    "required": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "component_origin": {
+        "status": "SET",
+        "value": "SOURCE_MANIFEST"
+      },
+      "fix_selection_policy": {
+        "status": "SET",
+        "value": "MINIMUM_FIXED"
+      },
+      "fix_source": {
+        "status": "SET",
+        "value": "MAVEN_REGISTRY"
+      },
+      "fix_strategy": {
+        "status": "SET",
+        "value": "DEPENDENCY_CHANGE"
+      }
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "response_schema": {
+    "$id": "standalone.patch-response/v4",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "not": {
+            "required": [
+              "candidate"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "PATCH_GENERATION",
+                "CONDITIONAL_PATCH_GENERATION"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "candidate",
+            "language",
+            "context"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONDITIONAL_PATCH_GENERATION"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "requirements": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "identity": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "version",
+          "source"
+        ],
+        "type": "object"
+      },
+      "components": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "context": {
+        "enum": [
+          "MAVEN_PROJECT",
+          "TARGET_IMAGE_BUILD",
+          "BUILD_CONTEXT"
+        ]
+      },
+      "cve": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ]
+      },
+      "reason": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION",
+          "INFORMATION_REQUIRED",
+          "NO_APPLICABLE_FIX"
+        ]
+      },
+      "strategy": {
+        "const": "DEPENDENCY_CHANGE"
+      },
+      "target": {
+        "pattern": "\\S",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "target",
+      "cve",
+      "strategy",
+      "components",
+      "reason",
+      "evidence",
+      "requirements"
+    ],
+    "type": "object"
+  },
+  "strategy": "DEPENDENCY_CHANGE",
+  "strategy_profile": {
+    "allowed_component_origins": [
+      "SOURCE_MANIFEST",
+      "DEPENDENCY"
+    ],
+    "allowed_contexts": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH",
+      "PYTHON"
+    ],
+    "allowed_sources": [
+      "MAVEN_REGISTRY",
+      "PACKAGE_REPOSITORY",
+      "VENDOR_REPOSITORY"
+    ],
+    "mutation_requirements": [
+      "manifest or lockfile change",
+      "dependency resolution"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "component",
+      "manifest",
+      "dependency constraints"
+    ]
+  },
+  "trusted_context": {
+    "components": [
+      "org.apache.struts:struts2-core",
+      "struts2-core"
+    ],
+    "cve": "CVE-2017-5638",
+    "evidence_refs": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "target": "vulhub/struts2:2.3.30"
+  },
+  "version": "standalone.patch-response/v4"
+}

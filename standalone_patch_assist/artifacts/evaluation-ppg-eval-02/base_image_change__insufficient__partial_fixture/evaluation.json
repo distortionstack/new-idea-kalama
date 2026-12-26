@@ -1,0 +1,238 @@
+{
+  "case_kind": "INSUFFICIENT",
+  "checks": {
+    "candidate_recommendation_permitted": true,
+    "contradictory_generation_prohibition": true,
+    "critical_uncertainty_visible": true,
+    "essential_context_preserved": false,
+    "essential_target_context_preserved": false,
+    "essential_vulnerability_context_preserved": false,
+    "executable_script_required_when_sufficient": true,
+    "optional_missing_context_non_blocking_instruction": true
+  },
+  "effective_user_controls": {
+    "constraints": [],
+    "output_requirements": {
+      "include_commands": false,
+      "include_script": false,
+      "missing_information_behavior": "REPORT_GAPS",
+      "mode": "INFORMATION_REQUIRED"
+    },
+    "remediation_controls": {
+      "component_origin": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "BASE_IMAGE"
+      },
+      "fix_selection_policy": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "MINIMUM_CHANGE"
+      },
+      "fix_source": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "CONTAINER_REGISTRY"
+      },
+      "fix_strategy": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "BASE_IMAGE_CHANGE"
+      }
+    }
+  },
+  "embedded_patch_input_response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "evidence_class": "CONTROLLED_PARTIAL_FIXTURE",
+  "expected_target_reference": "alpine:3.19",
+  "expected_vulnerability_id": "UNKNOWN",
+  "exported_files": {
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__insufficient__partial_fixture/evidence_bundle.json",
+    "evidence_coverage.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__insufficient__partial_fixture/evidence_coverage.json",
+    "final_prompt.txt": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__insufficient__partial_fixture/final_prompt.txt",
+    "patch_prompt_input.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__insufficient__partial_fixture/patch_prompt_input.json",
+    "readiness.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__insufficient__partial_fixture/readiness.json"
+  },
+  "final_prompt_response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "metadata": {
+    "case": "complete_partial_bundle"
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "name": "base_image_change__insufficient__partial_fixture",
+  "omitted_evidence": [
+    {
+      "fact_ids": [
+        "00000000-0000-4000-8000-000000000015",
+        "00000000-0000-4000-8000-000000000017"
+      ],
+      "field": "component.version",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "00000000-0000-4000-8000-000000000016"
+      ],
+      "field": "component.name",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.name",
+      "kind": "observation",
+      "observation_id": "00000000-0000-4000-8000-000000000016",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.version",
+      "kind": "observation",
+      "observation_id": "00000000-0000-4000-8000-000000000015",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "kind": "evidence",
+      "reason": "not_strategy_or_objective_relevant",
+      "ref": "00000000-0000-4000-8000-000000000010"
+    }
+  ],
+  "prompt_character_counts": {
+    "context_projection_block": 2347,
+    "instruction_block": 3680,
+    "response_schema_block": 366,
+    "total_prompt": 6393
+  },
+  "readiness": {
+    "conflicts": [],
+    "inapplicable": [],
+    "missing": [
+      "fixed vulnerability version",
+      "current image reference"
+    ],
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "target platform",
+      "Dockerfile or build context",
+      "base image replacement candidate"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "fixed vulnerability version",
+      "current image reference"
+    ],
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "BASE_IMAGE_CHANGE",
+    "unverified": []
+  },
+  "response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "response_schema_consistent": true,
+  "selected_evidence": {
+    "evidence": [],
+    "evidence_map": {},
+    "facts": [
+      {
+        "essential": true,
+        "evidence_refs": [],
+        "fact_ref": "F01",
+        "field": "strategy",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "value": "BASE_IMAGE_CHANGE"
+      }
+    ],
+    "normalization": {}
+  },
+  "source": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_evidence_collector/fixtures/valid/complete_partial_bundle.json",
+  "strategy": "BASE_IMAGE_CHANGE"
+}

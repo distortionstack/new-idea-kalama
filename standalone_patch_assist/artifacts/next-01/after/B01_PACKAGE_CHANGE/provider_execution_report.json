@@ -1,0 +1,193 @@
+{
+  "attempt_history": [
+    {
+      "attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+      "completed_at": "2026-12-07T17:54:53.299463Z",
+      "fact_publication": "ACCEPTED",
+      "ordinal": 1,
+      "provider_result_id": "4aa9da58-1dc1-4e1a-976b-92eedc5b8a9f",
+      "published": true,
+      "started_at": "2026-12-07T17:54:53.135954Z",
+      "state": "COLLECTED",
+      "task_id": "189bb3eb-94e2-4032-aea3-538939f160ed"
+    },
+    {
+      "attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+      "completed_at": "2026-12-07T17:54:53.238804Z",
+      "fact_publication": "ACCEPTED",
+      "ordinal": 1,
+      "provider_result_id": "d87d33a5-4cc1-4d24-824c-5ceb2be149bf",
+      "published": true,
+      "started_at": "2026-12-07T17:54:53.126484Z",
+      "state": "COLLECTED",
+      "task_id": "1417544f-49b2-4786-bcdd-2b5b43c9d97d"
+    },
+    {
+      "attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+      "completed_at": "2026-12-07T17:54:53.126040Z",
+      "fact_publication": "ACCEPTED",
+      "ordinal": 1,
+      "provider_result_id": "5fd4d7a9-14f4-4cd4-b557-87ed6006d775",
+      "published": true,
+      "started_at": "2026-12-07T17:54:52.922491Z",
+      "state": "COLLECTED",
+      "task_id": "351759b6-83d8-4c73-9b43-a45a39f12464"
+    }
+  ],
+  "case": "B01_PACKAGE_CHANGE",
+  "collection_status": "COLLECTED",
+  "collector_path": "EvidenceCollectorService.collect -> AutomaticAcquisitionPlanner -> Scheduler -> Provider Registry -> EvidenceBundleAssembler",
+  "elapsed_ms": 805.508,
+  "errors": [
+    {
+      "code": "SOURCE_UNAVAILABLE",
+      "details": {
+        "socket": "/var/run/docker.sock"
+      },
+      "error_id": "53a649d5-b67e-4ef4-b470-1288d99109ed",
+      "message": "Docker Unix socket permission denied",
+      "occurred_at": "2026-12-07T17:54:52Z",
+      "provider_name": "docker-acquisition",
+      "severity": "error"
+    }
+  ],
+  "execution_mode": "REAL_ARTIFACT_REPLAY",
+  "input_report": {
+    "path": "/home/distorion/kalama-labs-area/new-idea-kalama/output/trivy/before/scan_2026-10-24_Tz4d6.json",
+    "sha256": "5059f9352c1a4f3d2bf381da103e0098b01a4c4aff337011a1b8d647eaea5a3f",
+    "source": "preserved_real_trivy_report"
+  },
+  "output_bytes": {
+    "evidence_bundle.json": 343035,
+    "evidence_coverage.json": 181419,
+    "final_prompt.txt": 28456,
+    "patch_prompt_input.json": 143045,
+    "readiness.json": 176983
+  },
+  "prompt_path": "compose_patch_prompt -> PatchInputAssembler -> formatter -> strategy template",
+  "provider_results": [
+    {
+      "attempt_id": "75301eb4-3175-4372-9991-740b38cec7dc",
+      "provider_name": "component-identity",
+      "provider_version": "1.0.0",
+      "status": "COLLECTED",
+      "task_id": "189bb3eb-94e2-4032-aea3-538939f160ed"
+    },
+    {
+      "attempt_id": "8e8c750a-b432-4d13-8c35-8799f6a18b9c",
+      "provider_name": "trivy-import",
+      "provider_version": "0.1.0",
+      "status": "COLLECTED",
+      "task_id": "351759b6-83d8-4c73-9b43-a45a39f12464"
+    },
+    {
+      "attempt_id": "8e3e3469-4ef9-4736-b8f3-a7961dd73a55",
+      "provider_name": "trivy-image-binding",
+      "provider_version": "0.1.0",
+      "status": "COLLECTED",
+      "task_id": "1417544f-49b2-4786-bcdd-2b5b43c9d97d"
+    }
+  ],
+  "schema": "kalama.ec-fix-01/provider-execution-report/v1",
+  "task_history": [
+    {
+      "attempt_ids": [
+        "8e3e3469-4ef9-4736-b8f3-a7961dd73a55"
+      ],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"b25b7027-8a8b-4389-b0cb-2c6998966233\",\"request\":\"a723fae1-ae0c-4433-9726-439c0e711b9d\",\"target\":\"6f60355d-e44f-4af5-8824-d1ae4e277bd3\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "1e11ba53bd8952e71c00683e63a63aa9cf3de97579f0350a9e84f526adf4e8a8"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [
+        {
+          "kind": "task",
+          "task_definition_id": "cdb5ca05-6ba2-49b2-9a54-f1907a1055ad"
+        }
+      ],
+      "request_id": "a723fae1-ae0c-4433-9726-439c0e711b9d",
+      "state": "COLLECTED",
+      "target": {
+        "identity_id": "6f60355d-e44f-4af5-8824-d1ae4e277bd3",
+        "identity_kind": "image"
+      },
+      "task_definition_id": "b25b7027-8a8b-4389-b0cb-2c6998966233",
+      "task_id": "1417544f-49b2-4786-bcdd-2b5b43c9d97d"
+    },
+    {
+      "attempt_ids": [
+        "75301eb4-3175-4372-9991-740b38cec7dc"
+      ],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"66a05a8e-9866-47c8-838d-f344c4012261\",\"request\":\"a723fae1-ae0c-4433-9726-439c0e711b9d\",\"target\":\"6f60355d-e44f-4af5-8824-d1ae4e277bd3\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "d7ca2b2709244e8a7ba0bf0778e47075f57d4221e6ab486925a1e0f71b105dd0"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [
+        {
+          "kind": "task",
+          "task_definition_id": "cdb5ca05-6ba2-49b2-9a54-f1907a1055ad"
+        }
+      ],
+      "request_id": "a723fae1-ae0c-4433-9726-439c0e711b9d",
+      "state": "COLLECTED",
+      "target": {
+        "identity_id": "6f60355d-e44f-4af5-8824-d1ae4e277bd3",
+        "identity_kind": "image"
+      },
+      "task_definition_id": "66a05a8e-9866-47c8-838d-f344c4012261",
+      "task_id": "189bb3eb-94e2-4032-aea3-538939f160ed"
+    },
+    {
+      "attempt_ids": [
+        "8e8c750a-b432-4d13-8c35-8799f6a18b9c"
+      ],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"cdb5ca05-6ba2-49b2-9a54-f1907a1055ad\",\"request\":\"a723fae1-ae0c-4433-9726-439c0e711b9d\",\"target\":\"6f60355d-e44f-4af5-8824-d1ae4e277bd3\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "a10572d3201d223b8bea0fd85a49937c118d8f8c8d471ba4cec1f80dae1f73cd"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [],
+      "request_id": "a723fae1-ae0c-4433-9726-439c0e711b9d",
+      "state": "COLLECTED",
+      "target": {
+        "identity_id": "6f60355d-e44f-4af5-8824-d1ae4e277bd3",
+        "identity_kind": "image"
+      },
+      "task_definition_id": "cdb5ca05-6ba2-49b2-9a54-f1907a1055ad",
+      "task_id": "351759b6-83d8-4c73-9b43-a45a39f12464"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "package-context: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-07T17:54:52Z",
+      "warning_id": "30feb32a-ddb1-49ae-b629-6ae19ec930e7"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "advisory-lookup: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-07T17:54:52Z",
+      "warning_id": "d6da1045-b3e5-4933-8df7-c21afca439e8"
+    },
+    {
+      "code": "UNKNOWN_VALUE",
+      "message": "candidate-availability: evidence: no provider-compatible acquisition records are available",
+      "occurred_at": "2026-12-07T17:54:52Z",
+      "warning_id": "dd297814-c6fc-4756-84e4-b2afe85598a5"
+    }
+  ]
+}

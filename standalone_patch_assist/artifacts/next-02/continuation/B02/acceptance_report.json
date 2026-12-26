@@ -1,0 +1,167 @@
+{
+  "case": "B02",
+  "strategy": "ARTIFACT_REPLACEMENT",
+  "mode": "INFORMATION_REQUIRED",
+  "readiness": {
+    "conflicts": [],
+    "execution_readiness": {
+      "ready": false,
+      "reason": "Prompt generation never executes or approves remediation scripts.",
+      "status": "HUMAN_APPROVAL_REQUIRED"
+    },
+    "generation_readiness": {
+      "blocking": [
+        "affected component location"
+      ],
+      "ready": false,
+      "status": "INFORMATION_REQUIRED"
+    },
+    "inapplicable": [],
+    "missing": [
+      "affected component location"
+    ],
+    "missing_evidence": [
+      {
+        "classification": "BLOCKING",
+        "item": "affected component location",
+        "required_for": "GENERATION"
+      },
+      {
+        "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+        "item": "replacement artifact location",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "replacement artifact integrity",
+        "required_for": "OPTIONAL_CONTEXT"
+      },
+      {
+        "classification": "SUPPORTING",
+        "item": "replacement artifact type",
+        "required_for": "OPTIONAL_CONTEXT"
+      }
+    ],
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "replacement artifact location",
+      "replacement artifact integrity",
+      "replacement artifact type"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "fixed vulnerability version",
+      "component identity",
+      "installed component version",
+      "affected component location"
+    ],
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "ARTIFACT_REPLACEMENT",
+    "unverified": []
+  },
+  "prompt_chars": 14436,
+  "prompt_with_mode_file_chars": 14464,
+  "prompt_sha256": "6f8213f369673191964b7c40ac0d103d9e2e17c9e86072f65d3648950455c5c0",
+  "required_contract_sections_present": {
+    "RESPONSE_STRUCTURE": true,
+    "REMEDIATION_PLAN": true,
+    "EXECUTION_PLAN": true,
+    "EVIDENCE_AND_ASSESSMENT": true,
+    "VERIFICATION_PLAN": true
+  },
+  "response_contract_version": "standalone.patch-response/v2",
+  "response_schema_required": [
+    "response_state",
+    "missing_information",
+    "evidence_and_assessment",
+    "verification_plan",
+    "unresolved_limitations"
+  ],
+  "script_execution": "NOT_EXECUTED",
+  "benchmark_input": {
+    "case": "B02",
+    "report": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json",
+    "report_sha256": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd",
+    "observations": 13,
+    "component": "log4j-core",
+    "cve": "CVE-2021-44228",
+    "collection_status": "COLLECTED",
+    "strategy": "ARTIFACT_REPLACEMENT",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "mode": "INFORMATION_REQUIRED",
+    "readiness": {
+      "strategy": "ARTIFACT_REPLACEMENT",
+      "ready": false,
+      "status": "INFORMATION_REQUIRED",
+      "required_fields": [
+        "fixed vulnerability version",
+        "component identity",
+        "installed component version",
+        "affected component location"
+      ],
+      "missing": [
+        "affected component location"
+      ],
+      "conflicts": [],
+      "stale": [],
+      "inapplicable": [],
+      "unverified": [],
+      "optional_missing": [
+        "replacement artifact location",
+        "replacement artifact integrity",
+        "replacement artifact type"
+      ],
+      "optional_conflicts": [],
+      "optional_stale": [],
+      "optional_inapplicable": [],
+      "optional_unverified": [],
+      "generation_readiness": {
+        "ready": false,
+        "status": "INFORMATION_REQUIRED",
+        "blocking": [
+          "affected component location"
+        ]
+      },
+      "execution_readiness": {
+        "ready": false,
+        "status": "HUMAN_APPROVAL_REQUIRED",
+        "reason": "Prompt generation never executes or approves remediation scripts."
+      },
+      "missing_evidence": [
+        {
+          "item": "affected component location",
+          "classification": "BLOCKING",
+          "required_for": "GENERATION"
+        },
+        {
+          "item": "replacement artifact location",
+          "classification": "DISCOVERABLE_DURING_PREFLIGHT",
+          "required_for": "OPTIONAL_CONTEXT"
+        },
+        {
+          "item": "replacement artifact integrity",
+          "classification": "SUPPORTING",
+          "required_for": "OPTIONAL_CONTEXT"
+        },
+        {
+          "item": "replacement artifact type",
+          "classification": "SUPPORTING",
+          "required_for": "OPTIONAL_CONTEXT"
+        }
+      ],
+      "objective": "PATCH_COMMAND_GENERATION",
+      "mode": "INFORMATION_REQUIRED"
+    },
+    "prompt_chars": 14436,
+    "projected_fact_count": 11,
+    "projected_evidence_count": 1,
+    "omitted_count": 16,
+    "evidence_reference_coverage": 1
+  }
+}

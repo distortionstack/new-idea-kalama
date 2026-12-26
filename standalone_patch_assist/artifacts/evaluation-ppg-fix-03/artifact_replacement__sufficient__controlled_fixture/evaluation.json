@@ -1,0 +1,69 @@
+{
+  "after": {
+    "mode": "PATCH_GENERATION",
+    "readiness": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [],
+      "mode": "PATCH_GENERATION",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "optional_conflicts": [],
+      "optional_inapplicable": [],
+      "optional_missing": [],
+      "optional_stale": [],
+      "optional_unverified": [],
+      "ready": true,
+      "required_fields": [
+        "fixed vulnerability version",
+        "component identity",
+        "installed component version",
+        "affected component location"
+      ],
+      "stale": [],
+      "status": "READY",
+      "strategy": "ARTIFACT_REPLACEMENT",
+      "unverified": []
+    }
+  },
+  "before": {
+    "mode": "PATCH_GENERATION",
+    "readiness": null
+  },
+  "evidence_class": "CONTROLLED_SYNTHETIC_FIXTURE",
+  "exported_files": {
+    "evaluation.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/evaluation.json",
+    "evidence_bundle.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/evidence_bundle.json",
+    "evidence_coverage.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/evidence_coverage.json",
+    "evidence_selection.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/evidence_selection.json",
+    "final_prompt.txt": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/final_prompt.txt",
+    "patch_prompt_input.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/patch_prompt_input.json",
+    "readiness.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/readiness.json",
+    "response_schema.json": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/artifact_replacement__sufficient__controlled_fixture/response_schema.json"
+  },
+  "name": "artifact_replacement__sufficient__controlled_fixture",
+  "objective": "PATCH_COMMAND_GENERATION",
+  "preserved_input": {
+    "case": "standalone_patch_assist/tests/assembler/test_core.py::_bundle/_fact",
+    "source": "preserved PPG-EVAL-02 evidence bundle"
+  },
+  "prompt_chars": 14119,
+  "prompt_sections_chars": {
+    "PATCH_PROMPT_CONTEXT PROJECTION": 9288,
+    "Return JSON matching this response schema:": 1437
+  },
+  "selected_evidence_count": 9,
+  "selected_fact_count": 10,
+  "selected_predicates": [
+    "artifact.digest",
+    "artifact.media_type",
+    "artifact.url",
+    "component.location",
+    "component.name",
+    "component.version",
+    "strategy",
+    "target.image.reference",
+    "vulnerability.fixed_version",
+    "vulnerability.id"
+  ],
+  "strategy": "ARTIFACT_REPLACEMENT"
+}

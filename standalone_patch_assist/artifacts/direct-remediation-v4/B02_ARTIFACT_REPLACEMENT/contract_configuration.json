@@ -1,0 +1,230 @@
+{
+  "ecosystem": "maven",
+  "ecosystem_profile": {
+    "allowed_contexts": [
+      "MAVEN_PROJECT",
+      "TARGET_IMAGE_BUILD",
+      "BUILD_CONTEXT"
+    ]
+  },
+  "effective_controls": {
+    "executable_response_allowed": true,
+    "incompatible": [],
+    "missing": [],
+    "required": [
+      "fix_strategy",
+      "component_origin",
+      "fix_source",
+      "fix_selection_policy"
+    ],
+    "rule": "all four user-authoritative controls must be SET for an executable response",
+    "values": {
+      "component_origin": {
+        "status": "SET",
+        "value": "ARTIFACT"
+      },
+      "fix_selection_policy": {
+        "status": "SET",
+        "value": "MINIMUM_FIXED"
+      },
+      "fix_source": {
+        "status": "SET",
+        "value": "LOCAL_ARTIFACT"
+      },
+      "fix_strategy": {
+        "status": "SET",
+        "value": "ARTIFACT_REPLACEMENT"
+      }
+    }
+  },
+  "mode": "PATCH_GENERATION",
+  "response_schema": {
+    "$id": "standalone.patch-response/v4",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "not": {
+            "required": [
+              "candidate"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "PATCH_GENERATION",
+                "CONDITIONAL_PATCH_GENERATION"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "candidate",
+            "language",
+            "context"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONDITIONAL_PATCH_GENERATION"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "requirements": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "identity": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "version",
+          "source"
+        ],
+        "type": "object"
+      },
+      "components": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "context": {
+        "enum": [
+          "TARGET_CONTAINER",
+          "TARGET_IMAGE_BUILD",
+          "MAVEN_PROJECT"
+        ]
+      },
+      "cve": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "language": {
+        "enum": [
+          "POSIX_SH",
+          "BASH",
+          "PYTHON"
+        ]
+      },
+      "reason": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "PATCH_GENERATION",
+          "CONDITIONAL_PATCH_GENERATION",
+          "INFORMATION_REQUIRED",
+          "NO_APPLICABLE_FIX"
+        ]
+      },
+      "strategy": {
+        "const": "ARTIFACT_REPLACEMENT"
+      },
+      "target": {
+        "pattern": "\\S",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "target",
+      "cve",
+      "strategy",
+      "components",
+      "reason",
+      "evidence",
+      "requirements"
+    ],
+    "type": "object"
+  },
+  "strategy": "ARTIFACT_REPLACEMENT",
+  "strategy_profile": {
+    "allowed_component_origins": [
+      "ARTIFACT",
+      "INSTALLED"
+    ],
+    "allowed_contexts": [
+      "TARGET_CONTAINER",
+      "TARGET_IMAGE_BUILD",
+      "MAVEN_PROJECT"
+    ],
+    "allowed_interpreters": [
+      "POSIX_SH",
+      "BASH",
+      "PYTHON"
+    ],
+    "allowed_sources": [
+      "LOCAL_ARTIFACT",
+      "MAVEN_REGISTRY",
+      "VENDOR_REPOSITORY"
+    ],
+    "mutation_requirements": [
+      "integrity check",
+      "bounded replacement",
+      "post-change placement"
+    ],
+    "required_evidence": [
+      "vulnerability",
+      "installed occurrence",
+      "artifact",
+      "placement"
+    ]
+  },
+  "trusted_context": {
+    "components": [
+      "log4j-core"
+    ],
+    "cve": "CVE-2021-44228",
+    "evidence_refs": [
+      "E01",
+      "E02"
+    ],
+    "target": "vulhub/solr:8.11.0"
+  },
+  "version": "standalone.patch-response/v4"
+}

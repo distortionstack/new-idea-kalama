@@ -1,0 +1,70 @@
+## Objective
+- Act as Agent A (Implementation Bug Fixer) inside `/home/distorion/kalama-labs-area/new-idea-kalama`, fixing only implementation defects supported by Agent B’s baseline report/source, prioritizing generic Debian authority/relation producer logic, validation hardening, and the Debian component ecosystem conflict.
+- Produce concise `standalone_patch_assist/artifacts/agent_runs/bug_fixer/report.md` with fixed/unfixed defects, exact `File:Line`, tests/exit codes, and remaining blockers.
+
+## Important Details
+- Do not spawn sub-agents; preserve unrelated working-tree changes; do not modify Research Definitions, Decision Rules, Taxonomy, Contract schemas, historical bundles, or existing replay artifacts.
+- Do not run patch, exploit, LLM, vulnerability scan, or network acquisition; do not weaken verification, invent evidence, or make Verified Relations from FixedVersion alone.
+- Add positive and negative regression tests only for fixes; run relevant unit tests and inspect `git diff`/`git status`.
+- Baseline defects confirmed earlier:
+  - D1: `standalone_patch_assist/assembler/authority.py:201-203` hardcodes `CVE-2021-2163`, `openjdk-8-jre-headless`, `8u292-b10-0+deb9u1`, `openjdk-8`, `stretch`.
+  - D2: `standalone_patch_assist/assembler/relation_producer.py:199` hardcodes observation value `"CVE-2021-2163"`.
+  - D3: Debian component ecosystem conflict: canonicalized `"debian"` vs PURL type `"deb"` raises `ComponentFieldConflictError: component purl conflicts for field: ecosystem` in `standalone_evidence_collector/providers/adapters/component_identity/adapter.py` (~lines 129-152).
+  - D4 (Maven namespacing in `TrivyFindingAuthority`, authority.py:334) is latent/unproven; do not alter without a failing reproducible test.
+  - D5 (VIPER lacks `dpkg` in OS-manager allowlist) belongs to Decision Rules/Research Definitions; do not modify; record as unresolved blocker.
+- Existing valid v2 test fixture source: `standalone_evidence_collector.tests.test_contract_v2.v2_candidate_fixture`; `v2_fixture` builds valid bundle. `v2_candidate_fixture` has candidate `00000000-0000-4000-8000-000000000095` (`openssl` / `3.2`), finding subject `00000000-0000-4000-8000-000000000099`, existing `candidate.corrects` relation to remove when testing producer relation append.
+- Real artifact bundle `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json` has valid Debian source/ref/content/relation provenance shapes; use as reference for expected contract fields. Its Debian advisory URL is `https://security-tracker.debian.org/tracker/CVE-2021-2163`.
+- No raw Debian Security Tracker HTML cached locally; generic tests should monkeypatch `build_opener` in `standalone_patch_assist.assembler.authority` and `standalone_patch_assist.assembler.relation_producer` rather than network fetch.
+
+## Work State
+### Completed
+- Read baseline report: `standalone_patch_assist/artifacts/agent_runs/integration_tester/baseline_readonly.stdout.log`; inspected baseline helper `baseline_checks.py`; confirmed baseline collection error `component purl conflicts for field: ecosystem`.
+- Read and traced:
+  - `standalone_patch_assist/assembler/authority.py` (`PackageAvailabilityAuthority`, `TrivyFindingAuthority`, `DebianSecurityTrackerAuthority`, `DebianPackageCompatibilityAuthority`)
+  - `standalone_patch_assist/assembler/relation_producer.py`
+  - `standalone_patch_assist/assembler/resolution.py`
+  - `standalone_evidence_collector/providers/adapters/component_identity/adapter.py` and `provider.py`
+  - `standalone_evidence_collector/providers/adapters/trivy_import/adapter.py`
+  - `standalone_evidence_collector/service/acquisition_runtime.py`
+  - `standalone_patch_assist/assembler/core.py` ecosystem alias logic
+  - contract schemas/validation (`standalone_evidence_collector/validation/core.py`, `contracts/v2/definitions.schema.json`)
+- Key findings:
+  - `_ECOSYSTEM_ALIASES` in `acquisition_runtime.py:26-32` and `core.py:119` maps `deb`/`dpkg`→`debian`, `apk`→`alpine`, `rpm`→`redhat`, plus `jar`→`maven` in acquisition_runtime only.
+  - `_component_records` at `acquisition_runtime.py:191+` normalizes `identity["ecosystem"]` at line 207 then passes canonical value into records at line 243 despite comment saying to keep PURL-compatible spelling; this feeds `component-identity` and triggers conflict against PURL type.
+  - Generic fix options evaluated: add alias-equivalence handling in `component_identity/adapter.py` (preserve supplied spelling, compare canonical aliases against PURL type) and/or preserve raw ecosystem in `acquisition_runtime._component_records`; adapter-local alias equivalence is smallest generic fix and supports direct callers too, with genuine ecosystem mismatch still raising conflict.
+  - Debian authority currently has no Debian authority-specific unit tests; existing authority tests are `test_authority_integration.py` and `test_trivy_authority.py`; producer has no tests.
+  - `produce_debian_candidate_correction` should derive vulnerability ID from finding subject `identity_key.canonical_form` (`vulnerability_id`) and validate candidate/finding identity presence/kinds before adding observation/relation.
+  - Generic Debian text verification can require: CVE token in advisory text; package/source-package match in a table row (exact binary name or source-package prefix such as `openjdk-8` for `openjdk-8-jre-headless`); exact version token; release token derived generically from candidate PURL `distro` qualifier or bundle `target.os.version`/`target.os.name` via standard Debian major-version→codename map (7 wheezy, 8 jessie, 9 stretch, 10 buster, 11 bullseye, 12 bookworm, 13 trixie, 14 forky), with row parsing and plain-text fallback.
+  - Authority validation hardening planned: verify relation predicate/endpoint kinds, evidence reference existence, exact ref/content binding, source locator URL/host allowlist, content digest (`sha256`, byte length), acquisition/source provenance match, and relation provenance match; avoid over-requiring observations so direct authority tests remain contract-shape compatible.
+  - Existing artifact `candidate.corrects` relation/ref/observation shapes and content digest records inspected and are compatible with planned stricter checks.
+
+### Active
+- No source files edited yet; all work so far is read-only investigation/reproduction analysis.
+
+### Blocked
+- D5 (VIPER `dpkg` allowlist) is in forbidden Decision Rules/Research Definitions scope; leave unchanged and document as remaining blocker.
+- D4 Maven namespacing is latent/unproven; leave unchanged unless a concrete failing reproduction is added, per instruction.
+
+## Next Move
+1. Implement generic fixes: alias-aware PURL/ecosystem comparison in `standalone_evidence_collector/providers/adapters/component_identity/adapter.py` (and optionally preserve raw ecosystem in `acquisition_runtime._component_records`), generic dynamic CVE/package/version/release + provenance/digest/contract validation in `DebianSecurityTrackerAuthority`, and derive `vulnerability_id` from finding subject in `produce_debian_candidate_correction`.
+2. Add focused regression tests (positive generic case + negative mismatch cases for CVE/package/version/release/digest/provenance/identity/ecosystem conflict), run relevant unittest targets, inspect `git diff`/`git status`, then write `standalone_patch_assist/artifacts/agent_runs/bug_fixer/report.md`.
+
+## Relevant Files
+- `standalone_patch_assist/assembler/authority.py`: D1 hardcoded Debian authority; target for generic advisory validation and contract/provenance/digest hardening.
+- `standalone_patch_assist/assembler/relation_producer.py`: D2 hardcoded observation value at line 199; target for deriving CVE from finding identity and validating candidate/finding binding.
+- `standalone_evidence_collector/providers/adapters/component_identity/adapter.py`: D3 ecosystem/PURL conflict location (~lines 129-152); target for alias-aware comparison.
+- `standalone_evidence_collector/service/acquisition_runtime.py`: `_ECOSYSTEM_ALIASES` lines 26-32, `_component_records` lines 191-263; alternate/related ecosystem preservation path.
+- `standalone_patch_assist/assembler/core.py`: `_ECOSYSTEM_ALIASES` line 119 and observation ecosystem normalization lines 507-509.
+- `standalone_evidence_collector/validation/core.py`: observation provenance, deterministic keys, relation validation, bundle digest/contract checks.
+- `standalone_patch_assist/tests/test_authority_integration.py`: existing authority integration test patterns.
+- `standalone_patch_assist/tests/test_trivy_authority.py`: existing authority unit-test pattern (`TrivyFindingAuthority`).
+- `standalone_evidence_collector/tests/test_contract_v2.py`: `v2_fixture`/`v2_candidate_fixture` valid v2 bundle builders.
+- `standalone_patch_assist/artifacts/os-package-real-pilot-relations-v2/evidence_bundle.json`: reference real contract/provenance/relation shapes.
+- `standalone_patch_assist/artifacts/agent_runs/bug_fixer/`: destination for `report.md`.
+- `standalone_patch_assist/tools/build_real_trivy_pilot.py`: existing pilot producer usage of `TrivyFindingAuthority`.
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+แก้ไข D1–D3 และ hardening validation ครบแล้ว:
+- Generic Debian authority/producer ไม่ hardcode CVE/package/version/release; เพิ่ม identity binding, provenance, digest และ contract validation ที่ `authority.py:162-522`, `relation_producer.py:143-273`
+- แก้ ecosystem alias conflict `deb`/`dpkg` ↔ `debian` ที่ `component_identity/adapter.py:36-190` และ `acquisition_runtime.py:207-244`
+- เพิ่ม regression tests และผลรันผ่านทั้งหมด: patch-assist 193 tests OK, collector 169 tests OK (skipped 3), targeted 55 tests OK; รายงานอยู่ที่ `standalone_patch_assist/artifacts/agent_runs/bug_fixer/report.md`
+- คง D4 (Maven namespacing latent) และ D5 (`dpkg` allowlist อยู่นอก scope) โดยไม่แก้ไข

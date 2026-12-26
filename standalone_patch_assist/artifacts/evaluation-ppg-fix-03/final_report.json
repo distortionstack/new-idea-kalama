@@ -1,0 +1,195 @@
+{
+  "acceptance": {
+    "acceptance": [
+      {
+        "case": "artifact_replacement__insufficient__B02_real",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "INFORMATION_REQUIRED",
+        "prompt_chars": 12790
+      },
+      {
+        "case": "artifact_replacement__sufficient__controlled_fixture",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "PATCH_GENERATION",
+        "prompt_chars": 14119
+      },
+      {
+        "case": "base_image_change__insufficient__partial_fixture",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "INFORMATION_REQUIRED",
+        "prompt_chars": 8411
+      },
+      {
+        "case": "base_image_change__sufficient_evidence__B03_real__contract_blocked",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "PATCH_GENERATION",
+        "prompt_chars": 16299
+      },
+      {
+        "case": "dependency_change__insufficient__B02_real",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "INFORMATION_REQUIRED",
+        "prompt_chars": 12739
+      },
+      {
+        "case": "dependency_change__sufficient__B03_real",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "PATCH_GENERATION",
+        "prompt_chars": 19189
+      },
+      {
+        "case": "package_change__insufficient__B01_real",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "PATCH_GENERATION",
+        "prompt_chars": 22947
+      },
+      {
+        "case": "package_change__sufficient__controlled_fixture",
+        "checks": {
+          "info_does_not_require_script": true,
+          "mode_consistency": true,
+          "ready_requires_script": true,
+          "target_reference_preserved_when_available": true,
+          "vulnerability_context_present_when_available": true
+        },
+        "mode": "PATCH_GENERATION",
+        "prompt_chars": 13680
+      }
+    ],
+    "all_pass": true,
+    "b01_component_conflict_after_fix": [],
+    "failures": [],
+    "task": "PPG-FIX-03"
+  },
+  "blockers": [],
+  "limitations": [
+    "B01 now reaches PATCH_GENERATION because the prior component conflict was confirmed false and removed; no real case was forced past a remaining readiness blocker.",
+    "B02 insufficient cases remain INFORMATION_REQUIRED.",
+    "Controlled fixtures are retained as PPG-EVAL-02 inputs; they are not presented as real benchmark evidence.",
+    "Docker and external network acquisition were not used in this offline replay."
+  ],
+  "replay": {
+    "case_count": 8,
+    "outputs_root": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03",
+    "real_inputs_replayed": [
+      "B01",
+      "B02",
+      "B03"
+    ]
+  },
+  "resolved_defects": [
+    {
+      "files": [
+        "standalone_patch_assist/formatting/formatter.py",
+        "standalone_patch_assist/assembler/core.py",
+        "standalone_patch_assist/composer.py"
+      ],
+      "id": "FIX-01",
+      "result": "Essential vulnerability, target image, component, installed-version, and available environment context is selected as essential LLM-facing facts; target identity references from request/identity records are materialized as derived image facts.",
+      "status": "RESOLVED"
+    },
+    {
+      "files": [
+        "standalone_patch_assist/templates/base.py",
+        "standalone_patch_assist/composer.py"
+      ],
+      "id": "FIX-02",
+      "result": "Instruction rendering uses the final output mode; PATCH_GENERATION requires candidate recommendation and remediation_script, INFORMATION_REQUIRED requests critical gaps without requiring a script.",
+      "status": "RESOLVED"
+    },
+    {
+      "files": [
+        "standalone_patch_assist/assembler/core.py"
+      ],
+      "id": "FIX-03",
+      "result": "target.architecture is preserved in environment_information and image_information; image platform is populated only from observed architecture evidence.",
+      "status": "RESOLVED"
+    },
+    {
+      "files": [
+        "standalone_patch_assist/composer.py"
+      ],
+      "id": "FIX-04",
+      "result": "Final mode is applied once to user controls, collected output requirements, prompt configuration, response schema, readiness, and rendered instructions.",
+      "status": "RESOLVED"
+    },
+    {
+      "files": [
+        "standalone_patch_assist/benchmarks.py",
+        "standalone_patch_assist/assembler/core.py"
+      ],
+      "id": "FIX-05",
+      "result": "Distinct Trivy component proposals receive distinct subject identities; differing values conflict only within the same subject. Genuine same-subject conflicts remain blocking.",
+      "status": "RESOLVED"
+    }
+  ],
+  "scope": "Verified defects only",
+  "status": "COMPLETE",
+  "task": "PPG-FIX-03",
+  "tests_executed": [
+    {
+      "command": "./.venv/bin/python -m unittest discover -s standalone_patch_assist/tests -p 'test_*.py'",
+      "result": "66 passed"
+    },
+    {
+      "command": "./.venv/bin/python -m py_compile standalone_patch_assist/formatting/formatter.py standalone_patch_assist/templates/base.py standalone_patch_assist/assembler/core.py standalone_patch_assist/composer.py standalone_patch_assist/benchmarks.py",
+      "result": "passed"
+    },
+    {
+      "command": "offline replay of all 8 PPG-EVAL-02 cases against regenerated exports",
+      "result": "8/8 matched current composer output; acceptance failures 0"
+    },
+    {
+      "command": "JSON parse validation of regenerated artifacts",
+      "result": "59 JSON files parsed successfully"
+    }
+  ],
+  "validation": {
+    "external_llm_calls": "not performed",
+    "py_compile": "passed",
+    "script_execution": "not performed",
+    "source_diff": "standalone_patch_assist/artifacts/evaluation-ppg-fix-03/source_diff.patch"
+  }
+}

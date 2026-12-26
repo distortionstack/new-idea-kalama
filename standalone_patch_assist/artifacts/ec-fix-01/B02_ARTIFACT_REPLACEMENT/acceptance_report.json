@@ -1,0 +1,94 @@
+{
+  "acceptance": {
+    "checks": {
+      "artifact_has_independent_provenance": true,
+      "effective_controls_authoritative": true,
+      "effective_controls_match_supplied": true,
+      "installed_and_candidate_identities_separate": true
+    },
+    "details": {
+      "candidate_identity_count": 1,
+      "candidate_observation_count": 7,
+      "independent_artifact_sources": [
+        {
+          "authority": "artifact-acquisition",
+          "locator": {
+            "kind": "file_path",
+            "value": "/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar"
+          },
+          "provider_name": "artifact-acquisition",
+          "provider_version": "0.1.0",
+          "source_identity_id": "4f1b024f-b114-4dc2-897c-e3031377de2d",
+          "source_key": {
+            "canonical_form": "{\"authority\":\"artifact-acquisition\",\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/log4j-discovery/artifacts/log4j-core-2.16.0.jar\"}}",
+            "digest": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "5e121d9ae6478b45d3e875a1f098b763302086b2ab528b4309ff92c7e774b846"
+            },
+            "key_type": "source"
+          },
+          "source_type": "local_file",
+          "trust": "unknown"
+        }
+      ],
+      "installed_component_values": [
+        "maven",
+        "maven",
+        "maven",
+        "opt/solr/server/lib/ext/log4j-core-2.14.1.jar",
+        "opt/solr/contrib/prometheus-exporter/lib/log4j-core-2.14.1.jar",
+        "log4j-core",
+        "log4j-core",
+        "log4j-core",
+        "log4j-core",
+        "org.apache.logging.log4j",
+        "org.apache.logging.log4j",
+        "org.apache.logging.log4j",
+        "org.apache.logging.log4j",
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "2.14.1",
+        "2.14.1",
+        "2.14.1",
+        "2.14.1"
+      ],
+      "mode": "PATCH_GENERATION",
+      "ready": true,
+      "scanner_sources": [
+        {
+          "authority": "trivy-import",
+          "locator": {
+            "kind": "provider_record",
+            "value": "caller-supplied:trivy-report"
+          },
+          "provider_name": "trivy-import",
+          "provider_version": "0.1.0",
+          "source_identity_id": "1917d36f-e323-4b5b-b66c-c25f437a01b8",
+          "source_key": {
+            "canonical_form": "{\"authority\":\"trivy-import\",\"locator\":{\"kind\":\"provider_record\",\"value\":\"caller-supplied:trivy-report\"}}",
+            "digest": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "b589fdd687ebf8b3fe97fad2348682f6e59ee2a9e25d634a9090b726e72f2e2b"
+            },
+            "key_type": "source"
+          },
+          "source_type": "scanner",
+          "trust": "unknown"
+        }
+      ]
+    },
+    "passed": true
+  },
+  "case": "B02_ARTIFACT_REPLACEMENT",
+  "execution_mode": "REAL_ARTIFACT_REPLAY",
+  "historical_artifacts_untouched": true,
+  "remaining_limitations": [
+    "live Docker inspection unavailable; no socket permissions changed",
+    "network acquisition disabled by preserved request policy where applicable"
+  ],
+  "schema": "kalama.ec-fix-01/acceptance-report/v1"
+}

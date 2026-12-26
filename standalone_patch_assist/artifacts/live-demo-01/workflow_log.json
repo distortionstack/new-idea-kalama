@@ -1,0 +1,60 @@
+[
+  {
+    "utc": "2026-12-09T18:45:00.942885+00:00",
+    "command": [
+      "/home/distorion/kalama-labs-area/new-idea-kalama/.venv/bin/python",
+      "-m",
+      "standalone_patch_assist.cli",
+      "collect",
+      "--image",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/image_identity.json",
+      "--trivy-report",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/trivy_report.json",
+      "--finding",
+      "CVE-2020-8927",
+      "--policy",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection_policy.json",
+      "--output-dir",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"bundle_id\": \"e9c346ec-e3ce-4e70-a2a6-b725b7a6cbe1\",\n  \"command\": \"collect\",\n  \"files\": {\n    \"evidence_bundle.json\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection/evidence_bundle.json\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:45:01.081258+00:00",
+    "command": [
+      "/home/distorion/kalama-labs-area/new-idea-kalama/.venv/bin/python",
+      "-m",
+      "standalone_patch_assist.cli",
+      "validate",
+      "--bundle",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection/evidence_bundle.json",
+      "--output",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/bundle_validation.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-09T18:45:01.350495+00:00",
+    "command": [
+      "/home/distorion/kalama-labs-area/new-idea-kalama/.venv/bin/python",
+      "-m",
+      "standalone_patch_assist.cli",
+      "generate",
+      "--bundle",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/collection/evidence_bundle.json",
+      "--strategy",
+      "PACKAGE_CHANGE",
+      "--controls",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/controls.json",
+      "--output-dir",
+      "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"command\": \"generate\",\n  \"files\": {\n    \"evidence_bundle.json\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation/evidence_bundle.json\",\n    \"evidence_coverage.json\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation/evidence_coverage.json\",\n    \"final_prompt.txt\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation/final_prompt.txt\",\n    \"patch_prompt_input.json\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation/patch_prompt_input.json\",\n    \"readiness.json\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation/readiness.json\",\n    \"response_schema.json\": \"/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/live-demo-01/generation/response_schema.json\"\n  },\n  \"mode\": \"PATCH_GENERATION\",\n  \"readiness\": {\n    \"conflicts\": [],\n    \"execution_readiness\": {\n      \"ready\": false,\n      \"reason\": \"Prompt generation never executes or approves remediation scripts.\",\n      \"status\": \"HUMAN_APPROVAL_REQUIRED\"\n    },\n    \"generation_readiness\": {\n      \"blocking\": [],\n      \"ready\": true,\n      \"status\": \"READY\"\n    },\n    \"inapplicable\": [],\n    \"missing\": [],\n    \"missing_evidence\": [\n      {\n        \"classification\": \"DISCOVERABLE_DURING_PREFLIGHT\",\n        \"item\": \"package repository\",\n        \"required_for\": \"OPTIONAL_CONTEXT\"\n      },\n      {\n        \"classification\": \"DISCOVERABLE_DURING_PREFLIGHT\",\n        \"item\": \"available package version\",\n        \"required_for\": \"OPTIONAL_CONTEXT\"\n      }\n    ],\n    \"mode\": \"PATCH_GENERATION\",\n    \"objective\": \"PATCH_COMMAND_GENERATION\",\n    \"optional_conflicts\": [],\n    \"optional_inapplicable\": [],\n    \"optional_missing\": [\n      \"package repository\",\n      \"available package version\"\n    ],\n    \"optional_stale\": [],\n    \"optional_unverified\": [],\n    \"ready\": true,\n    \"required_fields\": [\n      \"fixed vulnerability version\",\n      \"component identity\",\n      \"component ecosystem\",\n      \"installed component version\",\n      \"target operating system\"\n    ],\n    \"stale\": [],\n    \"status\": \"READY\",\n    \"strategy\": \"PACKAGE_CHANGE\",\n    \"unverified\": []\n  }\n}\n",
+    "stderr": ""
+  }
+]

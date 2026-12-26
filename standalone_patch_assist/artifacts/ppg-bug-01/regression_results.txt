@@ -1,0 +1,210 @@
+..........................................s................ [ 15%]
+..............sss..................................................... [ 34%]
+................................................................ [ 51%]
+........................................................................ [ 70%]
+................F.......................................................F.........F.........FFFF.................                                                    [100%]
+=================================== FAILURES ===================================
+_ UnifiedCliTests.test_collect_has_actionable_import_boundary_when_service_is_unavailable _
+
+self = <cli.test_unified_cli.UnifiedCliTests testMethod=test_collect_has_actionable_import_boundary_when_service_is_unavailable>
+
+    def test_collect_has_actionable_import_boundary_when_service_is_unavailable(self):
+        completed = run_cli(
+            "collect",
+            "--image",
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "--trivy-report",
+            str(B03_REPORT),
+            "--finding",
+            "CVE-2017-5638",
+        )
+    
+        if completed.returncode == 0:
+            self.assertNotIn("Traceback", completed.stderr)
+            return
+        diagnostic = (completed.stdout + completed.stderr).lower()
+        self.assertNotIn("traceback", diagnostic)
+>       self.assertTrue(any(token in diagnostic for token in ("collector", "wp01", "acquisition", "service")), diagnostic)
+E       AssertionError: False is not true : error: trivy report file does not exist: /home/distorion/kalama-labs-area/new-idea-kalama/download/trivy_ntnjp/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/tests/cli/test_unified_cli.py:146: AssertionError
+__________ BenchmarkIntegrationTests.test_b03_prompt_is_deterministic __________
+
+self = <test_benchmarks.BenchmarkIntegrationTests testMethod=test_b03_prompt_is_deterministic>
+
+    def test_b03_prompt_is_deterministic(self):
+>       first, _ = evaluate_benchmark("B03", "DEPENDENCY_CHANGE")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+standalone_patch_assist/tests/test_benchmarks.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+standalone_patch_assist/benchmarks.py:219: in evaluate_benchmark
+    bundle, metadata = _import_case(case_id)
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+_ BenchmarkIntegrationTests.test_real_preserved_reports_reach_the_standalone_pipeline (case='B03') _
+
+self = <test_benchmarks.BenchmarkIntegrationTests testMethod=test_real_preserved_reports_reach_the_standalone_pipeline>
+
+    def test_real_preserved_reports_reach_the_standalone_pipeline(self):
+        validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+        # B01 contains distinct affected Apache packages; identity binding no
+        # longer turns that valid multiplicity into a false conflict.
+        expected = {"B01": "PATCH_GENERATION", "B02": "INFORMATION_REQUIRED", "B03": "PATCH_GENERATION"}
+        for case, strategy in (("B01", "PACKAGE_CHANGE"), ("B02", "ARTIFACT_REPLACEMENT"), ("B03", "DEPENDENCY_CHANGE")):
+            with self.subTest(case=case):
+>               result, metadata = evaluate_benchmark(case, strategy)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+standalone_patch_assist/tests/test_benchmarks.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+standalone_patch_assist/benchmarks.py:219: in evaluate_benchmark
+    bundle, metadata = _import_case(case_id)
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+______ ComposerTests.test_effective_controls_are_rendered_once_and_reused ______
+
+self = <test_composer.ComposerTests testMethod=test_effective_controls_are_rendered_once_and_reused>
+
+    def test_effective_controls_are_rendered_once_and_reused(self):
+>       bundle, _ = _import_case("B03")
+                    ^^^^^^^^^^^^^^^^^^^
+
+standalone_patch_assist/tests/test_composer.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+_ ComposerTests.test_ready_command_generation_requires_review_only_commands_and_compact_refs _
+
+self = <test_composer.ComposerTests testMethod=test_ready_command_generation_requires_review_only_commands_and_compact_refs>
+
+    def test_ready_command_generation_requires_review_only_commands_and_compact_refs(self):
+>       result, metadata = evaluate_benchmark(
+            "B03", "DEPENDENCY_CHANGE", objective="PATCH_COMMAND_GENERATION"
+        )
+
+standalone_patch_assist/tests/test_composer.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+standalone_patch_assist/benchmarks.py:219: in evaluate_benchmark
+    bundle, metadata = _import_case(case_id)
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+_ ComposerTests.test_reproducibility_metadata_is_stable_and_tracks_provider_results _
+
+self = <test_composer.ComposerTests testMethod=test_reproducibility_metadata_is_stable_and_tracks_provider_results>
+
+    def test_reproducibility_metadata_is_stable_and_tracks_provider_results(self):
+>       bundle, _ = _import_case("B03")
+                    ^^^^^^^^^^^^^^^^^^^
+
+standalone_patch_assist/tests/test_composer.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+_ ComposerTests.test_schema_fallback_updates_all_exported_readiness_contracts __
+
+self = <test_composer.ComposerTests testMethod=test_schema_fallback_updates_all_exported_readiness_contracts>
+
+    def test_schema_fallback_updates_all_exported_readiness_contracts(self):
+>       bundle, _ = _import_case("B03")
+                    ^^^^^^^^^^^^^^^^^^^
+
+standalone_patch_assist/tests/test_composer.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+___ ComposerTests.test_supported_objectives_have_distinct_response_contracts ___
+
+self = <test_composer.ComposerTests testMethod=test_supported_objectives_have_distinct_response_contracts>
+
+    def test_supported_objectives_have_distinct_response_contracts(self):
+>       bundle, _ = evaluate_benchmark("B03", "DEPENDENCY_CHANGE", objective="PATCH_PROPOSAL")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+standalone_patch_assist/tests/test_composer.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+standalone_patch_assist/benchmarks.py:219: in evaluate_benchmark
+    bundle, metadata = _import_case(case_id)
+                       ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_id = 'B03'
+
+    def _import_case(case_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        spec = BENCHMARKS[case_id]
+        path = Path(spec["report"])
+        if not path.is_file():
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: /home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json
+
+standalone_patch_assist/benchmarks.py:95: FileNotFoundError
+=========================== short test summary info ============================
+FAILED standalone_patch_assist/tests/cli/test_unified_cli.py::UnifiedCliTests::test_collect_has_actionable_import_boundary_when_service_is_unavailable
+FAILED standalone_patch_assist/tests/test_benchmarks.py::BenchmarkIntegrationTests::test_b03_prompt_is_deterministic
+SUBFAILED(case='B03') standalone_patch_assist/tests/test_benchmarks.py::BenchmarkIntegrationTests::test_real_preserved_reports_reach_the_standalone_pipeline
+FAILED standalone_patch_assist/tests/test_composer.py::ComposerTests::test_effective_controls_are_rendered_once_and_reused
+FAILED standalone_patch_assist/tests/test_composer.py::ComposerTests::test_ready_command_generation_requires_review_only_commands_and_compact_refs
+FAILED standalone_patch_assist/tests/test_composer.py::ComposerTests::test_reproducibility_metadata_is_stable_and_tracks_provider_results
+FAILED standalone_patch_assist/tests/test_composer.py::ComposerTests::test_schema_fallback_updates_all_exported_readiness_contracts
+FAILED standalone_patch_assist/tests/test_composer.py::ComposerTests::test_supported_objectives_have_distinct_response_contracts
+8 failed, 367 passed, 4 skipped, 74 subtests passed in 9.42s

@@ -1,0 +1,67 @@
+{
+  "source": "standalone_patch_assist/artifacts/ec-fix-01/B02_ARTIFACT_REPLACEMENT/evidence_bundle.json",
+  "source_sha256_before": "5097f2680733a5acc3eade8b5905d7658dd3b53bcee6204a2e492f05b9b60584",
+  "source_sha256_after": "5097f2680733a5acc3eade8b5905d7658dd3b53bcee6204a2e492f05b9b60584",
+  "controls": {},
+  "results": [
+    {
+      "profile": "viper",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "No mechanism is established by the available evidence; applicability remains unresolved.",
+      "missing": [
+        "package ownership or dependency manifest or artifact context or base build context"
+      ],
+      "alternatives": [],
+      "prompt_generated": false
+    },
+    {
+      "profile": "self_patch",
+      "status": "NO_APPLICABLE_REMEDIATION",
+      "reason": "No approved Self-Patch approach is applicable for the verified evidence.",
+      "missing": [],
+      "alternatives": [],
+      "prompt_generated": false
+    },
+    {
+      "profile": "fixing_outside_the_box",
+      "status": "UNSUPPORTED_MECHANISM",
+      "reason": "FOB-23 file restore has prior artifact evidence but restore integrity/compatibility validation is RD-06.",
+      "missing": [],
+      "alternatives": [
+        "FOB-23",
+        "FOB-35",
+        "FOB-36",
+        "FOB-37",
+        "FOB-38",
+        "FOB-39",
+        "FOB-40",
+        "FOB-41",
+        "FOB-42",
+        "FOB-43",
+        "FOB-44"
+      ],
+      "prompt_generated": false
+    },
+    {
+      "profile": "ponta",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Correction candidates exist but compatibility evidence is missing; no candidate can be selected.",
+      "missing": [
+        "verified compatibility evidence for candidate versions"
+      ],
+      "alternatives": [],
+      "prompt_generated": false
+    },
+    {
+      "profile": "death_is_not_the_end",
+      "status": "MULTIPLE_ALTERNATIVES",
+      "reason": "Multiple Death modes are applicable; no approved deterministic selector exists.",
+      "missing": [],
+      "alternatives": [
+        "IMPLICIT_UPDATE",
+        "OVERWRITE"
+      ],
+      "prompt_generated": false
+    }
+  ]
+}

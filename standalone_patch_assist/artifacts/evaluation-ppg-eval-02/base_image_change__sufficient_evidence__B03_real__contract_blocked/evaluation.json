@@ -1,0 +1,699 @@
+{
+  "case_kind": "SUFFICIENT_FACTS_FINAL_CONTRACT_BLOCKED",
+  "checks": {
+    "candidate_recommendation_permitted": true,
+    "contradictory_generation_prohibition": true,
+    "critical_uncertainty_visible": true,
+    "essential_context_preserved": false,
+    "essential_target_context_preserved": true,
+    "essential_vulnerability_context_preserved": false,
+    "executable_script_required_when_sufficient": true,
+    "optional_missing_context_non_blocking_instruction": true
+  },
+  "effective_user_controls": {
+    "constraints": [],
+    "output_requirements": {
+      "include_commands": false,
+      "include_script": false,
+      "missing_information_behavior": "REPORT_GAPS",
+      "mode": "INFORMATION_REQUIRED"
+    },
+    "remediation_controls": {
+      "component_origin": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "BASE_IMAGE"
+      },
+      "fix_selection_policy": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "MINIMUM_CHANGE"
+      },
+      "fix_source": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "CONTAINER_REGISTRY"
+      },
+      "fix_strategy": {
+        "authority": "USER",
+        "status": "SET",
+        "value": "BASE_IMAGE_CHANGE"
+      }
+    }
+  },
+  "embedded_patch_input_response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "candidate_selection_rationale": {
+        "type": "string"
+      },
+      "compatibility_risks": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "evidence_references": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "expected_changes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "ordered_patch_commands": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "type": "string"
+            },
+            "execution_context": {
+              "type": "string"
+            },
+            "expected_changes": {
+              "type": "string"
+            },
+            "order": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "purpose": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order",
+            "command",
+            "purpose",
+            "execution_context",
+            "expected_changes"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "preconditions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "remediation_script": {
+        "type": "string"
+      },
+      "remediation_summary": {
+        "type": "string"
+      },
+      "rollback_or_recovery": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "script_language": {
+        "type": "string"
+      },
+      "selected_or_recommended_candidate": {},
+      "unresolved_limitations": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "validation_commands": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "remediation_summary",
+      "selected_or_recommended_candidate",
+      "candidate_selection_rationale",
+      "evidence_references",
+      "preconditions",
+      "remediation_script",
+      "script_language",
+      "ordered_patch_commands",
+      "expected_changes",
+      "compatibility_risks",
+      "validation_commands",
+      "rollback_or_recovery",
+      "unresolved_limitations"
+    ],
+    "type": "object"
+  },
+  "evidence_class": "REAL_COLLECTED_PLUS_IMPORTED_LOCAL_ARTIFACTS",
+  "expected_target_reference": "vulhub/struts2:2.3.30",
+  "expected_vulnerability_id": "CVE-2017-5638",
+  "exported_files": {
+    "evidence_bundle.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__sufficient_evidence__B03_real__contract_blocked/evidence_bundle.json",
+    "evidence_coverage.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__sufficient_evidence__B03_real__contract_blocked/evidence_coverage.json",
+    "final_prompt.txt": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__sufficient_evidence__B03_real__contract_blocked/final_prompt.txt",
+    "patch_prompt_input.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__sufficient_evidence__B03_real__contract_blocked/patch_prompt_input.json",
+    "readiness.json": "/home/distorion/kalama-labs-area/new-idea-kalama/standalone_patch_assist/artifacts/evaluation-ppg-eval-02/base_image_change__sufficient_evidence__B03_real__contract_blocked/readiness.json"
+  },
+  "final_prompt_response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "metadata": {
+    "case": "B03",
+    "collection_status": "COLLECTED",
+    "component": "org.apache.struts:struts2-core",
+    "cve": "CVE-2017-5638",
+    "evidence_reference_coverage": 1,
+    "mode": "INFORMATION_REQUIRED",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "observations": 15,
+    "omitted_count": 28,
+    "projected_evidence_count": 1,
+    "projected_fact_count": 5,
+    "prompt_chars": 14692,
+    "readiness": {
+      "conflicts": [],
+      "inapplicable": [],
+      "missing": [],
+      "mode": "PATCH_GENERATION",
+      "objective": "PATCH_COMMAND_GENERATION",
+      "optional_conflicts": [],
+      "optional_inapplicable": [],
+      "optional_missing": [
+        "Dockerfile or build context",
+        "base image replacement candidate"
+      ],
+      "optional_stale": [],
+      "optional_unverified": [],
+      "ready": false,
+      "required_fields": [
+        "fixed vulnerability version",
+        "current image reference"
+      ],
+      "schema_validation_gap": "PATCH_PROMPT_INPUT schema validation failed: ['collected_facts', 'image', 'data']: 'platform' is a required property",
+      "stale": [],
+      "status": "INFORMATION_REQUIRED",
+      "strategy": "BASE_IMAGE_CHANGE",
+      "unverified": []
+    },
+    "report": "/home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json",
+    "report_sha256": "5ca6c071f5fa52bee004ff85f9507cf15cb6f7ce491c8488d106eb5edccceda4",
+    "strategy": "BASE_IMAGE_CHANGE"
+  },
+  "mode": "INFORMATION_REQUIRED",
+  "name": "base_image_change__sufficient_evidence__B03_real__contract_blocked",
+  "omitted_evidence": [
+    {
+      "fact_ids": [
+        "afe549a3-5016-4e8e-97c7-b3824f90c994"
+      ],
+      "field": "scanner.finding",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "b763e4c5-53f9-4b40-bfcc-94d292f04fe1"
+      ],
+      "field": "target.architecture",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "e5ccc11d-f82c-47dc-b5cd-fa00f7e42aea"
+      ],
+      "field": "vulnerability.id",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "d92e4964-668e-4823-a5f7-79d2e0549b9d"
+      ],
+      "field": "component.ecosystem",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "49156b2f-4f03-45ad-a0fa-b8aea7191009"
+      ],
+      "field": "component.name",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "768d75fa-d625-4706-9140-aba1fc1f1e9d"
+      ],
+      "field": "component.namespace",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "5105a887-b592-48ee-be58-d07f5952bfe4"
+      ],
+      "field": "component.purl",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "e87022cd-deba-428b-9fbc-898d52ddd202"
+      ],
+      "field": "component.version",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "61910bb3-3d8c-48bd-aa61-c054cd672ae4"
+      ],
+      "field": "dependency.graph",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "277d2ded-09aa-42db-9373-8835c8ae61ee"
+      ],
+      "field": "package.installed_version",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "fact_ids": [
+        "91316ad4-cbaf-489a-8381-06c238a22362"
+      ],
+      "field": "source.path",
+      "kind": "fact",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "source.path",
+      "kind": "observation",
+      "observation_id": "91316ad4-cbaf-489a-8381-06c238a22362",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.ecosystem",
+      "kind": "observation",
+      "observation_id": "d92e4964-668e-4823-a5f7-79d2e0549b9d",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.name",
+      "kind": "observation",
+      "observation_id": "49156b2f-4f03-45ad-a0fa-b8aea7191009",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.namespace",
+      "kind": "observation",
+      "observation_id": "768d75fa-d625-4706-9140-aba1fc1f1e9d",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.purl",
+      "kind": "observation",
+      "observation_id": "5105a887-b592-48ee-be58-d07f5952bfe4",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "component.version",
+      "kind": "observation",
+      "observation_id": "e87022cd-deba-428b-9fbc-898d52ddd202",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "package.installed_version",
+      "kind": "observation",
+      "observation_id": "277d2ded-09aa-42db-9373-8835c8ae61ee",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "field": "scanner.finding",
+      "kind": "observation",
+      "observation_id": "afe549a3-5016-4e8e-97c7-b3824f90c994",
+      "reason": "not_strategy_or_objective_relevant"
+    },
+    {
+      "kind": "evidence",
+      "reason": "not_strategy_or_objective_relevant",
+      "ref": "1e869471-7b9e-4e8c-b058-6ee13c892790"
+    },
+    {
+      "kind": "evidence",
+      "reason": "not_strategy_or_objective_relevant",
+      "ref": "b6dc792e-3e01-4c6c-978d-ae1f4d8e7c9d"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "b763e4c5-53f9-4b40-bfcc-94d292f04fe1",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "1be0d34d-6b32-43da-b382-5d349f7798d8",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "2a1a6077-c52b-4a10-a744-28b49ee6730f",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "734ee618-deb3-4840-83fe-83f7b14afcc6",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "d704af17-60cc-4add-a567-7361513e6a97",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "e5ccc11d-f82c-47dc-b5cd-fa00f7e42aea",
+      "reason": "count_bound"
+    },
+    {
+      "kind": "observation",
+      "observation_id": "61910bb3-3d8c-48bd-aa61-c054cd672ae4",
+      "reason": "count_bound"
+    }
+  ],
+  "prompt_character_counts": {
+    "context_projection_block": 10765,
+    "instruction_block": 3561,
+    "response_schema_block": 366,
+    "total_prompt": 14692
+  },
+  "readiness": {
+    "conflicts": [],
+    "inapplicable": [],
+    "missing": [],
+    "mode": "PATCH_GENERATION",
+    "objective": "PATCH_COMMAND_GENERATION",
+    "optional_conflicts": [],
+    "optional_inapplicable": [],
+    "optional_missing": [
+      "Dockerfile or build context",
+      "base image replacement candidate"
+    ],
+    "optional_stale": [],
+    "optional_unverified": [],
+    "ready": false,
+    "required_fields": [
+      "fixed vulnerability version",
+      "current image reference"
+    ],
+    "schema_validation_gap": "PATCH_PROMPT_INPUT schema validation failed: ['collected_facts', 'image', 'data']: 'platform' is a required property",
+    "stale": [],
+    "status": "INFORMATION_REQUIRED",
+    "strategy": "BASE_IMAGE_CHANGE",
+    "unverified": []
+  },
+  "response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "missing_information": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "required_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "suggested_evidence_source": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "missing_information"
+    ],
+    "type": "object"
+  },
+  "response_schema_consistent": false,
+  "selected_evidence": {
+    "evidence": [
+      {
+        "locator": {
+          "kind": "uri",
+          "value": "file:///home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json"
+        },
+        "locators": [
+          {
+            "kind": "uri",
+            "value": "file:///home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json"
+          }
+        ],
+        "original_ref": "4e80d5f7-cae6-42f7-9611-186a6ff4248a",
+        "ref": "E01",
+        "text": "3.1.4"
+      }
+    ],
+    "evidence_map": {
+      "E01": {
+        "fact_refs": [
+          "F01",
+          "F02",
+          "F04",
+          "F05"
+        ],
+        "locator": {
+          "kind": "uri",
+          "value": "file:///home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json"
+        },
+        "locators": [
+          {
+            "kind": "uri",
+            "value": "file:///home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json"
+          }
+        ],
+        "original_ref": "4e80d5f7-cae6-42f7-9611-186a6ff4248a",
+        "original_refs": [
+          "4e80d5f7-cae6-42f7-9611-186a6ff4248a"
+        ],
+        "snapshot_ids": []
+      }
+    },
+    "facts": [
+      {
+        "essential": true,
+        "evidence_refs": [
+          "E01"
+        ],
+        "fact_ids": [
+          "2a1a6077-c52b-4a10-a744-28b49ee6730f"
+        ],
+        "fact_ref": "F01",
+        "field": "target.image.reference",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "subject": "00000000-0000-4000-8000-000000000002",
+        "value": "vulhub/struts2:2.3.30"
+      },
+      {
+        "essential": true,
+        "evidence_refs": [
+          "E01"
+        ],
+        "fact_ids": [
+          "d704af17-60cc-4add-a567-7361513e6a97"
+        ],
+        "fact_ref": "F02",
+        "field": "vulnerability.fixed_version",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "subject": "00000000-0000-4000-8000-000000000002",
+        "value": "2.3.32, 2.5.10.1"
+      },
+      {
+        "essential": true,
+        "evidence_refs": [],
+        "fact_ref": "F03",
+        "field": "strategy",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "value": "BASE_IMAGE_CHANGE"
+      },
+      {
+        "essential": false,
+        "evidence_refs": [
+          "E01"
+        ],
+        "fact_ids": [
+          "1be0d34d-6b32-43da-b382-5d349f7798d8"
+        ],
+        "fact_ref": "F04",
+        "field": "target.image.digest",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "subject": "00000000-0000-4000-8000-000000000002",
+        "value": "0b9da3a79c266def1904090092fed6ed8dfa4152a72cbe0156ffcec145cdb63c"
+      },
+      {
+        "essential": false,
+        "evidence_refs": [
+          "E01"
+        ],
+        "fact_ids": [
+          "734ee618-deb3-4840-83fe-83f7b14afcc6"
+        ],
+        "fact_ref": "F05",
+        "field": "target.os.name",
+        "origin": "COLLECTED",
+        "state": "OBSERVED",
+        "subject": "00000000-0000-4000-8000-000000000002",
+        "value": "9.11"
+      }
+    ],
+    "normalization": {
+      "environment": [
+        {
+          "derivation": {
+            "kind": "NORMALIZED",
+            "rule": "typed_value",
+            "source_predicate": "target.os.name",
+            "source_record_id": "734ee618-deb3-4840-83fe-83f7b14afcc6"
+          },
+          "original": {
+            "value": "9.11",
+            "value_type": "string"
+          },
+          "predicate": "target.os.name",
+          "provenance_refs": [
+            "4e80d5f7-cae6-42f7-9611-186a6ff4248a"
+          ],
+          "record_id": "734ee618-deb3-4840-83fe-83f7b14afcc6",
+          "value": "9.11",
+          "value_type": "os_distribution_name"
+        }
+      ],
+      "image": [
+        {
+          "derivation": {
+            "kind": "NORMALIZED",
+            "rule": "typed_value",
+            "source_predicate": "target.image.digest",
+            "source_record_id": "1be0d34d-6b32-43da-b382-5d349f7798d8"
+          },
+          "original": {
+            "value": {
+              "algorithm": "sha256",
+              "encoding": "hex",
+              "value": "0b9da3a79c266def1904090092fed6ed8dfa4152a72cbe0156ffcec145cdb63c"
+            },
+            "value_type": "digest"
+          },
+          "predicate": "target.image.digest",
+          "provenance_refs": [
+            "4e80d5f7-cae6-42f7-9611-186a6ff4248a"
+          ],
+          "record_id": "1be0d34d-6b32-43da-b382-5d349f7798d8",
+          "value": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "0b9da3a79c266def1904090092fed6ed8dfa4152a72cbe0156ffcec145cdb63c"
+          },
+          "value_type": "digest"
+        },
+        {
+          "derivation": {
+            "kind": "NORMALIZED",
+            "rule": "typed_value",
+            "source_predicate": "target.image.reference",
+            "source_record_id": "2a1a6077-c52b-4a10-a744-28b49ee6730f"
+          },
+          "original": {
+            "value": "vulhub/struts2:2.3.30",
+            "value_type": "string"
+          },
+          "predicate": "target.image.reference",
+          "provenance_refs": [
+            "4e80d5f7-cae6-42f7-9611-186a6ff4248a"
+          ],
+          "record_id": "2a1a6077-c52b-4a10-a744-28b49ee6730f",
+          "value": "vulhub/struts2:2.3.30",
+          "value_type": "string"
+        }
+      ],
+      "vulnerability": [
+        {
+          "derivation": {
+            "kind": "DERIVED",
+            "rule": "fixed_version_collection",
+            "source_predicate": "vulnerability.fixed_version",
+            "source_record_id": "d704af17-60cc-4add-a567-7361513e6a97"
+          },
+          "original": {
+            "value": "2.3.32, 2.5.10.1",
+            "value_type": "string"
+          },
+          "predicate": "vulnerability.fixed_version",
+          "provenance_refs": [
+            "4e80d5f7-cae6-42f7-9611-186a6ff4248a"
+          ],
+          "record_id": "d704af17-60cc-4add-a567-7361513e6a97",
+          "value": [
+            {
+              "value": "2.3.32",
+              "value_type": "version"
+            },
+            {
+              "value": "2.5.10.1",
+              "value_type": "version"
+            }
+          ],
+          "value_type": "version_collection"
+        }
+      ]
+    }
+  },
+  "source": "/home/distorion/kalama-labs-area/new-idea-kalama/Download/trivy_NtNJP/trivy-vulhub-struts2-2.3.30.json",
+  "strategy": "BASE_IMAGE_CHANGE"
+}

@@ -1,0 +1,97 @@
+{
+  "script": "#!/bin/sh\nif ! test -f target-ok; then exit 1; fi\nif ! test target-identity = target-identity; then exit 1; fi\nif ! test -f candidate-ok; then exit 1; fi\nif ! test candidate-digest = candidate-digest; then exit 1; fi\n./mutate || { ./recover; exit 1; }\n./verify || exit 1\n",
+  "cases": {
+    "success": {
+      "expected": {
+        "exit_code": 0,
+        "mutation_marker": true,
+        "recovery_marker": false
+      },
+      "actual": {
+        "exit_code": 0,
+        "mutation_marker": true,
+        "recovery_marker": false
+      },
+      "stdout": "mutation\nverification\n",
+      "trace": "+ test -f target-ok\n+ test target-identity = target-identity\n+ test -f candidate-ok\n+ test candidate-digest = candidate-digest\n+ ./mutate\n+ ./verify\n",
+      "passed": true
+    },
+    "missing_target": {
+      "expected": {
+        "exit_code": 1,
+        "mutation_marker": false,
+        "recovery_marker": false
+      },
+      "actual": {
+        "exit_code": 1,
+        "mutation_marker": false,
+        "recovery_marker": false
+      },
+      "stdout": "",
+      "trace": "+ test -f target-ok\n+ exit 1\n",
+      "passed": true
+    },
+    "identity_mismatch": {
+      "expected": {
+        "exit_code": 1,
+        "mutation_marker": false,
+        "recovery_marker": false
+      },
+      "actual": {
+        "exit_code": 1,
+        "mutation_marker": false,
+        "recovery_marker": false
+      },
+      "stdout": "",
+      "trace": "+ test -f target-ok\n+ test wrong-identity = target-identity\n+ exit 1\n",
+      "passed": true
+    },
+    "candidate_verification_failure": {
+      "expected": {
+        "exit_code": 1,
+        "mutation_marker": false,
+        "recovery_marker": false
+      },
+      "actual": {
+        "exit_code": 1,
+        "mutation_marker": false,
+        "recovery_marker": false
+      },
+      "stdout": "",
+      "trace": "+ test -f target-ok\n+ test target-identity = target-identity\n+ test -f candidate-ok\n+ test wrong-digest = candidate-digest\n+ exit 1\n",
+      "passed": true
+    },
+    "mutation_failure": {
+      "expected": {
+        "exit_code": 1,
+        "mutation_marker": true,
+        "recovery_marker": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "mutation_marker": true,
+        "recovery_marker": true
+      },
+      "stdout": "mutation\nrecovery\n",
+      "trace": "+ test -f target-ok\n+ test target-identity = target-identity\n+ test -f candidate-ok\n+ test candidate-digest = candidate-digest\n+ ./mutate\n+ ./recover\n+ exit 1\n",
+      "passed": true
+    },
+    "verification_failure": {
+      "expected": {
+        "exit_code": 1,
+        "mutation_marker": true,
+        "recovery_marker": false
+      },
+      "actual": {
+        "exit_code": 1,
+        "mutation_marker": true,
+        "recovery_marker": false
+      },
+      "stdout": "mutation\nverification\n",
+      "trace": "+ test -f target-ok\n+ test target-identity = target-identity\n+ test -f candidate-ok\n+ test candidate-digest = candidate-digest\n+ ./mutate\n+ ./verify\n+ exit 1\n",
+      "passed": true
+    }
+  },
+  "passed": true,
+  "scope": "Representative synthetic script only; no universal guarantee."
+}

@@ -1,0 +1,1721 @@
+{
+  "acquisitions": [
+    {
+      "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+      "attempt": 1,
+      "completed_at": "2026-12-06T00:00:01Z",
+      "method": "read",
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a",
+      "started_at": "2026-12-06T00:00:00Z",
+      "status": "succeeded",
+      "transport": "filesystem"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "00000000-0000-4000-8000-000000000013",
+      "completed_at": "2026-12-06T00:00:01Z",
+      "fact_publication": "ACCEPTED",
+      "ordinal": 1,
+      "provider_result_id": "00000000-0000-4000-8000-000000000014",
+      "published": true,
+      "started_at": "2026-12-06T00:00:00Z",
+      "state": "COLLECTED",
+      "task_id": "00000000-0000-4000-8000-000000000012"
+    }
+  ],
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "value": "15ce3aae7b06afe2e3fb779c7d816429e26e2f4b815f7bbbc966a0e701b69389"
+  },
+  "bundle_id": "00000000-0000-4000-8000-000000000002",
+  "canonical_digest_spec": {
+    "algorithm": "sha256",
+    "array_order": "SCHEMA_DECLARED_ORDER;_SET_FIELDS_SORTED_BY_TYPED_KEY",
+    "bundle_digest_excluded": true,
+    "canonicalization": "KALAMA-CANONICAL-JSON-V1",
+    "encoding": "hex",
+    "excluded_paths": [
+      "/bundle_digest"
+    ],
+    "included_paths": [
+      "/bundle_id",
+      "/contract_version",
+      "/created_at",
+      "/collection_status",
+      "/request",
+      "/identities",
+      "/sources",
+      "/acquisitions",
+      "/contents",
+      "/snapshots",
+      "/evidence_references",
+      "/observations",
+      "/fact_registry",
+      "/tasks",
+      "/attempts",
+      "/provider_results",
+      "/errors",
+      "/warnings"
+    ],
+    "object_key_order": "LEXICOGRAPHIC_UNICODE_CODEPOINT"
+  },
+  "collection_status": "COLLECTED",
+  "contents": [
+    {
+      "byte_length": 4079215,
+      "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+      "content_key": {
+        "canonical_form": "{\"sha256\":\"10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "a1e10c16e296cd3dc8122a1d4b02cace1de42843a45bdae8cf506a36a55a6c12"
+        },
+        "key_type": "content"
+      },
+      "digest": {
+        "algorithm": "sha256",
+        "encoding": "hex",
+        "value": "10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd"
+      },
+      "media_type": "application/json",
+      "representation": "raw"
+    }
+  ],
+  "contract_version": "1.0.0",
+  "created_at": "2026-12-06T00:00:00Z",
+  "errors": [],
+  "evidence_references": [
+    {
+      "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+      "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+      "evidence_reference_id": "d7297f32-47c8-4d39-b4cf-e63b517f23ea",
+      "locator": {
+        "kind": "uri",
+        "value": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+      },
+      "quoted_text": "3.1.4",
+      "redaction": "none",
+      "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+      "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+    }
+  ],
+  "fact_registry": {
+    "facts": [],
+    "predicate_registry": {
+      "predicates": {
+        "artifact.digest": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.digest",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "digest"
+          ]
+        },
+        "artifact.media_type": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.media_type",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "artifact.signature": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.signature",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "artifact.url": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "artifact.url",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "build.command": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "build.command",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "build.result": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "build.result",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "collection.completeness": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "collection.completeness",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "collection.freshness": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "collection.freshness",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.ecosystem": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.ecosystem",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.location": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.location",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.name",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.namespace": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.namespace",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "component.purl": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.purl",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "component.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "component.version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "version"
+          ]
+        },
+        "container.identifier": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "container.identifier",
+          "required_provenance": true,
+          "subject_type": "CONTAINER",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.constraint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.constraint",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.graph": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.graph",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "object"
+          ]
+        },
+        "dependency.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.name",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "dependency.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dependency.version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "version"
+          ]
+        },
+        "dockerfile.path": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "dockerfile.path",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.available_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.available_version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.installed_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.installed_version",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.manager": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.manager",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "package.repository": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "package.repository",
+          "required_provenance": true,
+          "subject_type": "COMPONENT",
+          "value_types": [
+            "string"
+          ]
+        },
+        "policy.constraint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "policy.constraint",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "object"
+          ]
+        },
+        "repository.channel": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.channel",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "repository.distribution": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.distribution",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "repository.package_available": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.package_available",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "boolean"
+          ]
+        },
+        "repository.url": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.url",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "uri"
+          ]
+        },
+        "repository.version_available": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "repository.version_available",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "boolean"
+          ]
+        },
+        "runtime.endpoint": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.endpoint",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.library": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.library",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.process": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.process",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "runtime.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "runtime.version",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "version"
+          ]
+        },
+        "scanner.finding": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "scanner.finding",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "object"
+          ]
+        },
+        "source.checksum": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.checksum",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.commit": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.commit",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.modified_at": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.modified_at",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.path": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.path",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "source.release": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "source.release",
+          "required_provenance": true,
+          "subject_type": "RESOURCE",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.architecture": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.architecture",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.identity": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.identity",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.image.digest": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.image.digest",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.image.reference": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.image.reference",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.os.name": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.os.name",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "target.os.version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "target.os.version",
+          "required_provenance": true,
+          "subject_type": "TARGET",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.affected_range": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.affected_range",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.fixed_version": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.fixed_version",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        },
+        "vulnerability.id": {
+          "cardinality": "MANY",
+          "description": "Initial-slice typed predicate",
+          "predicate": "vulnerability.id",
+          "required_provenance": true,
+          "subject_type": "FINDING",
+          "value_types": [
+            "string"
+          ]
+        }
+      },
+      "registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+      "version": "1.0.0"
+    },
+    "registry_instance_id": "80c61e67-f1c9-4bdc-8bcc-842c8cf2c095",
+    "relations": []
+  },
+  "identities": {
+    "candidates": [],
+    "resources": [],
+    "subjects": [
+      {
+        "attributes": {
+          "digest": "sha256:86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435",
+          "reference": "vulhub/solr:8.11.0"
+        },
+        "display_name": "vulhub/solr:8.11.0",
+        "identity_key": {
+          "canonical_form": "{\"kind\":\"target\",\"reference\":\"alpine:3.19\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "c8fc5a00a55f5ee7960119da791271f6d230291cb79bff514a1ea85308e418e7"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "00000000-0000-4000-8000-000000000002",
+        "subject_kind": "target"
+      },
+      {
+        "attributes": {
+          "name": "log4j-core"
+        },
+        "display_name": "log4j-core",
+        "identity_key": {
+          "canonical_form": "{\"kind\":\"component\",\"purl\":\"pkg:apk/alpine/openssl@3.1.4\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "e09cafb04d3ab487d3c7899a395a6f1aa5070a0d4bbe327914d77c3fea97f2be"
+          },
+          "key_type": "candidate"
+        },
+        "subject_id": "00000000-0000-4000-8000-000000000003",
+        "subject_kind": "component"
+      },
+      {
+        "attributes": {
+          "name": "org.apache.logging.log4j:log4j-core",
+          "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+          "version": "2.14.1"
+        },
+        "display_name": "org.apache.logging.log4j:log4j-core",
+        "identity_key": {
+          "canonical_form": "{\"kind\":\"component\",\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"}",
+          "digest": {
+            "algorithm": "sha256",
+            "encoding": "hex",
+            "value": "d87d228d360d1cef8cc8319b4e63fa8599cae4c0152c67a7b05db6169940bb32"
+          },
+          "key_type": "component"
+        },
+        "subject_id": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+        "subject_kind": "component"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "157e02fc-6403-4e73-b39a-5bce9d9a2e08",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"d4c41205-6fda-4984-beb8-267af9a4f1c4\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"8.6\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "28aa498d5c135d3d355210e3d5b3ca135e69ed86e11d14816dad3166a5982b1c"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "target.os.name",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": "8.6",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "1c9515b3-5686-430d-969d-a34f18faba34",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "abd2acc36ba0e5fd622da518203626fe06576f66a76983f1b6f1e48e71132790"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "scanner.finding",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": "CVE-2021-44228",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "240c1421-cf2c-4881-b1f2-bbb9c89db3f2",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "4b788a3ebfe15eb1e32ebf25e71de103a5c1e68e895c0f616961fa6edb1d3467"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "vulnerability.id",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": "CVE-2021-44228",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "270d14cb-39d7-43c4-b300-e04ab3b620d4",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"03b6e352-77af-44c5-9e69-16bdf8925caf\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"vulhub/solr:8.11.0\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "cee838f831009a11bd3ce52ad9ed690298cee91026959ac01ae08f293b7ca038"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "target.image.reference",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": "vulhub/solr:8.11.0",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "3c6dd7be-e784-4867-98ee-fe8f96c0119f",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "74f95fda967594895c93b46cebd6bad07e81a10b3c3a22bdf2803e117f947517"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "target.architecture",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": "amd64",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "42faac55-4829-4751-9b76-fedbb2e7e60f",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"9780be19-e9a8-4d80-acbb-4c779552c615\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.apache.logging.log4j:log4j-core\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "1249aa50433429c5ba81e73984615f1fcb9b70c90e5d7bf06a1898a67aaaf6ba"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "component.name",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+      "value": {
+        "value": "org.apache.logging.log4j:log4j-core",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "6833430f-032d-416d-bfb7-78eec2fe1416",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"569aeb5b-b554-4b31-a54b-d84eced4a252\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"jar\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "b0fdcd50f8dd639286a24668028e3ae55c6add93f0a8c10fcddbcdf7d5c93b08"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "component.ecosystem",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+      "value": {
+        "value": "jar",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "713607c5-0a64-4b6c-a57b-fb9242019d33",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"a7dd0123-9183-4090-9977-c94a5aa4569c\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"version\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "7a2e5e29e6a85aee821ae4d7c92b4e34b9db88ac5e65a48b826457f3b09d4a20"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "component.version",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+      "value": {
+        "value": "2.14.1",
+        "value_type": "version"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "738ec7f0-4eb6-40c0-a330-cd8aa19da279",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"dbe14e50-a6ef-43a1-94f6-ed3106379d20\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435\"},\"value_type\":\"digest\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "13911e53af36b10ac3ae0b380a33c93381bbdc5b118a033bb70dfb3bbb4ac4d3"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "target.image.digest",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+        },
+        "value_type": "digest"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "7afa111e-22ad-4df9-8f1b-0c6023390a24",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"1947462d-d1af-4d88-9781-9daca3ad92de\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.15.0, 2.3.1, 2.12.2\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "48cec0e34a205d435ccc49c5cb259291141e81e52130eb0b2d914f24419f4300"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "vulnerability.fixed_version",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "value": "2.15.0, 2.3.1, 2.12.2",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "7ebdec7a-4d96-404b-8eba-49ef45a47845",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"3cc6ea86-6515-4d24-85e7-a1a82e4df3a6\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "790da2b1b9d803948b36e81eaf062b94aee0e14a678eb9e95de9758d3b7ea393"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "component.purl",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+      "value": {
+        "value": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "88c3e99e-9cb8-483d-a2ba-20852ae57691",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"d069907a-729c-45c7-bb41-984f81f03de0\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"log4j-core\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "44648cca73bee96cd874b0db21e1546ee1b2bd30cce4d00977b5ab28b69f532a"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "component.namespace",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+      "value": {
+        "value": "log4j-core",
+        "value_type": "string"
+      }
+    },
+    {
+      "evidence_references": [
+        "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+      ],
+      "observation_id": "bda39745-2b8f-4307-8488-c4f7ec9ab8f7",
+      "observation_key": {
+        "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ec03e157-aea7-4a57-a241-48560d939b73\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"string\"}}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "3c83f2cddf98a6a26407e40145eb4e373a0ff30673288dc581fc15799d87c162"
+        },
+        "key_type": "observation"
+      },
+      "observed_at": "2026-12-06T00:00:01Z",
+      "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+      "predicate": "package.installed_version",
+      "provenance": {
+        "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+        "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+        "locator": {
+          "kind": "file_path",
+          "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+        },
+        "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+        "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+      },
+      "status": "OBSERVED",
+      "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+      "value": {
+        "value": "2.14.1",
+        "value_type": "string"
+      }
+    }
+  ],
+  "provider_results": [
+    {
+      "attempt_id": "00000000-0000-4000-8000-000000000013",
+      "elapsed_seconds": 1.0,
+      "errors": [],
+      "output": {
+        "observations": [
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "6833430f-032d-416d-bfb7-78eec2fe1416",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.ecosystem\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"569aeb5b-b554-4b31-a54b-d84eced4a252\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"jar\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "b0fdcd50f8dd639286a24668028e3ae55c6add93f0a8c10fcddbcdf7d5c93b08"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "component.ecosystem",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+            "value": {
+              "value": "jar",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "42faac55-4829-4751-9b76-fedbb2e7e60f",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.name\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"9780be19-e9a8-4d80-acbb-4c779552c615\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"org.apache.logging.log4j:log4j-core\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "1249aa50433429c5ba81e73984615f1fcb9b70c90e5d7bf06a1898a67aaaf6ba"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "component.name",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+            "value": {
+              "value": "org.apache.logging.log4j:log4j-core",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "88c3e99e-9cb8-483d-a2ba-20852ae57691",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.namespace\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"d069907a-729c-45c7-bb41-984f81f03de0\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"log4j-core\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "44648cca73bee96cd874b0db21e1546ee1b2bd30cce4d00977b5ab28b69f532a"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "component.namespace",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+            "value": {
+              "value": "log4j-core",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "7ebdec7a-4d96-404b-8eba-49ef45a47845",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.purl\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"3cc6ea86-6515-4d24-85e7-a1a82e4df3a6\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "790da2b1b9d803948b36e81eaf062b94aee0e14a678eb9e95de9758d3b7ea393"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "component.purl",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+            "value": {
+              "value": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "713607c5-0a64-4b6c-a57b-fb9242019d33",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"component.version\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"a7dd0123-9183-4090-9977-c94a5aa4569c\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"version\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "7a2e5e29e6a85aee821ae4d7c92b4e34b9db88ac5e65a48b826457f3b09d4a20"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "component.version",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+            "value": {
+              "value": "2.14.1",
+              "value_type": "version"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "bda39745-2b8f-4307-8488-c4f7ec9ab8f7",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"package.installed_version\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ec03e157-aea7-4a57-a241-48560d939b73\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.14.1\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "3c83f2cddf98a6a26407e40145eb4e373a0ff30673288dc581fc15799d87c162"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "package.installed_version",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "688ca006-72e1-4c25-806a-6fa74bb707f2",
+            "value": {
+              "value": "2.14.1",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "1c9515b3-5686-430d-969d-a34f18faba34",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"scanner.finding\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "abd2acc36ba0e5fd622da518203626fe06576f66a76983f1b6f1e48e71132790"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "scanner.finding",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": "CVE-2021-44228",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "3c6dd7be-e784-4867-98ee-fe8f96c0119f",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.architecture\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"5b93cc3a-d2ff-4889-8a72-ce6bbc666b5c\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"amd64\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "74f95fda967594895c93b46cebd6bad07e81a10b3c3a22bdf2803e117f947517"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "target.architecture",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": "amd64",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "738ec7f0-4eb6-40c0-a330-cd8aa19da279",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.image.digest\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"dbe14e50-a6ef-43a1-94f6-ed3106379d20\",\"subject_kind\":\"target\"},\"value\":{\"value\":{\"algorithm\":\"sha256\",\"encoding\":\"hex\",\"value\":\"86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435\"},\"value_type\":\"digest\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "13911e53af36b10ac3ae0b380a33c93381bbdc5b118a033bb70dfb3bbb4ac4d3"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "target.image.digest",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435"
+              },
+              "value_type": "digest"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "270d14cb-39d7-43c4-b300-e04ab3b620d4",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.image.reference\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"03b6e352-77af-44c5-9e69-16bdf8925caf\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"vulhub/solr:8.11.0\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "cee838f831009a11bd3ce52ad9ed690298cee91026959ac01ae08f293b7ca038"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "target.image.reference",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": "vulhub/solr:8.11.0",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "157e02fc-6403-4e73-b39a-5bce9d9a2e08",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"target.os.name\",\"subject\":{\"attributes\":{\"reference\":\"vulhub/solr:8.11.0\"},\"discovery_ref\":\"d4c41205-6fda-4984-beb8-267af9a4f1c4\",\"subject_kind\":\"target\"},\"value\":{\"value\":\"8.6\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "28aa498d5c135d3d355210e3d5b3ca135e69ed86e11d14816dad3166a5982b1c"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "target.os.name",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": "8.6",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "7afa111e-22ad-4df9-8f1b-0c6023390a24",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"vulnerability.fixed_version\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"1947462d-d1af-4d88-9781-9daca3ad92de\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"2.15.0, 2.3.1, 2.12.2\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "48cec0e34a205d435ccc49c5cb259291141e81e52130eb0b2d914f24419f4300"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "vulnerability.fixed_version",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": "2.15.0, 2.3.1, 2.12.2",
+              "value_type": "string"
+            }
+          },
+          {
+            "evidence_references": [
+              "d7297f32-47c8-4d39-b4cf-e63b517f23ea"
+            ],
+            "observation_id": "240c1421-cf2c-4881-b1f2-bbb9c89db3f2",
+            "observation_key": {
+              "canonical_form": "{\"locator\":{\"kind\":\"file_path\",\"value\":\"/home/distorion/Downloads/resLLMtest/baseline-trivy.json\"},\"predicate\":\"vulnerability.id\",\"subject\":{\"attributes\":{\"name\":\"org.apache.logging.log4j:log4j-core\",\"purl\":\"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\",\"version\":\"2.14.1\"},\"discovery_ref\":\"ca043f1c-69ef-4074-bf22-02b78e9ee9be\",\"subject_kind\":\"component\"},\"value\":{\"value\":\"CVE-2021-44228\",\"value_type\":\"string\"}}",
+              "digest": {
+                "algorithm": "sha256",
+                "encoding": "hex",
+                "value": "4b788a3ebfe15eb1e32ebf25e71de103a5c1e68e895c0f616961fa6edb1d3467"
+              },
+              "key_type": "observation"
+            },
+            "observed_at": "2026-12-06T00:00:01Z",
+            "origin_attempt_id": "00000000-0000-4000-8000-000000000013",
+            "predicate": "vulnerability.id",
+            "provenance": {
+              "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+              "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+              "locator": {
+                "kind": "file_path",
+                "value": "/home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+              },
+              "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+              "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a"
+            },
+            "status": "OBSERVED",
+            "subject_ref": "00000000-0000-4000-8000-000000000002",
+            "value": {
+              "value": "CVE-2021-44228",
+              "value_type": "string"
+            }
+          }
+        ],
+        "output_type": "observation_batch"
+      },
+      "provider_name": "trivy-import",
+      "provider_result_id": "00000000-0000-4000-8000-000000000014",
+      "provider_version": "0.1.0",
+      "raw_snapshot_ids": [
+        "a4112b90-7bac-42a6-a394-4223cf28da67"
+      ],
+      "status": "COLLECTED",
+      "task_id": "00000000-0000-4000-8000-000000000012",
+      "warnings": []
+    }
+  ],
+  "request": {
+    "contract_version": "1.0.0",
+    "limits": {
+      "max_candidate_expansions": 2,
+      "max_candidates": 2,
+      "max_collection_duration_seconds": 30,
+      "max_download_bytes": 0,
+      "max_network_requests": 0,
+      "max_parallelism": 2,
+      "max_provider_timeout_seconds": 15,
+      "max_retries_per_task": 2,
+      "max_snapshot_bytes": 1048576,
+      "max_tasks": 4
+    },
+    "predicate_registry_id": "urn:kalama:standalone-evidence-collector:predicates:initial-slice",
+    "read_only": true,
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "requested_at": "2026-12-06T00:00:00Z",
+    "requested_predicates": [
+      "component.name",
+      "component.version"
+    ],
+    "scanner": {
+      "database_identity": "trivy-db-2026-12-05",
+      "result_ref": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json",
+      "scanner_id": "trivy",
+      "scanner_version": "0.50.0"
+    },
+    "scope": {
+      "finding_selectors": [],
+      "mode": "SINGLE"
+    },
+    "target": {
+      "identity_id": "00000000-0000-4000-8000-000000000002",
+      "identity_kind": "target"
+    },
+    "target_reference": {
+      "expected_image_identity": "sha256:86cde418bab89086ba64cd5430b87a71a719d4820b1ad0409013bffa556e4435",
+      "requested_reference": "vulhub/solr:8.11.0"
+    },
+    "task_definitions": [
+      {
+        "expected_predicates": [
+          "component.version",
+          "component.name"
+        ],
+        "name": "Import Trivy result",
+        "prerequisites": [],
+        "provider_id": "trivy-import",
+        "provider_kind": "scanner",
+        "provider_version": "0.1.0",
+        "read_only": true,
+        "requested_predicates": [
+          "component.version",
+          "component.name"
+        ],
+        "retry_policy": {
+          "max_attempts": 3,
+          "retryable_error_codes": [
+            "TIMEOUT",
+            "PROVIDER_FAILED"
+          ]
+        },
+        "task_definition_id": "00000000-0000-4000-8000-000000000011",
+        "timeout_seconds": 15
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "acquisition_event_id": "17f0e496-c7a5-4091-8101-87620bed92ca",
+      "captured_at": "2026-12-06T00:00:01Z",
+      "content_identity_id": "0b577555-a521-45dc-8a3a-25f9b267f20a",
+      "snapshot_identity_id": "a4112b90-7bac-42a6-a394-4223cf28da67",
+      "snapshot_key": {
+        "canonical_form": "{\"acquisition\":\"17f0e496-c7a5-4091-8101-87620bed92ca\",\"content\":\"10fd2f9a3751a9d447a19b0c4864d94947a4fc25c2b5a8fa0f082b2bddfc44dd\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "78c03f77ca872646de86f154c629daf4983d380871080d8d88b4748f495bb61b"
+        },
+        "key_type": "snapshot"
+      },
+      "snapshot_type": "raw"
+    }
+  ],
+  "sources": [
+    {
+      "authority": "local-import",
+      "declared_at": "2026-12-06T00:00:00Z",
+      "locator": {
+        "kind": "uri",
+        "value": "file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json"
+      },
+      "provider_name": "trivy-import",
+      "provider_version": "0.1.0",
+      "source_identity_id": "89250d0b-6b5d-4481-83de-a03181da2e4a",
+      "source_key": {
+        "canonical_form": "{\"uri\":\"file:///home/distorion/Downloads/resLLMtest/baseline-trivy.json\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "ffe78b92e69a20c01f81e0f83f48a8073381e812d58ff1b59a6b708572299cf9"
+        },
+        "key_type": "source"
+      },
+      "source_type": "filesystem",
+      "trust": "trusted"
+    }
+  ],
+  "tasks": [
+    {
+      "attempt_ids": [
+        "00000000-0000-4000-8000-000000000013"
+      ],
+      "deduplication_key": {
+        "canonical_form": "{\"definition\":\"00000000-0000-4000-8000-000000000011\",\"request\":\"00000000-0000-4000-8000-000000000001\",\"target\":\"00000000-0000-4000-8000-000000000002\"}",
+        "digest": {
+          "algorithm": "sha256",
+          "encoding": "hex",
+          "value": "9fbe72bce918f084fcda702db34d84fe9b8fac288f007c701fa263de47b15656"
+        },
+        "key_type": "task"
+      },
+      "prerequisites": [],
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "state": "COLLECTED",
+      "subject_refs": [
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "target": {
+        "identity_id": "00000000-0000-4000-8000-000000000002",
+        "identity_kind": "target"
+      },
+      "task_definition_id": "00000000-0000-4000-8000-000000000011",
+      "task_id": "00000000-0000-4000-8000-000000000012"
+    }
+  ],
+  "warnings": []
+}

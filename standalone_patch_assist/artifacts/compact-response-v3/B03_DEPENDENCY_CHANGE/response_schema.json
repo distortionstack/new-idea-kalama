@@ -1,0 +1,142 @@
+{
+  "$id": "standalone.patch-response/v3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "candidate"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PATCH_GENERATION",
+              "CONDITIONAL_PATCH_GENERATION"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "candidate",
+          "language",
+          "context",
+          "recovery"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "VERIFIED",
+            "PARTIAL",
+            "UNKNOWN",
+            "CONFLICTING"
+          ]
+        },
+        "version": {
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identity",
+        "version",
+        "source",
+        "verification_status"
+      ],
+      "type": "object"
+    },
+    "components": {
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "context": {
+      "enum": [
+        "MAVEN_PROJECT",
+        "TARGET_IMAGE_BUILD",
+        "BUILD_CONTEXT"
+      ]
+    },
+    "cve": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "language": {
+      "enum": [
+        "POSIX_SH",
+        "BASH",
+        "PYTHON"
+      ]
+    },
+    "limitations": {
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reason": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "recovery": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PATCH_GENERATION",
+        "CONDITIONAL_PATCH_GENERATION",
+        "INFORMATION_REQUIRED",
+        "NO_APPLICABLE_FIX"
+      ]
+    },
+    "strategy": {
+      "const": "DEPENDENCY_CHANGE"
+    },
+    "target": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "target",
+    "cve",
+    "strategy",
+    "components",
+    "reason",
+    "evidence",
+    "limitations"
+  ],
+  "type": "object"
+}
